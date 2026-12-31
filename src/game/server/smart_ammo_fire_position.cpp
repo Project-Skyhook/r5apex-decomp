@@ -1,10 +1,14 @@
 // @decomp-ltcg
-// @decomp-flags /fp:precise
+// @decomp-flags /fp:precise /d2SSAOptimizerCFG-
 #include "vscript/script_instance.h"
+#include "tier0/pointer_bits.h"
+#include <intrin.h>
+#include <cstring>
+
+using namespace ScriptBinding;
 
 namespace
 {
-using namespace ScriptBinding;
 struct Vec3
 {
     union { struct { float x, y, z; }; float data[3]; };
@@ -19,44 +23,49 @@ struct Target
 {
     void** vtbl;
     u8 pad[0x230 - 8];
-    u32 m_flags230;
+    u32 flags;
     u8 reserved[0x45c - 0x234];
-    Vec3 m_v45c;
+    Vec3 angles;
     u8 gap[0x5b40 - 0x468];
-    int m_i5b40;
+    int typeIndex;
 };
 struct Animating
 {
     u8 pad[0xf2c];
-    int m_numBones;
+    int numBones;
 };
 struct TypeData
 {
     u8 pad[0x10dc];
-    int m_type10dc;
+    int type;
     u8 gap[0x1e10 - 0x10e0];
 };
 extern "C" TypeData* g_ServerTable_165E4B850;
 extern "C" void* CBaseEntity_EnsureObjFD8_140B38A40(Animating*);
 extern "C" void Entity_UpdateAttachments_ag(Animating*);
 extern "C" bool Entity_GetTransformedVec_140CC7ED0(Animating*, int, Vec3*, Vec3*);
-extern "C" void Sub_140D00790(Target*);
+extern "C" void CalcAbsolutePosition_140D00790(Target*);
 }
 
+// @decomp va=0x140fb8790 linkage=internal size=325 symbol=Server_GetTargetPos_140FB8790 status=cleaned name=Server_GetTargetPos subsys=weapons_and_combat
 static DECOMP_NOINLINE void Server_GetTargetPos_140FB8790(Target* self, void* unused, Vec3* outPos, Vec3* outCenter)
 {
+    outCenter = PointerOps::ThroughCarry(outCenter);
+
     Animating* hdr = reinterpret_cast<Animating*(*)(void*)>(self->vtbl[0x188 / 8])(self);
     if (hdr && CBaseEntity_EnsureObjFD8_140B38A40(hdr))
     {
         Entity_UpdateAttachments_ag(hdr);
-        if (hdr->m_numBones > 0 && Entity_GetTransformedVec_140CC7ED0(hdr, hdr->m_numBones, outPos, outCenter))
+        if (hdr->numBones > 0 && Entity_GetTransformedVec_140CC7ED0(hdr, hdr->numBones, outPos, outCenter))
             return;
     }
-    bool tall = false;
-    if (reinterpret_cast<bool(*)(void*)>(self->vtbl[0x230 / 8])(self))
+    bool tall;
+    if (!reinterpret_cast<bool(*)(void*)>(self->vtbl[0x230 / 8])(self))
+        tall = false;
+    else
     {
-        int32_t t = g_ServerTable_165E4B850[self->m_i5b40].m_type10dc;
-        tall = (static_cast<uint32_t>(t - 9) <= 1u);
+        const int32_t t = g_ServerTable_165E4B850[self->typeIndex].type;
+        tall = (static_cast<uint32_t>(t) - 9u <= 1u);
     }
     Vec3 tmp;
     auto getPosition = reinterpret_cast<const Vec3*(*)(void*, Vec3*)>(self->vtbl[0x548 / 8]);
@@ -65,7 +74,8 @@ static DECOMP_NOINLINE void Server_GetTargetPos_140FB8790(Target* self, void* un
         const Vec3* base = getPosition(self, &tmp);
         float x = base->x + 0.0f;
         float y = base->y + 0.0f;
-        float z = base->z + 100.0f;
+        float z = (*PointerOps::ThroughCarry(&base->z)) + 100.0f;
+        _ReadBarrier();
         outPos->x = x;
         outPos->y = y;
         outPos->z = z;
@@ -74,9 +84,9 @@ static DECOMP_NOINLINE void Server_GetTargetPos_140FB8790(Target* self, void* un
     {
         outPos->Assign(*getPosition(self, &tmp));
     }
-    if (byte(self->m_flags230 >> 11) & 1)
-        Sub_140D00790(self);
-    outCenter->Assign(self->m_v45c);
+    if (byte(self->flags >> 11) & 1)
+        CalcAbsolutePosition_140D00790(self);
+    outCenter->Assign(self->angles);
 }
 
 namespace
@@ -88,7 +98,10 @@ static FORCEINLINE void Push(VM* vm, const Vec3& point)
 {
     struct VectorValue { u32 tag; float x, y, z; };
     VectorValue value = { 0x40000, point.x, point.y, point.z };
-    PushValue(vm, reinterpret_cast<const Value&>(value));
+    Value slot;
+    static_assert(sizeof(slot) == sizeof(value), "Vector slot size");
+    std::memcpy(&slot, &value, sizeof(slot));
+    PushValue(vm, slot);
 }
 }
 
@@ -100,9 +113,7 @@ extern "C" DECOMP_NOINLINE int SQ_SmartAmmoGetFirePosition_141025930(VM* vm)
         return -1;
     Value arg = vm->args[1];
     // Keep the type tag as an explicit argument across the instance lookup.
-    u64 address;
-    _addcarry_u64(0, reinterpret_cast<u64>(&g_TargetType_1423A29D0), 0, &address);
-    Target* target = static_cast<Target*>(CastType(vm, &arg, reinterpret_cast<SQTypeTag*>(address)));
+    Target* target = static_cast<Target*>(CastType(vm, &arg, PointerOps::ThroughCarry(&g_TargetType_1423A29D0)));
     Vec3 position;
     if (!target)
     {

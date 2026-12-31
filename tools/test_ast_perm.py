@@ -46,6 +46,39 @@ float Test(Point* p, Point q) {
             self.assertFalse("_mm_set_ss(q.x)" in text and "_mm_set_ss(p->y)" in text)
             self.assertTrue(ast_perm.parse_functions(text.encode()))
 
+    def test_helper_pointers_reaches_shared_loop_template(self):
+        src = """// UTF-8 α
+template<int N>
+static int Sum(int* p) {
+    int result = 0;
+    for (int i = 0; i < N; ++i) result += p[i];
+    return result;
+}
+// @decomp va=0x140001000 symbol=One
+int One(int* p) { return Sum<1>(p); }
+// @decomp va=0x140002000 symbol=Two
+int Two(int* p) { return Sum<2>(p); }
+"""
+        edits = list(ast_perm.helper_pointer_edits(src))
+        self.assertEqual(len(edits), 2)
+        for name, text in edits:
+            self.assertEqual(text.count('#include "tier0/pointer_bits.h"'), 1)
+            self.assertIn("p = PointerOps::", text)
+            self.assertEqual(text[text.index("// @decomp"):], src[src.index("// @decomp"):])
+            self.assertFalse(list(ast_perm.helper_pointer_edits(text)))
+            self.assertTrue(ast_perm.parse_functions(text.encode()))
+
+    def test_helper_pointers_skips_unrelated_or_nonassignable_parameters(self):
+        src = """
+static void Direct(int* p) { *p = 1; }
+void External(int* p) { while (*p) ++p; }
+static void Local(int* const p, int* ignored, int* volatile q, int* __restrict r) {
+    while (*p && *q && *r) --*p;
+}
+"""
+        self.assertTrue(ast_perm.parse_functions(src.encode()))
+        self.assertFalse(list(ast_perm.helper_pointer_edits(src)))
+
     def test_components_group_local_reads_by_declaration(self):
         src = """// @decomp va=0x140001000 symbol=Test
 float Test(float scale, volatile float v) {

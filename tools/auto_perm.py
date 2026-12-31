@@ -1411,6 +1411,8 @@ def main() -> None:
                            "Changes the C++ signature. Check callers before using a result.")
     mode.add_argument("--materialize-args", action="store_true",
                       help="Test carry and SIMD transfers for annotated function arguments")
+    mode.add_argument("--helper-pointers", action="store_true",
+                      help="Test pointer transfers in local loop helpers and templates using libclang")
     mode.add_argument("--materialize-pairs", action="store_true",
                       help="Test up to 24 carry and SIMD combinations for pairs of annotated function arguments")
     mode.add_argument("--materialize-late-args", action="store_true",
@@ -1444,6 +1446,9 @@ def main() -> None:
         generator = aggregate_args
     elif args.materialize_args:
         generator = materialize_args
+    elif args.helper_pointers:
+        import ast_perm
+        generator = lambda source, va: ast_perm.helper_pointer_edits(source)
     elif args.materialize_pairs:
         generator = materialize_pairs
     elif args.materialize_late_args:

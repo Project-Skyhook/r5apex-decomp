@@ -1138,7 +1138,7 @@ def exit_edits(source, *, parse=None):
                 yield f"ast_exit_{start}", edited.decode("utf-8")
 
 
-def parse_functions(data):
+def parse_functions(data, *, templates=False):
     """Keep only definitions in the draft. Each cursor owns its translation unit."""
     ci, index, args = parser()
     name = "draft.cpp"
@@ -1152,7 +1152,8 @@ def parse_functions(data):
         for child in cursor.get_children():
             if not child.location.file or child.location.file.name != name:
                 continue
-            if child.kind.name != "FUNCTION_DECL":
+            if child.kind.name != "FUNCTION_DECL" and not (
+                    templates and child.kind.name == "FUNCTION_TEMPLATE"):
                 if child.kind.is_declaration() or child.kind.name == "LINKAGE_SPEC":
                     pending.append(child)
                 continue
@@ -1160,6 +1161,45 @@ def parse_functions(data):
                 continue
             functions.append(child)
     return tuple(functions)
+
+
+def helper_pointer_edits(source):
+    """Stage one pointer on entry to a local loop helper shared by callers."""
+    data = source.encode()
+    if re.search(rb"(?m)^\s*#\s*define\s+(?:PointerOps|ThroughSimd|ThroughCarry)\b", data):
+        return
+    include = b'#include "tier0/pointer_bits.h"\n'
+    if re.search(rb'(?m)^\s*#\s*include\s*["<]tier0/pointer_bits\.h[">]', data):
+        include = b""
+    for fn in parse_functions(data, templates=True):
+        if fn.linkage.name != "INTERNAL":
+            continue
+        nodes = list(fn.get_children())
+        body = next((c for c in nodes if c.kind.name == "COMPOUND_STMT"), None)
+        if body is None or not any(n.kind.name in ("FOR_STMT", "WHILE_STMT", "DO_STMT")
+                                   for n in body.walk_preorder()):
+            continue
+        start = body.extent.start.offset
+        if data[start:start + 1] != b"{":
+            continue
+        block = data[start:body.extent.end.offset]
+        for arg in nodes:
+            if arg.kind.name != "PARM_DECL" or not arg.spelling:
+                continue
+            t = arg.type.get_canonical()
+            if (t.kind.name != "POINTER" or t.is_const_qualified() or t.is_volatile_qualified()
+                    or t.is_restrict_qualified() or t.get_pointee().kind.name == "FUNCTIONPROTO"):
+                continue
+            name = arg.spelling.encode()
+            if not re.fullmatch(rb"[a-zA-Z_]\w*", name) or not any(
+                    c.kind.name == "DECL_REF_EXPR" and c.referenced == arg for c in body.walk_preorder()):
+                continue
+            if re.search(rb"PointerOps::Through(?:Simd|Carry)\s*\(\s*" + name + rb"\s*\)", block):
+                continue
+            for method in ("ThroughSimd", "ThroughCarry"):
+                assignment = b"\n    %s = PointerOps::%s(%s);" % (name, method.encode(), name)
+                text = include + data[:start + 1] + assignment + data[start + 1:]
+                yield f"helper_{method}_{start}_{arg.spelling}", text.decode()
 
 
 def edits(source, *, indices_only=False, fields_only=False, calls_only=False, handles_only=False,

@@ -442,6 +442,22 @@ field reads and repeated local reads. Use `lanes` for the packed integer
 conversion case. Separately, dropping only `alignas(16)` from the viewport
 matrix changes two stores from `movaps` to `movups` at +0xb2 and +0xe1.
 
+## Pointer placement in a shared loop helper
+
+With MSVC 14.13.26128 and `/d2SSAOptimizer-` added to the default flags,
+removing `vm = PointerOps::ThroughSimd(vm);` from the start of `GetTotal`
+in `src/game/client/c_team_totals.cpp` changes register selection across
+the unrolled loop. The outer counter moves from R9D to R11D. Each of the
+three instantiations still occupies 728 bytes, with 63 bytes different.
+Using `ThroughCarry` on that pointer alone also leaves the differences.
+
+To reproduce, remove the assignment on a scratch copy and run
+`python tools/auto_perm.py <copy.cpp> --helper-pointers`. The search uses
+libclang to find local loop helpers, including function templates, and
+tests the parameter transfer once per helper for all annotated callers.
+The SIMD variant restores all 2,184 bytes. Use the normal verification
+and reference checks on the complete file before promoting a result.
+
 ## Adding a finding
 
 Record the compiler version, complete flag delta, smallest source change, comparison case, emitted size or instruction difference, and a reproducible command or verified source path. Include counterexamples when a change has no effect. Keep probe results separate from observations on a single function.

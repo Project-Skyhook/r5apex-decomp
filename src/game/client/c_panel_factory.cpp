@@ -1,6 +1,6 @@
 #include "tier0/platform.h"
 #include "tier0/memalloc.h"
-#include <intrin.h>
+#include "tier0/pointer_bits.h"
 
 namespace
 {
@@ -16,6 +16,7 @@ struct Panel
     byte pad[0x2d0-8];
     int index;
 };
+extern "C" Panel* Panel_Construct_14074ED00(void* mem, void* parent);
 extern "C" Panel::Methods g_Methods_1413FC2E0;
 extern "C" void BaseInit_14049E5B0(Panel*, void*, void*);
 }
@@ -28,7 +29,7 @@ extern "C" Panel* CreatePanel_140709370(void*, void* arg, void* context, void* d
     {
         BaseInit_14049E5B0(panel, parent, arg);
         auto* methods = &g_Methods_1413FC2E0;
-        methods = reinterpret_cast<Panel::Methods*>(_mm_cvtsi128_si64(_mm_cvtsi64_si128(reinterpret_cast<u64>(methods))));
+        methods = PointerOps::ThroughSimd(methods);
         panel->methods = methods;
         static_cast<volatile Panel*>(panel)->index = -1;
         if (!methods->Initialize(panel, context, data))
@@ -39,4 +40,18 @@ extern "C" Panel* CreatePanel_140709370(void*, void* arg, void* context, void* d
         return panel;
     }
     return nullptr;
+}
+
+// @decomp va=0x1407a1960 symbol=PanelFactory_CreatePanel_1407A1960 status=cleaned name=CPanelFactory::vfunc_0 subsys=client_entities
+extern "C" DECOMP_NOINLINE Panel* PanelFactory_CreatePanel_1407A1960(
+    void*, void*, void* arg1, void* arg2, void* parent)
+{
+    void* mem = PointerOps::ThroughCarry(MemAlloc_Get()->AllocImpl(0x318));
+    Panel* panel = mem ? Panel_Construct_14074ED00(mem, parent) : nullptr;
+    if (panel && !panel->methods->Initialize(panel, arg1, arg2))
+    {
+        panel->methods->Destroy(panel, 1);
+        panel = nullptr;
+    }
+    return panel;
 }

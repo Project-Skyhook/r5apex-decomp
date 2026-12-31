@@ -1514,12 +1514,6 @@ struct WepForceRel_we
     s32 state;      // +0x2750
 };
 
-struct WepCliSlots_we
-{
-    u8 pad00[0x16dc];
-    u32 handles[6]; // +0x16dc
-};
-
 struct WepOwner139_we
 {
     u8 pad00[0x11f0];
@@ -1547,17 +1541,6 @@ extern "C" {
     extern ServerGlobals_we* g_Globals_we;
 }
 
-static FORCEINLINE void* GetCliSlot_we(WepCliSlots_we* self, u32 idx)
-{
-    if (idx >= 6)
-        return nullptr;
-    u32 h = self->handles[idx];
-    if (h == ~0u)
-        return nullptr;
-    ClientEntInfo_we* info = &g_ClientEntList_we[static_cast<u16>(h)];
-    return (info->serial == static_cast<s32>(h >> 16)) ? info->ent : nullptr;
-}
-
 // @decomp va=0x140a5a880 symbol=ClientWep_GetAmmo_a5a880 status=cleaned name=sub_140a5a880 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE s32 ClientWep_GetAmmo_a5a880(WepCliAmmo_we* self, s32 mode)
 {
@@ -1581,18 +1564,6 @@ extern "C" DECOMP_NOINLINE void ServerWep_ForceRelease_101aa70(WepForceRel_we* s
             _InterlockedOr16(g_Globals_we->edictFlags + 32 + self->edictIndex, 0x200);
         self->forceRel = 1;
     }
-}
-
-// @decomp va=0x140a5e580 symbol=ClientWep_FindFlaggedSlot_a5e580 status=cleaned name=sub_140a5e580 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE void* ClientWep_FindFlaggedSlot_a5e580(WepCliSlots_we* self)
-{
-    for (s32 i = 0; i < 6; ++i)
-    {
-        u8* wep = static_cast<u8*>(GetCliSlot_we(self, i));
-        if (wep && wep[0x27c0])
-            return wep;
-    }
-    return nullptr;
 }
 
 // @decomp va=0x140ff8ba0 symbol=CWeaponX_GetEffectiveOwner_ff8ba0 status=cleaned name=CWeaponX::vfunc_139 subsys=weapons_and_combat

@@ -1,17 +1,12 @@
-#include "tier1/utlmemory.h"
+#include "game/shared/pointer_vector.h"
 #include "tier0/pointer_bits.h"
 #include "game/client/entity_root_parent.h"
 #include <cstring>
 
+using EntityPointers::PointerVector;
+
 namespace
 {
-struct PointerVector : CUtlMemory<void*>
-{
-    s64 m_nInitSize;
-    void* storage[16];
-    s64 m_Size;
-};
-
 extern "C" void Grow_1406B65D0(CUtlMemory<void*>*, s64);
 }
 

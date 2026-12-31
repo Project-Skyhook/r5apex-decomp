@@ -1,3 +1,4 @@
+#include "tier0/pointer_bits.h"
 // @decomp-ltcg
 // @decomp-remove-flags /fp:fast
 // @decomp-flags /fp:precise
@@ -62,4 +63,27 @@ extern "C" DECOMP_NOINLINE void SendOriginZ_140CE07F0(void*, Entity* __restrict 
 {
     const Vector& origin = GetOrigin(entity);
     result[0] = origin.z;
+}
+
+// @decomp va=0x140ce06b0 size=153 symbol=SendOriginXYZ_140CE06B0 status=cleaned name=sub_140ce06b0 subsys=server_and_world
+extern "C" DECOMP_NOINLINE void SendOriginXYZ_140CE06B0(void*, Entity* __restrict entity, const void*, float* result)
+{
+    [entity, result]()
+    {
+        const Vector& origin = GetOrigin(PointerOps::ThroughCarry(entity));
+        result[0] = origin.x;
+        result[1] = origin.y;
+        result[2] = origin.z;
+    }();
+}
+
+// @decomp va=0x140ce0750 size=147 symbol=SendOriginXY_140CE0750 status=cleaned name=sub_140ce0750 subsys=server_and_world
+extern "C" DECOMP_NOINLINE void SendOriginXY_140CE0750(void*, Entity* __restrict entity, const void*, float* result)
+{
+    [entity, result]()
+    {
+        const Vector& origin = GetOrigin(PointerOps::ThroughCarry(entity));
+        result[0] = origin.x;
+        result[1] = origin.y;
+    }();
 }

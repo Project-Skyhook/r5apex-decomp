@@ -280,6 +280,51 @@ _INLINE_SCALAR = re.compile(
 _INLINE_POINTER = re.compile(r"(?:const\s+)?[A-Za-z_]\w*(?:::\w+)*(?:\s+const)?\s*\*+")
 
 
+def capture_body(src: str, target_va: str | None = None) -> list[tuple[str, str]]:
+    """Try immediate lambdas to change argument lifetimes in the selected draft."""
+    selected = _select_argument_definition(src, target_va, "--capture-body")
+    if selected is None:
+        return []
+    code, end, signature, start, stop = selected
+    header = re.fullmatch(
+        r'\s*(?:extern\s+"C"\s+)?(?:DECOMP_NOINLINE\s+)?'
+        r'(?P<result>[\w:* ]+?)(?:\s+|(?<=\*))(?:__fastcall\s+)?[A-Za-z_]\w*\s*'
+        r'\([^()]*\)\s*(?:noexcept\s*)?\{', src[end:start])
+    if not header:
+        return []
+    result = header["result"].strip()
+    if result != "void" and not (_INLINE_SCALAR.fullmatch(result) or _INLINE_POINTER.fullmatch(result)):
+        return []
+    # Capturing a reference by value could copy its referent. Skip class
+    # arguments too, even if their copy constructor happens to be trivial.
+    for param in signature["params"].split(","):
+        param = re.sub(r"\b__restrict\b", "", param).strip()
+        if param in ("", "void"):
+            continue
+        if _INLINE_SCALAR.fullmatch(param) or _INLINE_POINTER.fullmatch(param):
+            continue
+        arg = re.fullmatch(r"(.+?)(?:\s+|(?<=\*))([A-Za-z_]\w*)", param)
+        if not arg or not (_INLINE_SCALAR.fullmatch(arg[1]) or _INLINE_POINTER.fullmatch(arg[1])):
+            return []
+    body = code[start:stop]
+    if not body.strip() or re.search(
+            r"\b(?:static|thread_local|__func__|__FUNCTION__|__FUNCSIG__|__LINE__|"
+            r"__COUNTER__|_ReturnAddress|_AddressOfReturnAddress|__asm|va_start|this)\b"
+            r"|\[\s*[=&]\s*\]", body):
+        return []
+    # Do not reindent lines inside raw literals or continuations.
+    if 'R"' in src[start:stop] or re.search(r"\\\r?\n", src[start:stop]):
+        return []
+    lines = src[start:stop].strip("\r\n").splitlines()
+    nested = "\n".join("    " + line if line.strip() else "" for line in lines)
+    prefix = "" if result == "void" else "return "
+    variants = []
+    for tag, capture in (("capture_ref", "[&]()"), ("capture_value", "[=]() mutable")):
+        wrapper = f"\n    {prefix}{capture} -> {result}\n    {{\n{nested}\n    }}();\n"
+        variants.append((tag, src[:start] + wrapper + src[stop:]))
+    return variants
+
+
 def inline_body(src: str, target_va: str | None = None) -> list[tuple[str, str]]:
     """Try a forced-inline helper while keeping the annotated entry point intact."""
     selected = _select_argument_definition(src, target_va, "--inline-body")
@@ -940,6 +985,8 @@ def main() -> None:
     mode.add_argument("--flags-only", action="store_true", help="Only test compiler flag presets")
     mode.add_argument("--inline-body", action="store_true",
                       help="Test a forced-inline helper in original and reversed parameter order")
+    mode.add_argument("--capture-body", action="store_true",
+                      help="Test immediate lambdas capturing arguments by reference or value")
     mode.add_argument("--materialize", action="store_true",
                       help="Test separate integer and pointer results for register allocation differences")
     mode.add_argument("--materialize-simd", action="store_true",
@@ -962,6 +1009,8 @@ def main() -> None:
     generator = None
     if args.inline_body:
         generator = inline_body
+    elif args.capture_body:
+        generator = capture_body
     elif args.materialize_args:
         generator = materialize_args
     elif args.materialize_pairs:

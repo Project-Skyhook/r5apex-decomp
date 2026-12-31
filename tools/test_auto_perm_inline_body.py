@@ -1,11 +1,47 @@
 """Test extraction of inline helper variants without changing the entry point."""
 import unittest
 
-from auto_perm import inline_body
+from auto_perm import capture_body, inline_body
 
 
 FIRST = "// @decomp va=0x100001000 symbol=Read status=wip\n"
 SECOND = "// @decomp va=0x100002000 symbol=Other status=wip\n"
+
+
+class CaptureBodyTests(unittest.TestCase):
+    def test_named_and_unused_parameters(self):
+        header = 'extern "C" DECOMP_NOINLINE void Read(void*, State* __restrict state, int x)'
+        source = FIRST + header + "\n{\n    state->Set(x);\n}\n"
+        ref, value = capture_body(source)
+        self.assertIn("[&]() -> void", ref[1])
+        self.assertIn("[=]() mutable -> void", value[1])
+        for _, variant in (ref, value):
+            self.assertTrue(variant.startswith(FIRST + header))
+            self.assertIn("        state->Set(x);\n    }();", variant)
+            self.assertFalse(capture_body(variant))
+
+    def test_selected_function_with_pointer_result(self):
+        first = FIRST + 'int Read(int n) { return n; }\n'
+        source = first + SECOND + 'VM* Other(VM* v) { Log("}"); return v; }\n'
+        with self.assertRaises(ValueError):
+            capture_body(source)
+        for _, variant in capture_body(source, "0x100002000"):
+            self.assertTrue(variant.startswith(first + SECOND))
+            self.assertIn(" -> VM*", variant)
+            self.assertIn('Log("}"); return v;', variant)
+            self.assertIn("return [", variant)
+
+    def test_skip_unsafe_captures(self):
+        for definition in [
+            "void Read(int& x) { ++x; }",
+            "void Read(State s) { Consume(s); }",
+            "void Read(int x) { static int n; n += x; }",
+            "void Read(int x) { Log(__FUNCTION__); }",
+            'void Read(int x) { Log(R"(foo)"); }',
+            "int Read(int x) {\n#if A\nreturn x;\n#endif\n}",
+        ]:
+            with self.subTest(definition=definition):
+                self.assertFalse(capture_body(FIRST + definition))
 
 
 class InlineBodyTests(unittest.TestCase):

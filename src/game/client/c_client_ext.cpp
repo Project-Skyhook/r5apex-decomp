@@ -2097,6 +2097,21 @@ FORCEINLINE int FindEntityPointer(const EntityPointerList& list, const void* ent
     return -1;
 }
 
+extern "C" int VecAddToTail_1401E97E0(EntityPointerList*, void* const*);
+
+// @decomp va=0x1405f54c0 symbol=AddEntityPointer_1405F54C0 status=cleaned name=sub_1405f54c0 subsys=client_entities
+extern "C" DECOMP_NOINLINE void AddEntityPointer_1405F54C0(void* item)
+{
+    [item]()
+    {
+        if (FindEntityPointer(g_EntityPointers_16434DC40, item) == -1)
+        {
+            void* copy = item;
+            VecAddToTail_1401E97E0(&g_EntityPointers_16434DC40, &copy);
+        }
+    }();
+}
+
 // @decomp va=0x1405f5520 symbol=RemoveEntityPointer_1405F5520 status=cleaned name=RemoveEntityPointer subsys=client_entities
 extern "C" void RemoveEntityPointer_1405F5520(void* entity) {
     const int index = FindEntityPointer(g_EntityPointers_16434DC40, entity);

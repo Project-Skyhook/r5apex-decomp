@@ -1598,7 +1598,7 @@ extern "C" void TailTarget_140A85290(void* a1, void* a2, void* a3, void* a4);
 extern "C" void TailTarget_140FFBD80(void* a1, void* a2, void* a3, void* a4);
 extern "C" void TailTarget_140B4D550(void* a1, void* a2, void* a3, void* a4);
 extern "C" void TailTarget_140CD82E0(void* a1, void* a2, void* a3, void* a4);
-extern "C" void ThunkTarget_1406207F0(u8* self, void* a2, void* a3, void* a4);
+extern "C" void QueueRelease_1406207F0(u8* self);
 extern "C" void ThunkTarget_1407EFF80(u8* self, void* a2, void* a3, void* a4);
 extern "C" void ThunkTarget_140B73520(u8* self, void* a2, void* a3, void* a4);
 extern "C" void ThunkTarget_141020D30(u8* self, void* a2, void* a3, void* a4);
@@ -1637,7 +1637,7 @@ extern "C" DECOMP_NOINLINE s32 CombatSmall_1409e5660(u8* self) { if (!self[0x249
 // @decomp va=0x1409e7180 symbol=CombatSmall_1409e7180 status=cleaned name=C_FakeProjectileTrail::vfunc_2 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CombatSmall_1409e7180(u8* self, void* a2, void* a3, void* a4)
 {
-    ThunkTarget_1406207F0(self - 0x20, a2, a3, a4);
+    QueueRelease_1406207F0(self - 0x20);
 }
 
 // @decomp va=0x1409ee1f0 symbol=CombatSmall_1409ee1f0 status=cleaned name=C_ScriptTraceVolume::vfunc_80 subsys=weapons_and_combat

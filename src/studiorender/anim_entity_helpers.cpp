@@ -5,6 +5,8 @@
 
 #include "tier0/platform.h"
 #include <string.h>
+#include <intrin.h>
+#include <cstddef>
 
 namespace BodyGroupAccess
 {
@@ -59,6 +61,30 @@ extern "C"
     extern void SetBodyGroup_1407CAC60(BodyGroupEnt* self, s32 group, s32 val);
     extern s32 FindBodyPart_140B41B90(ModelWrapBG* wrap, s32 group, const char* name);
     extern const char* GetEntClassname_1407DC230(void* self);
+}
+
+// @decomp va=0x1407ca9f0 symbol=CheckBodyGroupIdx_1407CA9F0 status=cleaned name=CheckBodyGroupIdx subsys=animation
+extern "C" DECOMP_NOINLINE bool CheckBodyGroupIdx_1407CA9F0(ModelWrapBG* wrap, int group, int index)
+{
+    StudioHdrBG* header = wrap->m_pStudio;
+    const s64 groupIndex = group;
+    if (index >= 0)
+    {
+        const auto* groups = reinterpret_cast<const BodyGroupInfo*>(reinterpret_cast<const byte*>(header) + header->m_nBodyPartIndex);
+        if (index < groups[group].m_nNumModels)
+            return true;
+    }
+    u64 offset;
+    _addcarry_u64(0, header->m_nBodyPartIndex, groupIndex * sizeof(BodyGroupInfo), &offset);
+    const u64 base = reinterpret_cast<u64>(header);
+    const s64 nameOffset = *reinterpret_cast<const s32*>(base + offset);
+    u64 entry;
+    _addcarry_u64(0, base, offset, &entry);
+    const char* name = reinterpret_cast<const char*>(entry) + nameOffset;
+    _ReadBarrier();
+    const s32 count = *reinterpret_cast<const s32*>(base + offset + offsetof(BodyGroupInfo, m_nNumModels));
+    Warning_1408DDB70("Model index for group %i (\"%s\") must be in [0, %i)", group, name, count);
+    return false;
 }
 
 static FORCEINLINE ModelWrapBG* EnsureModel(BodyGroupEnt* self)

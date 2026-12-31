@@ -2,6 +2,7 @@
 // VTF texture post-processing, mip alpha assignment, and material frame selection.
 
 #include "tier0/platform.h"
+#include <cstring>
 
 // Material system surface and VTF texture post-process helpers
 
@@ -34,11 +35,21 @@ namespace PhysMatVtfImpl
     };
     extern MatSystem g_pMatSystem_141f0b080;
 
+    struct CVTFHeaderData
+    {
+        u32 size;
+        u32 flags;
+        u8 data[0x1c];
+    };
+    static_assert(sizeof(CVTFHeaderData) == 0x24, "VTF header data size");
+
+    extern "C" void* Copy_14119E100(void*, const void*, size_t);
+
     struct CVTFTexture
     {
         void** vtbl;
-        u8 pad08[0xFC];
-        u32 flags; // +0x104
+        u8 pad08[0xF8];
+        CVTFHeaderData header; // +0x100
 
         FORCEINLINE bool CallBool(u32 off)
         {
@@ -87,13 +98,27 @@ extern "C" DECOMP_NOINLINE void CVTFTexture_PostProcess(
     self->CallVoid(0x1F0);
     if (!b3)
         self->CallVoid(0x180);
-    if (self->flags & 0x1000)
+    if (self->header.flags & 0x1000)
         self->CallVoid(0x188);
-    if (self->flags & 0x10000)
+    if (self->header.flags & 0x10000)
         self->CallVoid(0x190);
     self->CallVoid(0x198);
     self->CallVoid(0x1A0);
 }
+
+// @decomp va=0x1405a58e0 symbol=CVTFTexture_SetHeaderData status=cleaned subsys=physics
+extern "C" DECOMP_NOINLINE void CVTFTexture_SetHeaderData(CVTFTexture* self, const u32* src)
+{
+    memset(&self->header, 0, sizeof(self->header));
+    const u32 size = *src;
+    const u32 capacity = sizeof(self->header);
+    if (size > sizeof(self->header))
+        Copy_14119E100(&self->header, src, capacity);
+    else
+        Copy_14119E100(&self->header, src, size);
+    self->header.size = capacity;
+}
+
 } // namespace PhysMatVtfImpl
 
 // ---------------------------------------------------------------------------

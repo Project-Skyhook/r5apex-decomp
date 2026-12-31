@@ -1214,6 +1214,27 @@ struct Format
 extern "C" const Format g_Formats_141716900[128];
 }
 
+// @decomp va=0x1405a32f0 size=93 status=cleaned subsys=physics symbol=TextureSliceSize_1405A32F0
+extern "C" DECOMP_NOINLINE s32 TextureSliceSize_1405A32F0(const Texture* info, s32 level)
+{
+    s32 w = info->width >> level;
+    if (w < 1) w = 1;
+    s32 hInput = info->height >> level;
+    unsigned hBits;
+    _addcarry_u32(0, static_cast<unsigned>(hInput), 0, &hBits);
+    s32 h = static_cast<s32>(hBits);
+    if (h < 1) h = 1;
+    s64 idx = static_cast<s64>(info->format) + 1;
+    if (g_Formats_141716900[idx].flags & 1)
+    {
+        w = (w + 3) >> 2;
+        h = (h + 3) >> 2;
+    }
+    const s32 row = g_Formats_141716900[idx].bytes * w;
+    _ReadWriteBarrier();
+    return row * h;
+}
+
 // @decomp va=0x1405a3380 symbol=PixelData_1405A3380 status=cleaned name=CVTFTexture::vfunc_40 subsys=physics
 extern "C" DECOMP_NOINLINE byte* PixelData_1405A3380(Texture* texture, int frame, int face, int mip, int x, int y, int z)
 {

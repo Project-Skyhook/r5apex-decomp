@@ -1,3 +1,4 @@
+#include "tier0/index_bits.h"
 #include "tier0/pointer_bits.h"
 // @decomp-flags /fp:precise
 
@@ -153,6 +154,9 @@ static FORCEINLINE void CurveEval_Impl(const CurveOp* op, const CurveParticles* 
             age = _mm_div_ps(age, _mm_add_ps(_mm_set1_ps(1.1920928955078125e-07f), *prevL));
         }
 
+        if (useLife && useInitial)
+            count = IndexOps::ThroughCarry(count);
+
         CurveScratch s;
         __m128 t = _mm_max_ps(_mm_mul_ps(age, invDur), g_fl4Zero_14130D870);
         if (wrap)
@@ -242,6 +246,18 @@ extern "C" void CurveEval_AddOut(const CurveOp* op, const CurveParticles* partic
 extern "C" void CurveEval_Life_Set(const CurveOp* op, const CurveParticles* particles)
 {
     CurveEval_Impl<CurveOperation::Set, true>(op, PointerOps::ThroughSimd(particles));
+}
+
+// @decomp va=0x140af1e60 symbol=CurveEval_Life_MulInit status=cleaned name=CurveEval_Life_MulInit subsys=particles
+extern "C" void CurveEval_Life_MulInit(const CurveOp* op, const CurveParticles* particles)
+{
+    CurveEval_Impl<CurveOperation::MultiplyInitial, true>(op, PointerOps::ThroughCarry(particles));
+}
+
+// @decomp va=0x140af2260 symbol=CurveEval_Life_AddInit status=cleaned name=CurveEval_Life_AddInit subsys=particles
+extern "C" void CurveEval_Life_AddInit(const CurveOp* op, const CurveParticles* particles)
+{
+    CurveEval_Impl<CurveOperation::AddInitial, true>(op, PointerOps::ThroughCarry(particles));
 }
 
 // @decomp va=0x140af2660 symbol=CurveEval_Life_MulOut status=cleaned name=CurveEval_Life_MulOut subsys=particles

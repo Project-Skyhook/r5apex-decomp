@@ -26,6 +26,112 @@ class TypedEdits(unittest.TestCase):
                 raise
             raise unittest.SkipTest(str(error))
 
+    def test_helper_fields_only_stages_internal_helper_receivers(self):
+        src = """struct Item { int* values; int* volatile shared; };
+static int Read(Item* p) { return p->values[2] + p->shared[3]; }
+int Other(Item* p) { return p->values[4]; }
+// @decomp va=0x140001000 symbol=Test
+int Test(Item* p) { return p->values[1] + Read(p); }
+"""
+        rows = [code for _, code in ast_perm.helper_field_edits(src)]
+        self.assertEqual(len(rows), 2)
+        for code in rows:
+            self.assertIn("(p->values)[2] + p->shared[3]", code)
+            self.assertIn("return p->values[4]", code)
+            self.assertIn("return p->values[1]", code)
+        self.assertEqual(list(ast_perm.helper_field_edits(src + "// @decomp va=0x140002000 symbol=Other\n")), [])
+
+    def test_counter_checks_statement_boundaries_inside_a_local_template(self):
+        src = """// UTF-8 α
+struct State { int count; void next(); void write(); };
+template<class T> static void Run(T* p) {
+    int left = p->count;
+    do {
+        p->next();
+        p->write();
+    } while (--left);
+}
+// @decomp va=0x140001000 symbol=Test
+void Test(State* p) { Run(p); }
+"""
+        rows = [code for _, code in ast_perm.counter_edits(src)]
+        self.assertEqual(len(rows), 4)
+        self.assertIn('left = IndexOps::ThroughCarry(left);\n        p->write();', rows[2])
+        self.assertTrue(rows[2].startswith('#include "tier0/index_bits.h"\n'))
+        self.assertIn('left = IndexOps::ThroughSimd(left);', rows[3])
+
+    def test_counter_retains_width_and_skips_restaging(self):
+        src = """// @decomp va=0x140001000 symbol=Test
+void Test(int* p) {
+    for (unsigned long long i = 0; i < 4; ++i) {
+        ++p[i];
+    }
+}
+"""
+        rows = [code for _, code in ast_perm.counter_edits(src)]
+        self.assertEqual(len(rows), 2)
+        self.assertIn('i = WideOps::ThroughCarry(i);', rows[0])
+        self.assertTrue(ast_perm.parse_functions(rows[0].encode()))
+        self.assertEqual(list(ast_perm.counter_edits(rows[0])), [])
+
+    def test_counter_widens_before_transfer_and_can_replace_pointer_transfer(self):
+        src = """#include "tier0/pointer_bits.h"
+// @decomp va=0x140001000 symbol=Test
+void Test(int count, float* p) {
+  p = PointerOps::ThroughCarry(p);
+
+  s64 left = count;
+  if (count > 0) {
+    do {
+      ++p;
+    } while (--left);
+  }
+}
+"""
+        rows = [code for name, code in ast_perm.counter_edits(src) if name.startswith("counter_init_")]
+        self.assertEqual(len(rows), 4)
+        self.assertIn("p = PointerOps::ThroughCarry(p);", rows[0])
+        self.assertIn("{\n  s64 left = WideOps::ThroughCarry<s64>(count);", rows[2])
+        self.assertTrue(ast_perm.parse_functions(rows[2].encode()))
+        changed = src.replace("float* p", "float*& p")
+        rows = [code for name, code in ast_perm.counter_edits(changed) if name.startswith("counter_init_")]
+        self.assertEqual(len(rows), 2)
+        self.assertTrue(all("p = PointerOps::ThroughCarry(p);" in code for code in rows))
+
+    def test_counter_excludes_shared_or_hidden_values(self):
+        src = """int shared;
+void Other(int n) {
+    while (n--) {
+        ++shared;
+    }
+}
+// @decomp va=0x140001000 symbol=Test
+void Test(int& ref, volatile int io, int n) {
+    int uninitialized;
+    static int saved = 10;
+    while (--saved) {
+        ++n;
+    }
+    while (--uninitialized) {
+        ++n;
+    }
+    while (--ref) {
+        ++n;
+    }
+    while (--io) {
+        ++n;
+    }
+    while (--shared) {
+        ++n;
+    }
+    while (--n) {
+        int n = 0;
+    }
+}
+"""
+        self.assertTrue(ast_perm.parse_functions(src.encode()))
+        self.assertEqual(list(ast_perm.counter_edits(src)), [])
+
     def test_alignment_keeps_layout_and_tests_local_storage_separately(self):
         src = """// UTF-8 α
 // @decomp-ltcg

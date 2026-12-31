@@ -508,6 +508,31 @@ tests local arrays and records individually and together. Include
 Check the final translation unit with `tools/verify_match.py --check-only`
 and the usual relocation and reference audits.
 
+## Loop counters and saved registers
+
+With MSVC 19.13.26132.1 on x64, a counter can affect the registers
+allocated to unrelated values in the same loop. Two examples use the
+project COFF flags with `/fp:precise`.
+
+* In `src/particles/curve_evaluators.cpp`, removing the counter transfer
+  just before `CurveScratch` swaps R12 and R13 for the initial stream and
+  wrap flag. Each life-scaled initial-value evaluator stays at 1,023 bytes
+  and differs at six bytes. Moving the wrap declaration alone did not
+  fix the swap. Staging the 32-bit counter after advancing the lifetime
+  stream matches both operations. The other eight specializations keep
+  their original loop.
+* In `src/vgui/surface_tiles.cpp`, the unit removes `/fp:fast`.
+  With `pairs = PointerOps::ThroughCarry(pairs)` followed by
+  `s64 left = count`, each 431-byte body has eight differing bytes.
+  Keeping the pointer untouched and initializing the widened countdown
+  with `WideOps::ThroughCarry<s64>(count)` fixes both functions. Keeping
+  the pointer transfer while staging the count did not have that effect.
+
+`tools/search_drafts.py --mode counters` tests the initialization of a
+counter copied from an integer parameter and statement boundaries inside
+braced loops. It also considers internal helpers used by a single draft.
+Recheck all specializations after applying a change to a shared template.
+
 ## Adding a finding
 
 Record the compiler version, complete flag delta, smallest source change, comparison case, emitted size or instruction difference, and a reproducible command or verified source path. Include counterexamples when a change has no effect. Keep probe results separate from observations on a single function.

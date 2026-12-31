@@ -5,6 +5,7 @@
 #include <intrin.h>
 #include <float.h>
 #include "tier0/platform.h"
+#include "surface_projection.h"
 #include "tier1/utl_buffer_purge.h"
 #include <string.h>
 
@@ -46,12 +47,8 @@ static DECOMP_NOINLINE __m128 ProjectSin_1403183F0(__m128 x)
 
 namespace
 {
-struct Projection
-{
-    float unitSize, inverseSize, width, height;
-    float xScale, yScale, xRange, xGain, yRange, yGain, depth;
-};
-struct Vector { float x, y, z; };
+using SurfaceProjection::Projection;
+using SurfaceProjection::Vector;
 
 static FORCEINLINE float Remap(float v, float a, float b, float c, float d)
 {
@@ -89,13 +86,8 @@ static DECOMP_NOINLINE void ProjectPoint_14053E8C0(Projection* __restrict view, 
     out.z = point.z;
 }
 namespace {
-struct Vertex {
-    Vector point;
-    u32 color;
-    float u, v;
-};
-
-struct Point { float x, y; };
+using SurfaceProjection::Vertex;
+using SurfaceProjection::Point;
 extern "C" float Floor_141201848(float);
 FORCEINLINE void Write(Vertex* dst, Projection* view, float x, float y, float z, const u32* color, float u, float v, bool last = false)
 {

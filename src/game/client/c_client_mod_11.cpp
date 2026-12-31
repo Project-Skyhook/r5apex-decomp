@@ -1111,7 +1111,8 @@ struct PlayerRow
     struct Methods
     {
         void* (*Handle)(PlayerRow*);
-        void* slots[38];
+        void* slots[37];
+        void (*SetVisible)(PlayerRow*, bool);
         bool (*IsVisible)(PlayerRow*);
     }* methods;
     byte reserved1[0x178];
@@ -1121,7 +1122,12 @@ struct PlayerRow
 };
 struct PlayerList
 {
-    byte reserved1[0x2e8];
+    struct Methods
+    {
+        void* slots[72];
+        void (*InvalidateLayout)(PlayerList*, bool, bool);
+    }* methods;
+    byte reserved1[0x2e0];
     PlayerRow** rows;
     byte reserved2[0x10];
     int count;
@@ -1132,6 +1138,9 @@ struct PlayerList
     byte reserved5[4];
     void (*onRowUpdated)(PlayerList*, PlayerRow*);
 };
+static_assert(offsetof(PlayerList, rows) == 0x2e8, "Player row array offset");
+static_assert(offsetof(PlayerList, count) == 0x300, "Player row count offset");
+
 struct VGui
 {
     struct Methods
@@ -1226,6 +1235,42 @@ extern "C" DECOMP_NOINLINE void UpdatePlayerList_1409442B0(PlayerList* list)
         for (int i = 0; i != list->count; ++i)
             list->onRowUpdated(list, list->rows[i]);
     }
+}
+
+// @decomp va=0x140943f60 symbol=PlayerList_FilterRows_140943F60 size=320 status=cleaned name=CPlayerList::vfunc_273 subsys=hud_and_rui
+extern "C" DECOMP_NOINLINE void PlayerList_FilterRows_140943F60(PlayerList* list, bool (*filter)(PlayerRow*))
+{
+    for (int i = 0; i < list->count; ++i)
+    {
+        auto* row = list->rows[i];
+        // The filter may replace the row at this index.
+        const bool visible = filter(row);
+        if (visible)
+        {
+            auto* current = list->rows[i];
+            current->methods->SetVisible(current, true);
+        }
+        else
+        {
+            auto* current = list->rows[i];
+            current->methods->SetVisible(current, false);
+        }
+    }
+    for (int pass = 0; pass < list->count - 1; ++pass)
+    {
+        for (int i = 0; i < list->count - pass - 1; ++i)
+        {
+            if (list->rows[i + 1]->methods->IsVisible(list->rows[i + 1]) &&
+                !list->rows[i]->methods->IsVisible(list->rows[i]))
+            {
+                auto row = list->rows[i];
+                list->rows[i] = list->rows[i + 1];
+                list->rows[i + 1] = row;
+            }
+        }
+    }
+    UpdatePlayerList_1409442B0(list);
+    list->methods->InvalidateLayout(list, false, false);
 }
 } // namespace src_m8
 

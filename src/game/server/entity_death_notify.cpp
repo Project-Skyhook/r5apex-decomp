@@ -26,6 +26,7 @@ using EntityOutput::Variant;
 using DamageOutput::Entity;
 using DamageOutput::Damage;
 using DamageOutput::g_Server_14D4EC368;
+extern "C" void KillDecoy_140BDA150(Entity*);
 extern "C" void Remove_140E37010(void*);
 extern "C" void Break_140DF2DB0(Entity*, Entity*, Damage*);
 
@@ -66,6 +67,24 @@ static FORCEINLINE Entity* Lookup(u32 handle)
     auto& slot = ServerHandles::g_EntInfoList_14241F1A8[u16(index)];
     return slot.serial == handle >> 16 ? reinterpret_cast<Entity*>(slot.entity) : nullptr;
 }
+
+static FORCEINLINE void FinishDeath(Entity* self, Damage* damage)
+{
+    if (Lookup(damage->source))
+    {
+        Entity* source = Lookup(damage->source);
+        using Notify = void (*)(Entity*, Entity*, Damage*);
+        (*reinterpret_cast<Notify**>(source))[0x218 / 8](source, self, damage);
+    }
+    ClearDamageState(self);
+    if (self->lifeState != 2)
+    {
+        self->methods->ChangeLifeState(self, &self->lifeState);
+        self->lifeState = 2;
+    }
+    if (self->notify && self->report)
+        DamageOutput::DispatchScriptDamage_140BB4C90(nullptr, self, damage);
+}
 }
 
 // @decomp va=0x140d70600 size=346 symbol=NotifyEntityDeath_140D70600 status=cleaned subsys=server_and_world
@@ -90,20 +109,7 @@ extern "C" DECOMP_NOINLINE void NotifyEntityDeath_140D70600(Entity* self, Damage
 // @decomp va=0x140ce7ef0 size=294 symbol=RemoveKilledEntity_140CE7EF0 status=cleaned subsys=server_and_world
 extern "C" DECOMP_NOINLINE void RemoveKilledEntity_140CE7EF0(Entity* self, Damage* damage)
 {
-    if (Lookup(damage->source))
-    {
-        Entity* source = Lookup(damage->source);
-        using Notify = void (*)(Entity*, Entity*, Damage*);
-        (*reinterpret_cast<Notify**>(source))[0x218 / 8](source, self, damage);
-    }
-    ClearDamageState(self);
-    if (self->lifeState != 2)
-    {
-        self->methods->ChangeLifeState(self, &self->lifeState);
-        self->lifeState = 2;
-    }
-    if (self->notify && self->report)
-        DamageOutput::DispatchScriptDamage_140BB4C90(nullptr, self, damage);
+    FinishDeath(self, damage);
     Remove_140E37010(reinterpret_cast<byte*>(self) + 0x40);
 }
 
@@ -120,19 +126,16 @@ extern "C" DECOMP_NOINLINE void BreakEntity_140DF28F0(Entity* self, Damage* dama
     auto inflictorHandle = *reinterpret_cast<u32*>(reinterpret_cast<byte*>(damage) + 0x28);
     auto* inflictor = ServerHandles::ResolveEntity<Entity>(inflictorHandle);
     Break_140DF2DB0(self, inflictor, damage);
-    if (Lookup(damage->source))
-    {
-        Entity* source = Lookup(damage->source);
-        using Notify = void (*)(Entity*, Entity*, Damage*);
-        (*reinterpret_cast<Notify**>(source))[0x218 / 8](source, self, damage);
-    }
-    ClearDamageState(self);
-    if (self->lifeState != 2)
-    {
-        self->methods->ChangeLifeState(self, &self->lifeState);
-        self->lifeState = 2;
-    }
-    if (self->notify && self->report)
-        DamageOutput::DispatchScriptDamage_140BB4C90(nullptr, self, damage);
+    FinishDeath(self, damage);
     Remove_140E37010(reinterpret_cast<byte*>(self) + 0x40);
+}
+
+// @decomp va=0x140bda420 size=314 symbol=CPlayerDecoy_vfunc_66 status=cleaned name=CPlayerDecoy::vfunc_66 subsys=particles
+extern "C" DECOMP_NOINLINE void CPlayerDecoy_vfunc_66(Entity* self, Damage* damage)
+{
+    if (self->lifeState == 2)
+        return;
+
+    KillDecoy_140BDA150(self);
+    FinishDeath(self, damage);
 }

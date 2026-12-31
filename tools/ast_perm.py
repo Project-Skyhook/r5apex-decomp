@@ -224,13 +224,26 @@ def field_edits(source, *, parse=None):
         yield from edits(source, fields_only=True, parse=parse)
 
 
+def helper_field_edits(source, *, parse=None):
+    """Stage pointer members used by a draft's internal helpers, including templates."""
+    if not re.search(r"(?:->|\.)\s*\w+\s*(?:->|\[)", source):
+        return
+    directives = vm.parse_source_directives(source)[3]
+    if len(directives) != 1 or not directives[0].get("symbol"):
+        return
+    data = source.encode()
+    for fn in (parse or parse_functions)(data, templates=True):
+        if fn.linkage.name == "INTERNAL" and fn.spelling != directives[0]["symbol"]:
+            yield from _stage_fields(fn, data, skip_volatile=True)
+
+
 def table_edits(source, *, parse=None):
     """Try the base address of a global table at individual indexing sites."""
     if "[" in source:
         yield from islice(edits(source, tables_only=True, parse=parse), 40)
 
 
-def _stage_fields(function, data, *, tables=False):
+def _stage_fields(function, data, *, tables=False, skip_volatile=False):
     include = b'#include "tier0/pointer_bits.h"\n'
     if include in data:
         include = b""
@@ -270,7 +283,8 @@ def _stage_fields(function, data, *, tables=False):
         if (not path or path[1] != field.spelling.encode()
                 or not data[end:].lstrip().startswith(suffix) or (start, end) in seen):
             continue
-        if any(child.kind.name == "CALL_EXPR" for child in field.walk_preorder()):
+        if any(child.kind.name == "CALL_EXPR" or (skip_volatile and child.type.is_volatile_qualified())
+               for child in field.walk_preorder()):
             continue
         seen.add((start, end))
         for method in ("ThroughCarry", "ThroughSimd"):
@@ -1207,6 +1221,107 @@ def parse_functions(data, *, templates=False):
                 continue
             functions.append(child)
     return tuple(functions)
+
+
+def counter_edits(source, *, parse=None):
+    """Move an initialized local loop counter through a register at statement boundaries."""
+    data = source.encode()
+    directives = vm.parse_source_directives(source)[3]
+    if len(directives) != 1 or not directives[0].get("symbol"):
+        return
+    if re.search(rb"(?m)^\s*#\s*define\b|\bgoto\b", data):
+        return
+    for fn in (parse or parse_functions)(data, templates=True):
+        if fn.spelling != directives[0]["symbol"] and fn.linkage.name != "INTERNAL":
+            continue
+        for loop in fn.walk_preorder():
+            if loop.kind.name not in ("DO_STMT", "WHILE_STMT", "FOR_STMT"):
+                continue
+            parts = list(loop.get_children())
+            body = parts.pop(0 if loop.kind.name == "DO_STMT" else -1)
+            if body.kind.name != "COMPOUND_STMT":
+                continue
+            block = data[body.extent.start.offset:body.extent.end.offset]
+            if not block.startswith(b"{") or b"#" in block:
+                continue
+            # Only take a built-in increment or decrement in the loop header.
+            # It identifies the counter even when other integers are live.
+            for part in parts:
+                for op in part.walk_preorder():
+                    if op.kind.name != "UNARY_OPERATOR":
+                        continue
+                    text = data[op.extent.start.offset:op.extent.end.offset]
+                    if not re.fullmatch(rb"(?:(?:\+\+|--)\s*\w+|\w+\s*(?:\+\+|--))", text):
+                        continue
+                    ref = next(op.get_children(), None)
+                    if ref is None or ref.kind.name != "DECL_REF_EXPR" or not ref.referenced:
+                        continue
+                    yield from _counter_positions(ref.referenced, fn, body, data, block)
+
+
+def _counter_positions(decl, fn, body, data, block):
+    t = decl.type.get_canonical()
+    if not plain_integer(t) or t.is_const_qualified() or t.kind.name == "BOOL":
+        return
+    if decl.semantic_parent != fn or decl.kind.name not in ("PARM_DECL", "VAR_DECL"):
+        return
+    name = decl.spelling.encode()
+    if decl.kind.name == "VAR_DECL":
+        raw = data[decl.extent.start.offset:decl.extent.end.offset]
+        if decl.storage_class.name != "NONE" or b"=" not in raw or b"thread_local" in raw:
+            return
+    if re.search(rb"Through(?:Carry|Simd)\s*\(\s*" + name + rb"\s*\)", block):
+        return
+    if any(n.kind.is_declaration() and n.spelling == decl.spelling for n in body.walk_preorder()):
+        return
+    ns = b"Wide" if t.get_size() == 8 else b"Index"
+    header = b'#include "tier0/' + ns.lower() + b'_bits.h"\n'
+    prefix = b"" if header.rstrip() in data else header
+    if decl.kind.name == "VAR_DECL":
+        yield from _counter_initializer(decl, fn, data, ns, prefix)
+    for stmt in body.get_children():
+        pos = stmt.extent.start.offset
+        indent = data[data.rfind(b"\n", 0, pos) + 1:pos]
+        if indent.strip() or stmt.kind.name in ("LABEL_STMT", "CASE_STMT", "DEFAULT_STMT"):
+            continue
+        for method in ("ThroughCarry", "ThroughSimd"):
+            assign = name + b" = " + ns + b"Ops::" + method.encode() + b"(" + name + b");\n"
+            yield f"counter_{pos}_{method}", (prefix + data[:pos] + assign + indent + data[pos:]).decode()
+
+
+def _counter_initializer(decl, fn, data, ns, prefix):
+    """Stage a copy of a by-value argument at the counter's destination width."""
+    start, end = decl.extent.start.offset, decl.extent.end.offset
+    match = re.fullmatch(rb"(\w+)\s+" + decl.spelling.encode() + rb"\s*=\s*(\w+)", data[start:end])
+    if not match or match[1] == b"auto":
+        return
+    refs = [n for n in decl.walk_preorder() if n.kind.name == "DECL_REF_EXPR"]
+    if len(refs) != 1 or not refs[0].referenced or refs[0].spelling.encode() != match[2]:
+        return
+    arg = refs[0].referenced
+    if arg.kind.name != "PARM_DECL" or not plain_integer(arg.type) or arg.semantic_parent != fn:
+        return
+    # A prior pointer transfer can compete with the count for a saved register.
+    # Only remove a standalone self-assignment to an ordinary pointer parameter.
+    prefixes = [data[:start]]
+    lead = data[fn.extent.start.offset:start]
+    for param in fn.get_children():
+        if param.kind.name != "PARM_DECL" or not param.spelling:
+            continue
+        t = param.type.get_canonical()
+        if t.kind.name != "POINTER" or t.is_volatile_qualified():
+            continue
+        name = param.spelling.encode()
+        tail = rb"\n[ \t]*" + name + rb" = PointerOps::Through(?:Carry|Simd)\(" + name + rb"\);[ \t\r\n]+$"
+        remove = re.search(tail, lead)
+        if remove and lead[:remove.start()].rstrip().endswith(b"{"):
+            indent = lead[lead.rfind(b"\n"):]
+            prefixes.append(data[:fn.extent.start.offset + remove.start()] + indent)
+    for i, pre in enumerate(prefixes):
+        for method in ("ThroughCarry", "ThroughSimd"):
+            expr = ns + b"Ops::" + method.encode() + b"<" + match[1] + b">(" + match[2] + b")"
+            variant = prefix + pre + match[0][:match.start(2)] + expr + data[end:]
+            yield f"counter_init_{start}_{i}_{method}", variant.decode()
 
 
 def helper_pointer_edits(source):

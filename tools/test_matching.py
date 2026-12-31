@@ -431,6 +431,11 @@ class MatchingTools(unittest.TestCase):
                 raw[offset] = original
 
     def test_cpp_call_targets(self):
+        method = "?AddText_140208FC0@Overlay@@UEAAXHHHPEBDZZ"
+        self.assertEqual(named_function_address(method), 0x140208fc0)
+        for invalid in (method.replace("UEAA", "W7EAA"), method + "+4",
+                        method.replace("@Overlay@", "@"), "?F@C@@UEAAXPEAUItem_140208FC0@@@Z"):
+            self.assertIsNone(named_function_address(invalid))
         for name in ("GetTransform_140A88CF0", "?GetTransform_140A88CF0@@YAXPEAX@Z",
                      "?GetTransform_0x140a88cf0@Physics@?A0xabcdef12@@YAXPEAX@Z"):
             self.assertEqual(named_function_address(name), 0x140a88cf0)
@@ -947,6 +952,36 @@ class MatchingTools(unittest.TestCase):
         local_line = src.splitlines().index("            int local = Read();") + 1
         self.assertEqual(list(options), [f"materialize_{local_line}"])
         self.assertIn("int localInput = Read();", options[f"materialize_{local_line}"])
+
+    def test_aggregate_args_selects_one_live_input(self):
+        from auto_perm import aggregate_args
+        src = """// @decomp va=0x10 symbol=First
+extern "C" void First(int a) { Use(a); }
+// @decomp va=0x20 symbol=Run
+extern "C" DECOMP_NOINLINE void Run(const Item*ptr, u16 id, float scale, int& count,
+                                    const int fixed, int untouched, int taken) noexcept
+{
+    Consume(ptr, id, scale, count, fixed, &taken);
+}
+"""
+        with self.assertRaises(ValueError):
+            aggregate_args(src)
+        options = dict(aggregate_args(src, "0x20"))
+        self.assertEqual(set(options), {"aggregate_ptr", "aggregate_id"})
+        out = options["aggregate_ptr"]
+        self.assertIn("struct Run_ptr_t { const Item* value; };\n\n// @decomp va=0x20", out)
+        self.assertIn("Run(Run_ptr_t ptrInput, u16 id,", out)
+        self.assertIn("const Item* ptr = ptrInput.value;", out)
+        self.assertIn("u16 id = idInput.value;", options["aggregate_id"])
+        self.assertNotIn("Run_ptr_t", options["aggregate_id"])
+
+    def test_aggregate_args_skips_unsupported_signatures(self):
+        from auto_perm import aggregate_args
+        src = '// @decomp va=0x10 symbol=F\nextern "C" void F(int n) { Use(n); }'
+        self.assertEqual(aggregate_args(src.replace('extern "C" ', '')), [])
+        self.assertEqual(aggregate_args(src.replace("Use(n)", "Use(nInput, n)")), [])
+        for declared in ("double", "int&", "volatile int", "Item* const", "Widget"):
+            self.assertEqual(aggregate_args(src.replace("int n", declared + " n")), [])
 
     def test_materialize_args_selects_one_annotated_function(self):
         from auto_perm import materialize_args

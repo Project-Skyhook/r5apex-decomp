@@ -12,7 +12,7 @@ import registration_arrays
 import script_cleanup
 import static_guards
 import verify_match as vm
-from audit_relocs import RUNTIME_TARGETS, audit_object_path, identifier_address
+from audit_relocs import RUNTIME_TARGETS, audit_object_path, identifier_address, named_function_address
 
 
 # Global allocator references used by the platform and inlined container cleanup.
@@ -394,7 +394,7 @@ def main():
                     identifier = decorated[1] if decorated else name
                     if decorated and name.startswith(f"?{identifier}@BufferCleanup@@") and identifier in ALLOCATOR_TARGETS:
                         dest = symbols[identifier]
-                    suffix = identifier_address(identifier)
+                    suffix = identifier_address(identifier) or named_function_address(name)
                     if not dest and suffix is not None:
                         dest = {suffix}
                 if len(dest) != 1 or not 3 <= kind <= 9:

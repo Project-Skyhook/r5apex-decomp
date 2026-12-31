@@ -75,3 +75,11 @@ extern "C" DECOMP_NOINLINE bool MatSystemSurface_SupportsFeature(void*, s32 cap)
         return cap <= 2 || cap == 6;
     return false;
 }
+
+// @decomp va=0x14053e5f0 size=25 status=cleaned symbol=MatSystemSurface_SupportsExtendedFeature subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE bool MatSystemSurface_SupportsExtendedFeature(void* /*self*/, s32 cap)
+{
+    if (cap > 0)
+        return cap <= 2 || static_cast<unsigned>(cap) == 3u || cap == 6;
+    return false;
+}

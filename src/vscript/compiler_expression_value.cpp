@@ -70,3 +70,61 @@ extern "C" DECOMP_NOINLINE bool SQVM_GetArgChecked_141061510(VM* vm, s32 index, 
     }
     return true;
 }
+
+namespace
+{
+struct Compiler
+{
+    byte reserved[0x38b];
+    u8 requireType;
+    u8 typeResolved;
+};
+struct Type
+{
+    u32 kind;
+    u32 reserved;
+    u32 id;
+};
+struct Operand
+{
+    byte reserved[0x10];
+    Type* type;
+};
+
+extern "C" const char* SQ_ExpectedType_140B2D120(const Type*);
+extern "C" __declspec(noreturn) void SQCompiler_Error_141068FD0(Compiler*, const Operand*, const char*, ...);
+}
+
+// @decomp va=0x141079ad0 symbol=SQCompiler_EnforceType_Flexible_141079AD0 status=cleaned name=SQCompiler::EnforceType_Flexible subsys=audio_and_miles
+extern "C" DECOMP_NOINLINE void SQCompiler_EnforceType_Flexible_141079AD0(
+    Compiler* self, const byte* node, s32 opIdx, const char* opName)
+{
+    const Operand* operand = *reinterpret_cast<Operand* const*>(node + static_cast<s64>(opIdx) * static_cast<s64>(sizeof(Operand*)) + 0x30);
+    const Type* typeInfo = operand->type;
+    if (typeInfo->kind == 0)
+    {
+        const u32 t = typeInfo->id;
+        if (t == 0)
+        {
+            if (self->requireType != 0)
+            {
+                const char* found = SQ_ExpectedType_140B2D120(typeInfo);
+                const char* exp = SQ_TypeName_140B2BD50(0x5000002);
+                SQCompiler_Error_141068FD0(
+                    self, operand,
+                    "Expected type \"%s\" as operand %d of \"%s\"; found type \"%s\"",
+                    exp, opIdx + 1, opName, found);
+            }
+            self->typeResolved = 0;
+            return;
+        }
+        if (t == 0x5000002)
+            return;
+    }
+    const char* found = SQ_ExpectedType_140B2D120(typeInfo);
+    const char* exp = SQ_TypeName_140B2BD50(0x5000002);
+    SQCompiler_Error_141068FD0(
+        self, operand,
+        "Expected type \"%s\" as operand %d of \"%s\"; found type \"%s\"",
+        exp, opIdx + 1, opName, found);
+}

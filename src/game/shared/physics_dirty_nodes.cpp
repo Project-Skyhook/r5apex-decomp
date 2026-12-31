@@ -133,10 +133,10 @@ static FORCEINLINE void ActivateSlot(PhysicsEnvironment* env, ListNode* inst, u3
     }
 }
 
-// @decomp va=0x140a85160 symbol=StepPhysicsSlots_140A85160 status=cleaned name=StepPhysicsSlots subsys=weapons_and_combat
-extern "C" void StepPhysicsSlots_140A85160()
+extern "C" PhysicsEnvironment* g_pPhysMgr_14172C018;
+
+static FORCEINLINE void StepActiveSlots(PhysicsEnvironment* env)
 {
-    PhysicsEnvironment* env = g_PhysEnv_1417242E8;
     const auto n = [](s32 x, s32 y) { return x < y ? x : y; }(env->m_nSlotCount, 600);
     for (s32 i = 0; i < n; ++i)
     {
@@ -152,4 +152,16 @@ extern "C" void StepPhysicsSlots_140A85160()
         else
             env->m_slots[i] = nullptr;
     }
+}
+
+// @decomp va=0x140a85160 symbol=StepPhysicsSlots_140A85160 status=cleaned name=StepPhysicsSlots subsys=weapons_and_combat
+extern "C" void StepPhysicsSlots_140A85160()
+{
+    StepActiveSlots(g_PhysEnv_1417242E8);
+}
+
+// @decomp va=0x140f60260 symbol=PhysMgr_WakeActiveSlots_140F60260 status=cleaned subsys=particles
+extern "C" void PhysMgr_WakeActiveSlots_140F60260()
+{
+    StepActiveSlots(g_pPhysMgr_14172C018);
 }

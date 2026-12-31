@@ -15,6 +15,7 @@ struct ModelOptions
     byte pad[0x6c];
     int showLocal;
 };
+extern "C" bool IsFriendlyTeam_Client(s32, s32);
 extern "C" PlayerHandle g_Player_14172E9CC;
 extern "C" ModelOptions* g_Options_142337C58;
 extern "C" byte* g_ModelInterface_14D415040;
@@ -54,4 +55,22 @@ extern "C" DECOMP_NOINLINE void Hud_UpdateEntityModel_1409A8250(int index)
     using Update = void (*)(byte*, void*);
     (*reinterpret_cast<Update**>(g_ModelInterface_14D415040))[0xc20 / 8](
         g_ModelInterface_14D415040, *reinterpret_cast<void**>(anim + 0x2220));
+}
+
+// @decomp va=0x1409a7410 size=93 status=cleaned symbol=CheckLocalEnt_1409A7410 subsys=hud_and_rui
+extern "C" DECOMP_NOINLINE s32 CheckLocalEnt_1409A7410(u32 team)
+{
+    PlayerHandle handle = g_Player_14172E9CC;
+    if (EntityHandles::IsAssigned(handle.value))
+    {
+        EntSlot& slot = g_entList_141f33f58[handle.value & 0xffff];
+        _ReadWriteBarrier();
+        if (slot.serial == g_Player_14172E9CC.serial)
+        {
+            auto* ent = slot.ent;
+            if (ent && team > 1 && !IsFriendlyTeam_Client(*reinterpret_cast<s32*>(ent + 0x3f0), team))
+                return 1;
+        }
+    }
+    return 0;
 }

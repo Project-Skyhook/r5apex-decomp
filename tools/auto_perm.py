@@ -465,6 +465,56 @@ def _materialize_arg_source(src, body_start, include, transfers):
     return "".join(fragments)
 
 
+def aggregate_args(src: str, target_va: str | None = None) -> list[tuple[str, str]]:
+    """Explore one-field inputs for C entry points in x64 drafts.
+
+    This changes the source signature. Check the caller declarations and
+    replace the trial type with the actual handle or wrapper before use.
+    Floating-point parameters would change register class and are excluded.
+    """
+    selected = _select_argument_definition(src, target_va, "--aggregate-args")
+    if selected is None:
+        return []
+    code, end, signature, start, stop = selected
+    head = src[end:end + signature.start("params")]
+    entry = re.fullmatch(r'\s*extern\s+"C"\s+[\w:*\s]+?(\b[A-Za-z_]\w*)\s*\(', head)
+    if not entry:
+        return []
+    line = src.rfind("\n", 0, end) + 1
+    body = code[start:stop]
+    if re.search(r"\b(?:__FUNCSIG__|va_start|_AddressOfReturnAddress|__asm)\b", body):
+        return []
+    base = end + signature.start("params")
+    results = []
+    for segment in re.finditer(r"[^,]+", signature["params"]):
+        arg = re.fullmatch(r"\s*(.+?)(?:\s+|(?<=\*))([A-Za-z_]\w*)\s*", segment[0])
+        if not arg:
+            continue
+        declared, name = arg.groups()
+        if name in {"int", "long", "short", "char", "const", "volatile", "__restrict"}:
+            continue
+        if not _INLINE_POINTER.fullmatch(declared) and (
+                not _INLINE_SCALAR.fullmatch(declared) or
+                re.search(r"\b(?:const|float|double|f32|f64)\b", declared)):
+            continue
+        if re.search(r"\b(?:volatile|auto|__restrict)\b", declared):
+            continue
+        wrapper = f"{entry[1]}_{name}_t"
+        param = name + "Input"
+        if wrapper in src or param in src or not re.search(rf"\b{name}\b", body):
+            continue
+        if re.search(rf"(?:&\s*|decltype\s*\(\s*){name}\b", body):
+            continue
+        lo = base + segment.start() + arg.start(1)
+        hi = base + segment.start() + arg.end(2)
+        decl = f"struct {wrapper} {{ {declared} value; }};\n\n"
+        init = f"\n    {declared} {name} = {param}.value;"
+        value = (src[:line] + decl + src[line:lo] + f"{wrapper} {param}"
+                 + src[hi:start] + init + src[start:])
+        results.append(("aggregate_" + name, value))
+    return results
+
+
 def materialize_args(src: str, target_va: str | None = None, max_variants: int = 32) -> list[tuple[str, str]]:
     """Try carry and SIMD transfers for one typed parameter of a direct definition."""
     body_start, include, candidates = _materialize_arg_candidates(src, target_va, "--materialize-args")
@@ -1034,6 +1084,9 @@ def main() -> None:
                       help="Test separate integer and pointer results for register allocation differences")
     mode.add_argument("--materialize-simd", action="store_true",
                       help="Test separate integer and pointer results via SIMD intrinsics")
+    mode.add_argument("--aggregate-args", action="store_true",
+                      help="Try a one-field integer or pointer input on x64 C entry points. "
+                           "Changes the C++ signature. Check callers before using a result.")
     mode.add_argument("--materialize-args", action="store_true",
                       help="Test carry and SIMD transfers for annotated function arguments")
     mode.add_argument("--materialize-pairs", action="store_true",
@@ -1056,6 +1109,8 @@ def main() -> None:
         generator = capture_body
     elif args.independent_pointer:
         generator = lambda source, va: independent_pointers(source, va, args.independent_pointer)
+    elif args.aggregate_args:
+        generator = aggregate_args
     elif args.materialize_args:
         generator = materialize_args
     elif args.materialize_pairs:

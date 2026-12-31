@@ -423,6 +423,25 @@ const also works if a separate accumulator performs the addition first.
 The `sums` mode in `tools/search_drafts.py` uses the syntax tree to keep
 addition order and right-hand grouping intact.
 
+## Scalar loads can change registers without changing code size
+
+MSVC 14.13.26128 produced exact functions with explicit scalar lane
+operations. Each control below kept the same function size. To reproduce,
+make the indicated change on a copy and run
+`python tools/verify_match.py --check-only <copy.cpp>`.
+
+| Source and flag changes from defaults | Control edit | Result |
+| --- | --- | --- |
+| `src/game/client/c_sequence_ground_speed.cpp`, remove `/fp:fast` | Read `movement.x` and `movement.y` directly, dropping both `_mm_cvtss_f32(_mm_set_ss(...))` wrappers | 10 of 221 bytes differ |
+| `src/game/server/ai/node_filter_distance.cpp`, LTCG with `/fp:precise` | Replace the explicit zeroed X load with `self->origin.x` in both branches | 12 of 131 bytes differ |
+| `src/game/client/c_viewport_scale.cpp`, defaults | Feed each `_mm_cvtsi32_si128` result directly to `_mm_cvtepi32_ps` for width and height | 33 of 156 bytes differ |
+| `src/game/client/c_viewport_projection.cpp`, `/fp:precise` | Use plain `y` twice in the matrix initializer | 74.74% of 289 bytes match |
+
+Try `components` in `tools/search_drafts.py` for adjacent or repeated float
+field reads and repeated local reads. Use `lanes` for the packed integer
+conversion case. Separately, dropping only `alignas(16)` from the viewport
+matrix changes two stores from `movaps` to `movups` at +0xb2 and +0xe1.
+
 ## Adding a finding
 
 Record the compiler version, complete flag delta, smallest source change, comparison case, emitted size or instruction difference, and a reproducible command or verified source path. Include counterexamples when a change has no effect. Keep probe results separate from observations on a single function.

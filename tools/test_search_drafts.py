@@ -200,6 +200,20 @@ class QueueTests(unittest.TestCase):
         self.assertIn("_mm_move_ss(_mm_setzero_ps(), _mm_load_ss(&v.x))", combined)
         self.assertEqual(list(queue.variants(combined, ["lanes"])), [("baseline", combined)])
 
+    def test_packed_integer_lanes_keep_bits_until_conversion(self):
+        expr = "_mm_cvtepi32_ps(_mm_cvtsi32_si128(x))"
+        src = self.groups[0][1][1][1].replace("x + 1", expr)
+        rows = list(queue.variants(src, ["lanes"]))
+        self.assertEqual(len(rows), 2)
+        new = rows[1][1]
+        self.assertIn("_mm_cvtepi32_ps(_mm_castps_si128(_mm_move_ss(_mm_setzero_ps(), "
+                      "_mm_castsi128_ps(_mm_cvtsi32_si128(x)))))", new)
+        self.assertEqual(list(queue.variants(new, ["lanes"])), [("baseline", new)])
+        for other in ("_mm_cvtepi32_ps(x)", "_mm_cvtsi32_si128(x)", "obj." + expr,
+                      "_mm_cvtepi32_ps(/* keep */ _mm_cvtsi32_si128(x))"):
+            unchanged = src.replace(expr, other)
+            self.assertEqual(list(queue.variants(unchanged, ["lanes"])), [("baseline", unchanged)])
+
     def test_scalar_lanes_skip_noncode_and_unrelated_calls(self):
         for expr in ('"_mm_set_ss(x)"', 'obj._mm_set_ss(x)', 'my_mm_load_ss(&x)',
                      '/* _mm_load_ss(&x) */ x', '_mm_set_ss(/* v */ x)',

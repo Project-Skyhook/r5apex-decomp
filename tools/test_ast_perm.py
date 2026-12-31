@@ -26,6 +26,57 @@ class TypedEdits(unittest.TestCase):
                 raise
             raise unittest.SkipTest(str(error))
 
+    def test_components_stage_adjacent_and_repeated_float_members(self):
+        src = """// UTF-8 α
+struct Point { float x, y; };
+// @decomp va=0x140001000 symbol=Test
+float Test(Point* p, Point q) {
+    float a = p->x;
+    float b = p->y;
+    return a * b + q.x - p->x;
+}
+"""
+        edits = list(ast_perm.component_edits(src))
+        self.assertTrue(any("_mm_set_ss(p->x)" in text and "_mm_set_ss(p->y)" in text
+                            for _, text in edits))
+        self.assertTrue(any(text.count("_mm_load_ss(&p->x)") == 2 for _, text in edits))
+        for _, text in edits:
+            self.assertEqual(text.count("#include <xmmintrin.h>"), 1)
+            self.assertEqual(text.count("p->x"), 2)
+            self.assertFalse("_mm_set_ss(q.x)" in text and "_mm_set_ss(p->y)" in text)
+            self.assertTrue(ast_perm.parse_functions(text.encode()))
+
+    def test_components_group_local_reads_by_declaration(self):
+        src = """// @decomp va=0x140001000 symbol=Test
+float Test(float scale, volatile float v) {
+    const float y = 1.0f / scale;
+    float result = -2.0f * y;
+    { float y = v; result += y; }
+    return result + scale * y + v;
+}
+"""
+        edits = list(ast_perm.component_edits(src))
+        self.assertEqual(len(edits), 4)
+        self.assertTrue(any(text.count("_mm_set_ss(y)") == 2 for _, text in edits))
+        self.assertTrue(any(text.count("_mm_load_ss(&scale)") == 2 for _, text in edits))
+        for _, text in edits:
+            self.assertIn("{ float y = v; result += y; }", text)
+            self.assertIn("+ v;", text)
+            self.assertTrue(ast_perm.parse_functions(text.encode()))
+
+    def test_components_ignore_writes_volatile_reads_and_conversions(self):
+        src = """struct S { float x; volatile float y; int z; };
+// @decomp va=0x140001000 symbol=Test
+float Test(S* p) {
+    p->x = 0;
+    ++p->x;
+    return p->y + p->z;
+}
+"""
+        self.assertFalse(list(ast_perm.component_edits(src)))
+        macro = "#define _mm_set_ss(v) (v)\n" + src.replace("p->y +", "p->x +")
+        self.assertFalse(list(ast_perm.component_edits(macro)))
+
     def test_sum_preserves_order_grouping_and_const(self):
         src = """// UTF-8 α
 // @decomp va=0x140001000 symbol=Test

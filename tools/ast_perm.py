@@ -446,6 +446,96 @@ def sum_edits(source, *, parse=None):
                     yield f"sum_{start}", (data[:start] + replacement + data[stop:]).decode()
 
 
+def _float_field_reads(fn, data):
+    for node in fn.walk_preorder():
+        if node.kind.name != "UNEXPOSED_EXPR" or node.type.get_canonical().kind.name != "FLOAT":
+            continue
+        field = unwrap(node)
+        if field.kind.name != "MEMBER_REF_EXPR" or field.type.get_canonical().kind.name != "FLOAT":
+            continue
+        if not field.referenced or field.referenced.kind.name != "FIELD_DECL":
+            continue
+        start, end = field.extent.start.offset, field.extent.end.offset
+        name = data[start:end]
+        if not re.fullmatch(rb"\w+(?:(?:->|\.)\w+)+", name):
+            continue
+        if re.split(rb"\.|->", name)[-1] != field.spelling.encode():
+            continue
+        if any(n.type.get_canonical().is_volatile_qualified() or n.kind.name == "CALL_EXPR"
+               for n in field.walk_preorder()):
+            continue
+        if re.search(rb"_mm_set_ss\s*\(\s*$", data[max(0, start - 60):start]):
+            continue
+        yield start, end
+
+
+def _repeated_float_reads(fn, data):
+    """Group local scalar reads by declaration, including shadowed names."""
+    groups = {}
+    for node in fn.walk_preorder():
+        if node.kind.name != "UNEXPOSED_EXPR" or node.type.get_canonical().kind.name != "FLOAT":
+            continue
+        value = unwrap(node)
+        if value.kind.name != "DECL_REF_EXPR":
+            continue
+        decl = value.referenced
+        if not decl or decl.kind.name not in ("VAR_DECL", "PARM_DECL"):
+            continue
+        if decl.semantic_parent != fn:
+            continue
+        scalar = decl.type.get_canonical()
+        if scalar.kind.name != "FLOAT" or scalar.is_volatile_qualified():
+            continue
+        start, end = value.extent.start.offset, value.extent.end.offset
+        if data[start:end] != decl.spelling.encode() or not decl.spelling:
+            continue
+        if re.search(rb"_mm_set_ss\s*\(\s*$", data[max(0, start - 60):start]):
+            continue
+        groups.setdefault(decl.location.offset, set()).add((start, end))
+    for sites in groups.values():
+        if 2 <= len(sites) <= 8:
+            yield tuple(sorted(sites))
+
+
+def component_edits(source, *, parse=None):
+    """Stage a float member, adjacent coordinates, or repeated field or local reads."""
+    directives = vm.parse_source_directives(source)[3]
+    if len(directives) != 1 or re.search(r"(?m)^\s*#\s*define\s+_mm_", source):
+        return
+    data = source.encode()
+    include = b"#include <xmmintrin.h>\n"
+    if re.search(rb"(?m)^#include <(?:intrin|[ex]mmintrin)\.h>", data):
+        include = b""
+    for fn in (parse or parse_functions)(data):
+        if fn.spelling != directives[0].get("symbol") and fn.linkage.name != "INTERNAL":
+            continue
+        reads = sorted(set(_float_field_reads(fn, data)))
+        if len(reads) > 24:
+            reads = []
+        repeated = {}
+        groups = [(site,) for site in reads]
+        for site in reads:
+            start, end = site
+            repeated.setdefault(data[start:end], []).append(site)
+        groups.extend(tuple(sites) for sites in repeated.values() if len(sites) > 1)
+        for (a, b), (c, d) in zip(reads, reads[1:]):
+            if b <= c and re.split(rb"\.|->", data[a:b])[:-1] == re.split(rb"\.|->", data[c:d])[:-1]:
+                groups.append(((a, b), (c, d)))
+        groups.extend(_repeated_float_reads(fn, data))
+        for group in dict.fromkeys(groups):
+            for kind in ("set", "load"):
+                result = data
+                for a, b in reversed(group):
+                    value = data[a:b]
+                    if kind == "set":
+                        expr = b"_mm_set_ss(" + value + b")"
+                    else:
+                        expr = b"_mm_move_ss(_mm_setzero_ps(), _mm_load_ss(&" + value + b"))"
+                    result = result[:a] + b"_mm_cvtss_f32(" + expr + b")" + result[b:]
+                offsets = "_".join(str(a) for a, _ in group)
+                yield f"component_{kind}_{offsets}", (include + result).decode()
+
+
 def float_edits(source, *, parse=None):
     """Try explicit grouping and scalar SSE for a single float operation."""
     directives = vm.parse_source_directives(source)[3]

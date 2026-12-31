@@ -28,6 +28,7 @@ TYPED_MODES = {
     "ast": ast_perm.edits,
     "branches": ast_perm.branch_edits,
     "calls": ast_perm.call_edits,
+    "components": ast_perm.component_edits,
     "conditionals": ast_perm.conditional_return_edits,
     "elements": ast_perm.element_edits,
     "exits": ast_perm.exit_edits,

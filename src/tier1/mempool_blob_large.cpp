@@ -1,5 +1,5 @@
 // Source Engine tier1: AddBlob implementation.
-#include "tier0/platform.h"
+#include "tier0/index_bits.h"
 
 namespace
 {
@@ -68,4 +68,24 @@ extern "C" DECOMP_NOINLINE void AddBlob_1404795B0(Pool* pool)
     }
     *link = nullptr;
     ++pool->count;
+}
+
+// @decomp va=0x140479690 symbol=BlockPool_Alloc status=cleaned name=BlockPool_Alloc subsys=engine_core
+extern "C" DECOMP_NOINLINE void* __fastcall BlockPool_Alloc(Pool* self)
+{
+    void** node = self->freeList;
+    if (!node)
+    {
+        if (self->growth == 0 && self->count > 0)
+            return nullptr;
+        AddBlob_1404795B0(self);
+        node = self->freeList;
+        if (!node)
+            return nullptr;
+    }
+    ++self->allocated;
+    self->peak = (self->peak <= IndexOps::ThroughCarry(self->allocated)) ? self->allocated : self->peak;
+    _ReadBarrier();
+    self->freeList = static_cast<void**>(*node);
+    return node;
 }

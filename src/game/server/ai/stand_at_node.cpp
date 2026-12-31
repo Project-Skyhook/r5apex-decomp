@@ -1,3 +1,4 @@
+#include "tier0/pointer_bits.h"
 // @decomp-ltcg
 #include "game/server/ai/climb_node_position.h"
 
@@ -60,4 +61,19 @@ extern "C" DECOMP_NOINLINE bool CanStandAtNode_140F16EB0(Navigator* navigator, i
             return false;
     }
     return true;
+}
+
+// @decomp va=0x140f0fcf0 symbol=AI_GetPathNodePosition_140F0FCF0 status=cleaned subsys=ai_and_nav
+extern "C" DECOMP_NOINLINE Vector* AI_GetPathNodePosition_140F0FCF0(Navigator* path, Vector* out, int index)
+{
+    const int hull = path->owner->hull;
+    auto* network = path->network;
+    if (index >= 0 && index < network->count)
+    {
+        AI_GetNodePosition_140F29860(PointerOps::ThroughSimd(network->nodes[index]), out, hull);
+        return out;
+    }
+    Node* node = network->count == 0 ? &g_defaultNode_1427C0300 : network->nodes[0];
+    AI_GetNodePosition_140F29860(node, out, hull);
+    return out;
 }

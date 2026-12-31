@@ -56,6 +56,7 @@ MODES = {
     "zeros": ap.simd_zeros,
     "direct": ap.direct_receivers,
     "store-reads": ap.ordered_reads,
+    "loops": ap.guarded_loops,
 }
 
 

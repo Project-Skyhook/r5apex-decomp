@@ -4,9 +4,11 @@
 
 namespace StudioHitboxes
 {
-struct Hitbox { int bone, group; byte pad[0x24]; };
+struct Hitbox { int bone, group; byte pad[0x20]; int nameOffset; };
 struct HitboxSet { int name, count, offset; };
-struct Header { byte pad[0xb4]; int offset; };
+struct Header { byte pad[0xb0]; int numSets, offset; };
+static_assert(sizeof(Hitbox) == 0x2c, "Hitbox stride");
+static_assert(sizeof(HitboxSet) == 0x0c, "Hitbox set stride");
 struct Wrapper { void* table; Header* header; };
 
 static FORCEINLINE int GetGroup(Wrapper* wrapper, int index)

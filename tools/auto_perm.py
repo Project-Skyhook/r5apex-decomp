@@ -275,6 +275,47 @@ def _select_argument_definition(src, target_va, option, *, keep_pointer_bits=Fal
     return code, annotation_end, signature, body_start, body_end
 
 
+_COUNTED_LOOP = re.compile(
+    r"(?m)^(?P<indent>[ \t]*)for[ \t]*\([ \t]*"
+    r"(?P<init>(?:int|unsigned(?: int)?|[su](?:32|64)|size_t)\s+(?P<index>[a-zA-Z_]\w*)"
+    r"[ \t]*=[ \t]*0[uU]?);[ \t]*"
+    r"(?P<test>(?P=index)[ \t]*<[ \t]*(?:\d+[uU]?|\w+(?:(?:->|\.)\w+)*));[ \t]*"
+    r"(?P<step>\+\+(?P=index)|(?P=index)\+\+)[ \t]*\)\s*\{")
+
+
+def guarded_loops(src: str, target_va: str | None = None):
+    """Try a guarded do/while without lifting the bound out of the loop."""
+    selected = _select_argument_definition(src, target_va, "--mode loops", keep_pointer_bits=True)
+    if not selected:
+        return
+    code, _, _, start, end = selected
+    for i, loop in enumerate(_COUNTED_LOOP.finditer(code, start, end)):
+        if loop[0] != src[loop.start():loop.end()]:
+            continue
+        depth = 1
+        for brace in re.finditer(r"[{}]", code[loop.end():end]):
+            depth += 1 if brace[0] == "{" else -1
+            if not depth:
+                break
+        if depth:
+            continue
+        close = loop.end() + brace.start()
+        # A continue must execute the step. Conservatively skip jumps and labels.
+        if re.search(r"\b(?:continue|goto|case|default|__leave)\b|(?<!:):(?!:)",
+                     code[loop.end():close]):
+            continue
+        pad = loop["indent"]
+        inner = pad + "    "
+        # Retain the original block, including local destruction before the increment.
+        body = src[loop.end() - 1:close + 1]
+        replacement = (
+            f"{pad}{{\n{inner}{loop['init']};\n{inner}if ({loop['test']})\n"
+            f"{inner}{{\n{inner}    do\n{inner}    {{\n{inner}        {body}\n"
+            f"{inner}        {loop['step']};\n{inner}    }} while ({loop['test']});\n"
+            f"{inner}}}\n{pad}}}")
+        yield f"guarded_loop{i}", src[:loop.start()] + replacement + src[close + 1:]
+
+
 _SIMD_ZERO = re.compile(
     r"(?<![\w.:>])_mm_(?:setzero_ps\s*\(\s*\)|set_ss\s*\(\s*(?:0|0\.0*|\.0+)[fF]?\s*\))")
 

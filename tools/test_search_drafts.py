@@ -10,6 +10,35 @@ import body_batch as bb
 import search_drafts as queue
 
 
+class GuardedLoopTests(unittest.TestCase):
+    def variants(self, body, header="int i = 0; i < list->size; ++i"):
+        src = ('// @decomp va=0x140001000 symbol=Visit status=wip\n'
+               'void Visit(List* list)\n{\n    for (' + header + ')\n    {\n'
+               + body + '\n    }\n}\n')
+        return [text for _, text in queue.MODES["loops"](src)]
+
+    def test_dynamic_bound_and_body_scope(self):
+        body = '        Guard hold(list);\n        if (list->done) { break; }'
+        result, = self.variants(body)
+        self.assertIn('if (i < list->size)', result)
+        self.assertIn('while (i < list->size);', result)
+        self.assertIn(body + '\n    }', result)
+        self.assertLess(result.index(body), result.index('++i;'))
+        self.assertEqual(result.count('++i'), 1)
+
+    def test_unsupported_headers_and_control_flow(self):
+        for header in ('int i = 1; i < n; ++i', 'int i = 0; i < GetSize(); ++i',
+                       'int i = 0; i < n; ++j', 'int i = 0; i < n; i += 2'):
+            self.assertEqual(self.variants('        Visit(i);', header), [])
+        for body in ('continue;', 'goto next;', 'next: Visit(i);', 'if (i) { continue; }'):
+            self.assertEqual(self.variants(body), [])
+
+    def test_comments_and_literals_are_not_flow(self):
+        result, = self.variants('        Log("} continue"); // {', 's32 j = 0; j < count; j++')
+        self.assertIn('j++;', result)
+        self.assertIn('Log("} continue"); // {', result)
+
+
 class QueueTests(unittest.TestCase):
     def setUp(self):
         self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))

@@ -12,7 +12,7 @@ struct Region
     bool cylinder;
 };
 struct Regions { Region* entries; byte reserved[16]; int count; };
-struct Node { byte pad[0x30]; int zones[5]; };
+struct Node { byte pad[0x2c]; unsigned flags; int zones[5]; };
 struct Matrix { byte pad[8]; u32* words; u64 capacity; };
 struct Network
 {
@@ -22,6 +22,9 @@ struct Network
     byte reserved[0x1070 - 0x9c];
     Node** nodes;
 };
+static_assert(offsetof(Network, nodes) == 0x1070, "Navigation node table offset");
+static_assert(offsetof(Node, flags) == 0x2c, "Navigation node flags offset");
+static_assert(offsetof(Node, zones) == 0x30, "Navigation zone offset");
 }
 using namespace AIRegion;
 
@@ -67,4 +70,39 @@ extern "C" DECOMP_NOINLINE bool AI_NodesConnected_140F1D400(Network* self, int f
         return true;
     int index = (a - 4) * self->widths[hull] + b;
     return (self->matrix[hull].words[(index - 4) >> 5] & (1u << ((index - 4) & 31))) != 0;
+}
+
+namespace
+{
+struct MoveState { byte reserved[0x18]; int type; };
+struct Actor
+{
+    byte prefix[0x15f4];
+    int hull;
+    byte padding[0x5bf8 - 0x15f8];
+    unsigned flags;
+    byte tail[0x5c28 - 0x5bfc];
+    MoveState* state;
+};
+static_assert(offsetof(Actor, state) == 0x5c28, "Navigation move state offset");
+}
+
+// @decomp va=0x140f1d4c0 symbol=CheckNavigationConnection_140F1D4C0 status=cleaned subsys=ai_and_nav
+extern "C" DECOMP_NOINLINE bool CheckNavigationConnection_140F1D4C0(void* network, int start, int end, void* actorAddress)
+{
+    const auto actor = static_cast<Actor*>(actorAddress);
+    const auto self = static_cast<Network*>(network);
+    const s64 first = start;
+    const s64 second = end;
+    if (actor->state->type == 2)
+        return true;
+    if (actor->hull == 5)
+        return false;
+    if (!AI_NodesConnected_140F1D400(self, start, end, actor->hull))
+        return false;
+    if (actor->hull != 0 || (actor->flags & 0x40))
+        return true;
+    const auto nodes = self->nodes;
+    constexpr u32 disabled = 0x4000000;
+    return (nodes[first]->flags & disabled) || !(nodes[second]->flags & disabled);
 }

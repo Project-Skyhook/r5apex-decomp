@@ -271,6 +271,25 @@ comparisons, add `--history build/phase2/history.sqlite3` before archiving
 the new results. The final totals count each address once across all
 rounds and list exact candidates separately from improved drafts.
 
+## Counted loops and short-circuit tests
+
+With MSVC 19.13.26132.1 and the default flags, a zero-based `for` loop in
+the hitbox name lookup scored 93% in the archived draft. Moving the same
+increment to the end of a guarded `do/while` matched all 200 bytes. See
+`src/game/client/c_entity_hitbox_name.cpp`. The positive set count check
+already covers the empty case there.
+
+Run `python tools/search_drafts.py --mode loops --list build/drafts.txt`
+to try this change on braced loops. Keep the original test at entry and
+after each increment. A callback may change the bound. The search skips
+explicit `continue` statements because they would bypass the increment.
+Check the expanded body for macros that transfer control before promotion.
+
+In `src/game/server/ai/region_queries_large.cpp`, the two endpoint checks
+in `CheckNavigationConnection_140F1D4C0` use short-circuit evaluation after
+the actor checks. With `/fp:precise` the existing connectivity routine and
+the 162-byte caller both match in the same translation unit.
+
 ## Adding a finding
 
 Record the compiler version, complete flag delta, smallest source change, comparison case, emitted size or instruction difference, and a reproducible command or verified source path. Include counterexamples when a change has no effect. Keep probe results separate from observations on a single function.

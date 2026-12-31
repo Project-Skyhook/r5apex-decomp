@@ -63,14 +63,14 @@ struct Behavior
 };
 }
 
-extern AN2FrameState* g_navigationGroupFrame;
-extern "C" void* g_assaultNavigation;
+extern "C" AN2FrameState* gpGlobals_14D4EC368;
+extern "C" void* g_Network_14D4ECF30;
 extern "C" void UpdateEntityPosition_140D00790(Actor*);
 extern "C" int FindNavigationKey_140CDE7F0(Actor*, int);
 extern "C" int GetNavigationKey_140CDE3D0(Actor*);
 extern "C" const Position* GetPosition_140B38600(Actor*);
 extern "C" bool CheckPositionKey_140EF9B70(Actor*, const Position*, int);
-extern "C" bool CheckNavigationConnection_140F1D4C0(void*, int, int, Actor*);
+extern "C" bool CheckNavigationConnection_140F1D4C0(void*, int, int, void*);
 struct AI_ActorRangeVTable;
 extern "C" float CAI_BaseNPC_GetWeaponRange28(AI_ActorRangeVTable*);
 
@@ -113,13 +113,13 @@ extern "C" DECOMP_NOINLINE bool CheckAssaultNavigationWindow(Behavior* behavior)
             {
                 const int leaderKey = GetNavigationKey_140CDE3D0(leader);
                 const int ownKey = GetNavigationKey_140CDE3D0(actor);
-                if (leaderKey != -1 && ownKey != -1 && !CheckNavigationConnection_140F1D4C0(g_assaultNavigation, ownKey, leaderKey, actor))
+                if (leaderKey != -1 && ownKey != -1 && !CheckNavigationConnection_140F1D4C0(g_Network_14D4ECF30, ownKey, leaderKey, actor))
                     return false;
             }
         }
     }
     const float weaponRange = CAI_BaseNPC_GetWeaponRange28(reinterpret_cast<AI_ActorRangeVTable*>(behavior->owner));
-    return g_navigationGroupFrame->time - weaponRange < 8.0f;
+    return gpGlobals_14D4EC368->time - weaponRange < 8.0f;
 }
 } // namespace src_u0
 
@@ -176,7 +176,7 @@ struct AI
 };
 }
 
-extern "C" AN2NavigationProfile* g_aiProfiles;
+extern "C" AN2NavigationProfile* g_Settings_165E4B850;
 
 // @decomp va=0x140edcb30 symbol=CheckMovementAdvantage status=cleaned name=CheckMovementAdvantage subsys=ai_and_nav
 extern "C" DECOMP_NOINLINE bool CheckMovementAdvantage(AI* actor, AI* other)
@@ -185,7 +185,7 @@ extern "C" DECOMP_NOINLINE bool CheckMovementAdvantage(AI* actor, AI* other)
     if (otherController && otherController->bypass)
         return true;
 
-    const auto* profile = &g_aiProfiles[actor->profile];
+    const auto* profile = &g_Settings_165E4B850[actor->profile];
     int otherMovement = other->movement;
     otherController = other->methods->Controller(other);
     const int otherSpent = !otherController ? other->movementSpent : otherController->movementSpent;
@@ -281,7 +281,7 @@ struct AI
 };
 }
 
-extern "C" AN2NavigationProfile* g_aiProfiles;
+extern "C" AN2NavigationProfile* g_Settings_165E4B850;
 
 struct CBaseEntityEx;
 extern "C" int CBaseEntity_GetFieldAB8(CBaseEntityEx*);
@@ -301,7 +301,7 @@ extern "C" DECOMP_NOINLINE bool PrioritizeActorMovement(AI* actor, AI* other)
     const int spent = !controller ? actor->movementSpent : controller->movementSpent;
     controller = actor->methods->Controller(actor);
     const int allowance = !controller ? actor->movementAllowance : controller->movementAllowance;
-    const auto* profile = &g_aiProfiles[actor->profile];
+    const auto* profile = &g_Settings_165E4B850[actor->profile];
     if (static_cast<float>(allowance) > 0.0f && spent > allowance * profile->reserveFraction)
         return false;
 

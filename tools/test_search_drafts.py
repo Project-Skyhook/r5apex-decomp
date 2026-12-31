@@ -10,6 +10,23 @@ import body_batch as bb
 import search_drafts as queue
 
 
+class ArgumentLifetimeTests(unittest.TestCase):
+    annotation = "// @decomp va=0x100001000 symbol=Read status=wip\n"
+
+    def test_modes_combine_without_duplicate_baselines(self):
+        source = self.annotation + 'extern "C" int Read(int i, const int* p) { return p[i]; }\n'
+        edits = list(queue.variants(source, ["capture", "inline", "capture"]))
+        self.assertEqual([tag for tag, _ in edits],
+                         ["baseline", "capture_ref", "capture_value", "inline_body", "inline_reverse"])
+        for _, text in edits:
+            self.assertEqual(text.count(self.annotation), 1)
+            self.assertEqual(text.count("return p[i];"), 1)
+
+    def test_address_sensitive_locals_are_skipped(self):
+        source = self.annotation + "int Read(int i) { static int n; return n += i; }\n"
+        self.assertEqual(list(queue.variants(source, ["capture", "inline"])), [("baseline", source)])
+
+
 class TransferTests(unittest.TestCase):
     def variants(self, body):
         return [code for _, code in ap.simplify_transfers("void f() {\n" + body + "\n}")]

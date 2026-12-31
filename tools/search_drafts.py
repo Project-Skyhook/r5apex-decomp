@@ -50,6 +50,8 @@ MODES = {
     "receivers": ap.receiver_combinations,
     "single": ap.pointer_receivers,
     "simplify": ap.simplify_transfers,
+    "capture": ap.capture_body,
+    "inline": ap.inline_body,
     "indices": ap.index_uses,
     "scalars": ap.scalar_uses,
     "arguments": ap.materialize_args,

@@ -352,6 +352,28 @@ choosing a random value. Combining those operations in one assignment
 produced 500 bytes. Removing both local pointer aliases also produced
 500 bytes. Check the generated code before folding local variables.
 
+### SIMD result stores and local vector references
+
+With MSVC 19.13.26132.1 and `/fp:precise`, the two lifetime-based
+output modifiers in `src/particles/curve_evaluators.cpp` each compile to
+988 exact bytes. In a scratch copy, change the final `*outPtr = r;` to
+`_mm_storeu_ps(outPtr->m128_f32, r);`. The store instruction remains
+`movups`, but the clamp swaps XMM0 and XMM1 starting at +0x36f. Both
+functions drop to 99.49% while the other six stay exact.
+
+With the same compiler and `/fp:precise` plus `/GL` and `/LTCG`, both
+instantiations of `WorldToLocalVector` in
+`src/vphysics/physics_object_transforms.cpp` use a reference to a local
+copy of the input. Replacing the two declarations with
+`const Vector input = *in;` increases each body from 173 to 200 bytes.
+The other four entry points stay exact. Reproduce either comparison with
+`python tools/verify_match.py --check-only <scratch.cpp>`.
+
+For a single annotated function, `tools/search_drafts.py --mode capture`
+tries immediate lambdas with reference and value captures. The `inline`
+mode tests a helper with the original and reversed parameter orders.
+Check the resulting source for alias and lifetime assumptions before use.
+
 ## Adding a finding
 
 Record the compiler version, complete flag delta, smallest source change, comparison case, emitted size or instruction difference, and a reproducible command or verified source path. Include counterexamples when a change has no effect. Keep probe results separate from observations on a single function.

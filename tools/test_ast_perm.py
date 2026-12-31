@@ -54,6 +54,33 @@ class TypedEdits(unittest.TestCase):
         self.assertFalse(variants("int m = p->x; int n = p->x;", receiver="volatile S*"))
         self.assertFalse(variants("int xValue = p->x; int n = p->x;"))
 
+    def test_handle_helper_and_serial(self):
+        source = """// UTF-8 α
+typedef unsigned short u16;
+namespace {
+static unsigned lookup(unsigned h) {
+    if (h == ~0u) return 0;
+    return u16(h) + (h >> 16);
+}
+}
+// @decomp va=0x140001000 symbol=Test
+extern "C" unsigned Test(unsigned value) { return lookup(value); }
+"""
+        edits = list(ast_perm.handle_edits(source))
+        self.assertEqual(len(edits), 12)
+        self.assertEqual(len({name for name, _ in edits}), 12)
+        results = [variant for _, variant in edits]
+        prefix = '#include "tier0/index_bits.h"\n'
+        self.assertIn(prefix + source.replace("h >>", "IndexOps::ThroughCarry(h) >>"), results)
+        self.assertIn(prefix + source.replace("h ==", "IndexOps::ThroughSimd(h) ==")
+                      .replace("u16(h)", "u16(IndexOps::ThroughSimd(h))"), results)
+        for replacement in ["int h", "unsigned long long h", "volatile unsigned h"]:
+            self.assertFalse(list(ast_perm.handle_edits(source.replace("unsigned h", replacement))))
+        self.assertFalse(list(ast_perm.handle_edits(source.replace("h >> 16", "h >> 8"))))
+        self.assertFalse(list(ast_perm.handle_edits(source.replace("static unsigned", "extern unsigned")
+                                                   .replace("namespace {", "namespace External {")
+                                                   .replace("return lookup", "return External::lookup"))))
+
     def test_pointer_call_arguments(self):
         source = """// UTF-8 α
 #include <stddef.h>

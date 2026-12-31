@@ -1,3 +1,4 @@
+#include "materialsystem/image_format.h"
 // @decomp-ltcg
 #include <intrin.h>
 #include "tier0/platform.h"
@@ -14,7 +15,6 @@ static FORCEINLINE Ret Call(T* self, Args... args)
 struct Movie { char name[256]; int frame; u32 flags; };
 struct Pixel { u8 rgb[3]; };
 struct Rect { int x, y, width, height; };
-struct Format { const char* name; u8 bytes; byte pad[6]; byte flags; };
 extern "C"
 {
 extern bool Disabled_14B37D96A;
@@ -27,13 +27,11 @@ extern Object* Surface_14D40B340;
 extern Object* Allocator_14D40B538;
 extern Object* Writer_14C119A60;
 extern u16 Stream_14171A088;
-extern Format Formats_141716900[];
 void Command_14046EDF0(void*, const char*, int, s64);
 Object* CreateAllocator_140462930();
 void Error_140295820(const char*, ...);
 const char* Format_140210860(const char*, ...);
 void Save_14027FAC0(Movie*, bool, const char*, int, int, Pixel*);
-int Size_1401BFCD0(int, int, int, int, int, int);
 void* Clear_14119FFD0(void*, int, size_t);
 }
 static FORCEINLINE Object* GetAllocator()
@@ -47,7 +45,7 @@ static DECOMP_NOINLINE void Capture_140280490(void*, int, int, int width, int he
 {
     if (Disabled_14B37D96A)
     {
-        int bytes = Size_1401BFCD0(width, height, 1, 1, format, 0);
+        int bytes = MemoryRequired_1401BFCD0(width, height, 1, 1, format, nullptr);
         Clear_14119FFD0(pixels, 0, bytes);
         return;
     }
@@ -56,7 +54,7 @@ static DECOMP_NOINLINE void Capture_140280490(void*, int, int, int width, int he
         Call<0x258, void>(Materials_14D40B378);
     auto* context = Call<0x3f0, Object*>(Materials_14D40B378);
     Rect rect = {0, 0, width, height};
-    const auto& info = Formats_141716900[s64(format) + 1];
+    const auto& info = ImageFormat::g_Formats_141716900[s64(format) + 1];
     int bytes = (info.flags & 1) ? 0 : info.bytes;
     Call<0x418, void>(context, &rect, &rect, pixels, format, width * bytes);
     if (drawing)

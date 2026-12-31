@@ -1,3 +1,4 @@
+#include "materialsystem/image_format.h"
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
 #include "tier0/memalloc_init.h"
@@ -1203,15 +1204,6 @@ extern "C" DECOMP_NOINLINE void Shader_ApplyIntParam_140407CC0(ShaderParamObj_40
 // 0x1403d17f0: CMatRenderContext::vfunc_27 (96 B)
 // Computes byte pitch from the image format table and uploads a sub-texture region.
 // =============================================================================
-struct FormatDesc_3d17f0
-{
-    u64 pad00;
-    u8 bytesPerPixel; // +0x08
-    u8 pad09[6];
-    u8 flags;         // +0x0f
-};
-
-extern "C" const FormatDesc_3d17f0 g_formatTable_141716900[];
 extern "C" void RenderCtx_UploadSubTex_140404640(
     s32 a1, s32 a2, s32 a3, s32 a4,
     void* a5, s32 a6, s32 a7, u8 a8);
@@ -1219,8 +1211,8 @@ extern "C" void RenderCtx_UploadSubTex_140404640(
 static FORCEINLINE s32 FormatBytesPerPixel_3d17f0(s32 fmt)
 {
     s64 i = static_cast<s64>(fmt) + 1;
-    const FormatDesc_3d17f0* tbl = g_formatTable_141716900;
-    return (tbl[i].flags & 1) ? 0 : tbl[i].bytesPerPixel;
+    const auto* tbl = ImageFormat::g_Formats_141716900;
+    return (tbl[i].flags & 1) ? 0 : tbl[i].bytes;
 }
 
 // @decomp va=0x1403d17f0 symbol=CMatRenderContext_vfunc_27 status=cleaned name=CMatRenderContext::vfunc_27 subsys=rendering

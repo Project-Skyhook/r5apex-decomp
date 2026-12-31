@@ -1,5 +1,5 @@
 // Source Engine filesystem: FilePath_Initialize implementation.
-#include "tier0/platform.h"
+#include "search_path_types.h"
 #include <intrin.h>
 
 namespace FileSymbol {
@@ -9,15 +9,6 @@ union Lock {
         u32 owner;
     };
     volatile u64 word;
-};
-
-struct Path {
-    int flags;
-    void* data;
-    u16 symbol;
-    const char* name;
-    u64 extra;
-    bool active;
 };
 
 extern "C" Lock g_SymbolLock_1635A3C70;

@@ -1,7 +1,7 @@
 #pragma once
 #include "vscript/script_numeric.h"
 
-extern s32 g_nNullUserDataWarnCount;
+extern "C" s32 g_NullUserDataWarnCount_169924FF8;
 
 namespace ScriptBinding
 {
@@ -33,8 +33,8 @@ static DECOMP_NOINLINE void* CastType(Unused, const Value* pObj, const SQTypeTag
 {
     if (!pObj)
     {
-        if (g_nNullUserDataWarnCount < 1)
-            g_nNullUserDataWarnCount++;
+        if (g_NullUserDataWarnCount_169924FF8 < 1)
+            g_NullUserDataWarnCount_169924FF8++;
         return nullptr;
     }
     if ((pObj->type & 0x00408000U) == 0)
@@ -43,19 +43,22 @@ static DECOMP_NOINLINE void* CastType(Unused, const Value* pObj, const SQTypeTag
     void* pUserPtr = pInst->m_pUserPointer;
     if (!pUserPtr)
         return nullptr;
-    if (!pTargetType)
-        return pUserPtr;
-    SQTypeTag* pTag = pInst->m_pClass->m_pTypeTag;
-    if (pTag == pTargetType)
-        return pUserPtr;
-    if (((u64)pTag & 0xFFFFFFFF00000000ULL) == 0xFFF7FFF700000000ULL)
-        return nullptr;
-    for (SQTypeTag* pBase = pTag->m_pBase; pBase; pBase = pBase->m_pBase)
+    if (pTargetType)
     {
-        if (pBase == pTargetType)
-            return pUserPtr;
+        SQTypeTag* pTag = pInst->m_pClass->m_pTypeTag;
+        if (pTag == pTargetType)
+            goto success;
+        if (((u64)pTag & 0xFFFFFFFF00000000ULL) == 0xFFF7FFF700000000ULL)
+            return nullptr;
+        for (SQTypeTag* pBase = pTag->m_pBase; pBase; pBase = pBase->m_pBase)
+        {
+            if (pBase == pTargetType)
+                goto success;
+        }
+        return nullptr;
     }
-    return nullptr;
+success:
+    return pUserPtr;
 }
 
 static FORCEINLINE int Finish(VM* vm, int count)

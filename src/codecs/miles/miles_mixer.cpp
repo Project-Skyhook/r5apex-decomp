@@ -231,7 +231,7 @@ struct SQNodeOpFlags
 static_assert(sizeof(SQNodeOpFlags) == 2, "SQNodeOpFlags size mismatch");
 
 extern "C" {
-extern s32 g_nNullUserDataWarnCount;
+extern s32 g_NullUserDataWarnCount_169924FF8;
 extern SQObjectEx g_SQNullObjMiles;
 extern const SQNodeOpFlags g_SQNodeOpTableMiles[];
 extern SAudioCooldownEntry g_SmartAmmoFractions[];
@@ -370,8 +370,8 @@ extern "C" DECOMP_NOINLINE void* SQUserData_CastType(void* pUnused, const SQObje
 {
     if (!pObj)
     {
-        if (g_nNullUserDataWarnCount < 1)
-            g_nNullUserDataWarnCount++;
+        if (g_NullUserDataWarnCount_169924FF8 < 1)
+            g_NullUserDataWarnCount_169924FF8++;
         return nullptr;
     }
     if ((pObj->m_nType & 0x00408000U) == 0)

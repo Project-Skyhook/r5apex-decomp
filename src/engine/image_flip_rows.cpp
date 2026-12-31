@@ -1,28 +1,16 @@
+#include "materialsystem/image_format.h"
 #include "tier0/platform.h"
 #include <malloc.h>
 #include <string.h>
-
-namespace
-{
-struct ImageFormatInfo
-{
-    const char* name;
-    u8 bytesPerPixel;
-    byte reserved[6];
-    u8 flags;
-};
-
-extern "C" ImageFormatInfo g_ImageFormats_141716900[];
-}
 
 // @decomp va=0x1401b8bd0 symbol=Image_FlipRows status=cleaned subsys=engine_core
 extern "C" DECOMP_NOINLINE bool Image_FlipRows(byte* input, byte* output, int width, int height, int format)
 {
     ptrdiff_t index = ptrdiff_t(format) + 1;
-    const auto& info = g_ImageFormats_141716900[index];
-    if (g_ImageFormats_141716900[index].flags & 1)
+    const auto& info = ImageFormat::g_Formats_141716900[index];
+    if (ImageFormat::g_Formats_141716900[index].flags & 1)
         return false;
-    const int stride = info.bytesPerPixel * width;
+    const int stride = info.bytes * width;
     byte* last = output + (height - 1) * stride;
     if (input == output)
     {

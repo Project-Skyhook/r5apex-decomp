@@ -1,5 +1,6 @@
 """Optional typed edits for search_drafts. MSVC remains the scoring compiler."""
 from functools import lru_cache
+from itertools import combinations, islice
 import os
 import re
 import sys
@@ -313,12 +314,60 @@ def _stage_calls(function, data):
                 return
 
 
-def edits(source, *, indices_only=False, fields_only=False, calls_only=False):
+def handle_edits(source):
+    """Stage handle reads in the target function and its local lookup helpers."""
+    if re.search(r">>\s*(?:16|0x10)\b", source):
+        yield from islice(edits(source, handles_only=True), 40)
+
+
+def _stage_handles(function, data):
+    include = b'#include "tier0/index_bits.h"\n'
+    if include in data:
+        include = b""
+    if re.search(rb"(?m)^\s*#\s*define\s+(?:IndexOps|ThroughCarry|ThroughSimd)\b", data):
+        return
+    # Keep the three uses of the same unsigned value distinct. A transfer on
+    # the invalid-handle test need not extend the lifetime of the serial.
+    uses = {}
+    for expr in function.walk_preorder():
+        if expr.kind.name != "DECL_REF_EXPR" or not expr.referenced:
+            continue
+        decl = expr.referenced
+        if decl.kind.name not in ("PARM_DECL", "VAR_DECL") or decl.semantic_parent != function:
+            continue
+        t = expr.type.get_canonical()
+        if t.kind.name != "UINT" or t.is_volatile_qualified():
+            continue
+        a, b = expr.extent.start.offset, expr.extent.end.offset
+        if data[a:b] != decl.spelling.encode() or a < function.extent.start.offset:
+            continue
+        before, after = data[max(0, a - 48):a], data[b:b + 36]
+        serial = re.match(rb"\s*>>\s*(?:16|0x10)[uU]?\b", after)
+        if not (serial or re.match(rb"\s*(?:==|!=)\s*(?:~0|0x[fF]{8}|-1)[uU]?\b", after)
+                or re.match(rb"\s*&\s*(?:65535|0x[fF]{4})[uU]?\b", after)
+                or re.search(rb"\b(?:u16|uint16_t|static_cast<(?:u16|unsigned short)>)\s*\(\s*$", before)):
+            continue
+        uses.setdefault(decl.hash, {})[(a, b)] = bool(serial)
+    for sites in uses.values():
+        if not any(sites.values()) or all(sites.values()) or len(sites) > 8:
+            continue
+        for width in (1, 2):
+            for group in combinations(sorted(sites), width):
+                for method in ("ThroughSimd", "ThroughCarry"):
+                    variant = data
+                    for a, b in reversed(group):
+                        expr = b"IndexOps::" + method.encode() + b"(" + data[a:b] + b")"
+                        variant = variant[:a] + expr + variant[b:]
+                    offsets = "_".join(str(start) for start, _ in group)
+                    yield f"handle_{offsets}_{method}", (include + variant).decode()
+
+
+def edits(source, *, indices_only=False, fields_only=False, calls_only=False, handles_only=False):
     """Try typed edits within one compound statement at a time."""
     directives = vm.parse_source_directives(source)[3]
     if len(directives) != 1 or not directives[0].get("symbol"):
         return
-    if not indices_only and not fields_only and not calls_only and source.count("->") < 2:
+    if not any((indices_only, fields_only, calls_only, handles_only)) and source.count("->") < 2:
         return
     ci, index, args = parser()
     data = source.encode("utf-8")
@@ -336,7 +385,13 @@ def edits(source, *, indices_only=False, fields_only=False, calls_only=False):
                 if child.kind.is_declaration() or child.kind.name == "LINKAGE_SPEC":
                     pending.append(child)
                 continue
-            if child.spelling != directives[0]["symbol"] or not child.is_definition():
+            if not child.is_definition():
+                continue
+            if handles_only:
+                if child.spelling == directives[0]["symbol"] or child.linkage.name == "INTERNAL":
+                    yield from _stage_handles(child, data)
+                continue
+            if child.spelling != directives[0]["symbol"]:
                 continue
             if calls_only:
                 yield from _stage_calls(child, data)

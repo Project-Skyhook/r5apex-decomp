@@ -1,3 +1,4 @@
+#include "materialsystem/image_format.h"
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -276,19 +277,11 @@ struct Allocator
 {
     void** methods;
 };
-struct ImageFormat
-{
-    const char* name;
-    u8 beforeLayout[4];
-    u8 layout;
-    u8 afterLayout[3];
-};
 extern "C" Allocator* g_pMemAlloc_14D40B538;
 extern "C" Allocator* CreateGlobalMemAlloc_140462930();
 extern "C" Texture* ConstructTexture_1403D5890(void*);
 extern "C" const char* NormalizeTextureName_1403D5380(const char*, char*);
 extern "C" void InitSymbol_14047FE40(u16*, const char*);
-extern "C" const ImageFormat g_Formats_141716900[128];
 extern "C" void TexAlloc_1403D5A10(Texture*, int, int, int, int, int, int, int);
 }
 
@@ -307,7 +300,7 @@ extern "C" DECOMP_NOINLINE Texture* CreateTexRaw_1403D5620(
     char normalizedName[260];
     InitSymbol_14047FE40(&texture->name, NormalizeTextureName_1403D5380(name, normalizedName));
     flags = (flags & ~0x20) | 0x800;
-    const u8 layout = g_Formats_141716900[format + 1].layout;
+    const u8 layout = ImageFormat::g_Formats_141716900[format + 1].layout;
     if (layout > 1)
         flags |= 0x2000;
     else if (layout == 1)

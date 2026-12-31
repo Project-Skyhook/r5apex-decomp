@@ -66,6 +66,20 @@ With the default flags, passing both output addresses through `PointerOps::Throu
 
 In `src/game/server/script_stop_observing.cpp`, passing the receiver output address directly saved RDI first. Using `ThroughSimd` on that address saved RBX first and matched all 94 bytes under the default flags.
 
+### Entity handle lookup
+
+Use `--mode handles` to test individual reads and pairs of reads of a 32-bit unsigned handle. The low 16 bits select the slot, the high 16 bits identify its serial, and the invalid value is tested at full width. Keep the validity test, slot extraction and serial check separate when comparing compiler output. The search covers the annotated function and internal helpers defined in the draft, with a maximum of 40 variants.
+
+Three observed changes with the default flags reproduce exact results from the corresponding drafts.
+
+| Source | Change | Before | After |
+| --- | --- | ---: | ---: |
+| `game/server/ai/ai_local_angles.cpp` | Carry transfer on the slot input | 98.41% | 252 B exact |
+| `game/server/ai/ai_navigation_targets.cpp` | Carry transfer on the serial input | 58.27% | 123 B exact |
+| `game/client/c_move_parent_or_owner.cpp` | SIMD transfer on both validity and slot inputs | 91.30% | 92 B exact |
+
+In the first example, putting the transfer in the shared `ResolveByIndex` implementation changed the destination of the address calculation at +0x3d from RDI to RDX. Placing it directly inside the slot conversion kept RDI. Check the wider function after simplifying a successful candidate.
+
 For broader searches use `--mode locals pairs late arguments indices scalars single` or `--mode receivers`. The default batch shares compiler launches across up to eight independent object files. Screening can miss a good variant. Recompile the original translation unit in isolation before accepting a result.
 
 Inspect aliasing, volatile access, side effects, object lifetimes and branch conditions. Run the normal exact byte, strict relocation and data-reference checks on the final source. A similar draft stays in scratch space.

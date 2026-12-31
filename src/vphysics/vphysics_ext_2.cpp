@@ -489,7 +489,6 @@ struct Resource
     int offset;
 };
 extern "C" Resource* GetResource_1405A28A0(Texture*, unsigned);
-extern "C" int NumMips_1401BFE10(int, int, int);
 extern "C" void Allocate_1405A12E0(byte**, int*, int);
 extern "C" void Add_1405A2930(Texture*, unsigned);
 extern "C" void Remove_1405A2B30(Texture*, unsigned);
@@ -525,7 +524,7 @@ extern "C" DECOMP_NOINLINE bool InitTexture_1405A1370(Texture* texture, int widt
     texture->format = format != -2 ? format : 0;
     if ((flags & 0x900) == 0x900)
         mipCount = 1;
-    texture->mips = mipCount == -1 ? NumMips_1401BFE10(width, height, depth) : mipCount;
+    texture->mips = mipCount == -1 ? ImageLoader_GetNumMipMapLevels(width, height, depth) : mipCount;
     if (!IsPowerOfTwo(width) || !IsPowerOfTwo(height) || !IsPowerOfTwo(!depth))
         texture->mips = 1;
     texture->frames = frames;

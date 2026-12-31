@@ -1,3 +1,4 @@
+#include "materialsystem/image_format.h"
 // @decomp-ltcg
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
@@ -604,13 +605,6 @@ struct Texture
     int sizeMode;
     int options;
 };
-struct ImageFormat
-{
-    const char* name;
-    u8 beforeLayout[4];
-    u8 layout;
-    u8 afterLayout[3];
-};
 struct Symbols
 {
     byte storage[0x60];
@@ -627,7 +621,6 @@ struct Config
 };
 extern "C" const char* NormalizeTextureName_1403D5380(const char*, char*);
 extern "C" void InitSymbol_14047FE40(u16*, const char*);
-extern "C" const ImageFormat g_Formats_141716900[128];
 extern "C" void TexAlloc_1403D5A10(Texture*, int, int, int, int, int, int, int);
 extern "C" int Format_14047CBE0(char*, size_t, const char*, ...);
 static DECOMP_NOINLINE int TargetNameCompare_140466D30(const char* left, const char* right)
@@ -742,7 +735,7 @@ extern "C" DECOMP_NOINLINE void InitTargetMips_1403D64A0(Texture* self, const ch
         flags |= 0x10000;
         frames = 2;
     }
-    const u8 layout = g_Formats_141716900[format + 1].layout;
+    const u8 layout = ImageFormat::g_Formats_141716900[format + 1].layout;
     if (layout > 1)
         flags |= 0x2000;
     else if (layout == 1)
@@ -775,7 +768,7 @@ extern "C" DECOMP_NOINLINE void InitRenderTarget_1403D6180(Texture* self, const 
         flags |= 0x10000;
         frames = 2;
     }
-    const u8 layout = g_Formats_141716900[format + 1].layout;
+    const u8 layout = ImageFormat::g_Formats_141716900[format + 1].layout;
     if (layout > 1)
         flags |= 0x2000;
     else if (layout == 1)

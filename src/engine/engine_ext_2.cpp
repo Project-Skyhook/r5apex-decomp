@@ -1,3 +1,4 @@
+#include "materialsystem/image_format.h"
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -144,14 +145,6 @@ struct Buffer
     bool (*getOverflow)(Buffer*, ptrdiff_t);
     bool (*putOverflow)(Buffer*, ptrdiff_t);
 };
-struct PixelFormat
-{
-    const char* name;
-    u8 bytesPerPixel;
-    u8 reserved[6];
-    u8 flags;
-};
-extern "C" PixelFormat g_PixelFormats_141716900[];
 extern "C" void Tabs_1401C7E70(Buffer*);
 extern "C" void PutChar_1401C8240(Buffer*, byte);
 extern "C" void PutShort_1401C7F70(u16, Buffer*);
@@ -188,8 +181,8 @@ extern "C" DECOMP_NOINLINE bool WriteTgaToBuffer_1401C7FF0(const void* pixels, B
     PutHeaderByte(buffer, 24);
     PutHeaderByte(buffer, 32);
 
-    const auto& format = g_PixelFormats_141716900[BGR888 + 1];
-    const int bytesPerPixel = format.flags & 1 ? 0 : format.bytesPerPixel;
+    const auto& format = ImageFormat::g_Formats_141716900[BGR888 + 1];
+    const int bytesPerPixel = format.flags & 1 ? 0 : format.bytes;
     const ptrdiff_t bytes = bytesPerPixel * width * height;
     const ptrdiff_t dataEnd = buffer->put + bytes;
     ptrdiff_t required = dataEnd + 1;

@@ -3,19 +3,14 @@
 #include <intrin.h>
 #include "tier0/platform.h"
 
+#include "network_variable.h"
+#include "vscript/script_diagnostics.h"
+
+using namespace ServerNetworkVars;
+
 namespace
 {
-struct NetworkVariable
-{
-    u64 key;
-    int category;
-    u8 reserved[0x14];
-};
-static_assert(sizeof(NetworkVariable) == 0x20, "NetworkVariable size");
-
-extern "C" NetworkVariable g_NetworkVariables_169509820[250];
 extern "C" const char* const g_NetworkVariableCategories_14131B428[];
-extern "C" void Warning_1408DDB70(const char*, ...);
 
 static FORCEINLINE u64 ProbeIndex(u64 value)
 {
@@ -34,7 +29,7 @@ extern "C" DECOMP_NOINLINE int FindNetworkVariable_140C18A70(const char* name, u
         {
             if (!entry->key)
             {
-                Warning_1408DDB70("Network var \"%s\" was not registered", name);
+                DevWarning_8ddb70("Network var \"%s\" was not registered", name);
                 return -1;
             }
             ++probe;
@@ -59,11 +54,11 @@ extern "C" DECOMP_NOINLINE int FindNetworkVariable_140C18A70(const char* name, u
         const char* const* categories = g_NetworkVariableCategories_14131B428;
         if (alternateCategory < 0)
         {
-            Warning_1408DDB70("Network var \"%s\" was registered for network var category \"%s\", and this function may only get variables in category \"%s\"",
+            DevWarning_8ddb70("Network var \"%s\" was registered for network var category \"%s\", and this function may only get variables in category \"%s\"",
                 name, categories[actual], *reinterpret_cast<const char* const*>(offset + u64(categories)));
             return -1;
         }
-        Warning_1408DDB70("Network var \"%s\" was registered for network var category \"%s\" and this function may only get variables in category \"%s\" or \"%s\"",
+        DevWarning_8ddb70("Network var \"%s\" was registered for network var category \"%s\" and this function may only get variables in category \"%s\" or \"%s\"",
             name, categories[actual], *reinterpret_cast<const char* const*>(offset + u64(categories)), categories[alternateCategory]);
         return -1;
     }

@@ -1,14 +1,8 @@
+#include "game/client/entity_handle_lookup.h"
 #include "tier0/pointer_bits.h"
 
 namespace
 {
-struct ClientEntInfo
-{
-    void* pEntity;
-    uint32_t serial;
-    uint8_t pad_000c[0x14];
-}; // size 0x20
-
 struct HierarchyNode
 {
     void** vtbl;
@@ -49,7 +43,6 @@ struct ChainOwner
 
 extern "C"
 {
-    extern ClientEntInfo g_ClientEntList_141F33F58[];
     void Sub_1408865C0(void* p);
     ClientOwnerSubObj* ClientOwnerGetSub_140678300(void* owner, void* wep);
     void Sub_14061A4D0(ClientOwnerSubObj* sub);
@@ -61,22 +54,10 @@ static inline void* LookupClientEntity(uint32_t handle)
     _addcarry_u32(0, handle, 0, &copiedHandle);
     if (copiedHandle == 0xFFFFFFFFu)
         return nullptr;
-    ClientEntInfo* p = &g_ClientEntList_141F33F58[static_cast<uint16_t>(copiedHandle)];
+    const ClientHandles::Entry* p = &ClientHandles::g_ClientEntList_141F33F58[static_cast<uint16_t>(copiedHandle)];
     if (p->serial != static_cast<uint32_t>(copiedHandle >> 16))
         return nullptr;
-    return p->pEntity;
-}
-
-static DECOMP_FORCEINLINE void* ResolveChainHandle(u32 h)
-{
-    unsigned copiedHandle;
-    _addcarry_u32(0, h, 0, &copiedHandle);
-    if (h == 0xFFFFFFFFu)
-        return nullptr;
-    ClientEntInfo* slot = &g_ClientEntList_141F33F58[static_cast<u16>(copiedHandle)];
-    if (slot->serial != (h >> 16))
-        return nullptr;
-    return slot->pEntity;
+    return p->entity;
 }
 
 // @decomp va=0x140a16380 size=238 symbol=UpdateChildHierarchy_140A16380 status=cleaned name=UpdateChildHierarchy subsys=weapons_and_combat
@@ -85,9 +66,9 @@ extern "C" void UpdateChildHierarchy_140A16380(HierarchyNode* self)
     uint32_t h = self->m_hChild80c;
     if (h == 0xFFFFFFFFu)
         return;
-    ClientEntInfo* p = &g_ClientEntList_141F33F58[static_cast<uint16_t>(h)];
+    const ClientHandles::Entry* p = &ClientHandles::g_ClientEntList_141F33F58[static_cast<uint16_t>(h)];
     HierarchyNode* child = (p->serial == static_cast<uint32_t>(h >> 16))
-        ? static_cast<HierarchyNode*>(p->pEntity) : nullptr;
+        ? reinterpret_cast<HierarchyNode*>(p->entity) : nullptr;
     _ReadWriteBarrier();
     while (PointerOps::ThroughCarry(child) != nullptr)
     {
@@ -110,9 +91,9 @@ extern "C" void UpdateChildHierarchy_140A16380(HierarchyNode* self)
         uint32_t nh = child->m_hSibling810;
         if (nh == 0xFFFFFFFFu)
             break;
-        ClientEntInfo* np = &g_ClientEntList_141F33F58[static_cast<uint16_t>(nh)];
+        const ClientHandles::Entry* np = &ClientHandles::g_ClientEntList_141F33F58[static_cast<uint16_t>(nh)];
         child = (np->serial == static_cast<uint32_t>(nh >> 16))
-            ? static_cast<HierarchyNode*>(np->pEntity) : nullptr;
+            ? reinterpret_cast<HierarchyNode*>(np->entity) : nullptr;
     }
 }
 
@@ -141,10 +122,10 @@ extern "C" DECOMP_NOINLINE bool ChainOwner_IsValid_1408717D0(ChainOwner* self)
 {
     if (!self->m_bEnabled)
         return false;
-    ChainChild* child = static_cast<ChainChild*>(ResolveChainHandle(self->m_hChild));
+    ChainChild* child = reinterpret_cast<ChainChild*>(ClientHandles::ResolveByIndex(self->m_hChild));
     if (!child)
         return false;
-    if (ResolveChainHandle(child->m_hNext) != nullptr)
+    if (ClientHandles::ResolveByIndex(child->m_hNext) != nullptr)
         goto result;
     return false;
 result:

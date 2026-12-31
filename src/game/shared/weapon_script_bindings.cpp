@@ -1,3 +1,4 @@
+#include "game/client/weapon_viewmodel.h"
 // Shared weapon and combat Squirrel script binding registrations and native entity wrappers.
 
 #include "tier0/platform.h"
@@ -98,7 +99,6 @@ extern "C" bool SQEnt_BoolQuery_140A5B470(void* ent);
 extern "C" void* SQEnt_PtrQuery_1409DFB10(void* ent);
 extern "C" void* SQEnt_PtrQuery_1409DFC20(void* ent);
 extern "C" void* SQEnt_PtrQuery_1409E8F50(void* ent);
-extern "C" void* SQEnt_PtrQuery_140A393C0(void* ent);
 extern "C" void* SQEnt_PtrQuery_140A3D180(void* ent);
 extern "C" void* SQEnt_PtrQuery_140A413D0(void* ent);
 
@@ -619,13 +619,13 @@ extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_ptrr_0x140a62880(SQVM_WSB* vm)
     return SQCheckError_WSB(vm, 1);
 }
 
-// @decomp va=0x140a64c50 symbol=SQ_WeaponEnt_ptrr_0x140a64c50 status=cleaned name=SQ_WeaponEnt_ptrr_0x140a64c50 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE s32 SQ_WeaponEnt_ptrr_0x140a64c50(SQVM_WSB* vm)
+// @decomp va=0x140a64c50 symbol=SQ_WeaponGetViewmodel_140A64C50 status=cleaned name=SQ_WeaponGetViewmodel_140A64C50 subsys=weapons_and_combat
+extern "C" DECOMP_NOINLINE s32 SQ_WeaponGetViewmodel_140A64C50(SQVM_WSB* vm)
 {
     void* ent;
     if (!sq_getentity_1410586E0(vm, &ent))
         return -1;
-    void* res = SQEnt_PtrQuery_140A393C0(ent);
+    void* res = ClientWeapon_GetViewmodelScript_140A393C0(ent);
     sq_pushentity_1405A90B0(vm, res);
     return SQCheckError_WSB(vm, 1);
 }

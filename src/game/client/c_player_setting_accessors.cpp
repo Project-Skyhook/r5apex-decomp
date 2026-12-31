@@ -1,3 +1,4 @@
+#include "tier0/pointer_bits.h"
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -73,6 +74,29 @@ extern "C" DECOMP_NOINLINE const char* GetPlayerSettingString_1408EB870(const u8
             return nullptr;
         }
         return *reinterpret_cast<const char* const*>(data + offset);
+    }
+    ScriptError_1408DDB70("Player setting \"%s\" does not exist", name);
+    return nullptr;
+}
+
+// @decomp va=0x1408eb900 symbol=GetPlayerSettingAsset_1408EB900 status=cleaned name=GetPlayerSettingAsset subsys=client_entities
+extern "C" DECOMP_NOINLINE const char* GetPlayerSettingAsset_1408EB900(const u8* data, void* table, const char* name)
+{
+    const char* cached = PointerOps::ThroughCarry(name);
+    const Setting* setting = FindSetting_140FB3E00(table, cached);
+    if (setting)
+    {
+        const u16 type = PointerOps::ThroughCarry(setting)->type;
+        u64 offset;
+        _addcarry_u64(0, setting->offset, 0, &offset);
+        if (u16(type - 6) <= 1)
+        {
+            u64 address;
+            _addcarry_u64(0, offset, reinterpret_cast<u64>(PointerOps::ThroughCarry(data)), &address);
+            return *reinterpret_cast<const char* const*>(address);
+        }
+        ScriptError_1408DDB70("Player setting \"%s\" is not of type %s", name, g_TypeNames_14131FDF0[7]);
+        return nullptr;
     }
     ScriptError_1408DDB70("Player setting \"%s\" does not exist", name);
     return nullptr;

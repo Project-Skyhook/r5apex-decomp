@@ -1,6 +1,7 @@
 """Integration checks for the matching and promotion tools. Run with Python from the repository root."""
 
 import difflib
+import hashlib
 import io
 import json
 import struct
@@ -157,6 +158,25 @@ class MatchingTools(unittest.TestCase):
         # The runtime check starts by comparing RCX with the configured cookie.
         self.assertEqual(body[:3], b"\x48\x3b\x0d")
         self.assertEqual(address + 7 + struct.unpack_from("<i", body, 3)[0], cookie)
+
+    def test_numeric_and_stdio_targets(self):
+        binary = vm.ROOT / vm.load_config()["binary_path"]
+        if not binary.is_file():
+            self.skipTest("Requires the target binary")
+        # Pin the reviewed bodies, including their calls and data displacements.
+        functions = {
+            "atoi": (42, "7339d1c8eb527dd3b5474b58a1ca3f65dd88ac8f002021e86a8960dda4350f01"),
+            "atof": (7, "01d71782b27b3360784c8f4db9891f16e7efc8bf9b94bbad7b5496ebb502fb84"),
+            "wcsncpy": (72, "bbf8f8fb957409fad4577f3a2ccf75a3ddba4d4925bfbbd5767f16d4280a9d2c"),
+            "__acrt_iob_func": (17, "b574f39568497c81d63b644c2713c6d4c966f525173266c6f6c483657514a815"),
+            "__local_stdio_printf_options": (8, "1d3df289f9a515a58eaa5afdd67620b0e9d030e69b6594e7624c9f650da3d397"),
+            "__stdio_common_vsprintf": (563, "994dfb5b8b2cf19b480fa65a528415b4fb1a5b4d6a1d5994b6237be68f152361"),
+        }
+        with pefile.PE(str(binary), fast_load=True) as pe:
+            for name, (length, digest) in functions.items():
+                with self.subTest(name=name):
+                    body = pe.get_data(RUNTIME_TARGETS[name] - pe.OPTIONAL_HEADER.ImageBase, length)
+                    self.assertEqual(hashlib.sha256(body).hexdigest(), digest)
 
     def test_sized_delete_forwarder(self):
         binary = vm.ROOT / vm.load_config()["binary_path"]

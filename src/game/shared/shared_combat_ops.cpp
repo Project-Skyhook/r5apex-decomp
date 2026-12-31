@@ -1,3 +1,4 @@
+#include "game/client/weapon_viewmodel.h"
 // Shared weapon, projectile, particle operator, and combat entity leaf accessors and predicates.
 
 #include "tier0/platform.h"
@@ -1591,7 +1592,6 @@ extern "C" void TailOr_1409CBDA0(u8* self);
 extern "C" void TailOr_1409CEAB0(u8* self);
 extern "C" void TailTarget_140A00110(void* a1, void* a2, void* a3, void* a4);
 extern "C" void TailTarget_1405F8AC0(void* a1, void* a2, void* a3, void* a4);
-extern "C" void TailTarget_140A39320(void* a1, void* a2, void* a3, void* a4);
 extern "C" void TailTarget_140A4D620(void* a1, void* a2, void* a3, void* a4);
 extern "C" void TailTarget_140A5A6A0(void* a1, void* a2, void* a3, void* a4);
 extern "C" void TailTarget_140A85290(void* a1, void* a2, void* a3, void* a4);
@@ -1673,10 +1673,10 @@ extern "C" DECOMP_NOINLINE bool CombatSmall_140a0eb40(u8* self) { if (self[0xd54
 // @decomp va=0x140a24600 symbol=CombatSmall_140a24600 status=cleaned name=ScriptMenu::vfunc_129 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE void CombatSmall_140a24600(void* self, s32 key) { if (key != 0x46) PanelKeyBase_4a7930_1404A7930(self, key); }
 
-// @decomp va=0x140a393c0 symbol=CombatSmall_140a393c0 status=cleaned name=sub_140a393c0 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE void CombatSmall_140a393c0(void* a1, void* a2, void* a3, void* a4)
+// @decomp va=0x140a393c0 symbol=ClientWeapon_GetViewmodelScript_140A393C0 status=cleaned name=GetWeaponViewmodel_Script subsys=weapons_and_combat
+extern "C" DECOMP_NOINLINE void* ClientWeapon_GetViewmodelScript_140A393C0(void* weapon)
 {
-    TailTarget_140A39320(a1, a2, a3, a4);
+    return ClientWeapon_GetOwnerViewModel_140A39320(static_cast<u8*>(weapon));
 }
 
 // @decomp va=0x140a43e20 symbol=CombatSmall_140a43e20 status=cleaned name=sub_140a43e20 subsys=weapons_and_combat

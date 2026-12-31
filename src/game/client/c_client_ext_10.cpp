@@ -1,3 +1,4 @@
+#include "game/client/weapon_viewmodel.h"
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
 #include <intrin.h>
@@ -2366,7 +2367,6 @@ extern "C" void Method_140A64A70();
 extern "C" void Method_140A64B20();
 extern "C" void Method_140A64B80();
 extern "C" void Method_140A64BD0();
-extern "C" void Method_140A64C50();
 extern "C" void Method_140A64CB0();
 extern "C" void Method_140A64D10();
 extern "C" void Method_140A64D70();
@@ -2667,7 +2667,7 @@ extern "C" void Script_RegisterClientWeaponClassFuncs()
     AddMethod(methods, "IsWeaponOffhand", "IsOffhandWeapon", "Returns true if the weapon is offhand", Method_140A64D70, 6);
     AddMethod(methods, "IsWeaponMelee", "IsOffhandMeleeWeapon", "Returns true if this is a melee weapon", Method_140A64D10, 6);
     AddMethod(methods, "IsTossWeapon", "IsTossWeapon", "Returns true if this is a toss weapon", Method_140A64CB0, 6);
-    AddMethod(methods, "GetWeaponViewmodel", "GetWeaponViewmodel_Script", "Gets the viewmodel for the weapon. Viewmodels are only valid for active player weapons.", Method_140A64C50, 13);
+    AddMethod(methods, "GetWeaponViewmodel", "GetWeaponViewmodel_Script", "Gets the viewmodel for the weapon. Viewmodels are only valid for active player weapons.", reinterpret_cast<Method>(SQ_WeaponGetViewmodel_140A64C50), 13);
     AddMethod(methods, "StartCustomActivity", "StartCustomActivity_Script", "Given (activityName, WeaponActivityFlags), Plays the given activity on the weapon viewmodel", Method_140A64BD0, 0, Bind_140A621D0, Method_140A3C220);
     AddMethod(methods, "StopCustomActivity", "StopCustomActivity_Script", "Stops any custom activities currently playing on the weapon viewmodel", Method_140A64B80, 0);
     AddMethod(methods, "IsInCustomActivity", "IsInCustomActivity", "Queries whether the weapon viewmodel is currently playing a custom activity", Method_140A64B20, 6);

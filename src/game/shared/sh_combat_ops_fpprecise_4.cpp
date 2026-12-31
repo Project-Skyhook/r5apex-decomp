@@ -337,7 +337,7 @@ extern "C"
 
     void Error_1408DDB70(const char* fmt, ...);
     void Sub_141010FC0(void* a, void* b, void* c, bool d);
-    void Sub_141013010(void* a, void* b, bool c, bool d);
+    void ServerWeapon_SetClipWithCooldown_141013010(u8* weapon, int count, bool checkLess, bool resetCooldown);
     void Sub_1410101C0(void* a, const char* name, void* c, void* d);
     void Sub_140FBB600(void* a, void* ent, void* c, void* d);
     void RegisterDataMap_1410987F0(uint64_t hash, void* desc);
@@ -360,10 +360,10 @@ extern "C" void Sub_1410111F0(void* a, void* b, void* c)
     Sub_141010FC0(a, b, c, false);
 }
 
-// @decomp va=0x141013120 symbol=Sub_141013120 status=cleaned name=sub_141013120 subsys=weapons_and_combat
-extern "C" void Sub_141013120(void* a, void* b)
+// @decomp va=0x141013120 symbol=Sub_141013120 status=cleaned name=SetWeaponPrimaryClipCountAbsolute_Script subsys=weapons_and_combat
+extern "C" void Sub_141013120(u8* weapon, int count)
 {
-    Sub_141013010(a, b, false, true);
+    ServerWeapon_SetClipWithCooldown_141013010(weapon, count, false, true);
 }
 
 // @decomp va=0x1410105c0 symbol=PlayWeaponSoundChecked_1410105C0 status=cleaned name=sub_1410105c0 subsys=weapons_and_combat

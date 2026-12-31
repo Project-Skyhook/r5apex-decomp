@@ -1,6 +1,7 @@
 // @decomp-ltcg
 #include "tier0/memalloc.h"
 #include <intrin.h>
+#include "tier0/pointer_bits.h"
 
 namespace
 {
@@ -9,7 +10,9 @@ struct Texture
     struct Vtbl
     {
         const char* (*GetName)(Texture*);
-        void* pad0[13];
+        void* pad0[10];
+        bool (*CanReinitialize)(Texture*);
+        void* padding[2];
         void (*Bind)(Texture*, s32);      // +0x70
         void (*Unbind)(Texture*, s32);    // +0x78
         void* pad1;
@@ -29,6 +32,7 @@ extern "C" void SetTextureSource_1403D6840(Texture*, const char*);
 extern "C" void InsertTex_1403E6A30(MaterialTree*, const char*, Texture**);
 }
 
+// @decomp va=0x1403e58c0 symbol=LoadRegisteredRenderTexture_1403E58C0 status=cleaned linkage=internal name=LoadRegisteredRenderTexture subsys=rendering
 static DECOMP_NOINLINE Texture* LoadRegisteredRenderTexture_1403E58C0(
     const char* name, int, int, int flags, void* callback)
 {
@@ -52,16 +56,11 @@ static DECOMP_NOINLINE Texture* LoadRegisteredRenderTexture_1403E58C0(
     return texture;
 }
 
-extern "C" __declspec(dllexport) Texture* LoadRenderTextureWithCallback(const char* name, int flags, void* callback)
-{
-    return LoadRegisteredRenderTexture_1403E58C0(name, 0, 0, flags, callback);
-}
-
 extern "C" Texture* g_CurrentTexture_141AB6B20;
 extern "C" u16 g_TextureHandle_141AB6B28;
 extern "C" const u16 g_InvalidHandle_141322DF8;
 
-// @decomp va=0x1403c95d0 symbol=SetActiveTexture_1403C95D0 status=cleaned name=sub_1403c95d0 subsys=rendering
+// @decomp va=0x1403c95d0 symbol=SetActiveTexture_1403C95D0 status=cleaned name=SetActiveTexture subsys=rendering
 extern "C" DECOMP_NOINLINE Texture* SetActiveTexture_1403C95D0(void*, const char* name)
 {
     Texture* texture = nullptr;
@@ -104,4 +103,21 @@ extern "C" DECOMP_NOINLINE Texture* AcquireRenderTexture_1403BFFE0(
     auto* methods = reinterpret_cast<Texture*>(_mm_cvtsi128_si64(address))->vtbl;
     methods->Precache(texture);
     return texture;
+}
+
+// @decomp va=0x1403bed40 symbol=RegisterRenderTexture_1403BED40 status=cleaned name=RegisterRenderTexture subsys=files_and_rpak
+extern "C" DECOMP_NOINLINE Texture* RegisterRenderTexture_1403BED40(
+    void*, const char* name, void*, int, int flags, void* callback, bool lookup)
+{
+    if (lookup && name)
+    {
+        Texture* texture = FindTexture_1403E5990(name);
+        if (texture)
+        {
+            if (texture->vtbl->CanReinitialize(texture))
+                texture->vtbl->Init(texture, 0, flags, callback);
+            return PointerOps::ThroughCarry(texture);
+        }
+    }
+    return LoadRegisteredRenderTexture_1403E58C0(name, 0, 0, flags, callback);
 }

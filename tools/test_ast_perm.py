@@ -54,6 +54,42 @@ class TypedEdits(unittest.TestCase):
         self.assertFalse(variants("int m = p->x; int n = p->x;", receiver="volatile S*"))
         self.assertFalse(variants("int xValue = p->x; int n = p->x;"))
 
+    def test_pointer_field_uses(self):
+        source = """// UTF-8 α
+struct Item { int value; };
+struct Table { Item* next; int* volatile slots; int fixed[2]; };
+// @decomp va=0x140001000 symbol=Test
+extern "C" int Test(Table* p, int i)
+{
+    if (i) return p->slots[i] + p->next->value;
+    return p->fixed[0];
+}
+"""
+        edits = list(ast_perm.field_edits(source))
+        self.assertEqual(len(edits), 6)
+        self.assertEqual(len({name for name, _ in edits}), 6)
+        for field in ("slots", "next", "fixed"):
+            for method in ("ThroughCarry", "ThroughSimd"):
+                expr = f"PointerOps::{method}(p->{field})"
+                code, = [s for _, s in edits if expr in s]
+                self.assertEqual(code, '#include "tier0/pointer_bits.h"\n' +
+                                 source.replace("p->" + field, expr))
+
+    def test_pointer_field_boundaries(self):
+        source = """struct Table { int* slots; int x; };
+Table* get();
+int ignored(Table* p) { return p->slots[0]; }
+// @decomp va=0x140001000 symbol=Test
+extern "C" int Test(Table* p)
+{
+    // p->slots[0]
+    int* saved = p->slots;
+    return saved[p->x] + get()->slots[1];
+}
+"""
+        self.assertFalse(list(ast_perm.field_edits(source)))
+        self.assertFalse(list(ast_perm.field_edits(source.replace("saved[p->x]", "p->missing[0]"))))
+
     def test_wide_index(self):
         code = """typedef long long ptrdiff_t;
 // @decomp va=0x140001000 symbol=Test

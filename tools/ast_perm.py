@@ -215,12 +215,59 @@ def index_edits(source):
         yield from edits(source, indices_only=True)
 
 
-def edits(source, *, indices_only=False):
+def field_edits(source):
+    """Stage a pointer field immediately before a subscript or another member access."""
+    if re.search(r"(?:->|\.)\s*\w+\s*(?:->|\[)", source):
+        yield from edits(source, fields_only=True)
+
+
+def _stage_fields(function, data):
+    include = b'#include "tier0/pointer_bits.h"\n'
+    if include in data:
+        include = b""
+    if re.search(rb"(?m)^\s*#\s*define\s+(?:PointerOps|ThroughCarry|ThroughSimd)\b", data):
+        return
+    seen = set()
+    for expression in function.walk_preorder():
+        kind = expression.kind.name
+        if kind not in ("ARRAY_SUBSCRIPT_EXPR", "MEMBER_REF_EXPR"):
+            continue
+        operand = next(expression.get_children(), None)
+        if not operand:
+            continue
+        field = unwrap(operand)
+        if field.kind.name != "MEMBER_REF_EXPR" or not field.referenced:
+            continue
+        if field.referenced.kind.name != "FIELD_DECL":
+            continue
+        # Use the pointer value only where it already decays or is read.
+        # Restrict the edit to simple paths rooted in a variable, never calls.
+        t = field.type.get_canonical()
+        if t.kind.name not in ("POINTER", "CONSTANTARRAY"):
+            continue
+        start, end = field.extent.start.offset, field.extent.end.offset
+        text = data[start:end]
+        path = re.fullmatch(rb"\w+(?:(?:->|\.)\w+)*(?:->|\.)(\w+)", text)
+        suffix = b"[" if kind == "ARRAY_SUBSCRIPT_EXPR" else b"->"
+        if (not path or path[1] != field.spelling.encode()
+                or not data[end:].lstrip().startswith(suffix) or (start, end) in seen):
+            continue
+        if any(child.kind.name == "CALL_EXPR" for child in field.walk_preorder()):
+            continue
+        seen.add((start, end))
+        for method in ("ThroughCarry", "ThroughSimd"):
+            replacement = b"PointerOps::" + method.encode() + b"(" + text + b")"
+            yield f"field_{start}_{method}", (include + data[:start] + replacement + data[end:]).decode()
+        if len(seen) >= 20:
+            return
+
+
+def edits(source, *, indices_only=False, fields_only=False):
     """Try typed edits within one compound statement at a time."""
     directives = vm.parse_source_directives(source)[3]
     if len(directives) != 1 or not directives[0].get("symbol"):
         return
-    if not indices_only and source.count("->") < 2:
+    if not indices_only and not fields_only and source.count("->") < 2:
         return
     ci, index, args = parser()
     data = source.encode("utf-8")
@@ -239,6 +286,9 @@ def edits(source, *, indices_only=False):
                     pending.append(child)
                 continue
             if child.spelling != directives[0]["symbol"] or not child.is_definition():
+                continue
+            if fields_only:
+                yield from _stage_fields(child, data)
                 continue
             for block in child.walk_preorder():
                 if block.kind.name != "COMPOUND_STMT":

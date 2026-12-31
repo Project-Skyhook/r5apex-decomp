@@ -1,3 +1,4 @@
+#include "game/shared/collision_transform.h"
 // Pure-leaf particle, physics, bounds, math, and accessor helpers.
 // @decomp-flags /fp:precise
 
@@ -509,20 +510,20 @@ static __forceinline s32 StrCmpGL1(const char* a, const char* b)
 
 
 // @decomp va=0x140b75320 symbol=CheckEntKindGL1 status=cleaned name=sub_140b75320 subsys=particles
-extern "C" bool CheckEntKindGL1(u8* pSelf)
+extern "C" bool CheckEntKindGL1(const CollisionTransform::CollisionProperty* pSelf)
 {
-    u8 nKind = pSelf[0x2c];
+    u8 nKind = pSelf->kind;
     if (nKind == 0 || nKind == 2 || nKind == 10 || nKind == 11)
     {
-        u8* pEnt = *reinterpret_cast<u8**>(pSelf + 8);
+        u8* pEnt = reinterpret_cast<u8*>(pSelf->entity);
         if (!reinterpret_cast<bool(*)(u8*)>((*reinterpret_cast<void***>(pEnt))[0x2e8 / 8])(pEnt))
         {
-            u8* pEnt2 = *reinterpret_cast<u8**>(pSelf + 8);
+            u8* pEnt2 = reinterpret_cast<u8*>(pSelf->entity);
             reinterpret_cast<bool(*)(u8*)>((*reinterpret_cast<void***>(pEnt2))[0x230 / 8])(pEnt2);
         }
-        if (pSelf[0x2c] == 11)
+        if (pSelf->kind == 11)
         {
-            u8* pEnt3 = *reinterpret_cast<u8**>(pSelf + 8);
+            u8* pEnt3 = reinterpret_cast<u8*>(pSelf->entity);
             if (reinterpret_cast<void*(*)(u8*)>((*reinterpret_cast<void***>(pEnt3))[0x298 / 8])(pEnt3))
                 return true;
         }

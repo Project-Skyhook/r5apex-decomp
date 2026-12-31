@@ -20,6 +20,7 @@ import verify_match as vm
 
 MODES = {
     "ast": ast_perm.edits,
+    "fields": ast_perm.field_edits,
     "wide": ast_perm.index_edits,
     "receivers": ap.receiver_combinations,
     "single": ap.pointer_receivers,

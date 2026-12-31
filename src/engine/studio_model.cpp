@@ -4,7 +4,7 @@
 #include "tier0/platform.h"
 #include "tier0/sized_delete.h"
 #include <cstdarg>
-#include "studio_draw_queue.h"
+#include "engine/studio_draw_queue.h"
 
 // ============================================================================
 // Data Structures
@@ -436,10 +436,10 @@ extern MDLReadyRec_t    g_MDLReadyTable[4096];
 extern u8               g_bBspPackInited;
 extern void*            g_pBspPackSystem;
 extern void*            g_pBspPackSubSystem;
-extern u8               g_bStudioDbgEnabled;
+extern u8               g_bStudioDbgEnabled_1428B3B81;
 extern u8               g_bStudioDbgFlag;
 extern void*            g_pStudioDbgTarget;
-extern char             g_szStudioDbgName[32];
+extern char             g_szStudioDbgName_1660ABBA8[32];
 extern float            g_flStudioDbgX;
 extern float            g_flStudioDbgY;
 extern float            g_flStudioDbgZ;
@@ -798,17 +798,45 @@ extern "C" DECOMP_NOINLINE void Studio_SetDebugTarget(
     const char* pszName,
     const StudioDebugPos_t* pPos)
 {
-    g_bStudioDbgEnabled = bEnable;
+    g_bStudioDbgEnabled_1428B3B81 = bEnable;
     if (bEnable)
     {
         g_bStudioDbgFlag = bFlag;
         g_pStudioDbgTarget = pTarget;
-        Engine_strncpy_raw(g_szStudioDbgName, pszName, 32);
-        g_szStudioDbgName[31] = '\0';
+        Engine_strncpy_raw(g_szStudioDbgName_1660ABBA8, pszName, 32);
+        g_szStudioDbgName_1660ABBA8[31] = '\0';
         g_flStudioDbgX = pPos->x;
         g_flStudioDbgY = pPos->y;
         g_flStudioDbgZ = pPos->z;
     }
+}
+
+struct StudioLookupObj;
+
+extern "C" u8* Studio_GetBoneDesc(StudioLookupObj*, s32);
+extern "C" int Compare_140466D30(const char*, const char*);
+
+// @decomp va=0x1401cb480 symbol=Studio_MatchesBoneFilter status=cleaned subsys=engine_core
+extern "C" DECOMP_NOINLINE bool Studio_MatchesBoneFilter(StudioLookupObj* context, const s32* boneIndex)
+{
+    if (!g_bStudioDbgEnabled_1428B3B81)
+        goto disabled;
+    {
+        const u8* desc = Studio_GetBoneDesc(context, *boneIndex);
+        if (!g_bStudioDbgEnabled_1428B3B81)
+            return false;
+
+        if (*g_szStudioDbgName_1660ABBA8)
+        {
+            const s32 nameOffset = *reinterpret_cast<const s32*>(desc);
+            const char* boneName = reinterpret_cast<const char*>(desc) + nameOffset;
+            if (Compare_140466D30(g_szStudioDbgName_1660ABBA8, boneName))
+                return false;
+        }
+        return true;
+    }
+disabled:
+    return false;
 }
 
 // @decomp va=0x140458850 symbol=CStudioRenderContext_QueueDrawCall status=cleaned name=CStudioRenderContext_QueueDrawCall subsys=engine_core

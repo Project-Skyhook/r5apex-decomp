@@ -51,10 +51,9 @@ extern "C" void sub_140407f90(void*, void**);
 extern "C" __declspec(dllimport) void EnterCriticalSection(CriticalSection*);
 extern "C" __declspec(dllimport) void LeaveCriticalSection(CriticalSection*);
 
-FORCEINLINE u32 AllocateBufferSlot()
+FORCEINLINE u32 AllocateBufferSlot(u64* group, u64* slots)
 {
     u32 base = 0;
-    u64* group = g_FullSlotGroups_1671FD9C8;
     u64 available = ~*group;
     while (!available)
     {
@@ -68,7 +67,7 @@ FORCEINLINE u32 AllocateBufferSlot()
     unsigned long groupBit;
     _BitScanForward64(&groupBit, available);
     const u32 word = base + groupBit;
-    u64& used = g_BufferSlots_1671FD000[word];
+    u64& used = slots[word];
     const u64 free = ~used;
     const u64 selected = free & (0 - free);
     used |= selected;
@@ -78,6 +77,22 @@ FORCEINLINE u32 AllocateBufferSlot()
     _BitScanForward64(&bit, selected);
     return word * 64 + bit;
 }
+}
+
+namespace
+{
+struct IndexBuffer
+{
+    u32 count;
+    u16 slot;
+    u16 flags;
+    void* buffer;
+    u16 stride;
+    void* view;
+};
+extern "C" u32 g_IndexMemory_14D3FC4C4;
+extern "C" u64 g_IndexSlots_1671FD9F0[313];
+extern "C" u64 g_FullIndexGroups_1671FE3B8[5];
 }
 
 // @decomp va=0x140408020 symbol=CreateRenderBuffer_140408020 status=cleaned name=CreateRenderBuffer subsys=rendering
@@ -119,12 +134,50 @@ extern "C" DECOMP_NOINLINE bool CreateRenderBuffer_140408020(
         state->count = count;
         state->stride = static_cast<u16>(stride);
         EnterCriticalSection(&g_BufferLock_163F0F380);
-        state->slot = static_cast<u16>(AllocateBufferSlot());
+        state->slot = static_cast<u16>(AllocateBufferSlot(g_FullSlotGroups_1671FD9C8, g_BufferSlots_1671FD000));
         LeaveCriticalSection(&g_BufferLock_163F0F380);
         state->buffer = buffer;
         state->status = ~0u;
         state->mapped = 0;
         g_BufferMemory_14D3FC4C8 += state->stride * state->count;
+        return true;
+    }
+    std::memset(state, 0, sizeof(*state));
+    return false;
+}
+
+// @decomp va=0x1404082b0 symbol=CreateIndexBuffer status=cleaned subsys=rendering
+extern "C" DECOMP_NOINLINE bool CreateIndexBuffer(u32 count, void* input, void*, IndexBuffer* __restrict state)
+{
+    const u32 width = 2 * count;
+    InitialData data;
+    data.data = input;
+    Descriptor descriptor;
+    descriptor.misc = 32;
+    descriptor.stride = 0;
+    descriptor.bytes = width;
+    descriptor.usage = 1;
+    descriptor.bind = 10;
+    descriptor.cpuAccess = 0;
+    data.pitch = width;
+    data.slicePitch = width;
+    void* out;
+    auto* device = g_Device_14D3F7F08;
+    const int result = reinterpret_cast<int (*)(Device*, Descriptor*, InitialData*, void**)>(device->methods[3])(
+        device, &descriptor, &data, &out);
+    void* buffer = result >= 0 ? out : nullptr;
+    if (buffer)
+    {
+        sub_140407f90(buffer, &state->view);
+        state->count = count;
+        state->stride = 2;
+        state->flags = 0;
+        EnterCriticalSection(&g_BufferLock_163F0F380);
+        state->slot = static_cast<u16>(AllocateBufferSlot(g_FullIndexGroups_1671FE3B8, g_IndexSlots_1671FD9F0));
+        LeaveCriticalSection(&g_BufferLock_163F0F380);
+        u32 total = g_IndexMemory_14D3FC4C4 + 2 * state->count;
+        state->buffer = buffer;
+        g_IndexMemory_14D3FC4C4 = total;
         return true;
     }
     std::memset(state, 0, sizeof(*state));

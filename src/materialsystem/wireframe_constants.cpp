@@ -1,26 +1,14 @@
-#include "tier0/platform.h"
+#include "materialsystem/mapped_buffer.h"
 #include <intrin.h>
+
+using namespace RenderDevice;
 
 namespace
 {
-struct MapData {
-    void* data;
-    u32 rowPitch;
-    u32 depthPitch;
-};
-
-struct D3DCtx {
-    struct Methods {
-        void* slots[14];
-        s32 (*Map)(D3DCtx*, void*, u32, u32, u32, MapData*);
-        void (*Unmap)(D3DCtx*, void*, u32);
-    }* methods;
-};
-
-struct WireTex {
+struct ShaderTexture {
     struct Methods {
         void* slots[43];
-        u16 (*GetHandle)(WireTex*, s32);
+        u16 (*GetHandle)(ShaderTexture*, s32);
     }* methods;
 };
 
@@ -33,7 +21,7 @@ struct WireParams {
     u8 pad00[0x18];
     s32 frame;
     u8 pad1c[0x0c];
-    WireTex* tex;
+    ShaderTexture* tex;
     FloatPair pairs[3];
     u8 pad48[0x14];
     float alpha;
@@ -54,12 +42,11 @@ struct WireState {
     u8 pad18[0x60];
     u16 handle;
 };
-extern "C" D3DCtx* g_DeviceContext_14D3F7F10;
 }
 
 // @decomp va=0x14041bde0 name=UpdateWireframe subsys=rendering status=cleaned symbol=UpdateWireframe_14041BDE0
 extern "C" DECOMP_NOINLINE void UpdateWireframe_14041BDE0(void*, const WireParams* params, WireState* state) {
-    WireTex* tex = params->tex;
+    ShaderTexture* tex = params->tex;
     state->handle = tex ? tex->methods->GetHandle(tex, params->frame) : 0;
     _ReadWriteBarrier();
     u64 flags = state->flags;
@@ -91,4 +78,51 @@ extern "C" DECOMP_NOINLINE void UpdateWireframe_14041BDE0(void*, const WireParam
         *reinterpret_cast<volatile s32*>(out + 0x28) = params->modeB;
         g_DeviceContext_14D3F7F10->methods->Unmap(g_DeviceContext_14D3F7F10, buffer, 0);
     }
+}
+
+namespace
+{
+struct ShaderDrawState
+{
+    byte reserved[16];
+    void* buffer;
+    byte reserved2[96];
+    u16 handles[4];
+};
+struct ShaderParameters
+{
+    byte reserved[24];
+    int frame;
+    byte padding[12];
+    ShaderTexture* texture;
+    FloatPair transform[3];
+    ShaderTexture* extra[3];
+    u32 settings[10];
+};
+}
+
+// @decomp va=0x14041ce10 symbol=Shader_UpdateTextures status=cleaned subsys=rendering
+extern "C" DECOMP_NOINLINE void Shader_UpdateTextures(void*, const ShaderParameters* params, ShaderDrawState* __restrict state)
+{
+    auto* texture = params->texture;
+    u16 handle = texture->methods->GetHandle(texture, 0);
+    texture = params->extra[0];
+    state->handles[0] = handle;
+    handle = texture ? texture->methods->GetHandle(texture, 0) : 0;
+    texture = params->extra[1];
+    state->handles[1] = handle;
+    handle = texture ? texture->methods->GetHandle(texture, 0) : 0;
+    texture = params->extra[2];
+    state->handles[2] = handle;
+    state->handles[3] = texture ? texture->methods->GetHandle(texture, 0) : 0;
+    {
+        MapData mapped;
+        g_DeviceContext_14D3F7F10->methods->Map(g_DeviceContext_14D3F7F10, state->buffer, 0, 4, 0, &mapped);
+        auto* out = static_cast<u32*>(mapped.data);
+        out[0] = params->settings[0];
+        out[1] = params->settings[1];
+        out[2] = params->settings[9];
+        _mm_storeu_si128(reinterpret_cast<__m128i*>(out + 4), _mm_castps_si128(_mm_loadu_ps(reinterpret_cast<const float*>(params->settings + 5))));
+    }
+    return g_DeviceContext_14D3F7F10->methods->Unmap(g_DeviceContext_14D3F7F10, state->buffer, 0);
 }

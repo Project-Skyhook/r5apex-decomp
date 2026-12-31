@@ -280,6 +280,46 @@ _INLINE_SCALAR = re.compile(
 _INLINE_POINTER = re.compile(r"(?:const\s+)?[A-Za-z_]\w*(?:::\w+)*(?:\s+const)?\s*\*+")
 
 
+def independent_pointers(src: str, target_va: str | None, names: list[str]) -> list[tuple[str, str]]:
+    """Only try __restrict on parameters whose independence the caller confirmed.
+
+    A byte comparison cannot establish the aliasing contract at call sites.
+    """
+    requested = set(names)
+    if not requested:
+        return []
+    selected = _select_argument_definition(src, target_va, "--independent-pointer")
+    if selected is None:
+        raise ValueError("Expected a plain function definition for --independent-pointer")
+    _, end, signature, _, _ = selected
+    start = end + signature.start("params")
+    edits = []
+    for segment in re.finditer(r"[^,]+", signature["params"]):
+        arg = _ARG_POINTER.fullmatch(segment[0].strip())
+        if not arg or arg["name"] not in requested:
+            continue
+        if arg["name"] in {"const", "volatile", "__restrict"} or re.search(
+                r"\b(?:auto|volatile|__restrict)\b", arg["type"]):
+            continue
+        requested.remove(arg["name"])
+        offset = start + segment.start() + len(segment[0].rstrip()) - len(arg["name"])
+        edits.append((offset, arg["name"]))
+    if requested:
+        raise ValueError("Expected unqualified pointer parameters: " + ", ".join(sorted(requested)))
+
+    def apply(group):
+        result = src
+        for offset, _ in reversed(group):
+            space = "" if src[offset - 1].isspace() else " "
+            result = result[:offset] + space + "__restrict " + result[offset:]
+        return result
+
+    variants = [("restrict_" + name, apply([(offset, name)])) for offset, name in edits]
+    if len(edits) > 1:
+        variants.append(("restrict_combined", apply(edits)))
+    return variants
+
+
 def capture_body(src: str, target_va: str | None = None) -> list[tuple[str, str]]:
     """Try immediate lambdas to change argument lifetimes in the selected draft."""
     selected = _select_argument_definition(src, target_va, "--capture-body")
@@ -987,6 +1027,9 @@ def main() -> None:
                       help="Test a forced-inline helper in original and reversed parameter order")
     mode.add_argument("--capture-body", action="store_true",
                       help="Test immediate lambdas capturing arguments by reference or value")
+    mode.add_argument("--independent-pointer", action="append", metavar="NAME",
+                      help="Try __restrict on a pointer known not to alias other accesses. "
+                           "Repeat for multiple verified independent parameters.")
     mode.add_argument("--materialize", action="store_true",
                       help="Test separate integer and pointer results for register allocation differences")
     mode.add_argument("--materialize-simd", action="store_true",
@@ -1011,6 +1054,8 @@ def main() -> None:
         generator = inline_body
     elif args.capture_body:
         generator = capture_body
+    elif args.independent_pointer:
+        generator = lambda source, va: independent_pointers(source, va, args.independent_pointer)
     elif args.materialize_args:
         generator = materialize_args
     elif args.materialize_pairs:

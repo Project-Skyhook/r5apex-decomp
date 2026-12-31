@@ -130,11 +130,13 @@ struct CBikMaterial
     s32            m_readIndex;
     s32            m_writeIndex;
     double         m_flTimeOffset;   // +0xE8
-    u8             m_padF0[9];
+    double         m_flPauseTime;
+    u8             m_padF8;
     bool           m_active;
     u8             m_padFA;
     bool           m_finished;
-    u8             m_padFC[0x94];
+    u8             m_padFC[0x6C];
+    u8             m_pauseLock[0x28];
     u8             m_playbackLock[0x28];
 };
 
@@ -600,4 +602,46 @@ extern "C" DECOMP_NOINLINE bool CBik_HasAlphaOrLoop(CBik* self, u16 hMaterial)
             return (pMat->m_nBinkFlags & 0x04002000) != 0;
     }
     return false;
+}
+
+static_assert(offsetof(CBikMaterial, m_pauseLock) == 0x168, "Pause timing lock");
+static_assert(offsetof(CBikMaterial, m_playbackLock) == 0x190, "Playback state lock");
+
+extern "C" double Plat_FloatTime_140466C00();
+extern "C" __declspec(dllimport) int BinkPause(BinkHandle_t*, int);
+
+// @decomp va=0x1402b2210 symbol=CBik_Pause_1402B2210 status=cleaned name=CBik::Pause subsys=engine_core
+extern "C" DECOMP_NOINLINE void CBik_Pause_1402B2210(CBik* self, u16 handle)
+{
+    if (handle == 0xffff)
+        return;
+
+    CBikMaterial* material = self->m_BIKMaterials.m_pElements[handle].m_Element;
+    PlaybackLock lock(material->m_pauseLock);
+    BinkHandle_t* decoder = material->m_pBink;
+    if (!decoder->m_nPaused)
+    {
+        material->m_flPauseTime = Plat_FloatTime_140466C00();
+        decoder = material->m_pBink;
+    }
+    BinkPause(decoder, 1);
+}
+
+// @decomp va=0x1402b2290 symbol=CBik_Resume_1402B2290 status=cleaned name=CBik::Resume subsys=engine_core
+extern "C" DECOMP_NOINLINE void CBik_Resume_1402B2290(CBik* self, u16 handle)
+{
+    if (handle == 0xffff)
+        return;
+
+    CBikMaterial* material = self->m_BIKMaterials.m_pElements[handle].m_Element;
+    PlaybackLock lock(material->m_pauseLock);
+    BinkHandle_t* decoder = material->m_pBink;
+    if (decoder->m_nPaused)
+    {
+        const double interval = Plat_FloatTime_140466C00() - material->m_flPauseTime;
+        decoder = material->m_pBink;
+        material->m_flPauseTime = 0.0;
+        material->m_flTimeOffset += interval;
+    }
+    BinkPause(decoder, 0);
 }

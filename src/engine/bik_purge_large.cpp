@@ -1,6 +1,6 @@
 // Source Engine: CBik::PurgeMovies tears down all loaded movie slots and audio track state.
 
-#include "tier0/platform.h"
+#include "tier0/pointer_bits.h"
 #include <intrin.h>
 #include <windows.h>
 
@@ -74,19 +74,41 @@ static FORCEINLINE void LockRead(volatile long *lock)
     WaitForRead_1404631F0(lock);
 }
 
+struct ReadGuard
+{
+    volatile long* const lock;
+
+    explicit FORCEINLINE ReadGuard(volatile long* lock) : lock(lock)
+    {
+        LockRead(lock);
+    }
+
+    FORCEINLINE ~ReadGuard()
+    {
+        _InterlockedDecrement(lock);
+    }
+};
+
+template<bool Staged>
 static FORCEINLINE void ReleaseTracks(Movie &movie)
 {
     for (u16 i = 0; ; ++i)
     {
-        LockRead(&movie.lock);
-        u16 count = movie.count;
-        _InterlockedDecrement(&movie.lock);
+        u16 count;
+        {
+            volatile long* guard1 = Staged ? &PointerOps::ThroughSimd(&movie)->lock : &movie.lock;
+            ReadGuard guard(guard1);
+            count = movie.count;
+        }
         if (i >= count)
             break;
 
-        LockRead(&movie.lock);
-        u16 track = movie.tracks[i];
-        _InterlockedDecrement(&movie.lock);
+        u16 track;
+        {
+            volatile long* guard2 = &movie.lock;
+            ReadGuard guard(guard2);
+            track = movie.tracks[i];
+        }
         if (track != 0xffff)
             g_Provider_14D40B2F0->vtable->Release(g_Provider_14D40B2F0, track);
     }
@@ -124,7 +146,7 @@ extern "C" DECOMP_NOINLINE void CBik_PurgeMovies_1402B1780(MovieLibrary *self)
     for (int i = 0; i < 10; ++i)
     {
         Movie &movie = self->movies[i];
-        ReleaseTracks(movie);
+        ReleaseTracks<false>(movie);
         PurgeTracks_1402B2C60(&movie.tracks);
         if (self->movies[i].handle != 0xffff || self->movies[i].flags)
             QueueClose(movie);
@@ -159,3 +181,13 @@ extern "C" DECOMP_NOINLINE void CBik_PurgeMovies_1402B1780(MovieLibrary *self)
     *reinterpret_cast<volatile u64 *>(&lock->value) = 0;
 }
 
+
+// @decomp va=0x1402af300 symbol=QueueMovieClose_1402AF300 status=cleaned subsys=engine_core
+extern "C" DECOMP_NOINLINE void QueueMovieClose_1402AF300(Movie* movie)
+{
+    if (movie->handle != 0xffff || movie->flags)
+    {
+        ReleaseTracks<true>(*movie);
+        QueueClose(*movie);
+    }
+}

@@ -1,5 +1,5 @@
 // Consolidated Source Engine decompilation unit.
-#include "qhull_state.h"
+#include "vphysics/qhull_state.h"
 #include <emmintrin.h>
 #include "tier0/platform.h"
 #include "tier0/print_stream.h"
@@ -1485,11 +1485,44 @@ struct Color
 {
     double r, g, b;
 };
-extern "C" void DrawOffset_140570B10(void*, const double*, void*, const double*, double, const Color*);
+}
+
+extern "C" {
+    void Normalize_14055CC80(double* vec, s32 dim, s32 toporient);
+    void PrintLine_14056FB80(void* hull, const double* p1, const double* p2, const Color* out);
+}
+// @decomp va=0x140570b10 symbol=DrawOffset_140570B10 status=cleaned name=DrawOffset subsys=physics
+extern "C" DECOMP_NOINLINE void DrawOffset_140570B10(void* hull, const double* base, const double* dir, const double* other, double scale, const Color* out)
+{
+    struct OffsetVectors
+    {
+        double padding[2];
+        double tmp[4];
+        double res[4];
+    } storage;
+    double* tmp = storage.tmp;
+    double* res = storage.res;
+    s32 k = qh_hull_dim_14D410D30;
+    while (k--)
+    {
+        if (other)
+            tmp[k] = base[k] - other[k];
+        else if (dir)
+            tmp[k] = dir[k];
+        else
+            tmp[k] = 0.0;
+    }
+    if (other)
+        Normalize_14055CC80(tmp, qh_hull_dim_14D410D30, 1);
+    k = qh_hull_dim_14D410D30;
+    while (k--)
+        res[k] = base[k] + scale * tmp[k];
+    if (hull)
+        PrintLine_14056FB80(hull, base, res, out);
 }
 
 // @decomp va=0x140570c00 symbol=DrawOffsets_140570C00 status=cleaned name=DrawOffsets subsys=physics
-extern "C" DECOMP_NOINLINE void DrawOffsets_140570C00(void* output, const double* point, void* plane, const double* origin, double offset)
+extern "C" DECOMP_NOINLINE void DrawOffsets_140570C00(void* output, const double* point, const double* plane, const double* origin, double offset)
 {
     const Color red = {1.0, 0.0, 0.0};
     const Color yellow = {1.0, 1.0, 0.0};

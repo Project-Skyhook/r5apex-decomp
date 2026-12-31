@@ -1,11 +1,35 @@
 """Test extraction of inline helper variants without changing the entry point."""
 import unittest
 
-from auto_perm import capture_body, inline_body
+from auto_perm import capture_body, independent_pointers, inline_body
 
 
 FIRST = "// @decomp va=0x100001000 symbol=Read status=wip\n"
 SECOND = "// @decomp va=0x100002000 symbol=Other status=wip\n"
+
+
+class IndependentPointerTests(unittest.TestCase):
+    def test_explicit_names_and_combined_variant(self):
+        source = FIRST + 'void Read(const NS::VM*vm,\n  byte* out , int id) { vm->Copy(out, id); }\n'
+        first, second, both = independent_pointers(source, None, ["out", "vm", "vm"])
+        self.assertEqual(first[1], source.replace("*vm", "* __restrict vm"))
+        self.assertEqual(second[1], source.replace("* out", "* __restrict out"))
+        self.assertEqual(both[1], first[1].replace("* out", "* __restrict out"))
+        self.assertEqual(independent_pointers(source, None, []), [])
+
+    def test_select_one_body_and_reject_bad_names(self):
+        first = FIRST + "void Read(byte* out) { Fill(out); }\n"
+        both = first + SECOND + "void Other(byte* out, int index) { Fill(out + index); }\n"
+        [(tag, updated)] = independent_pointers(both, "0x100002000", ["out"])
+        self.assertTrue(updated.startswith(first))
+        self.assertEqual(tag, "restrict_out")
+        self.assertIn("Other(byte* __restrict out, int index)", updated)
+        for names in (["missing"], ["out", "index"]):
+            with self.assertRaises(ValueError):
+                independent_pointers(both, "0x100002000", names)
+        for param in ("void** out", "byte* __restrict out", "volatile int* out", "int& out"):
+            with self.assertRaises(ValueError):
+                independent_pointers(FIRST + f"void Read({param}) {{ Use(out); }}", None, ["out"])
 
 
 class CaptureBodyTests(unittest.TestCase):

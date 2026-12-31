@@ -457,6 +457,28 @@ def element_edits(source, *, parse=None):
                             kinds=_DEFAULT_KINDS + _SIZED_KINDS)
 
 
+def address_edits(source, *, parse=None):
+    """Stage a built-in address-of operation on a local or a field."""
+    yield from _value_edits(source, parse, _addresses, "addr", limit=20)
+
+
+def _addresses(fn, data):
+    for node in fn.walk_preorder():
+        if node.kind.name != "UNARY_OPERATOR" or node.type.get_canonical().kind.name != "POINTER":
+            continue
+        a, b = node.extent.start.offset, node.extent.end.offset
+        if not re.fullmatch(rb"&\s*(?:\w+(?:\.|->))*\w+", data[a:b]):
+            continue
+        if re.search(rb"\bThrough\w*\s*\(\s*$", data[max(0, a - 64):a]):
+            continue
+        operand = next(node.get_children(), None)
+        if not operand or not operand.referenced or operand.referenced.kind.name not in (
+                "VAR_DECL", "PARM_DECL", "FIELD_DECL"):
+            continue
+        if not any(c.type.is_volatile_qualified() for c in node.walk_preorder()):
+            yield node
+
+
 def call_result_edits(source, *, parse=None):
     """Move a single scalar or pointer call result without repeating the call."""
     yield from _value_edits(source, parse, _call_results, "ret", limit=14,
@@ -617,7 +639,7 @@ def _value_edits(source, parse, inputs, kind, *, limit=None, kinds=_DEFAULT_KIND
             text = data[a:b]
             if not text.strip() or (a, b) in seen:
                 continue
-            if kind not in ("elem", "result", "ret"):
+            if kind not in ("elem", "result", "ret", "addr"):
                 if value.kind.name not in ("DECL_REF_EXPR", "MEMBER_REF_EXPR") or not value.referenced:
                     continue
                 if value.referenced.kind.name not in ("VAR_DECL", "PARM_DECL", "FIELD_DECL"):

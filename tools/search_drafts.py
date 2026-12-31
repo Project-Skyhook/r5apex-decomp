@@ -20,6 +20,7 @@ import verify_match as vm
 
 
 TYPED_MODES = {
+    "addresses": ast_perm.address_edits,
     "arithmetic": ast_perm.arithmetic_edits,
     "ast": ast_perm.edits,
     "calls": ast_perm.call_edits,

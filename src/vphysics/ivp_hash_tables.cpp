@@ -1,3 +1,4 @@
+#include "vphysics/ivp_hash.h"
 // IVP hash tables, VHash lifecycle, object pair hashing, and binary search helpers.
 
 #include "tier0/platform.h"
@@ -468,23 +469,6 @@ namespace IvpVHashImpl
         return g_pMemAlloc;
     }
 
-    struct IVP_VHash_Store_Elem
-    {
-        u32 hash_index;
-        u32 _pad;
-        void* elem;
-    };
-
-    struct IVP_VHash
-    {
-        s32 buffersize_minus_one;   // +0x08
-        u32 nelems;                 // +0x0C (low 24 bits = nelems, high 8 bits = dont_free)
-        IVP_VHash_Store_Elem* elems;// +0x10
-
-        virtual ~IVP_VHash();
-        IVP_VHash(s32 size);
-    };
-
     // @decomp va=0x14058a400 symbol=??1IVP_VHash@IvpVHashImpl@@UEAA@XZ status=cleaned name=IVP_VHash::~IVP_VHash subsys=physics
     IVP_VHash::~IVP_VHash()
     {
@@ -531,23 +515,12 @@ namespace PhysIvpQHullImpl
     };
     extern IMemAlloc* g_pMemAlloc;
     extern IMemAlloc* CreateGlobalMemAlloc();
-    extern void* MemSet(void* dst, int val, u64 n);
 
     struct HashTable8
     {
         s32 mask;     // +0x00
         s32 capacity; // +0x04
         void** table; // +0x08
-    };
-
-    struct HashStore18
-    {
-        s32 capacity; // +0x00
-        s32 mask;     // +0x04
-        s32 count;    // +0x08
-        s32 pad0C;
-        void** table; // +0x10
-        void* extra;  // +0x18
     };
 
     struct SetT
@@ -565,9 +538,9 @@ namespace PhysIvpQHullImpl
     };
 
     extern "C" void QHull_PrintFunc(const char* fmt, ...);
-    extern "C" void QHull_PrintSet(void* fp, const char* str, SetT* set);
-    extern "C" [[noreturn]] void QHull_ErrExit(int exitcode, void* facet, void* ridge);
-    extern "C" void* g_qh_ferr;
+    extern "C" void qh_setprint_140584480(void* fp, const char* str, SetT* set);
+    extern "C" [[noreturn]] void qh_errexit_140588280(int exitcode, void* facet, void* ridge);
+    extern "C" void* g_qh_ferr_14d4116d0;
 }
 
 namespace PhysIvpQHullImpl {
@@ -586,7 +559,7 @@ extern "C" DECOMP_NOINLINE HashTable8* IVP_HashTable_Init(HashTable8* self, s32 
         g_pMemAlloc = alloc;
     }
     void* mem = alloc->Alloc(bytes);
-    MemSet(mem, 0, bytes);
+    memset(mem, 0, bytes);
     *reinterpret_cast<void**>(&self[1]) = mem;
     return self;
 }
@@ -602,7 +575,7 @@ extern "C" DECOMP_NOINLINE HashStore18* IVP_HashStore_Init(HashStore18* self, s3
     if (!g_pMemAlloc)
         g_pMemAlloc = CreateGlobalMemAlloc();
     void* mem = g_pMemAlloc->Alloc(bytes);
-    MemSet(mem, 0, bytes);
+    memset(mem, 0, bytes);
     self->table = static_cast<void**>(mem);
     return self;
 }
@@ -625,7 +598,7 @@ extern "C" DECOMP_NOINLINE void qh_setreplace(SetT* set, void* oldelem, void* ne
     }
 not_found:
     QHull_PrintFunc("qhull internal error (qh_setreplace): elem %p not found in set\n", oldelem);
-    QHull_PrintSet(g_qh_ferr, "", set);
-    QHull_ErrExit(5, nullptr, nullptr);
+    qh_setprint_140584480(g_qh_ferr_14d4116d0, "", set);
+    qh_errexit_140588280(5, nullptr, nullptr);
 }
 } // namespace PhysIvpQHullImpl

@@ -183,6 +183,12 @@ To reproduce, make one change in a scratch copy of each source and run `python t
 
 Keep only the transfers needed by the final source. In the weapon function, passing the output index address through a SIMD register let us use the ordinary lookup declaration. After that change the owner and weapon pointer transfers were redundant.
 
+### Address of a field
+
+With MSVC 19.13.26132.1 and default flags, `vphysics/object_pair_hash.cpp` uses a register transfer on the address of the elements pointer. Replacing `PointerOps::ThroughCarry(&hash->elements)` with `&hash->elements` leaves the size at 347 bytes but changes the first instruction at +0xa5, giving 83.86% similarity. The transfer preserves the address and the single volatile read. Keep the allocator snapshot before initializing the final capacity and flag fields.
+
+Run `python tools/search_drafts.py --mode addresses --list build/drafts.txt` to try these transfers on locals and fields. Use include paths relative to the source root for project headers so the parser can resolve them in scratch copies.
+
 ## Adding a finding
 
 Record the compiler version, complete flag delta, smallest source change, comparison case, emitted size or instruction difference, and a reproducible command or verified source path. Include counterexamples when a change has no effect. Keep probe results separate from observations on a single function.

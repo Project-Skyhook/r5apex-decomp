@@ -112,6 +112,27 @@ int Test(int* p, volatile int* v, int i) { p[i] = 0; return EXPR; }
             with self.subTest(expr):
                 self.assertFalse(list(ast_perm.element_edits(src.replace("EXPR", expr))))
 
+    def test_address_of_field_and_local(self):
+        src = """struct Record { int* list; };
+void fill(int**);
+// @decomp va=0x140001000 symbol=Test
+void Test(Record* p) { int* data; fill(&data); fill(&p->list); }
+"""
+        variants = [s for _, s in ast_perm.address_edits(src)]
+        self.assertEqual(len(variants), 4)
+        self.assertTrue(any("ThroughCarry(&p->list)" in s for s in variants))
+        self.assertTrue(any("ThroughSimd(&data)" in s for s in variants))
+
+    def test_address_skips_calls_volatile_and_overloads(self):
+        src = """struct Record { int* operator&(); };
+void fill(int*); void set(volatile int*);
+// @decomp va=0x140001000 symbol=Test
+void Test(Record p, int* base, volatile int x) {
+    fill(&p); set(&x); fill(&base[1]); auto fn = &fill;
+}
+"""
+        self.assertFalse(list(ast_perm.address_edits(src)))
+
     def test_call_results_use_return_type_once(self):
         src = """int* owner(int); void update(int*); unsigned long long value();
 // @decomp va=0x140001000 symbol=Test

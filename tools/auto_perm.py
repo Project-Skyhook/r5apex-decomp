@@ -11,6 +11,7 @@ Usage:
     python tools/auto_perm.py build/wip/foo.cpp --flags-only
     python tools/auto_perm.py build/wip/foo.cpp --out build/wip/foo_best.cpp --jobs 8
     python tools/auto_perm.py build/wip/foo.cpp --order-lines 24-29 --batch-bodies 32 --jobs 16
+    python tools/auto_perm.py build/wip/foo.cpp --receiver-combinations --batch-bodies 32
 """
 
 from __future__ import annotations
@@ -730,6 +731,7 @@ def _pointer_receiver_sites(body, params, macros):
                                     (i >= 3 and tokens[i-3][0] == "else"))
                 parenthesized_name = (prev == "(" and re.fullmatch(r"[A-Za-z_]\w*", prev2)
                                       and prev2 not in _NON_CALL_PAREN and not unbraced_control
+                                      and not (i >= 3 and tokens[i-3][0] in (".", "->"))
                                       and nxt == ")" and nxt2 in ("=", "[", ";"))
                 if (declaration or pointer_declarator or type_expression or typed_name or parenthesized_name or
                         prev == "]" or (prev == "," and not delimiters)):
@@ -770,12 +772,11 @@ def _pointer_receiver_sites(body, params, macros):
             if name not in ambiguous and not name.isupper()]
 
 
-def pointer_receivers(src: str, target_va: str | None = None,
-                      max_variants: int = 24) -> list[tuple[str, str]]:
-    """Try one carry or SIMD transfer at a plain pointer receiver use."""
+def _receiver_edits(src, target_va):
+    """Collect validated receiver sites in the original source coordinates."""
     selected = _select_argument_definition(src, target_va, "--pointer-receivers", keep_pointer_bits=True)
-    if selected is None or max_variants <= 0:
-        return []
+    if selected is None:
+        return "", []
     code, annotation_end, signature, body_start, body_end = selected
     params = set()
     for part in signature["params"].split(","):
@@ -785,14 +786,14 @@ def pointer_receivers(src: str, target_va: str | None = None,
     body = code[body_start:body_end]
     if re.search(r"\]\s*(?:<[^;{}]+>)?\s*(?:\([^;{}]*\))?\s*(?:mutable\s*)?(?:noexcept\s*)?(?:->[^;{}]+)?\{|"
                  r"\bauto\s*(?:(?:&&|&)\s*)?\[|\\\r?\n|<%|%>|%:", body):
-        return []
+        return "", []
     masked = _mask_receiver_types(body)
     if masked is None:
-        return []
+        return "", []
     body, local_types = masked
     macros = set(re.findall(r"(?m)^[ \t]*#[ \t]*define[ \t]+([A-Za-z_]\w*)", src))
     if {"PointerOps", "ThroughCarry", "ThroughSimd"}.intersection(macros):
-        return []
+        return "", []
     hits = _pointer_receiver_sites(body, params, macros | local_types)
     include = '#include "tier0/pointer_bits.h"\n'
     for match in _POINTER_BITS_INCLUDE.finditer(code, 0, annotation_end):
@@ -800,18 +801,55 @@ def pointer_receivers(src: str, target_va: str | None = None,
         if prefix.count("{") == prefix.count("}"):
             include = ""
             break
+    sites = [(start + body_start, end + body_start, name)
+             for name, offsets in sorted(hits, key=lambda item: -len(item[1]))
+             for start, end in offsets]
+    return include, sites
+
+
+def pointer_receivers(src: str, target_va: str | None = None,
+                      max_variants: int = 24) -> list[tuple[str, str]]:
+    """Try one carry or SIMD transfer at a plain pointer receiver use."""
+    if max_variants <= 0:
+        return []
+    include, sites = _receiver_edits(src, target_va)
     results = []
-    for name, offsets in sorted(hits, key=lambda item: -len(item[1])):
-        for start, end in offsets:
-            start += body_start
-            end += body_start
-            line = src.count("\n", 0, start) + 1
-            column = start - src.rfind("\n", 0, start)
-            for mode, method in (("carry", "ThroughCarry"), ("simd", "ThroughSimd")):
-                if len(results) >= min(max_variants, 24):
+    for start, end, name in sites:
+        line = src.count("\n", 0, start) + 1
+        column = start - src.rfind("\n", 0, start)
+        for mode, method in (("carry", "ThroughCarry"), ("simd", "ThroughSimd")):
+            if len(results) >= min(max_variants, 24):
+                return results
+            tag = f"pointer_receivers_{mode}_{name}_{line}_{column}"
+            results.append((tag, include + src[:start] + f"PointerOps::{method}({name})" + src[end:]))
+    return results
+
+
+def receiver_combinations(src: str, target_va: str | None = None,
+                          max_variants: int = 384) -> list[tuple[str, str]]:
+    """Try simultaneous transfers on two to four distinct receiver reads."""
+    if max_variants <= 0:
+        return []
+    include, sites = _receiver_edits(src, target_va)
+    sites.sort()
+    if len(sites) > 12:
+        # Keep both ends of long bodies and distribute the remaining sites evenly.
+        sites = [sites[i * (len(sites) - 1) // 11] for i in range(12)]
+    results = []
+    for size in range(2, min(4, len(sites)) + 1):
+        groups = list(itertools.combinations(range(len(sites)), size))
+        limit = min(len(groups), 128 // (2 ** size))
+        for i in range(limit):
+            group = groups[i * (len(groups) - 1) // max(1, limit - 1)]
+            for methods in itertools.product(("Carry", "Simd"), repeat=size):
+                variant = src
+                for index, method in reversed(list(zip(group, methods))):
+                    start, end, name = sites[index]
+                    variant = variant[:start] + f"PointerOps::Through{method}({name})" + variant[end:]
+                tag = "_".join(f"{index}{method[0]}" for index, method in zip(group, methods))
+                results.append(("receivers_" + tag, include + variant))
+                if len(results) >= max_variants:
                     return results
-                tag = f"pointer_receivers_{mode}_{name}_{line}_{column}"
-                results.append((tag, include + src[:start] + f"PointerOps::{method}({name})" + src[end:]))
     return results
 
 
@@ -1153,6 +1191,8 @@ def main() -> None:
                       help="Test carry and SIMD transfers near later uses of annotated function arguments")
     mode.add_argument("--pointer-receivers", action="store_true",
                       help="Test carry and SIMD transfers at annotated pointer receiver uses")
+    mode.add_argument("--receiver-combinations", action="store_true",
+                      help="Test up to 384 combinations of 2-4 pointer receiver uses")
     mode.add_argument("--scalar-uses", action="store_true",
                       help="Test carry and SIMD transfers at simple by-value integer reads")
     mode.add_argument("--index-uses", action="store_true",
@@ -1184,6 +1224,8 @@ def main() -> None:
         generator = materialize_late_args
     elif args.pointer_receivers:
         generator = pointer_receivers
+    elif args.receiver_combinations:
+        generator = receiver_combinations
     elif args.scalar_uses:
         generator = scalar_uses
     elif args.index_uses:

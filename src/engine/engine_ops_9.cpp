@@ -1,5 +1,6 @@
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include "tier0/pointer_bits.h"
 #include "tier0/memalloc_init.h"
 #include <string.h>
 #include <stdlib.h>
@@ -2041,7 +2042,7 @@ struct ITblDict_1cb240
     }* vtbl;
 };
 
-extern ITblDict_1cb240* g_pTblDict_1cb240; // 0x14d40b328
+extern ITblDict_1cb240* g_pTblDict_14D40B328; // 0x14d40b328
 
 // Reads a 32-bit element from a table slot, resolving indirection when a sub-table override is present.
 // @decomp va=0x1401cb240 symbol=Tbl_GetElementInt status=cleaned name=sub_1401cb240 subsys=engine_core
@@ -2056,11 +2057,41 @@ extern "C" DECOMP_NOINLINE s32 Tbl_GetElementInt(TblCtx_1cb240* self, s32 slot, 
     }
     s32 entryIdx = sub->map[(s64)slot * 2];
     u8* entry = sub->entries + (s64)entryIdx * 0xf0;
-    TblObj_1cb240* obj = g_pTblDict_1cb240->vtbl->GetObj(g_pTblDict_1cb240, *(u16*)entry, 0);
+    TblObj_1cb240* obj = g_pTblDict_14D40B328->vtbl->GetObj(g_pTblDict_14D40B328, *(u16*)entry, 0);
     s32 objSlot = self->sub->map[(s64)slot * 2 + 1];
     u8* p = (u8*)obj + obj->baseOff + (s64)objSlot * 0x14;
     s32 valIdx = *(s32*)(p + *(s32*)(p + 0x0c) + (s64)elem * 0x10);
     return (*(s32**)(entry + 0x30))[valIdx];
+}
+
+// @decomp va=0x1401cb310 symbol=Tbl_GetElementVec3 status=cleaned name=Tbl_GetElementVec3 subsys=engine_core
+extern "C" DECOMP_NOINLINE void Tbl_GetElementVec3(TblCtx_1cb240* self, s32 slot, s32 out[3])
+{
+    TblSub_1cb240* sub = self->sub;
+    if (!sub)
+    {
+        TblObj_1cb240* obj = self->base;
+        u8* p = (u8*)obj + obj->baseOff + (s64)slot * 0x14;
+        s32 off = *(s32*)(p + 0x0c);
+        out[0] = *(s32*)(p + off + 0x00);
+        out[1] = *reinterpret_cast<s32*>(p + (off + 16));
+        out[2] = *reinterpret_cast<s32*>(p + (off + 32));
+        return;
+    }
+    s32 entryIdx = sub->map[(s64)slot * 2];
+    u8* entry = sub->entries + (s64)entryIdx * 0xf0;
+    TblObj_1cb240* obj = g_pTblDict_14D40B328->vtbl->GetObj(g_pTblDict_14D40B328, *(u16*)entry, 0);
+    s32 objSlot = self->sub->map[(s64)slot * 2 + 1];
+    u8* p = (u8*)obj + obj->baseOff + (s64)objSlot * 0x14;
+    s32* vals = PointerOps::ThroughSimd(*reinterpret_cast<s32**>(entry + 0x30));
+    s32 off = *(s32*)(p + 0x0c);
+    const s32 value0 = vals[*reinterpret_cast<s32*>(p + off)];
+    const s32 index1 = *reinterpret_cast<const volatile s32*>(p + off + 0x10);
+    static_cast<volatile s32&>(out[0]) = value0;
+    const s32 value1 = vals[index1];
+    const s32 index2 = *reinterpret_cast<const volatile s32*>(p + off + 0x20);
+    static_cast<volatile s32&>(out[1]) = value1;
+    out[2] = vals[index2];
 }
 
 // =============================================================================

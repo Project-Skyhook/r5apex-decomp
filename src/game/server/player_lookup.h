@@ -6,7 +6,9 @@ namespace ServerPlayers
 {
 struct CGlobalVarsBase
 {
-    u8 pad00[0x34];
+    u8 pad00[0x10];
+    float curtime;  // +0x10
+    u8 pad14[0x20];
     s32 maxClients; // +0x34
     u8 pad38[0x40];
     u8* pEdicts;    // +0x78

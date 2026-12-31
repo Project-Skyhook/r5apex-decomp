@@ -1,30 +1,11 @@
-#include "game/server/entity_handle_lookup.h"
+#include "game/server/entity_parent_handle.h"
 
 namespace
 {
-struct ParentHandle
-{
-    u32 index;
-
-    FORCEINLINE bool IsValid() const
-    {
-        if (index == ~0u)
-            return false;
-        auto& slot = ServerHandles::g_EntInfoList_14241F1A8[u16(index)];
-        return slot.serial == index >> 16 && slot.entity;
-    }
-
-    FORCEINLINE u8* GetAssigned() const
-    {
-        auto& slot = ServerHandles::g_EntInfoList_14241F1A8[u16(index)];
-        return slot.serial != index >> 16 ? nullptr : slot.entity;
-    }
-};
-
 template<int Offset>
 static FORCEINLINE void ForwardToParent(const u8* self, void* value)
 {
-    ParentHandle handle = *reinterpret_cast<const ParentHandle*>(self + 0x310);
+    ServerHandles::ParentHandle handle = *reinterpret_cast<const ServerHandles::ParentHandle*>(self + 0x310);
     if (!handle.IsValid())
         return;
     u8* parent = handle.GetAssigned();

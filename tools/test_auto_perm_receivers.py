@@ -1,7 +1,7 @@
 """Tests of pointer receiver rewrites on standalone C++ snippets."""
 import unittest
 
-from auto_perm import pointer_receivers
+from auto_perm import pointer_receivers, receiver_combinations
 
 
 FIRST = "// @decomp va=0x100001000 symbol=Toy status=wip\n"
@@ -9,6 +9,43 @@ SECOND = "// @decomp va=0x100002000 symbol=Other status=wip\n"
 
 
 class PointerReceiverTests(unittest.TestCase):
+    def test_member_call_does_not_shadow_its_only_argument(self):
+        source = FIRST + """void Toy(Node* node, Owner& owner) {
+    node->methods->Release(node);
+    owner.Release(node);
+    owner.ptr = node->next;
+}
+"""
+        pairs = receiver_combinations(source)
+        self.assertEqual(len(pairs), 4)
+        for _, text in pairs:
+            self.assertEqual(text.count("PointerOps::Through"), 2)
+            self.assertEqual(text.count("Release(node)"), 2)
+            self.assertIn("owner.ptr = PointerOps::", text)
+        self.assertEqual(receiver_combinations(FIRST + "void Toy(Node* p) { Alias(p); p->a = p->b; }"), [])
+
+    def test_combinations_target_unique_reads_and_only_the_selected_body(self):
+        first = FIRST + "int Toy(Node* node) { return node->value; }\n"
+        source = first + SECOND + "int Other(Node* p) { return p->a + p->b + p->c; }\n"
+        with self.assertRaisesRegex(ValueError, "requires --va"):
+            receiver_combinations(source)
+        self.assertEqual(receiver_combinations(source, "0x100001000"), [])
+        variants = receiver_combinations(source, "0x100002000")
+        self.assertEqual(len({tag for tag, _ in variants}), 20)
+        self.assertEqual(len({text for _, text in variants}), 20)
+        for _, text in variants:
+            self.assertIn(first, text)
+            self.assertEqual(text.count('#include "tier0/pointer_bits.h"'), 1)
+            self.assertNotIn("(PointerOps::", text)
+
+    def test_combination_budget_is_deterministic_and_reaches_late_reads(self):
+        source = FIRST + "void Toy(Node* p) {\n" + "    p->a = 1;\n" * 30 + "    p->last = 2;\n}\n"
+        variants = receiver_combinations(source)
+        self.assertEqual(len(variants), 384)
+        self.assertEqual(receiver_combinations(source, max_variants=7), variants[:7])
+        self.assertEqual(receiver_combinations(source, max_variants=0), [])
+        self.assertTrue(any("ThroughCarry(p)->last" in text for _, text in variants))
+
     def test_rewrites_one_raw_pointer_receiver_in_each_variant(self):
         source = FIRST + """int Toy(Node* node, Node* data) {
     auto* local = data;

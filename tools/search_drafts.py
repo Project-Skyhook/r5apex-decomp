@@ -29,6 +29,7 @@ TYPED_MODES = {
     "floats": ast_perm.float_edits,
     "guards": ast_perm.guard_edits,
     "handles": ast_perm.handle_edits,
+    "literals": ast_perm.literal_edits,
     "pointers": ast_perm.pointer_result_edits,
     "reads": ast_perm.read_edits,
     "results": ast_perm.result_edits,

@@ -497,6 +497,35 @@ def _pointer_results(fn, data):
             yield node
 
 
+def literal_edits(source, *, parse=None):
+    """Stage nonzero 32-bit integer literals passed by value to a function."""
+    yield from _value_edits(source, parse, _literal_arguments, "literal", limit=12,
+                            kinds=("INT", "UINT"))
+
+
+def _literal_arguments(fn, data):
+    for call in fn.walk_preorder():
+        if call.kind.name != "CALL_EXPR" or not call.referenced:
+            continue
+        callee = call.referenced
+        if callee.kind.name not in ("FUNCTION_DECL", "CXX_METHOD"):
+            continue
+        if callee.spelling.startswith(("_", "operator", "Through")):
+            continue
+        params = list(callee.get_arguments())
+        for i, arg in enumerate(call.get_arguments()):
+            if arg.kind.name != "INTEGER_LITERAL":
+                continue
+            if i < len(params) and params[i].type.get_canonical().kind.name not in ("INT", "UINT"):
+                continue
+            a, b = arg.extent.start.offset, arg.extent.end.offset
+            if not call.extent.start.offset <= a < b <= call.extent.end.offset:
+                continue
+            # Zero can be a null pointer constant. Keep macro spellings intact.
+            if re.fullmatch(rb"(?:[1-9][0-9]*|0[xX][1-9a-fA-F][0-9a-fA-F]*)[uU]?", data[a:b]):
+                yield arg
+
+
 def address_edits(source, *, parse=None):
     """Stage a built-in address-of operation on a local or a field."""
     yield from _value_edits(source, parse, _addresses, "addr", limit=20)
@@ -679,7 +708,7 @@ def _value_edits(source, parse, inputs, kind, *, limit=None, kinds=_DEFAULT_KIND
             text = data[a:b]
             if not text.strip() or (a, b) in seen:
                 continue
-            if kind not in ("elem", "result", "ret", "addr"):
+            if kind not in ("elem", "result", "ret", "addr", "literal"):
                 if value.kind.name not in ("DECL_REF_EXPR", "MEMBER_REF_EXPR") or not value.referenced:
                     continue
                 if value.referenced.kind.name not in ("VAR_DECL", "PARM_DECL", "FIELD_DECL"):

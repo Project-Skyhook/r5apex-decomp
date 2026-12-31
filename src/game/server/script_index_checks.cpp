@@ -1,6 +1,8 @@
 // @decomp-flags /fp:precise
 // Server script bindings for indexed strings, highlight context flags, and tether validation.
 #include "tier0/platform.h"
+#include "tier0/index_bits.h"
+#include "tier0/pointer_bits.h"
 #include <intrin.h>
 
 namespace ScriptIndexedFields
@@ -39,6 +41,7 @@ static FORCEINLINE int Finish(VM* vm, int result)
 }
 extern "C" void ScriptWarning_1408DDB70(const char*, ...);
 extern "C" void PushBool_141061CD0(VM*, int);
+extern "C" void SQ_PushAsset(VM*, const char*, int);
 extern "C" void PushString_141061A50(VM*, const char*, int);
 
 struct Tether
@@ -51,6 +54,29 @@ struct Tether
 };
 }
 using namespace ScriptIndexedFields;
+
+// @decomp va=0x140c8a8c0 symbol=SQ_IndexedAsset_140C8A8C0 status=cleaned name=SQ_IndexedAsset subsys=server_and_world
+extern "C" DECOMP_NOINLINE int SQ_IndexedAsset_140C8A8C0(VM* vm)
+{
+    u8* receiver;
+    if (!SQ_GetNetEntity_1410586E0(vm, &receiver))
+        return -1;
+    Value* args = vm->args;
+    int index = args[1].type == 0x5000002 ? args[1].integer : static_cast<int>(args[1].number);
+    const char* text = nullptr;
+    if (IndexOps::ThroughCarry(unsigned(index)) <= 1)
+        text = reinterpret_cast<const char*>(index != 1
+            ? PointerOps::ThroughSimd(receiver) + 0xcc0
+            : PointerOps::ThroughSimd(receiver) + 0xd40);
+    if (!text)
+    {
+        ScriptWarning_1408DDB70(PointerOps::ThroughCarry("Given index %d not in range [0,%d).\n"),
+            index, IndexOps::ThroughCarry(2));
+        text = "";
+    }
+    SQ_PushAsset(vm, text, -1);
+    return Finish(vm, 1);
+}
 
 // @decomp va=0x140c8a990 symbol=SQ_IndexedString_140C8A990 status=cleaned name=SQ_IndexedString subsys=server_and_world
 extern "C" DECOMP_NOINLINE int SQ_IndexedString_140C8A990(VM* vm)

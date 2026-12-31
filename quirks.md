@@ -200,6 +200,12 @@ In `engine/debug_overlay_text.cpp`, MSVC 19.13.26132.1 with the default flags ge
 
 Run `python tools/verify_match.py --check-only` on the scratch copy. Both changes preserve the 9-byte forwarding thunk. For single-function drafts, `python tools/search_drafts.py --mode pointers --list build/drafts.txt` tests array-to-pointer conversions, pointer arithmetic and indexed addresses. Preserve the array type inside `sizeof`.
 
+### Literal arguments to warning calls
+
+With MSVC 19.13.26132.1 and `/fp:precise`, `SQ_IndexedAsset_140C8A8C0` in `game/server/script_index_checks.cpp` passes the upper bound to the range warning through `IndexOps::ThroughCarry(2)`. Replacing this expression with `2` keeps the length at 205 bytes and swaps the two argument setup instructions at +0x66 and +0x6c. The resulting score is 96.10% with `python tools/verify_match.py --check-only`.
+
+For single-function drafts, `python tools/search_drafts.py --mode literals --list build/drafts.txt` tries transfers on nonzero 32-bit integer arguments, including variadic arguments. The pass skips zero because a pointer argument can depend on its null pointer constant semantics.
+
 ## Adding a finding
 
 Record the compiler version, complete flag delta, smallest source change, comparison case, emitted size or instruction difference, and a reproducible command or verified source path. Include counterexamples when a change has no effect. Keep probe results separate from observations on a single function.

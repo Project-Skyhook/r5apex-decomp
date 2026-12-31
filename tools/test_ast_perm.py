@@ -112,6 +112,24 @@ int Test(int* p, volatile int* v, int i) { p[i] = 0; return EXPR; }
             with self.subTest(expr):
                 self.assertFalse(list(ast_perm.element_edits(src.replace("EXPR", expr))))
 
+    def test_integer_call_literals_include_variadic_arguments(self):
+        src = """void issue(const char*, ...); void run(unsigned);
+// @decomp va=0x140001000 symbol=Test
+void Test(int x) { issue("range", x, 2); run(0x80u); }
+"""
+        variants = [s for _, s in ast_perm.literal_edits(src)]
+        self.assertEqual(len(variants), 4)
+        self.assertTrue(any("IndexOps::ThroughCarry(2)" in s for s in variants))
+        self.assertTrue(any("IndexOps::ThroughSimd(0x80u)" in s for s in variants))
+
+    def test_integer_call_literals_skip_zero_macros_and_intrinsics(self):
+        src = """#define LIMIT 2
+void issue(int, ...); void _shift(int); void ThroughSimd(int); void ref(const int&);
+// @decomp va=0x140001000 symbol=Test
+void Test() { issue(0, LIMIT, 0x0, 8ULL, -1); _shift(7); ThroughSimd(4); ref(3); }
+"""
+        self.assertFalse(list(ast_perm.literal_edits(src)))
+
     def test_pointer_results_keep_array_extent(self):
         src = """struct Buffer { char text[128]; };
 // @decomp va=0x140001000 symbol=Test

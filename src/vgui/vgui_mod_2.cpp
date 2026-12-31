@@ -2677,6 +2677,26 @@ static FORCEINLINE int Floor(int value) { return (value & ~63) / 64; }
 static FORCEINLINE int Ceil(int value) { return ((value + 63) & ~63) / 64; }
 }
 
+// @decomp va=0x140534400 symbol=Font_GetGlyphMetrics status=cleaned subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void Font_GetGlyphMetrics(Face* face, int glyphIndex, int, ABC* metrics)
+{
+    memset(metrics, 0, sizeof(*metrics));
+    if (LoadChar_140002A50(face, glyphIndex, 0))
+        return;
+    void* glyph;
+    const int status = GetGlyph_140001300(face->glyph, &glyph);
+    if (status)
+        return;
+    Box box;
+    GetBox_1400013F0(glyph, 3, &box);
+    const int left = box.xMin;
+    const int width = box.xMax - left;
+    metrics->left = left;
+    metrics->width = width;
+    metrics->advance = Ceil(face->glyph->advance);
+    DoneGlyph_1400012C0(glyph);
+}
+
 // @decomp va=0x140534490 symbol=FontMetrics_140534490 status=cleaned name=GetFontMetrics subsys=vgui_and_input
 extern "C" DECOMP_NOINLINE void FontMetrics_140534490(Face* face, int, int, int, Metrics* metrics, ABC* abc)
 {

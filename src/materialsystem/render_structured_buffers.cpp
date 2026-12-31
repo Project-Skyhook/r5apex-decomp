@@ -783,8 +783,21 @@ extern "C" u16 g_TexBase_1413231A0;
 extern "C" TexSlot** g_TexSlots_1672005C0;
 
 extern "C" u16 g_VisTex_167208998;
-extern "C" MatObj* g_VisMat_1672089A0;
-extern "C" u16 g_VisParam_1672089A8;
+struct alignas(16) RenderBlock
+{
+    __m128i data;
+    u64 tail;
+};
+extern "C" RenderBlock g_RenderBlock_1672089A0;
+
+// @decomp va=0x140418c80 symbol=Render_ClearZeroBuf status=cleaned subsys=rendering
+extern "C" DECOMP_NOINLINE void Render_ClearZeroBuf()
+{
+    _mm_store_si128(&g_RenderBlock_1672089A0.data, _mm_setzero_si128());
+    u64 zero;
+    _addcarry_u64(0, 0, 0, &zero);
+    g_RenderBlock_1672089A0.tail = zero;
+}
 extern "C" KeyValuesObj g_KeyValSys_141F105D0;
 extern "C" MatSysObj* g_MatSys_14D40B2E8;
 }
@@ -1621,4 +1634,3 @@ extern "C" DECOMP_NOINLINE void SyncFrame_1403DEE90()
     }
 }
 } // namespace detail_fresh_q
-

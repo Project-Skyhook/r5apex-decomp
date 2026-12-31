@@ -1283,22 +1283,6 @@ struct PathHeapEntry
     u32 pad0C;
 };
 
-struct DifficultyOwner
-{
-    u8 pad00[0x5a6c];
-    s32 m_iDifficulty; // +0x5a6c
-    u8 pad5A70[0xd0];
-    s32 m_iType;       // +0x5b40
-};
-
-struct DifficultyWrapper
-{
-    u8 pad00[0x08];
-    DifficultyOwner* owner; // +0x08
-    u8 pad10[0x0c];
-    float overrideVal;      // +0x1c
-};
-
 struct CEntity
 {
     u8 pad00[0x230];
@@ -1326,7 +1310,6 @@ extern "C"
     Vector* CalcRelativeOffset_140C1C150(Vector* out, HandleObj* parent, const Vector* target);
 
     extern PathHeapEntry g_PathHeap_16953AED0[];
-    extern u8* g_pNpcTypeTable_165E4B850;
 
     extern void* g_FindMatchingVtbl_1415103E8;
     extern CEntity** g_pEntList_1657894A8;
@@ -1455,42 +1438,6 @@ extern "C" DECOMP_NOINLINE void PathHeap_SiftUp_140D63CC0(s32 idx, PathNode* nod
     cur->cost = cost;
     cur->node = node;
     node->heapIdx = idx;
-}
-
-// @decomp va=0x140ca3140 symbol=CAI_GetDifficultyFloat_140CA3140 status=cleaned name=sub_140ca3140 subsys=server_and_world
-// Returns an override float or the NPC table value corresponding to the clamped difficulty level.
-extern "C" DECOMP_NOINLINE float CAI_GetDifficultyFloat_140CA3140(DifficultyWrapper* self)
-{
-    if (self->overrideVal < 0.0f)
-    {
-        DifficultyOwner* owner = self->owner;
-        s32 diff = owner->m_iDifficulty;
-        if (diff < 1)
-            diff = 1;
-        else if (diff > 3)
-            diff = 3;
-
-        s32 offset;
-        switch (diff)
-        {
-        case 1:
-            offset = 0xa1c;
-            break;
-        case 2:
-            offset = 0xa20;
-            break;
-        case 3:
-            offset = 0xa24;
-            break;
-        default:
-            offset = 0xa1c;
-            break;
-        }
-
-        u8* entry = g_pNpcTypeTable_165E4B850 + static_cast<s64>(owner->m_iType) * 0x1e10;
-        return *reinterpret_cast<float*>(entry + offset);
-    }
-    return self->overrideVal;
 }
 
 // @decomp va=0x140cb4dd0 symbol=FindFirstActiveEntity_140CB4DD0 status=cleaned name=sub_140cb4dd0 subsys=server_and_world

@@ -1,3 +1,4 @@
+#include "game/client/menu_lookup.h"
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <emmintrin.h>
@@ -228,7 +229,6 @@ extern "C" DECOMP_NOINLINE void VideoOptions_ValueChanged_1409ACBF0(VideoOptions
 }
 
 
-extern "C" VideoOptionsPanel_t* FindMenu_1407861B0(void*);
 extern "C" unsigned long ParseUnsigned_1411ADE6C(const char*, char**, int);
 
 static FORCEINLINE void FormatLimit(SimpleString& out, unsigned value, char* buffer)
@@ -249,7 +249,7 @@ static FORCEINLINE void FormatLimit(SimpleString& out, unsigned value, char* buf
 // @decomp va=0x1407891b0 symbol=VideoOptions_TextChanged_1407891B0 status=cleaned name=VideoOptionsPanel::TextChanged subsys=client_entities
 extern "C" DECOMP_NOINLINE void VideoOptions_TextChanged_1407891B0(void* panel)
 {
-    auto self = FindMenu_1407861B0(panel);
+    auto self = static_cast<VideoOptionsPanel_t*>(FindMenu_1407861B0(panel));
     if (self->updating)
         return;
     self->updating = true;

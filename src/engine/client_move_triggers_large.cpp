@@ -1,5 +1,5 @@
 // Source Engine: Notifies the client trigger system of a moved trigger volume's bounds.
-#include "tier0/platform.h"
+#include "tier0/pointer_bits.h"
 
 namespace
 {
@@ -30,7 +30,7 @@ extern "C" void Enumerate_1402F1900(void*, unsigned short, void*, int, TriggerQu
 }
 
 // @decomp va=0x14025a6b0 symbol=NotifyClientTriggerMove_14025A6B0 status=cleaned name=NotifyClientTriggerMove subsys=engine_core
-extern "C" DECOMP_NOINLINE void NotifyClientTriggerMove_14025A6B0(Handle trigger, void* bounds)
+extern "C" DECOMP_NOINLINE void NotifyClientTriggerMove_14025A6B0(Handle trigger, void* bounds, void* previous)
 {
     TriggerQuery query;
     InitQuery_140259670(&query, trigger);
@@ -38,4 +38,10 @@ extern "C" DECOMP_NOINLINE void NotifyClientTriggerMove_14025A6B0(Handle trigger
     Enumerate_1402F1900(g_Partition_14C01BAA0, 2, &bounds, 1, &query);
     for (unsigned i = 0; i < query.count; ++i)
         g_Triggers_14B37C3C0->methods->touch(g_Triggers_14B37C3C0, query.hits[i], query.trigger);
+}
+
+// @decomp va=0x1402055e0 symbol=EngineClient_NotifyTriggerMove status=cleaned name=CEngineClient::vfunc_301 subsys=engine_core
+extern "C" DECOMP_NOINLINE void EngineClient_NotifyTriggerMove(void*, void* entity, void*, void* previous)
+{
+    NotifyClientTriggerMove_14025A6B0(PointerOps::ThroughSimd(entity), entity, PointerOps::ThroughSimd(previous));
 }

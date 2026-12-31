@@ -1,3 +1,4 @@
+#include "game/client/menu_lookup.h"
 // Consolidated Source Engine decompilation unit.
 #include "vscript/script_instance.h"
 #include "tier0/platform.h"
@@ -350,7 +351,6 @@ struct MenuPanel
     SubPanel* sub;
 };
 
-extern "C" MenuPanel* FindMenu_1407861B0(Value*);
 extern "C" void SQ_PushBool_141061CD0(VM*, bool);
 }
 using namespace SqMenuBool;
@@ -359,7 +359,7 @@ using namespace SqMenuBool;
 extern "C" DECOMP_NOINLINE int SQ_MenuQueryBool_1407AC330(VM* vm)
 {
     Value first = vm->args[1];
-    MenuPanel* menu = FindMenu_1407861B0(first.type == 0x01000001 ? nullptr : &first);
+    auto* menu = static_cast<MenuPanel*>(FindMenu_1407861B0(first.type == 0x01000001 ? nullptr : &first));
     bool value;
     if (!menu)
         value = false;

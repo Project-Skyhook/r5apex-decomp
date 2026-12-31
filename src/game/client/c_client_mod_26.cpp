@@ -1,5 +1,6 @@
 // Consolidated Source Engine decompilation unit.
 #include "tier0/memalloc.h"
+#include "tier0/pointer_bits.h"
 #include <string.h>
 #include <intrin.h>
 #include "vscript/script_numeric.h"
@@ -2434,6 +2435,22 @@ extern "C" DECOMP_NOINLINE int GetPersistentVarAsInt_1408CE230(VM* vm, Value* sl
     }
     Integer_141061C70(vm, value);
     return 1;
+}
+
+// @decomp va=0x14086b8d0 symbol=PlayerGetPersistentVar_14086B8D0 status=cleaned name=PlayerGetPersistentVar subsys=client_entities
+extern "C" DECOMP_NOINLINE int PlayerGetPersistentVar_14086B8D0(void*, VM* vm, void* context)
+{
+    unsigned client;
+    _addcarry_u32(0, 0, 0, &client);
+    return GetPersistentVar_1408CDF20(PointerOps::ThroughSimd(vm), vm, context, static_cast<int>(client));
+}
+
+// @decomp va=0x14086b8e0 symbol=PlayerGetPersistentField_14086B8E0 status=cleaned name=PlayerGetPersistentField subsys=client_entities
+extern "C" DECOMP_NOINLINE int PlayerGetPersistentField_14086B8E0(void*, VM* vm, int field)
+{
+    unsigned client;
+    _addcarry_u32(0, 0, 0, &client);
+    return GetPersistentVarAsInt_1408CE230(PointerOps::ThroughSimd(vm), reinterpret_cast<Value*>(vm), field, static_cast<int>(client));
 }
 } // namespace src_m19
 

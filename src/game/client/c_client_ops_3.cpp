@@ -53,38 +53,6 @@ struct Vec3
     float x, y, z;
 };
 
-struct PanelNode786
-{
-    u8 pad00[0x18];
-    PanelNode786* parent;
-};
-
-struct PanelInner786
-{
-    u8 pad00[0xa8];
-    PanelNode786* root;
-};
-
-struct PanelData786
-{
-    u8 pad00[0x28];
-    void* result;
-};
-
-struct PanelHolder786
-{
-    u8 pad00[0x48];
-    PanelInner786* inner;
-    PanelData786* data;
-};
-
-struct PanelArg786
-{
-    u32 flags;
-    u32 pad04;
-    PanelHolder786* holder;
-};
-
 struct InitNode716
 {
     u8 pad00[0x18];
@@ -100,7 +68,6 @@ extern "C"
     extern HandleEntry g_HandleTable_141F33F58[];
     extern CBaseHandle g_hPredPlayer_141732B04;
     extern ConVar* g_pPredCvar_1422E4428;
-    extern u8 g_Sentinel786_142337A70;
     extern u32 g_Off867_1423880E0;
 
     void* Check626_1405A7500(void* ent);
@@ -119,31 +86,6 @@ static DECOMP_FORCEINLINE u8* ResolveGlobalHandle(const CBaseHandle& h)
 } // namespace AgW1cLeaf
 
 using namespace AgW1cLeaf;
-
-// @decomp va=0x1407861b0 symbol=FindMenu_1407861B0 status=cleaned name=sub_1407861b0 subsys=client_entities
-extern "C" DECOMP_NOINLINE void* FindMenu_1407861B0(PanelArg786* arg)
-{
-    if (!arg || !(arg->flags & 0x408000u))
-        return nullptr;
-    PanelHolder786* holder = arg->holder;
-    PanelData786* data = holder->data;
-    if (!data)
-        return nullptr;
-    PanelNode786* node = holder->inner->root;
-    PanelNode786* sent = reinterpret_cast<PanelNode786*>(&g_Sentinel786_142337A70);
-    if (node == sent)
-        goto found;
-    if ((reinterpret_cast<u64>(node) & 0xffffffff00000000ULL) == 0xfff7fff700000000ULL)
-        return nullptr;
-    for (PanelNode786* p = node->parent; p; p = p->parent)
-    {
-        if (p == sent)
-            goto found;
-    }
-    return nullptr;
-found:
-    return data->result;
-}
 
 // @decomp va=0x14071b9c0 symbol=CPrediction_SetLocalViewAngles_14071B9C0 status=cleaned name=CPrediction::SetLocalViewAngles subsys=client_entities
 extern "C" DECOMP_NOINLINE void CPrediction_SetLocalViewAngles_14071B9C0(void* unused, const Vec3* angles)

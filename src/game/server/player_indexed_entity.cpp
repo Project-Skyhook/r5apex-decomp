@@ -11,6 +11,8 @@ struct Player
 };
 extern "C" int LookupIndex_140BFA410(const char*, bool*);
 extern "C" bool SetNetVarEntity_140C19690(u8*, const char*, int, u8*);
+extern "C" bool SetNetVarFloat_140C19290(u8*, const char*, int, float);
+extern "C" bool SetNetVarRange_140C193C0(u8*, const char*, int, float, float);
 
 // Keep both arguments live across the player handle lookup.
 static FORCEINLINE int ForwardIndex(int index)
@@ -41,4 +43,40 @@ extern "C" DECOMP_NOINLINE void SetPlayerEntity_140DD9DD0(Player* self, const ch
     if (index >= 0)
         if (auto target = Resolve(self, secondary))
             SetNetVarEntity_140C19690(target, name, ForwardIndex(index), ForwardEntity(entity));
+}
+
+// @decomp va=0x140dd9bd0 size=139 symbol=SetPlayerFloat_140DD9BD0 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE void SetPlayerFloat_140DD9BD0(Player* self, const char* name, float value)
+{
+    bool secondary;
+    const int index = LookupIndex_140BFA410(name, &secondary);
+    unsigned bits;
+    _addcarry_u32(0, index, 0, &bits);
+    const int validatedIndex = static_cast<int>(bits);
+    if (validatedIndex >= 0)
+    {
+        if (auto target = Resolve(self, secondary))
+        {
+            _ReadWriteBarrier();
+            SetNetVarFloat_140C19290(target, name, index, value);
+        }
+    }
+}
+
+// @decomp va=0x140dd9c60 size=158 symbol=SetPlayerRange_140DD9C60 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE void SetPlayerRange_140DD9C60(Player* self, const char* name, float first, float last)
+{
+    bool secondary;
+    const int index = LookupIndex_140BFA410(name, &secondary);
+    unsigned bits;
+    _addcarry_u32(0, index, 0, &bits);
+    const int validatedIndex = static_cast<int>(bits);
+    if (validatedIndex >= 0)
+    {
+        if (auto target = Resolve(self, secondary))
+        {
+            _ReadWriteBarrier();
+            SetNetVarRange_140C193C0(target, name, index, first, last);
+        }
+    }
 }

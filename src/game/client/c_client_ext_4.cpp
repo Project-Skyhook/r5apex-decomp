@@ -3,7 +3,7 @@
 #include <string.h>
 #include <new>
 #include "game/shared/script_class_registration.h"
-#include <intrin.h>
+#include "tier0/pointer_bits.h"
 #include <cstring>
 #include <float.h>
 
@@ -328,8 +328,12 @@ struct TextEntity
     {
         void* pad[170];
         TextEntity* (*asPlayer)(TextEntity*);
+        void* slots[8];
+        bool (*isPlayer)(TextEntity*);
     } *vtable;
 };
+
+static_assert(offsetof(TextEntity::Functions, isPlayer) == 0x598, "Player predicate slot");
 
 struct EntityList
 {
@@ -368,6 +372,23 @@ FORCEINLINE void ProcessText(const char* text, char* output)
     if (text[0])
         g_Engine_14D415040->vtable->process(g_Engine_14D415040, text, 0, 0, output, 32, nullptr);
 }
+}
+
+static FORCEINLINE TextEntity* GetPlayerByIndex(int index)
+{
+    auto entity = g_EntityList_1421B3FA8.vtable->get(&g_EntityList_1421B3FA8, index);
+    if (entity)
+        return entity->vtable->isPlayer(entity) ? entity : nullptr;
+    return nullptr;
+}
+
+// @decomp va=0x1405da880 symbol=CopyLocalizedPlayerString_1405DA880 status=cleaned name=CopyLocalizedPlayerString subsys=client_entities
+extern "C" DECOMP_NOINLINE void CopyLocalizedPlayerString_1405DA880(const TextProxyData* data, void*, char* output)
+{
+    auto player = PointerOps::ThroughCarry(GetPlayerByIndex(data->object));
+    if (player)
+        ProcessText(data->text, reinterpret_cast<char*>(player) + 0x19eb);
+    CopyText(data, output);
 }
 
 // @decomp va=0x14064a6c0 symbol=RecvProxy_PlayerText status=cleaned name=RecvProxy_PlayerText subsys=client_entities

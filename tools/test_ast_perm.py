@@ -26,6 +26,43 @@ class TypedEdits(unittest.TestCase):
                 raise
             raise unittest.SkipTest(str(error))
 
+    def test_exit_order_with_one_condition_evaluation(self):
+        src = """// UTF-8 α
+bool test();
+int left(), right();
+// @decomp va=0x140001000 symbol=Test
+int Test() {
+    if (test()) return left();
+    return right();
+}
+"""
+        rows = list(ast_perm.exit_edits(src))
+        self.assertEqual(len(rows), 1)
+        self.assertIn("if (!static_cast<bool>(test())) return right();\n    return left();", rows[0][1])
+        self.assertTrue(ast_perm.parse_functions(rows[0][1].encode()))
+
+    def test_exit_order_inside_private_helper(self):
+        src = """struct Flag { explicit operator bool(); bool operator!() = delete; };
+static int choose(Flag f) { if (f) return 1; return 0; }
+int other(int x) { if (x) return 1; return 0; }
+// @decomp va=0x140001000 symbol=Test
+int Test(Flag f) { return choose(f); }
+"""
+        rows = list(ast_perm.exit_edits(src))
+        self.assertEqual(len(rows), 1)
+        self.assertIn("if (!static_cast<bool>(f)) return 0; return 1;", rows[0][1])
+        self.assertTrue(ast_perm.parse_functions(rows[0][1].encode()))
+
+    def test_exit_order_skips_nonadjacent_returns(self):
+        for body in ("if (x) return 1; else return 0;",
+                     "if (x) return 1; x++; return 0;",
+                     "if (x) return 1; /* default */ return 0;",
+                     "if (int y = x) return y; return 0;",
+                     "if (x) return __LINE__; return 0;"):
+            with self.subTest(body=body):
+                src = "// @decomp va=0x140001000 symbol=Test\nint Test(int x) { " + body + " }"
+                self.assertEqual(list(ast_perm.exit_edits(src)), [])
+
     def test_adjacent_scalar_reads(self):
         src = """// UTF-8 α
 typedef float f32;

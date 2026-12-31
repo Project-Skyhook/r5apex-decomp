@@ -28,6 +28,7 @@ TYPED_MODES = {
     "ast": ast_perm.edits,
     "calls": ast_perm.call_edits,
     "elements": ast_perm.element_edits,
+    "exits": ast_perm.exit_edits,
     "fields": ast_perm.field_edits,
     "floats": ast_perm.float_edits,
     "guards": ast_perm.guard_edits,

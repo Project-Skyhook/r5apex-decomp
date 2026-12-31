@@ -316,6 +316,27 @@ radius load at `0x52` and put the coordinate at `0x5d`. A barrier alone
 delayed the radius load to `0x61`. See `AddObstacle_140EFF920` in
 `src/game/server/ai/ai_nav_mod_fpprecise_2.cpp`.
 
+## Adjacent returns and vector loads
+
+With MSVC 19.13.26132.1 and the default COFF flags, changing a serial
+mismatch guard followed by an entity return into a serial equality check
+followed by a null return moved the archived active-weapon draft from
+32.37% to all 237 bytes. See `src/game/server/ai/take_active_weapon.cpp`.
+The same change of return order after the virtual predicate in
+`src/game/shared/weapon_pair_active_weight.cpp` took the draft from 53.68%
+to all 95 bytes. Both functions use the same comparison as before.
+`search_drafts.py --mode exits` tries one adjacent return pair at a time,
+including pairs in private helpers. It negates the Boolean result so
+unordered floating-point comparisons keep their original meaning.
+
+With the same flags, the 3D and 4D handlers in
+`src/game/client/c_rui_vector_commands.cpp` reached 44 and 54 bytes with
+an independent next-cursor expression and component-wise copies. Loading
+the components in field order left four bytes different in each handler.
+Loading X first and the remaining components in reverse order, while
+keeping stores in field order, matched both. Whole-vector assignment
+instead produced 34 and 28 bytes.
+
 ## Adding a finding
 
 Record the compiler version, complete flag delta, smallest source change, comparison case, emitted size or instruction difference, and a reproducible command or verified source path. Include counterexamples when a change has no effect. Keep probe results separate from observations on a single function.

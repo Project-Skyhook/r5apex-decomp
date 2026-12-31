@@ -1,6 +1,6 @@
 // @decomp-ltcg
 // @decomp-flags /fp:precise
-#include "tier0/platform.h"
+#include "game/server/entity_slot_handle.h"
 
 namespace
 {
@@ -56,7 +56,7 @@ static DECOMP_NOINLINE bool Weapon_IsInGraceWindow_Sv_140feab90(ServerWeapon* se
 
 static DECOMP_FORCEINLINE bool IsCharging(ServerWeapon* self)
 {
-    return static_cast<u32>(self->state - 5) <= 1 ||
+    return (static_cast<u32>(self->state) - 5u) <= 1 ||
            Weapon_IsInGraceWindow_Sv_140feab90(self) ||
            self->charging != 0;
 }
@@ -79,7 +79,7 @@ static DECOMP_NOINLINE bool Weapon_IsInGraceWindow_Cl_140a25f50(ClientWeapon* se
 
 static DECOMP_FORCEINLINE bool IsCharging(ClientWeapon* self)
 {
-    return static_cast<u32>(self->state - 5) <= 1 ||
+    return (static_cast<u32>(self->state) - 5u) <= 1 ||
            Weapon_IsInGraceWindow_Cl_140a25f50(self) ||
            self->charging != 0;
 }
@@ -185,4 +185,74 @@ extern "C" DECOMP_NOINLINE bool Weapon_ResetCharge_Server_14100F020(ServerWeapon
     if (!IsCharging(self))
         return false;
     return EndAction_14100F060(self, false, false);
+}
+
+namespace
+{
+struct EntTeamInfo
+{
+    u8 pad00[0x264];
+    s32 state; // +0x264
+};
+
+struct TargetEnt
+{
+    byte reserved0[0x15a8];
+    EntTeamInfo* info;
+    byte reserved[0x2750 - 0x15b0];
+    s32 state;
+};
+
+struct TargetWrap
+{
+    u8 pad00[0x44];
+    u32 handle; // +0x44
+};
+
+struct CAI_CheckSelf
+{
+    struct Methods
+    {
+        void* reserved[0xa58 / sizeof(void*)];
+        TargetWrap* (*GetTarget)(CAI_CheckSelf*);
+    }* methods;
+    u8 pad08[0xcfc];
+    s32 mode;   // +0xd04
+};
+
+static_assert(offsetof(TargetEnt, info) == 0x15a8, "Target info offset");
+static_assert(offsetof(TargetEnt, state) == 0x2750, "Target state offset");
+static_assert(offsetof(CAI_CheckSelf, mode) == 0xd04, "Target mode offset");
+}
+
+// @decomp va=0x140e8e190 symbol=CAI_CheckTargetValid status=cleaned name=CAI_CheckTargetValid subsys=ai_and_nav
+extern "C" DECOMP_NOINLINE bool CAI_CheckTargetValid(CAI_CheckSelf* self)
+{
+    const u32 mode = self->mode;
+    if (mode >= 248u && mode <= 249u)
+        return false;
+
+    const u32 h = self->methods->GetTarget(self)->handle;
+    TargetEnt* ent = nullptr;
+    if (ServerHandles::IsAssigned(h))
+    {
+        const auto& entry = ServerHandles::g_EntInfoList_14241F1A8[u16(h)];
+        if (entry.serial == (h >> 16))
+            ent = reinterpret_cast<TargetEnt*>(entry.entity);
+    }
+    if (ent)
+    {
+        const s32 s = ent->state;
+        if (s >= 1 && s <= 5)
+        {
+            const s32 ts = ent->info->state;
+            if (ts != 3 && ts != 6)
+                return false;
+        }
+
+        auto* weapon = reinterpret_cast<ServerWeapon*>(ent);
+        if (weapon->window != 0.0f && IsCharging(weapon))
+            return false;
+    }
+    return true;
 }

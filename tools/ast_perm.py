@@ -790,6 +790,45 @@ def load_edits(source, *, parse=None):
                 previous = current
 
 
+def exit_edits(source, *, parse=None):
+    """Exchange two direct returns while evaluating the condition just once."""
+    directives = vm.parse_source_directives(source)[3]
+    if len(directives) != 1 or source.count("return") < 2 or "if" not in source:
+        return
+    data = source.encode("utf-8")
+    for fn in (parse or parse_functions)(data):
+        if fn.spelling != directives[0].get("symbol") and fn.linkage.name != "INTERNAL":
+            continue
+        for block in fn.walk_preorder():
+            if block.kind.name != "COMPOUND_STMT":
+                continue
+            statements = list(block.get_children())
+            for branch, fallback in zip(statements, statements[1:]):
+                if branch.kind.name != "IF_STMT" or fallback.kind.name != "RETURN_STMT":
+                    continue
+                parts = list(branch.get_children())
+                if len(parts) != 2 or parts[1].kind.name != "RETURN_STMT":
+                    continue
+                condition, early = parts
+                start = branch.extent.start.offset
+                a, b = condition.extent.start.offset, condition.extent.end.offset
+                c, d = early.extent.start.offset, early.extent.end.offset
+                e, f = fallback.extent.start.offset, fallback.extent.end.offset
+                if not (start < a < b < c < d < e < f):
+                    continue
+                if (not re.fullmatch(rb"if\s*\(\s*", data[start:a])
+                        or data[b:c].strip() != b")" or data[d:e].strip() != b";"
+                        or data[f:f+1] != b";" or not data[c:d].startswith(b"return")
+                        or not data[e:f].startswith(b"return")):
+                    continue
+                if any(token in data[start:f] for token in (b"#", b"//", b"/*", b"__LINE__", b"__COUNTER__")):
+                    continue
+                # A bool conversion avoids overloaded operator! and retains NaN handling.
+                inverse = b"!static_cast<bool>(" + data[a:b] + b")"
+                edited = data[:a] + inverse + data[b:c] + data[e:f] + data[d:e] + data[c:d] + data[f:]
+                yield f"ast_exit_{start}", edited.decode("utf-8")
+
+
 def parse_functions(data):
     """Keep only definitions in the draft. Each cursor owns its translation unit."""
     ci, index, args = parser()

@@ -4,6 +4,7 @@
 #include <string.h>
 #include "tier0/platform.h"
 #include <intrin.h>
+#include "game/server/entity_slot_handle.h"
 
 // --- Merged from zqan_chain.cpp ---
 namespace src_m0 {
@@ -316,11 +317,27 @@ struct Navigator
     Path* path;
     byte pad48[0xdc - 0x48];
     int previous, current;
-    byte padE4[3];
+    byte padE4;
+    bool alternate;
+    byte padE6;
     bool direct;
 };
 extern "C" Destination* Next_140F18920(Navigator*, Destination*);
-extern "C" void Finish_140F18D40(Navigator*);
+static_assert(offsetof(Navigator, alternate) == 0xe5, "Navigation flag offset");
+
+// @decomp va=0x140f18d40 symbol=Finish_140F18D40 status=cleaned name=Finish subsys=ai_and_nav
+extern "C" DECOMP_NOINLINE void Finish_140F18D40(Navigator* self)
+{
+    const u32 current = self->current;
+    self->previous = current;
+    self->alternate = !self->alternate;
+    const ServerHandles::SlotHandle handle{current};
+    auto* target = ServerHandles::IsAssigned(current) ?
+        reinterpret_cast<Destination*>(handle.GetAssigned()) : nullptr;
+    Destination* next = Next_140F18920(self, target);
+    self->current = next ? next->handle : -1;
+}
+
 extern "C" Pool g_Pool_1423A4420;
 extern "C" void AddBlob_1404795B0(Pool*);
 

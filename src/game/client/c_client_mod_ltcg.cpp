@@ -3,6 +3,7 @@
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <new>
+#include "mathlib/vmatrix.h"
 
 // --- Merged from sc6_hud_message_ctor.cpp ---
 namespace src_m0 {
@@ -360,8 +361,20 @@ found:
 namespace src_m2 {
 namespace
 {
-struct Vector { float x, y, z; };
-struct Matrix { float rows[3][4]; };
+struct IClientUnknownVtbl
+{
+    u8 m_pad00[0x40];
+    const Vector* (*GetAbsOrigin)(void* self);
+    const Vector* (*GetAbsAngles)(void* self);
+    u8 m_pad50[0x120];
+    void (*ComputeOriginAngles)(void* self, Vector* origin, Vector* angles);
+};
+
+struct IClientUnknown
+{
+    IClientUnknownVtbl* vtbl;
+};
+
 static FORCEINLINE __m128 LoadRow(const float* row)
 {
     return _mm_castsi128_ps(_mm_lddqu_si128(reinterpret_cast<const __m128i*>(row)));
@@ -394,7 +407,7 @@ extern "C" const __m128 g_One_141312BB0;
 extern "C" const __m128 g_MatrixSigns0_141312BE0;
 extern "C" const __m128 g_MatrixSigns1_141312C30;
 
-static DECOMP_NOINLINE void AngleMatrix_14042CFC0(const Vector* angles, Matrix* matrix)
+static DECOMP_NOINLINE void AngleMatrix_14042CFC0(const Vector* angles, matrix3x4_t* matrix)
 {
     __m128 xy = _mm_castsi128_ps(_mm_loadl_epi64(reinterpret_cast<const __m128i*>(angles)));
     __m128 degrees = _mm_movelh_ps(xy, _mm_load_ss(&angles->z));
@@ -427,16 +440,16 @@ static DECOMP_NOINLINE void AngleMatrix_14042CFC0(const Vector* angles, Matrix* 
     __m128 sineYaw = _mm_castsi128_ps(_mm_shuffle_epi32(_mm_castps_si128(sine), 0x55));
     __m128 cosineYaw = _mm_castsi128_ps(_mm_shuffle_epi32(_mm_castps_si128(cosine), 0x55));
     __m128 products = _mm_mul_ps(axes, factors);
-    _mm_storeu_ps(matrix->rows[0], _mm_sub_ps(_mm_mul_ps(cosineYaw, products), _mm_mul_ps(sineYaw, diagonals)));
-    _mm_storeu_ps(matrix->rows[1], _mm_add_ps(_mm_mul_ps(cosineYaw, diagonals), _mm_mul_ps(sineYaw, products)));
+    _mm_storeu_ps(matrix->m_flMatVal[0], _mm_sub_ps(_mm_mul_ps(cosineYaw, products), _mm_mul_ps(sineYaw, diagonals)));
+    _mm_storeu_ps(matrix->m_flMatVal[1], _mm_add_ps(_mm_mul_ps(cosineYaw, diagonals), _mm_mul_ps(sineYaw, products)));
     __m128 last = _mm_castsi128_ps(_mm_shuffle_epi32(_mm_castps_si128(axes), 0x4e));
-    _mm_storeu_ps(matrix->rows[2], _mm_xor_ps(_mm_mul_ps(last, factors), g_MatrixSigns1_141312C30));
+    _mm_storeu_ps(matrix->m_flMatVal[2], _mm_xor_ps(_mm_mul_ps(last, factors), g_MatrixSigns1_141312C30));
 }
 
 // Callee stub for the matrix-to-angles conversion.
-static DECOMP_NOINLINE void MatrixAngles_14042AAA0(const Matrix* matrix, Vector* angles)
+static DECOMP_NOINLINE void MatrixAngles_14042AAA0(const matrix3x4_t* matrix, Vector* angles)
 {
-    angles->x = matrix->rows[0][0];
+    angles->x = matrix->m_flMatVal[0][0];
 }
 
 struct Attachment { int index; Vector origin, angles; };
@@ -445,36 +458,36 @@ struct Globals { byte reserved[0x10]; float curtime; };
 extern "C" Globals* g_Globals_14171F448;
 }
 
-extern "C" __declspec(dllexport) void KeepAttachmentHelpers(Vector* a, Matrix* m)
+extern "C" __declspec(dllexport) void KeepAttachmentHelpers(Vector* a, matrix3x4_t* m)
 {
     AngleMatrix_14042CFC0(a, m);
     MatrixAngles_14042AAA0(m, a);
 }
 
 // @decomp va=0x14061b1a0 symbol=UpdateAttachment_14061B1A0 status=cleaned name=UpdateAttachment subsys=client_entities
-extern "C" DECOMP_NOINLINE void UpdateAttachment_14061B1A0(Entity* self, Matrix* parent, Vector* origin, float deadline, Vector* angles)
+extern "C" DECOMP_NOINLINE void UpdateAttachment_14061B1A0(Entity* self, matrix3x4_t* parent, Vector* origin, float deadline, Vector* angles)
 {
     if (deadline < g_Globals_14171F448->curtime)
     {
         Vector result;
-        alignas(16) Matrix local;
+        alignas(16) matrix3x4_t local;
         AngleMatrix_14042CFC0(angles, &local);
-        local.rows[0][3] = origin->x;
-        local.rows[1][3] = origin->y;
-        local.rows[2][3] = origin->z;
+        local.m_flMatVal[0][3] = origin->x;
+        local.m_flMatVal[1][3] = origin->y;
+        local.m_flMatVal[2][3] = origin->z;
         __m128 mask = _mm_load_ps(reinterpret_cast<const float*>(kTranslationMask));
-        __m128 i = LoadRow(parent->rows[0]);
-        __m128 j = LoadRow(parent->rows[1]);
-        __m128 k = LoadRow(parent->rows[2]);
-        __m128 a = LoadRow(local.rows[0]);
-        __m128 b = LoadRow(local.rows[1]);
-        __m128 c = LoadRow(local.rows[2]);
+        __m128 i = LoadRow(parent->m_flMatVal[0]);
+        __m128 j = LoadRow(parent->m_flMatVal[1]);
+        __m128 k = LoadRow(parent->m_flMatVal[2]);
+        __m128 a = LoadRow(local.m_flMatVal[0]);
+        __m128 b = LoadRow(local.m_flMatVal[1]);
+        __m128 c = LoadRow(local.m_flMatVal[2]);
         __m128 row0 = MultiplyRow(i, a, b, c, mask);
         __m128 row1 = MultiplyRow(j, a, b, c, mask);
         __m128 row2 = MultiplyRow(k, a, b, c, mask);
-        _mm_store_ps(local.rows[0], row0);
-        _mm_store_ps(local.rows[1], row1);
-        _mm_store_ps(local.rows[2], row2);
+        _mm_store_ps(local.m_flMatVal[0], row0);
+        _mm_store_ps(local.m_flMatVal[1], row1);
+        _mm_store_ps(local.m_flMatVal[2], row2);
         MatrixAngles_14042AAA0(&local, &result);
         auto* target = self->attachment;
         target->origin.x = _mm_cvtss_f32(_mm_shuffle_ps(row0, row0, 255));
@@ -485,6 +498,24 @@ extern "C" DECOMP_NOINLINE void UpdateAttachment_14061B1A0(Entity* self, Matrix*
         output.y = result.y;
         output.z = result.z;
     }
+}
+
+// @decomp va=0x14067ad00 symbol=Player_GetMatrix_14067AD00 status=cleaned name=C_Player::vfunc_24 subsys=client_entities
+extern "C" DECOMP_NOINLINE matrix3x4_t* Player_GetMatrix_14067AD00(u8* self)
+{
+    IClientUnknown* unk = reinterpret_cast<IClientUnknown*>(self - 0x10);
+    const Vector& originIn = *unk->vtbl->GetAbsOrigin(unk);
+    Vector origin{originIn.x, originIn.y, originIn.z};
+    const Vector& anglesIn = *unk->vtbl->GetAbsAngles(unk);
+    Vector angles{anglesIn.x, anglesIn.y, anglesIn.z};
+    unk->vtbl->ComputeOriginAngles(unk, &origin, &angles);
+
+    matrix3x4_t* mat = reinterpret_cast<matrix3x4_t*>(self + 0x18D0);
+    AngleMatrix_14042CFC0(&angles, mat);
+    mat->m_flMatVal[0][3] = origin.x;
+    mat->m_flMatVal[1][3] = origin.y;
+    mat->m_flMatVal[2][3] = origin.z;
+    return mat;
 }
 } // namespace src_m2
 

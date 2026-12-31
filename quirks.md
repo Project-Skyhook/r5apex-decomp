@@ -220,6 +220,21 @@ Use `python tools/classify_drafts.py --list build/drafts.txt --limit 8` to find 
 
 In `src/game/shared/command_registry_find.cpp`, MSVC 19.13.26132.1 with the default flags emits `shr r8, 0x10` when the unsigned index is widened to 64 bits before the shift. Shifting the 32-bit value first gave `shr r8d, 0x10` at offset `0x33` and the same 85-byte length. Keep the transfer on the original unsigned index. The low 16 bits still select the item inside the bucket.
 
+## Scalar SSE zero constructors
+
+MSVC 19.13.26132.1 with `/fp:precise` and `/fp:fast` removed generated
+92 and 91 bytes for the two entries in `src/game/shared/graph_capped.cpp`.
+Changing only the lower clamp operand from `_mm_set_ss(0.0f)` to
+`_mm_setzero_ps()` produced 86 and 85 bytes. Both constructors supply
+the same zero lanes. The preferred spelling depends on surrounding uses.
+The getter and setter in `src/game/client/c_player_blend.cpp` use different
+forms.
+
+Recheck with `python tools/verify_match.py --check-only src/game/shared/graph_capped.cpp`.
+For single-function drafts, `python tools/search_drafts.py --mode zeros --list build/drafts.txt --linked`
+tries up to twelve individual replacements and one simultaneous replacement
+within the selected function. Check shared inline helpers separately.
+
 ## Adding a finding
 
 Record the compiler version, complete flag delta, smallest source change, comparison case, emitted size or instruction difference, and a reproducible command or verified source path. Include counterexamples when a change has no effect. Keep probe results separate from observations on a single function.

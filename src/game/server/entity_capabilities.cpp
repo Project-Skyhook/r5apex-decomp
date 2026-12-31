@@ -1,6 +1,7 @@
 #include "tier0/pointer_bits.h"
 #include "tier0/index_bits.h"
 #include <intrin.h>
+#include "game/server/entity_handle_lookup.h"
 // Server entity ObjectCaps overrides and parent capability inheritance.
 #include "tier0/platform.h"
 
@@ -29,10 +30,10 @@ struct Player : Entity
     u8 flag_5e3c;
 };
 struct Models { void** methods; };
-struct Entry { Entity* entity; u32 serial; u8 pad[36]; };
+using ServerHandles::Entry;
 
 extern "C" Models* g_models_14D4EC360;
-extern "C" Entry g_entries_14241F1A8[];
+using ServerHandles::g_EntInfoList_14241F1A8;
 extern "C" bool Check_140BEEF90(Entity*, float, float);
 extern "C" ConVarValue* g_Var_1427AA338;
 extern "C" ConVarValue* g_Var_142370FE8;
@@ -42,8 +43,8 @@ static FORCEINLINE Entity* Resolve(Handle handle)
 {
     if (handle == ~0u)
         return nullptr;
-    Entry& entry = g_entries_14241F1A8[(u16)handle];
-    return entry.serial == handle >> 16 ? entry.entity : nullptr;
+    Entry& entry = g_EntInfoList_14241F1A8[(u16)handle];
+    return entry.serial == handle >> 16 ? reinterpret_cast<Entity*>(entry.entity) : nullptr;
 }
 
 template<class Handle>
@@ -68,8 +69,8 @@ FORCEINLINE Entity* Resolve<const u32&>(const u32& handle)
     if (handle == ~0u)
         return nullptr;
     int index = handle == ~0u ? 65535 : int(handle & 65535);
-    Entry& entry = g_entries_14241F1A8[index];
-    return entry.serial == handle >> 16 ? entry.entity : nullptr;
+    Entry& entry = g_EntInfoList_14241F1A8[index];
+    return entry.serial == handle >> 16 ? reinterpret_cast<Entity*>(entry.entity) : nullptr;
 }
 
 template<bool materialize = false, class Handle = u32, bool stageModel = false>
@@ -80,7 +81,7 @@ static FORCEINLINE u32 ObjectCaps(Entity* self)
     using Check = bool (*)(Entity*);
     using GetCaps = u32 (*)(Entity*);
 
-    int modelIndex = ModelIndex<Handle>(self);
+    int modelIndex = materialize ? self->model : ModelIndex<Handle>(self);
     if (stageModel)
         modelIndex = IndexOps::ThroughCarry(modelIndex);
     u32 caps = 0;
@@ -98,9 +99,7 @@ static FORCEINLINE u32 ObjectCaps(Entity* self)
     Entity* entity = self;
     if (materialize)
     {
-        u64 address;
-        _addcarry_u64(0, reinterpret_cast<u64>(self), 0, &address);
-        entity = reinterpret_cast<Entity*>(address);
+        entity = PointerOps::ThroughCarry(self);
     }
     Entity* parent = Resolve<Handle>(entity->parent);
     if (parent && !reinterpret_cast<Check>(entity->methods[93])(entity))
@@ -261,4 +260,13 @@ extern "C" DECOMP_NOINLINE u32 ObjectCaps_140C943F0(Entity* self)
     if (self->toggle & 0xe0)
         return ObjectCaps<false, const u32&, true>(self) | 0x40000001u;
     return (ObjectCaps<false, const u32&, true>(self) & ~0x3fu) | 0x40000000u;
+}
+
+// @decomp va=0x140b6c970 symbol=ObjectCaps_140B6C970 status=cleaned subsys=particles
+extern "C" DECOMP_NOINLINE u32 ObjectCaps_140B6C970(Entity* self)
+{
+    const u32 flags = static_cast<u8>(self->flags >> 15);
+    const u32 adjustedFlags = IndexOps::ThroughSimd((flags ^ 1u) + 1u);
+    const u32 extra = (0u - adjustedFlags) << 31;
+    return (ObjectCaps<true, const u32&>(self) & ~0x80u) | extra;
 }

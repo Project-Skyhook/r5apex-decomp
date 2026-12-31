@@ -49,6 +49,7 @@ MODES = {
     "pairs": ap.materialize_pairs,
     "late": ap.materialize_late_args,
     "locals": ap.materialize_locals,
+    "zeros": ap.simd_zeros,
 }
 
 

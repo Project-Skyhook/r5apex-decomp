@@ -88,6 +88,23 @@ class QueueTests(unittest.TestCase):
         self.assertEqual(variants[0], ("baseline", code))
         self.assertEqual(len(variants), len({text for _, text in variants}))
 
+    def test_zero_constructors_only_change_the_selected_body(self):
+        prefix = 'auto other() { return _mm_setzero_ps(); }\n'
+        src = prefix + self.groups[0][1][1][1].replace(
+            "x + 1", "_mm_add_ss(_mm_setzero_ps(), _mm_set_ss(0.f))")
+        rows = list(queue.variants(src, ["zeros"]))
+        self.assertEqual(len(rows), 4)
+        self.assertEqual(rows[0], ("baseline", src))
+        self.assertTrue(all(text.startswith(prefix) for _, text in rows))
+        self.assertIn("_mm_add_ss(_mm_set_ss(0.0f), _mm_setzero_ps())", rows[-1][1])
+
+    def test_zero_constructor_preserves_literals_comments_and_negative_zero(self):
+        for expr in ('"_mm_setzero_ps()"', '_mm_set_ss(-0.0f)', '_mm_set_ss(0.01f)',
+                     '/* _mm_setzero_ps() */ x', '_mm_set_ss(/* zero */ 0.f)',
+                     'obj._mm_setzero_ps()', 'my_mm_setzero_ps()', '_mm_set_ss(x)'):
+            src = self.groups[0][1][1][1].replace("x + 1", expr)
+            self.assertEqual(list(queue.variants(src, ["zeros"])), [("baseline", src)])
+
     def test_typed_modes_share_one_parse_per_draft(self):
         source = self.groups[0][1][0][1].replace("x + 1", "table[x] + (x >> 16)")
         modes = ["calls", "tables", "handles"]

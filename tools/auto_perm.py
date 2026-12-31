@@ -275,6 +275,35 @@ def _select_argument_definition(src, target_va, option, *, keep_pointer_bits=Fal
     return code, annotation_end, signature, body_start, body_end
 
 
+_SIMD_ZERO = re.compile(
+    r"(?<![\w.:>])_mm_(?:setzero_ps\s*\(\s*\)|set_ss\s*\(\s*(?:0|0\.0*|\.0+)[fF]?\s*\))")
+
+
+def simd_zeros(src: str, target_va: str | None = None):
+    """Try the scalar and vector zero constructors in the selected body."""
+    if "_mm_set" not in src:
+        return
+    selected = _select_argument_definition(src, target_va, "--mode zeros")
+    if not selected:
+        return
+    code, _, _, start, end = selected
+    sites = []
+    for m in _SIMD_ZERO.finditer(code, start, end):
+        if src[m.start():m.end()] != m[0]:
+            continue
+        replacement = "_mm_set_ss(0.0f)" if m[0].startswith("_mm_setzero") else "_mm_setzero_ps()"
+        sites.append((m.start(), m.end(), replacement))
+    for pos, stop, text in sites[:12]:
+        yield f"zero_{pos}", src[:pos] + text + src[stop:]
+    if len(sites) > 1:
+        parts = []
+        last = 0
+        for pos, stop, text in sites:
+            parts.extend((src[last:pos], text))
+            last = stop
+        yield "zero_all", "".join(parts) + src[last:]
+
+
 _INLINE_SCALAR = re.compile(
     r"(?:const\s+)?(?:bool|char|byte|float|double|f32|f64|[su](?:8|16|32|64)|"
     r"(?:(?:signed|unsigned)\s+)?(?:int|short|long|char)|unsigned|size_t|ptrdiff_t|uintptr_t)"

@@ -189,6 +189,24 @@ class QueueTests(unittest.TestCase):
             src = self.groups[0][1][1][1].replace("x + 1", expr)
             self.assertEqual(list(queue.variants(src, ["zeros"])), [("baseline", src)])
 
+    def test_scalar_lane_combinations_stay_in_one_body(self):
+        prefix = "auto helper() { return _mm_set_ss(v); }\n"
+        expr = "_mm_add_ss(_mm_load_ss(&v.x), _mm_set_ss(x)) + _mm_set_ss(f(y))"
+        src = prefix + self.groups[0][1][1][1].replace("x + 1", expr)
+        rows = list(queue.variants(src, ["lanes"]))
+        self.assertEqual(len(rows), 8)
+        self.assertTrue(all(text.startswith(prefix) and text.count("f(y)") == 1 for _, text in rows))
+        combined = next(text for _, text in rows if text.count("_mm_move_ss") == 3)
+        self.assertIn("_mm_move_ss(_mm_setzero_ps(), _mm_load_ss(&v.x))", combined)
+        self.assertEqual(list(queue.variants(combined, ["lanes"])), [("baseline", combined)])
+
+    def test_scalar_lanes_skip_noncode_and_unrelated_calls(self):
+        for expr in ('"_mm_set_ss(x)"', 'obj._mm_set_ss(x)', 'my_mm_load_ss(&x)',
+                     '/* _mm_load_ss(&x) */ x', '_mm_set_ss(/* v */ x)',
+                     '\n#define LOAD(v) _mm_set_ss(v)\n x', '_mm_set_ps(x, y, z, w)'):
+            src = self.groups[0][1][1][1].replace("x + 1", expr)
+            self.assertEqual(list(queue.variants(src, ["lanes"])), [("baseline", src)])
+
     def test_direct_receivers_keep_other_pointer_uses(self):
         src = self.groups[0][1][1][1].replace("int x", "Node* p").replace(
             "x + 1", "PointerOps::ThroughSimd(p)->a + PointerOps::ThroughCarry(p)->b")

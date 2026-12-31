@@ -378,6 +378,74 @@ def _stage_handles(function, data):
                     yield f"handle_{offsets}_{method}", (include + variant).decode()
 
 
+def _sum_steps(statement, data):
+    """Split a left-associated float sum only at its original addition nodes."""
+    if statement.kind.name != "DECL_STMT":
+        return
+    start, stop = statement.extent.start.offset, statement.extent.end.offset
+    raw = data[start:stop]
+    match = re.fullmatch(rb"(const\s+)?(float|f32|vec_t)\s+(\w+)\s*=\s*([^;]+);", raw)
+    if not match or b"+" not in raw or re.search(rb"#|//|/\*|\+\+|--|[?=]", match[4]):
+        return
+    decls = list(statement.get_children())
+    if len(decls) != 1 or decls[0].spelling.encode() != match[3]:
+        return
+    decl = decls[0]
+    if decl.type.get_canonical().kind.name != "FLOAT":
+        return
+    for node in decl.walk_preorder():
+        if node.kind.name not in {
+                "VAR_DECL", "TYPE_REF", "UNEXPOSED_EXPR", "BINARY_OPERATOR", "PAREN_EXPR",
+                "DECL_REF_EXPR", "MEMBER_REF_EXPR", "FLOATING_LITERAL", "INTEGER_LITERAL",
+                "ARRAY_SUBSCRIPT_EXPR", "CXX_STATIC_CAST_EXPR"}:
+            return
+        if node.type.get_canonical().is_volatile_qualified():
+            return
+        if node.kind.name == "DECL_REF_EXPR" and node.referenced and node.referenced == decl:
+            return
+    expr = list(decl.get_children())[-1]
+    terms = []
+    while expr.kind.name == "BINARY_OPERATOR" and expr.type.get_canonical().kind.name == "FLOAT":
+        left, right = expr.get_children()
+        a, b = left.extent.end.offset, right.extent.start.offset
+        if data[a:b].strip() != b"+" or unwrap(left).type.get_canonical().kind.name != "FLOAT":
+            break
+        terms.append(data[b:right.extent.end.offset])
+        expr = left
+    if not terms or expr.extent.start.offset != start + match.start(4):
+        return
+    name = match[3]
+    if match[1]:
+        name += b"Sum"
+        if re.search(rb"\b" + name + rb"\b", data):
+            return
+    indent = re.match(rb"[ \t]*", data[data.rfind(b"\n", 0, start) + 1:start])[0]
+    lines = [match[2] + b" " + name + b" = " + data[expr.extent.start.offset:expr.extent.end.offset] + b";"]
+    lines.extend(name + b" += " + term + b";" for term in reversed(terms))
+    if match[1]:
+        lines.append(raw[:match.start(4)] + name + b";")
+    return start, stop, (b"\n" + indent).join(lines)
+
+
+def sum_edits(source, *, parse=None):
+    """Try incremental accumulation without reordering operands or changing const uses."""
+    directives = vm.parse_source_directives(source)[3]
+    if len(directives) != 1 or "+" not in source:
+        return
+    data = source.encode()
+    for fn in (parse or parse_functions)(data):
+        if fn.spelling != directives[0].get("symbol") and fn.linkage.name != "INTERNAL":
+            continue
+        for block in fn.walk_preorder():
+            if block.kind.name != "COMPOUND_STMT":
+                continue
+            for statement in block.get_children():
+                steps = _sum_steps(statement, data)
+                if steps:
+                    start, stop, replacement = steps
+                    yield f"sum_{start}", (data[:start] + replacement + data[stop:]).decode()
+
+
 def float_edits(source, *, parse=None):
     """Try explicit grouping and scalar SSE for a single float operation."""
     directives = vm.parse_source_directives(source)[3]

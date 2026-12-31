@@ -42,6 +42,7 @@ TYPED_MODES = {
     "results": ast_perm.result_edits,
     "returns": ast_perm.call_result_edits,
     "sizes": ast_perm.size_edits,
+    "sums": ast_perm.sum_edits,
     "tables": ast_perm.table_edits,
     "wide": ast_perm.index_edits,
 }
@@ -60,6 +61,7 @@ MODES = {
     "late": ap.materialize_late_args,
     "locals": ap.materialize_locals,
     "zeros": ap.simd_zeros,
+    "lanes": ap.scalar_lanes,
     "direct": ap.direct_receivers,
     "store-reads": ap.ordered_reads,
     "loops": ap.guarded_loops,

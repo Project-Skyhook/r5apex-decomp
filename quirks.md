@@ -396,6 +396,33 @@ To reproduce either test, edit a scratch copy and run
   +0x119. The two small `std::memcpy` calls preserve the float bits and
   allow a load before the color store without type punning.
 
+## Explicit zero lanes can change scalar register allocation
+
+With MSVC 14.13.26128, wrapping a scalar SSE load or constructor in
+`_mm_move_ss(_mm_setzero_ps(), value)` preserves its low float and zero upper lanes.
+The compiler can still assign different registers. Both comparisons below used
+the default verifier flags with `/fp:precise` and produced 145 bytes in both forms.
+
+- In `src/engine/model_bounds.cpp`, which also removes `/fp:fast`, replacing the
+  body of `ScalarLane` with `return value;` changes six bytes (XMM3 to XMM2).
+- In `src/engine/box_max_radius.cpp`, passing `_mm_set_ss(sq)` directly to
+  `_mm_sqrt_ss` changes 14 bytes with XMM2 and XMM3 exchanged.
+
+Run `python tools/verify_match.py --check-only` on copies with each change.
+The original sources match exactly. The `lanes` mode in `tools/search_drafts.py`
+tries single sites, all sites together, and pairs for bodies with 3–8 sites.
+
+## Staging a float sum can change register selection
+
+With MSVC 14.13.26128 and the default verifier flags plus `/fp:precise` and
+removal of `/fp:fast`, the two statements computing `horizontal` in
+`src/game/server/ai/probe_current_waypoint.cpp` produce an exact 256-byte
+function. Replacing them with `const float horizontal = dx * dx + dy * dy;`
+in the original draft left eight bytes different. Keeping the final binding
+const also works if a separate accumulator performs the addition first.
+The `sums` mode in `tools/search_drafts.py` uses the syntax tree to keep
+addition order and right-hand grouping intact.
+
 ## Adding a finding
 
 Record the compiler version, complete flag delta, smallest source change, comparison case, emitted size or instruction difference, and a reproducible command or verified source path. Include counterexamples when a change has no effect. Keep probe results separate from observations on a single function.

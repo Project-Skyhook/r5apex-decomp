@@ -1,14 +1,16 @@
 // Server AI local origin query helper.
 // @decomp-flags /fp:precise /Os
-#include "tier0/platform.h"
+#include "mathlib/vector.h"
 
 namespace AILocalOrigin
 {
-struct Vector
+static FORCEINLINE void CopyOrigin(Vector& dst, const Vector& src)
 {
-    float x, y, z;
-    void copy(const Vector& v) { x = v.x; y = v.y; z = v.z; }
-};
+    dst.x = src.x;
+    dst.y = src.y;
+    dst.z = src.z;
+}
+
 struct Entity;
 extern void Update_140D00790(Entity*);
 struct Entry { Entity* ptr; unsigned serial; byte pad[36]; };
@@ -51,9 +53,9 @@ extern "C" DECOMP_NOINLINE Vector* AI_LocalOrigin_140E900E0(Entity* self, Vector
     const Vector& v = self->position();
     Vector temp;
     if (auto entity = self->reference.get())
-        self->cached.copy(*Local_140C1C150(&temp, entity, v));
+        CopyOrigin(self->cached, *Local_140C1C150(&temp, entity, v));
     else
-        self->cached.copy(v);
+        CopyOrigin(self->cached, v);
     *output = self->cached;
     return output;
 }

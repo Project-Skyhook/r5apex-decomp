@@ -255,19 +255,7 @@ extern "C" u8 g_SpatialPart_Cl_WEP[];
 extern "C" u8 g_SpatialPart_Sv_WEP[];
 extern "C" void SpatialPart_EnumBox_WEP(void* part, s32 mask, const RayBox4_WEP* box, s32 one, void* cb);
 
-// =========================================================================
-// FP_FAM 09: Piecewise linear tick-based gravity ramp (2x 165B)
-// =========================================================================
-
 #include "game/shared/projectile_tick_ramp.h"
-
-extern "C" GlobalVars_WEP* g_pGlobals_Cl_WEP;
-
-// @decomp va=0x1409ff2b0 symbol=Projectile_UpdateTickRamp_Cl_1409ff2b0 status=cleaned name=sub_1409ff2b0 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE void Projectile_UpdateTickRamp_Cl_1409ff2b0(u8* self)
-{
-    UpdateTickRamp_Impl_WEP<0x4d0, 0x2808>(self, g_pGlobals_Cl_WEP);
-}
 
 // =========================================================================
 // FP_FAM 10: Projectile touch / impulse threshold check (2x 162B)

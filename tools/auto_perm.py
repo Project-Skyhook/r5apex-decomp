@@ -397,6 +397,31 @@ def simd_zeros(src: str, target_va: str | None = None):
     yield from _individual_and_combined(src, sites, "zero")
 
 
+_SCALAR_LANE = re.compile(
+    r"(?<![\w.:>])_mm_(?:load|set)_ss\s*\((?:[^();\n]|\([^();\n]*\))+\)")
+_ZERO_MOVE_PREFIX = re.compile(r"_mm_move_ss\s*\(\s*_mm_setzero_ps\s*\(\s*\)\s*,\s*$")
+
+
+def scalar_lanes(src: str, target_va: str | None = None):
+    """Make the zero upper lanes of scalar loads explicit without reloading."""
+    if "_mm_set_ss" not in src and "_mm_load_ss" not in src:
+        return
+    selected = _select_argument_definition(src, target_va, "--mode lanes")
+    if not selected:
+        return
+    code, _, _, start, end = selected
+    sites = []
+    for match in _SCALAR_LANE.finditer(code, start, end):
+        a, b = match.span()
+        if src[a:b] != match[0] or _ZERO_MOVE_PREFIX.search(code, start, a):
+            continue
+        sites.append((a, b, "_mm_move_ss(_mm_setzero_ps(), " + match[0] + ")"))
+    yield from _individual_and_combined(src, sites, "lane", limit=24)
+    if 2 < len(sites) <= 8:
+        for (a, b, first), (c, d, second) in itertools.combinations(sites, 2):
+            yield f"lane_{a}_{c}", src[:a] + first + src[b:c] + second + src[d:]
+
+
 def _individual_and_combined(src, sites, label, limit=12):
     """Apply ordered, disjoint edits in the original source coordinates."""
     for pos, stop, text in sites[:limit]:

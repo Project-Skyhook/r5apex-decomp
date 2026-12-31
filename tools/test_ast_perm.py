@@ -26,6 +26,31 @@ class TypedEdits(unittest.TestCase):
                 raise
             raise unittest.SkipTest(str(error))
 
+    def test_sum_preserves_order_grouping_and_const(self):
+        src = """// UTF-8 α
+// @decomp va=0x140001000 symbol=Test
+float Test(float x, float y, float z) {
+    const float r = x * x + y * y + (z + x);
+    return r;
+}
+"""
+        [(name, result)] = ast_perm.sum_edits(src)
+        self.assertIn("float rSum = x * x;\n    rSum += y * y;\n    rSum += (z + x);", result)
+        self.assertIn("const float r = rSum;", result)
+        self.assertTrue(ast_perm.parse_functions(result.encode()))
+        self.assertFalse(list(ast_perm.sum_edits(src.replace("return r;", "float rSum; return r;"))))
+        [(name, result)] = ast_perm.sum_edits(src.replace("const ", ""))
+        self.assertIn("float r = x * x;\n    r += y * y;\n    r += (z + x);", result)
+
+    def test_sum_rejects_unsafe_inputs(self):
+        for body in ("float r = x + f();", "float r = x + v;", "float r = x + 2.0;",
+                     "float r = x + x++;", "float r = x + /*keep*/ x;",
+                     "float r = x + r;", "if (x) float r = x + x;",
+                     "float r = x + x, s = x;", "static float r = x + x;"):
+            src = "// @decomp va=0x140001000 symbol=Test\nfloat f();\n"
+            src += "void Test(float x, volatile float v) { " + body + " }"
+            self.assertEqual(list(ast_perm.sum_edits(src)), [], body)
+
     def test_branch_swaps_terminating_tail_in_helper(self):
         src = """// UTF-8 α
 int next();

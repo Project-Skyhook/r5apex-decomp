@@ -1,3 +1,4 @@
+#include "materialsystem/image_format.h"
 #include <intrin.h>
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
@@ -1153,7 +1154,6 @@ struct Texture
     int resources;
 };
 
-extern "C" int MemoryRequired_1401BFCD0(int, int, int, int, int, void*);
 extern "C" int FaceSize_1405A34A0(Texture*, int, int);
 }
 
@@ -1204,14 +1204,8 @@ struct Texture
     u32 options;
 };
 
-struct Format
-{
-    const char* name;
-    byte bytes;
-    byte state[6];
-    byte flags;
-};
-extern "C" const Format g_Formats_141716900[128];
+using Format = ImageFormat::Descriptor;
+using ImageFormat::g_Formats_141716900;
 }
 
 // @decomp va=0x1405a32f0 size=93 status=cleaned subsys=physics symbol=TextureSliceSize_1405A32F0

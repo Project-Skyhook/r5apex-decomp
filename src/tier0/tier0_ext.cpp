@@ -1,3 +1,4 @@
+#include "tier0/heap_stats.h"
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
 #include <windows.h>
@@ -362,41 +363,10 @@ extern "C" DECOMP_NOINLINE const char* LanguageFromLocale(const char* locale)
 namespace src_u4 {
 // Source Engine tier0: Heap_MallInfo implementation.
 
+using namespace HeapStats;
+
 namespace
 {
-struct MallInfo
-{
-    size_t arena, ordblks, smblks, hblks, hblkhd;
-    size_t usmblks, fsmblks, uordblks, fordblks, keepcost;
-};
-
-struct Chunk
-{
-    size_t prevFoot;
-    size_t head;
-};
-
-struct Segment
-{
-    byte* base;
-    size_t size;
-    Segment* next;
-};
-
-struct Heap
-{
-    byte pad0[16];
-    size_t topSize;
-    byte pad1[16];
-    Chunk* top;
-    byte bins[0x328];
-    size_t footprint;
-    size_t maxFootprint;
-    unsigned flags;
-    alignas(8) byte lock[24];
-    Segment first;
-};
-static_assert(offsetof(Heap, first) == 0x388, "Heap segment offset");
 extern "C" size_t g_Magic_167F4F518;
 extern "C" int InitParams_1404696E0();
 extern "C" void Lock_1401E2FB0(void*);

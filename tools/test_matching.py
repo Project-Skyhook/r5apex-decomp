@@ -85,6 +85,39 @@ class MatchingTools(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, r"client\.jsonl:2 unreadable draft"):
                 deferred_work.check_journals()
 
+    def test_retry_list_recovers_original_content_without_overwriting_drafts(self):
+        import sqlite3
+        from contextlib import closing
+
+        with tempfile.TemporaryDirectory() as folder, closing(sqlite3.connect(":memory:")) as db:
+            work = Path(folder) / "phase2"
+            work.mkdir()
+            root = Path(folder) / "wip"
+            root.mkdir()
+            live = root / "live.cpp"
+            live.write_bytes(b"new")
+            missing = root / "missing.cpp"
+            old = deferred_work.digest(b"old")
+            current = deferred_work.digest(b"new")
+            with patch.object(deferred_work, "WORK", work):
+                deferred_work.ingest(db, set())
+                db.execute("INSERT INTO snapshots VALUES (?,?)", (old, b"old"))
+                rows = [dict(va="0x140001000", file=str(live), snapshot=old),
+                        dict(va="0x140002000", file=str(live), snapshot=current),
+                        dict(va="0x140003000", file=str(missing), snapshot=old)]
+                for _ in range(2):
+                    paths = deferred_work.export_retry_list(db, rows).read_text().splitlines()
+                    self.assertEqual(paths, [f"archived_retries/{old}.cpp", "live.cpp"])
+                    self.assertEqual([(root / path).read_bytes() for path in paths], [b"old", b"new"])
+                    self.assertFalse(missing.exists())
+                (root / paths[0]).write_bytes(b"user change")
+                with self.assertRaisesRegex(ValueError, "edited"):
+                    deferred_work.export_retry_list(db, rows)
+                self.assertEqual((root / paths[0]).read_bytes(), b"user change")
+                db.execute("DELETE FROM snapshots")
+                with self.assertRaisesRegex(ValueError, "corrupt snapshot"):
+                    deferred_work.export_retry_list(db, rows)
+
     def test_retry_queue_indexes_wins_and_checks_each_current_header_once(self):
         import sqlite3
         from contextlib import closing

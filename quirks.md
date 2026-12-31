@@ -60,6 +60,12 @@ Install the optional C++ parser locally with `python -m pip install --only-binar
 
 Use `--mode fields` to try a carry or SIMD transfer on a pointer or array field where it is indexed or used to access another member. This uses the same parser and tests up to 20 sites per function. Each edit changes a single read. Review the best candidate for additional changes to control flow or local declarations before rerunning strict checks.
 
+Use `--mode calls` for individual pointer arguments or pairs of pointer arguments at direct calls. The parser skips reference parameters, variadic tails and arguments containing calls. It limits each function to 20 groups. For a ranked list of deferred drafts, run `python tools/deferred_work.py --retry-list` and use `--list build/phase2/retries.txt`. If a draft has changed or disappeared, the export recovers the archived contents in a separate file.
+
+With the default flags, passing both output addresses through `PointerOps::ThroughSimd` at the fallback pool counter in `src/engine/private_memory_report.cpp` restored the address load order at +0xc4 in a 738-byte function. Applying the same pair to the fixed pool counter alone left the difference unchanged. Keeping both block counts as ordinary zero-initialized locals emitted two register stores. Declaring them const produced immediate stores and grew the function to 752 bytes.
+
+In `src/game/server/script_stop_observing.cpp`, passing the receiver output address directly saved RDI first. Using `ThroughSimd` on that address saved RBX first and matched all 94 bytes under the default flags.
+
 For broader searches use `--mode locals pairs late arguments indices scalars single` or `--mode receivers`. The default batch shares compiler launches across up to eight independent object files. Screening can miss a good variant. Recompile the original translation unit in isolation before accepting a result.
 
 Inspect aliasing, volatile access, side effects, object lifetimes and branch conditions. Run the normal exact byte, strict relocation and data-reference checks on the final source. A similar draft stays in scratch space.

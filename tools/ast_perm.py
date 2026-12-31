@@ -23,7 +23,9 @@ def parser():
         includes.extend(sdk.split(os.pathsep))
     args = ["-x", "c++", "-std=c++14", "-target", "x86_64-pc-windows-msvc",
             "-fms-extensions", "-fms-compatibility", "-fms-compatibility-version=19.13",
-            "-D_HAS_EXCEPTIONS=0", "-DNDEBUG", "-w", *("-I" + str(p) for p in includes)]
+            # The SDK's cast-based offsetof fails Clang's constant expression checks.
+            "-D_CRT_USE_BUILTIN_OFFSETOF", "-D_HAS_EXCEPTIONS=0", "-DNDEBUG", "-w",
+            *("-I" + str(p) for p in includes)]
     return ci, index, args
 
 
@@ -262,12 +264,61 @@ def _stage_fields(function, data):
             return
 
 
-def edits(source, *, indices_only=False, fields_only=False):
+def call_edits(source):
+    """Try moving a pointer into a register at its call site, singly or in pairs."""
+    yield from edits(source, calls_only=True)
+
+
+def _stage_calls(function, data):
+    if re.search(rb"(?m)^\s*#\s*define\s+(?:PointerOps|ThroughCarry|ThroughSimd)\b", data):
+        return
+    include = b'#include "tier0/pointer_bits.h"\n'
+    if include in data:
+        include = b""
+    count = 0
+    for call in function.walk_preorder():
+        if call.kind.name != "CALL_EXPR" or not call.referenced:
+            continue
+        callee = call.referenced
+        if (callee.kind.name != "FUNCTION_DECL" or callee.spelling.startswith("operator")
+                or callee.spelling in ("ThroughCarry", "ThroughSimd")):
+            continue
+        sites = []
+        for param, arg in zip(callee.get_arguments(), call.get_arguments()):
+            if param.type.get_canonical().kind.name != "POINTER":
+                continue
+            value = unwrap(arg)
+            if value.type.get_canonical().kind.name != "POINTER":
+                continue
+            start, end = value.extent.start.offset, value.extent.end.offset
+            if not (call.extent.start.offset < start < end < call.extent.end.offset):
+                continue
+            if not re.fullmatch(rb"&?\w+(?:(?:->|\.)\w+)*", data[start:end]):
+                continue
+            if any(node.kind.name == "CALL_EXPR" for node in value.walk_preorder()):
+                continue
+            if not sites or start >= sites[-1][1]:
+                sites.append((start, end))
+        groups = [(site,) for site in sites] + list(zip(sites, sites[1:]))
+        for group in groups:
+            for method in ("ThroughSimd", "ThroughCarry"):
+                variant = data
+                for start, end in reversed(group):
+                    expr = b"PointerOps::" + method.encode() + b"(" + data[start:end] + b")"
+                    variant = variant[:start] + expr + variant[end:]
+                offsets = "_".join(str(start) for start, _ in group)
+                yield f"call_{offsets}_{method}", (include + variant).decode()
+            count += 1
+            if count >= 20:
+                return
+
+
+def edits(source, *, indices_only=False, fields_only=False, calls_only=False):
     """Try typed edits within one compound statement at a time."""
     directives = vm.parse_source_directives(source)[3]
     if len(directives) != 1 or not directives[0].get("symbol"):
         return
-    if not indices_only and not fields_only and source.count("->") < 2:
+    if not indices_only and not fields_only and not calls_only and source.count("->") < 2:
         return
     ci, index, args = parser()
     data = source.encode("utf-8")
@@ -286,6 +337,9 @@ def edits(source, *, indices_only=False, fields_only=False):
                     pending.append(child)
                 continue
             if child.spelling != directives[0]["symbol"] or not child.is_definition():
+                continue
+            if calls_only:
+                yield from _stage_calls(child, data)
                 continue
             if fields_only:
                 yield from _stage_fields(child, data)

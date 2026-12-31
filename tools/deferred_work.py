@@ -177,14 +177,43 @@ def retry_queue(db, verified):
     return queue
 
 
+def export_retry_list(db, queue):
+    """Give search_drafts the actual ranked snapshots, even if a worker reused a path."""
+    root = (WORK.parent / "wip").resolve()
+    archive = root / "archived_retries"
+    archive.mkdir(parents=True, exist_ok=True)
+    paths = []
+    for row in queue:
+        sha = row["snapshot"]
+        draft = Path(row["file"]).resolve()
+        if not (draft.is_relative_to(root) and draft.suffix.lower() == ".cpp"
+                and draft.is_file() and digest(draft.read_bytes()) == sha):
+            record = db.execute("SELECT data FROM snapshots WHERE hash=?", (sha,)).fetchone()
+            if not record or digest(record[0]) != sha:
+                raise ValueError(f"Missing or corrupt snapshot for {row['va']}")
+            draft = archive / f"{sha}.cpp"
+            try:
+                with draft.open("xb") as out:
+                    out.write(record[0])
+            except FileExistsError:
+                if digest(draft.read_bytes()) != sha:
+                    raise ValueError(f"Archived retry has been edited: {draft}") from None
+        paths.append(draft.relative_to(root).as_posix())
+    target = WORK / "retries.txt"
+    target.write_text("".join(path + "\n" for path in dict.fromkeys(paths)), encoding="utf-8")
+    return target
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--check-only", action="store_true", help="Validate journal records without changing the archive")
     ap.add_argument("--restore", help="Write the best archived draft for a VA into build/phase2/restored")
+    ap.add_argument("--retry-list", action="store_true",
+                    help="Export build/phase2/retries.txt for search_drafts using the ranked snapshot contents")
     args = ap.parse_args()
     if args.check_only:
-        if args.restore:
-            ap.error("--restore cannot be used with --check-only")
+        if args.restore or args.retry_list:
+            ap.error("--restore and --retry-list cannot be used with --check-only")
         check_journals()
         return
     WORK.mkdir(parents=True, exist_ok=True)
@@ -193,6 +222,8 @@ def main():
     with sqlite3.connect(INDEX) as db:
         ingest(db, verified)
         queue = retry_queue(db, verified)
+        if args.retry_list:
+            print(export_retry_list(db, queue))
         pending = {v for v, in db.execute("SELECT DISTINCT va FROM events WHERE won=0")}
         print(f"Deferred {len(pending)}, subsequently verified {len(pending & verified)}, ready to revisit {len(queue)}")
         if args.restore:

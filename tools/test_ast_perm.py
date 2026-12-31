@@ -54,6 +54,40 @@ class TypedEdits(unittest.TestCase):
         self.assertFalse(variants("int m = p->x; int n = p->x;", receiver="volatile S*"))
         self.assertFalse(variants("int xValue = p->x; int n = p->x;"))
 
+    def test_pointer_call_arguments(self):
+        source = """// UTF-8 α
+#include <stddef.h>
+struct S { int* slot; };
+static_assert(offsetof(S, slot) == 0, "slot offset");
+void consume(int, int*, int*);
+// @decomp va=0x140001000 symbol=Test
+extern "C" void Test(S* p, int n)
+{
+    consume(n, &n, p->slot);
+}
+"""
+        edits = list(ast_perm.call_edits(source))
+        self.assertEqual(len(edits), 6)
+        self.assertEqual(len({name for name, _ in edits}), 6)
+        for op in ("ThroughSimd", "ThroughCarry"):
+            prefix = "PointerOps::" + op
+            for a, b in (("&n", prefix + "(p->slot)"), (prefix + "(&n)", "p->slot"),
+                         (prefix + "(&n)", prefix + "(p->slot)")):
+                self.assertIn('#include "tier0/pointer_bits.h"\n' +
+                              source.replace("&n, p->slot", a + ", " + b), [s for _, s in edits])
+
+    def test_skip_references_variadic_tail_and_side_effects(self):
+        source = """int* get();
+void consume(int*&, int*, int*, ...);
+// @decomp va=0x140001000 symbol=Test
+extern "C" void Test(int* p)
+{
+    consume(p, get(), p + 1, p);
+}
+"""
+        self.assertFalse(list(ast_perm.call_edits(source)))
+        self.assertFalse(list(ast_perm.call_edits(source.replace("get(),", "missing(),"))))
+
     def test_pointer_field_uses(self):
         source = """// UTF-8 α
 struct Item { int value; };

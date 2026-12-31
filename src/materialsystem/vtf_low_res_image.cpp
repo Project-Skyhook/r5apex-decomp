@@ -1,3 +1,4 @@
+#include "materialsystem/image_format.h"
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -28,7 +29,6 @@ static FORCEINLINE s32* SizeSlot(s32* slot)
 }
 
 extern "C" VTFResEntry* Phys_BinSearch24(CVTFTexture* self, u32 tag);
-extern "C" s32 MemoryRequired_1401BFCD0(s32 w, s32 h, s32 depth, s32 mips, s32 fmt, void* output);
 }
 
 // @decomp va=0x1405a1750 symbol=CVTFTexture_vfunc13 status=cleaned name=CVTFTexture::vfunc_13 subsys=physics

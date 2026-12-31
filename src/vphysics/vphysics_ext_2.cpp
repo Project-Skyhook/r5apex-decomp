@@ -1,3 +1,4 @@
+#include "materialsystem/image_format.h"
 #include "physics_text_parser.h"
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
@@ -488,7 +489,6 @@ struct Resource
     int offset;
 };
 extern "C" Resource* GetResource_1405A28A0(Texture*, unsigned);
-extern "C" int MemoryRequired_1401BFCD0(int, int, int, int, int, void*);
 extern "C" int NumMips_1401BFE10(int, int, int);
 extern "C" void Allocate_1405A12E0(byte**, int*, int);
 extern "C" void Add_1405A2930(Texture*, unsigned);

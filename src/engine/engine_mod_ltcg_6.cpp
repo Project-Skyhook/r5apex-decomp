@@ -1,3 +1,4 @@
+#include "tier0/heap_stats.h"
 // @decomp-ltcg
 // Consolidated Source Engine decompilation unit.
 #include <intrin.h>
@@ -173,18 +174,7 @@ namespace src_m1 {
 // Collect current and peak usage for small, medium and large heap allocations.
 
 
-struct PageBucket
-{
-    byte pad[20];
-    int count;
-    byte reserved[72];
-};
-
-struct PagePools
-{
-    byte pad[0x420];
-    PageBucket buckets[34];
-};
+using namespace HeapStats;
 
 extern "C" DECOMP_NOINLINE void CountPagedBytes_14045F3C0(const PagePools* pools, s64* total, s64* __restrict unused)
 {
@@ -195,53 +185,17 @@ extern "C" DECOMP_NOINLINE void CountPagedBytes_14045F3C0(const PagePools* pools
     *total = size;
 }
 
-struct Segment
-{
-    char* base;
-    size_t size;
-    Segment* next;
-    unsigned flags;
-};
+extern "C" __declspec(noreturn) void Abort_1411BEAF0();
 
-struct Chunk
-{
-    size_t prevSize, head;
-    Chunk *next, *prev, *child[2], *parent;
-    unsigned index;
-};
+extern "C" size_t g_MSpaceMagic_167F4F510;
 
-struct Heap
-{
-    unsigned smallMap, treeMap;
-    size_t victimSize, topSize;
-    void* least;
-    Chunk* victim;
-    Chunk* top;
-    size_t trim;
-    size_t checks, magic;
-    Chunk* bins[66];
-    Chunk* trees[32];
-    size_t footprint;
-    size_t peak;
-    unsigned flags;
-    char padding[4];
-    char lock[24];
-    Segment segment;
-};
-extern "C" __declspec(noreturn) void Fatal_1411BEAF0();
-
-extern "C" size_t g_Magic_167F4F510;
-
-struct Info { size_t values[10]; };
 struct Stat { const char* name; int value; };
 
 extern "C" {
 extern Stat g_Stats_14D40B540[64];
 extern int g_Count_14D40B950;
 extern size_t g_SmallPeak_1696CC5B0, g_MediumPeak_1696CC5A8;
-extern Heap *g_Medium_14D40B948, *g_Large_14D40B940;
-void CountSmall_14045F9C0(char*, s64*, s64*);
-Info* Report_1404697F0(Info*, Heap*);
+extern Heap* g_MSpaces_14D40B940[2];
 }
 static FORCEINLINE void Push(const char* name, size_t bytes)
 {
@@ -254,8 +208,8 @@ static FORCEINLINE void Push(const char* name, size_t bytes)
 }
 static FORCEINLINE Heap* Validate(Heap* heap)
 {
-    if (heap->magic != g_Magic_167F4F510)
-        Fatal_1411BEAF0();
+    if (heap->magic != g_MSpaceMagic_167F4F510)
+        Abort_1411BEAF0();
     return heap;
 }
 
@@ -263,7 +217,7 @@ static FORCEINLINE Heap* Validate(Heap* heap)
 extern "C" DECOMP_NOINLINE u64 GetFreePoolBytes(char* self)
 {
     s64 used, unused;
-    CountSmall_14045F9C0(self + 16, &used, &unused);
+    CountPoolBytes_14045F9C0(reinterpret_cast<PagePools*>(self + 16), &used, &unused);
     size_t bytes = used;
     size_t free = unused;
     CountPagedBytes_14045F3C0(reinterpret_cast<PagePools*>(self + 0x10e0), &used, &unused);
@@ -281,7 +235,7 @@ extern "C" DECOMP_NOINLINE int GetStats_1404624D0(char* self, Stat** out)
     if (!out)
         return 0;
     s64 used, unused;
-    CountSmall_14045F9C0(self + 16, &used, &unused);
+    CountPoolBytes_14045F9C0(reinterpret_cast<PagePools*>(self + 16), &used, &unused);
     size_t bytes = used;
     CountPagedBytes_14045F3C0(reinterpret_cast<PagePools*>(self + 0x10e0), &used, &unused);
     bytes += used;
@@ -289,22 +243,21 @@ extern "C" DECOMP_NOINLINE int GetStats_1404624D0(char* self, Stat** out)
     g_Count_14D40B950 = 0;
     Push("SBH_cur", bytes);
     Push("SBH_max", g_SmallPeak_1696CC5B0);
-    Info info, snapshot;
-    info = *Report_1404697F0(&snapshot, Validate(g_Medium_14D40B948));
-    bytes = info.values[7];
+    MallInfo info = Heap_MallInfo(Validate(g_MSpaces_14D40B940[1]));
+    bytes = info.uordblks;
     g_MediumPeak_1696CC5A8 = g_MediumPeak_1696CC5A8 > bytes ? g_MediumPeak_1696CC5A8 : bytes;
     Push("MBH_cur", bytes);
     Push("MBH_max", g_MediumPeak_1696CC5A8);
-    info = *Report_1404697F0(&snapshot, Validate(g_Large_14D40B940));
-    Heap* heap = g_Large_14D40B940;
-    if (heap->magic != g_Magic_167F4F510)
-        Fatal_1411BEAF0();
+    info = Heap_MallInfo(Validate(g_MSpaces_14D40B940[0]));
+    Heap* heap = g_MSpaces_14D40B940[0];
+    if (heap->magic != g_MSpaceMagic_167F4F510)
+        Abort_1411BEAF0();
     size_t current = heap->footprint;
-    size_t peak = heap->peak;
+    size_t peak = heap->maxFootprint;
     Push("LBH_cur", current);
     Push("LBH_max", peak);
-    Push("LBH_arena", info.values[0]);
-    Push("LBH_free", info.values[8]);
+    Push("LBH_arena", info.arena);
+    Push("LBH_free", info.fordblks);
     *out = g_Stats_14D40B540;
     return g_Count_14D40B950;
 }

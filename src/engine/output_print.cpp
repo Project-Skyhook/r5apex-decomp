@@ -1,14 +1,12 @@
 #include "tier0/platform.h"
 #include <stdarg.h>
 
+#include "memory_report.h"
+
+using MemoryReport::Output;
+
 namespace
 {
-struct Output
-{
-    void* stream;
-    bool reserved;
-    bool echo;
-};
 extern "C" u64* PrintfOptions_1401B5A00();
 extern "C" int Vsnprintf_1411ABF48(u64, char*, size_t, const char*, void*, va_list);
 extern "C" int WriteString_1411AC6DC(const char*, void*);

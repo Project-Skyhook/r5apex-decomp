@@ -1,3 +1,4 @@
+#include "tier0/heap_stats.h"
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
 #include <string.h>
@@ -2105,23 +2106,7 @@ extern "C" DECOMP_NOINLINE void QueueCapturedVoice(void* capture)
 // --- Merged from zq2r_page_usage.cpp ---
 namespace src_m17 {
 // Count committed bytes in the 16 KB page pools.
-
-
-namespace
-{
-struct PageBucket
-{
-    byte pad[20];
-    int count;
-    byte reserved[72];
-};
-
-struct PagePools
-{
-    byte pad[0x420];
-    PageBucket buckets[34];
-};
-}
+using HeapStats::PagePools;
 
 // @decomp va=0x14045f9c0 symbol=CountPoolBytes_14045F9C0 status=cleaned name=CountPoolBytes_14045F9C0 subsys=engine_core
 extern "C" DECOMP_NOINLINE void CountPoolBytes_14045F9C0(const PagePools* pools, s64* total, s64* __restrict unused)

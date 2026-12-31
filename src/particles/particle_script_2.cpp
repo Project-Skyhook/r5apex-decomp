@@ -1494,3 +1494,18 @@ static __forceinline void Ent_MarkNetDirtyScr7(u8* pEnt)
     }
 }
 
+
+extern "C" void ParticleApply_140BB3660(SQObject2* object, const f32* value);
+
+// @decomp va=0x140bc4730 symbol=SQ_ParticleCall_140BC4730 status=cleaned subsys=particles
+extern "C" DECOMP_NOINLINE s32 SQ_ParticleCall_140BC4730(HSQUIRRELVM2* vm)
+{
+    SQObject2* stack = vm->m_pStackBase;
+    SQObject2 object = stack[1];
+    SQObject2* argument = &object;
+    if (object.m_nType == 0x1000001u)
+        argument = nullptr;
+
+    ParticleApply_140BB3660(argument, &stack[2].vec.x);
+    return SQ_FinishReturn(vm, 0);
+}

@@ -308,7 +308,8 @@ def main():
             if not requested and b"__imp_" not in link_map.read_bytes():
                 continue
             data = vm.parse_ltcg_dll(dll, link_map, directives)
-        elif any(int(d["va"], 16) in name_buffers for d in directives):
+        elif any(int(d["va"], 16) in name_buffers or int(d["va"], 16) in static_guards.GUARDED_POINTERS
+                 for d in directives):
             data = vm.parse_coff_obj(obj, data_symbols=initializers)
         else:
             data = vm.parse_coff_obj(obj)
@@ -326,6 +327,10 @@ def main():
             guard_symbols = None
             if va in guards:
                 guard_symbols = static_guards.guard_targets(va, body, target, guards[va])
+            if (not ltcg and not args.imports_only and not args.local_labels_only
+                    and va in static_guards.GUARDED_POINTERS):
+                local_targets.update(static_guards.guarded_pointer(
+                    va, directive["symbol"], body, target, initializers, pe, guard_symbols or {}))
             if cleanup and va in script_cleanup.REGISTRATIONS:
                 local_targets = cleanup.check(va, body, target, data)
                 if guard_symbols is not None:

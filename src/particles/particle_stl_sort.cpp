@@ -76,3 +76,9 @@ extern "C" void KeepSortInstantiationsW9(
     std::sort(g, h, SortPredU8W9());
     std::sort(i, j, SortPred16IntW9());
 }
+
+// @decomp va=0x140f3f190 symbol=AI_SortRange_140F3F190 status=cleaned subsys=ai_and_nav
+extern "C" DECOMP_NOINLINE void AI_SortRange_140F3F190(SortElem8Off4W9* first, SortElem8Off4W9* last, SortPred8Off4W9 predicate)
+{
+    std::sort(first, last, predicate);
+}

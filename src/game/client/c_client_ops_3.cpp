@@ -1253,6 +1253,43 @@ extern "C" DECOMP_NOINLINE s32 Sq_GetPlayersByTeamFunc_1408EF2B0(SQVM* vm)
     return SqEpilogue(vm, 1);
 }
 
+struct ScriptVectorArgument
+{
+    u32 type;
+    float x, y, z;
+};
+
+struct Vec4Color
+{
+    s32   zero;
+    float r, g, b;
+    float x, y, z;
+};
+
+extern "C" IVObj g_ColorManager_1422DAFE0;
+
+// @decomp va=0x1407b1f90 symbol=SqSetColorVec_1407B1F90 status=cleaned subsys=client_entities
+extern "C" DECOMP_NOINLINE s32 SqSetColorVec_1407B1F90(SQVM* vm)
+{
+    SqObj* args = vm->m_pStackBase;
+    float b = SqArgFloat(args[3]);
+    float g = SqArgFloat(args[2]);
+    float r = SqArgFloat(args[1]);
+    {
+        Vec4Color color;
+        color.zero = 0;
+        color.r = r;
+        color.g = g;
+        color.b = b;
+        const auto& v = reinterpret_cast<const ScriptVectorArgument&>(args[4]);
+        color.x = v.x;
+        color.y = v.y;
+        color.z = v.z;
+        reinterpret_cast<void(*)(IVObj*, Vec4Color*)>(g_ColorManager_1422DAFE0.vtable[3])(&g_ColorManager_1422DAFE0, &color);
+    }
+    return SqEpilogue(vm, 0);
+}
+
 // @decomp va=0x1408fc2b0 symbol=SqQueryKeyInt_1408FC2B0 status=cleaned name=sub_1408fc2b0 subsys=client_entities
 extern "C" DECOMP_NOINLINE s32 SqQueryKeyInt_1408FC2B0(SQVM* vm)
 {

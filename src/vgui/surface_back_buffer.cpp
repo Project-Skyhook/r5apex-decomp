@@ -67,3 +67,11 @@ extern "C" DECOMP_NOINLINE bool Surface_ResizeBuffer(void*, SurfaceWinInfo* win)
 
     return true;
 }
+
+// @decomp va=0x14053e5d0 symbol=MatSystemSurface_SupportsFeature status=cleaned name=CMatSystemSurface::SupportsFeature subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE bool MatSystemSurface_SupportsFeature(void*, s32 cap)
+{
+    if (cap > 0)
+        return cap <= 2 || cap == 6;
+    return false;
+}

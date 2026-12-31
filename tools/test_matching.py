@@ -1199,6 +1199,43 @@ extern "C" void Example(
             with patch.dict(data, {rva: bytes(changed)}), self.assertRaises(ValueError):
                 check_data_refs.material_mode_offset(image, base)
 
+    def test_guarded_pointer_checks_both_operands_and_storage(self):
+        from static_guards import guarded_pointer
+
+        va, pointer, guard = 0x1404847A0, 0x16A28AC00, 0x16A28AC10
+        symbol = "GetPanelService_1404847A0"
+        local = f"?instance@?1??{symbol}@@9@4PEAXEA"
+        segment = SimpleNamespace(Name=b".data", Characteristics=0x80000000,
+                                  VirtualAddress=0x2A28AB00, SizeOfRawData=0x100,
+                                  Misc_VirtualSize=0x114)
+        image = SimpleNamespace(OPTIONAL_HEADER=SimpleNamespace(ImageBase=0x140000000),
+                                get_section_by_rva=lambda rva: segment)
+        section = dict(chars=0x80000080, size=12, bytes=b"", relocs=[])
+        data = {local: (section, 0), "guard": (section, 8)}
+        raw = bytes.fromhex("48 8b 05 00 00 00 00 48 89 05 00 00 00 00")
+        target = bytearray(raw)
+        body = {"bytes": raw, "relocs": []}
+        for off in (3, 10):
+            struct.pack_into("<i", target, off, pointer - va - off - 4)
+            body["relocs"].append(dict(target=local, offset=off, size=4, type=4, const_bytes=None))
+
+        def validate():
+            return guarded_pointer(va, symbol, body, target, data, image, {"guard": guard})
+
+        self.assertEqual(validate(), {local: pointer})
+        for off in (3, 10):
+            target[off] ^= 8
+            with self.assertRaises(ValueError):
+                validate()
+            target[off] ^= 8
+        data[local] = (section, 4)
+        with self.assertRaises(ValueError):
+            validate()
+        data[local] = (section, 0)
+        segment.SizeOfRawData += 8
+        with self.assertRaises(ValueError):
+            validate()
+
     def test_thread_epoch_requires_both_runtime_writers(self):
         tls = SimpleNamespace(StartAddressOfRawData=0x1000, EndAddressOfRawData=0x1100)
         block = bytes.fromhex("00 00 00 80")

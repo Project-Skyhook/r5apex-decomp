@@ -9,6 +9,46 @@ from capstone.x86 import X86_REG_CH, X86_REG_CL, X86_REG_CX, X86_REG_ECX, X86_RE
 from audit_relocs import RUNTIME_TARGETS
 
 
+# Function VA, local pointer identifier and zero-initialized storage address.
+GUARDED_POINTERS = {
+    0x1404847A0: ("instance", 0x16A28AC00),
+}
+
+
+def guarded_pointer(va, symbol, body, target, data, pe, guards):
+    """Require one read and one store to the same guarded pointer in both images."""
+    identifier, address = GUARDED_POINTERS[va]
+    name = f"?{identifier}@?1??{symbol}@@9@4PEAXEA"
+    if len(guards) != 1 or name not in data:
+        raise ValueError(f"Missing static pointer or guard at {va:#x}")
+    guard, guard_va = next(iter(guards.items()))
+    if guard not in data:
+        raise ValueError(f"Missing guard storage at {va:#x}")
+    if address < guard_va + 4 and guard_va < address + 8:
+        raise ValueError(f"Guard overlaps pointer at {va:#x}")
+    for label, dest, size in ((guard, guard_va, 4), (name, address, 8)):
+        section, offset = data[label]
+        rva = dest - pe.OPTIONAL_HEADER.ImageBase
+        segment = pe.get_section_by_rva(rva)
+        if (section["chars"] & 0x80000080 != 0x80000080 or section["bytes"] or section["relocs"]
+                or offset < 0 or offset % size or offset + size > section["size"]
+                or segment is None or segment.Name.rstrip(b"\0") != b".data"
+                or not segment.Characteristics & 0x80000000 or dest % size
+                or not segment.SizeOfRawData <= rva - segment.VirtualAddress <= segment.Misc_VirtualSize - size):
+            raise ValueError(f"Invalid zero-initialized storage for {label}")
+    uses = [r for r in body["relocs"] if r["target"] == name]
+    if len(uses) != 2:
+        raise ValueError(f"Expected two references to {name}")
+    for rel, op in zip(sorted(uses, key=lambda r: r["offset"]), (b"\x48\x8b\x05", b"\x48\x89\x05")):
+        off = rel["offset"]
+        if (rel["type"] != 4 or rel["size"] != 4 or rel["const_bytes"] is not None
+                or not 3 <= off <= len(target) - 4 or target[off-3:off] != op
+                or body["bytes"][off-3:off+4] != op + bytes(4)
+                or va + off + 4 + struct.unpack_from("<i", target, off)[0] != address):
+            raise ValueError(f"Invalid local pointer reference at {va + off:#x}")
+    return {name: address}
+
+
 def load_guards(path, pe):
     base = pe.OPTIONAL_HEADER.ImageBase
     ranges = [(base + section.VirtualAddress + section.SizeOfRawData,

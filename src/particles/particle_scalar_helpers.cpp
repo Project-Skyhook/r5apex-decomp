@@ -2,6 +2,7 @@
 // @decomp-flags /fp:precise
 
 #include "tier0/platform.h"
+#include "vscript/script_type_names.h"
 #include <intrin.h>
 
 // --- particles_scalar1 ---
@@ -45,34 +46,7 @@ static FORCEINLINE s32 ClampCPIndexS1(s32 nCP, s32 nMax)
 // @decomp va=0x140b2bd50 symbol=SQ_IdType2NameS1 status=cleaned name=sub_140b2bd50 subsys=particles
 extern "C" DECOMP_NOINLINE const char* SQ_IdType2NameS1(s32 nType)
 {
-    switch (nType)
-    {
-    case 0x00000000: return "var";
-    case 0x00040000: return "vector";
-    case 0x01000001: return "null";
-    case 0x01000008: return "bool";
-    case 0x04000000: return "float or int";
-    case 0x05000002: return "int";
-    case 0x05000004: return "float";
-    case 0x08000010: return "string";
-    case 0x08000040: return "array";
-    case 0x08000100: return "function";
-    case 0x08000200: return "function";
-    case 0x08000400: return "asset";
-    case 0x08001000: return "thread";
-    case 0x08002000: return "function";
-    case 0x08004000: return "class";
-    case 0x08010000: return "weakref";
-    case 0x08080000: return "unimplemented function";
-    case 0x08100000: return "structdef";
-    case 0x08200000: return "struct instance";
-    case 0x0a000020: return "table";
-    case 0x0a000080: return "userdata";
-    case 0x00000800: return "userdata";
-    case 0x0a008000: return "instance";
-    case 0x0a400000: return "entity";
-    default: return nullptr;
-    }
+    return ScriptNative::TypeName(nType);
 }
 
 struct COBBBoxS1
@@ -1492,4 +1466,3 @@ extern "C" DECOMP_NOINLINE void EntBf0_Forward(CEntBf0* pSelf, void* p1, void* p
     reinterpret_cast<Vfn>((*pSelf->m_pChild62C8)[1])(pSelf->m_pChild62C8, p1, p2, p3, fl4, bFlag, pSub);
 }
 } // namespace detail_particles_small2
-

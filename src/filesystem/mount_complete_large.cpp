@@ -1,12 +1,8 @@
 // Source Engine filesystem: CompleteMount implementation.
-#include "tier0/platform.h"
+#include "tier0/job_wait.h"
 #include <intrin.h>
 
 namespace MountCompletion {
-struct Job {
-    u64 state;
-    u8 storage[56];
-};
 struct Request {
     int index;
     u8 state;
@@ -20,7 +16,6 @@ struct Allocator {
 extern "C" Allocator* g_Allocator_14D40B538;
 extern "C" Allocator* CreateAllocator_140462930();
 extern "C" u32 g_MountJob_14171A9B0;
-extern "C" Job g_Jobs_167EE3E20[];
 extern "C" Request* g_MountRequest_1671710A8;
 extern "C" void* g_MountBuffer_1671710A0;
 extern "C" void* g_MountContext_167171090;

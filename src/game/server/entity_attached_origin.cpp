@@ -1,15 +1,14 @@
 #include "mathlib/vector.h"
+#include "game/server/entity_handle_lookup.h"
 #include <string.h>
 namespace
 {
-struct Slot { u8* entity; unsigned serial; u8 reserved[36]; };
-extern "C" Slot g_EntList_14241F1A8[];
 extern "C" void UpdateEntBounds_140D00790(u8*);
 static FORCEINLINE u8* ResolveHandle(unsigned handle)
 {
     if (handle == ~0u)
         return nullptr;
-    Slot& slot = g_EntList_14241F1A8[u16(handle)];
+    ServerHandles::Entry& slot = ServerHandles::g_EntInfoList_14241F1A8[u16(handle)];
     return slot.serial == handle >> 16 ? slot.entity : nullptr;
 }
 }

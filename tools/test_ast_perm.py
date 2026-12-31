@@ -72,6 +72,46 @@ int Test(Node* first) { Node* current = first; return current->index; }
         self.assertTrue(any("IndexOps::ThroughCarry(current->index)" in v for v in edits.values()))
         self.assertFalse(list(ast_perm.arithmetic_edits(src)))
 
+    def test_sized_reads_preserve_integer_width(self):
+        src = """struct Entry { unsigned char multiplier; short offset; };
+// @decomp va=0x140001000 symbol=Test
+long long Test(Entry* e, long long delta, int index) {
+    return delta + e->multiplier * index + e->offset;
+}
+"""
+        rows = list(ast_perm.size_edits(src))
+        self.assertEqual(len(rows), 6)
+        for ns, expr in (("Wide", "delta"), ("Index", "e->multiplier"), ("Index", "e->offset")):
+            for method in ("ThroughSimd", "ThroughCarry"):
+                matched = [s for _, s in rows if f"{ns}Ops::{method}({expr})" in s]
+                self.assertEqual(len(matched), 1, expr)
+                self.assertIn(f'#include "tier0/{ns.lower()}_bits.h"', matched[0])
+
+    def test_skip_volatile_sized_reads_and_bitfields(self):
+        src = """struct Entry { unsigned short flags : 5; volatile long long state; };
+// @decomp va=0x140001000 symbol=Test
+long long Test(Entry* e) { return e->state + e->flags; }
+"""
+        self.assertFalse(list(ast_perm.size_edits(src)))
+
+    def test_array_and_pointer_reads(self):
+        src = """// @decomp va=0x140001000 symbol=Test
+int Test(const unsigned char* done, int i, const int* p) { return done[i] + *p; }
+"""
+        rows = list(ast_perm.element_edits(src))
+        self.assertEqual(len(rows), 4)
+        self.assertTrue(any("IndexOps::ThroughSimd(done[i])" in s for _, s in rows))
+        self.assertTrue(any("IndexOps::ThroughCarry(*p)" in s for _, s in rows))
+
+    def test_element_read_restrictions(self):
+        src = """int next();
+// @decomp va=0x140001000 symbol=Test
+int Test(int* p, volatile int* v, int i) { p[i] = 0; return EXPR; }
+"""
+        for expr in ("v[i]", "*v", "p[next()]", "p[i++]", "p[++i]", "p[i]++", "(*p)++"):
+            with self.subTest(expr):
+                self.assertFalse(list(ast_perm.element_edits(src.replace("EXPR", expr))))
+
     def test_skip_writes_and_volatile_reads(self):
         src = """struct Node { volatile int state; int index; };
 // @decomp va=0x140001000 symbol=Test

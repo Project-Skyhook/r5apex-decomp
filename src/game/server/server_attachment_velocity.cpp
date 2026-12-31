@@ -1,17 +1,10 @@
 // @decomp-flags /fp:precise /d2SSAOptimizer-
 #include "mathlib/vmatrix.h"
+#include "game/server/entity_handle_lookup.h"
 
 namespace
 {
 struct CBaseEntity;
-struct EntInfo
-{
-    void* m_pEntity;
-    u32 m_SerialNumber;
-    byte pad[36];
-};
-
-extern "C" EntInfo g_EntList_14241F1A8[];
 extern "C" void GetAttachAngles_140CC95D0(CBaseEntity*, Vector*, float);
 extern "C" void AngleVectors_14042AE00(const Vector*, Vector*, Vector*);
 extern "C" matrix3x4_t* EntityToWorld_140D01240(CBaseEntity*, matrix3x4_t*);
@@ -30,8 +23,8 @@ extern "C" DECOMP_NOINLINE void Entity_UpdateAttachVel_140CC8FC0(CBaseEntity* se
     const u32& h = *reinterpret_cast<u32*>(reinterpret_cast<u8*>(self) + 0x310);
     if (h == 0xffffffffu)
         return;
-    EntInfo* info = &g_EntList_14241F1A8[h & 0xffffu];
-    if (info->m_SerialNumber != (h >> 16) || !info->m_pEntity)
+    ServerHandles::Entry* info = &ServerHandles::g_EntInfoList_14241F1A8[h & 0xffffu];
+    if (info->serial != (h >> 16) || !info->entity)
         return;
     matrix3x4_t xform;
     matrix3x4_t* __restrict m = EntityToWorld_140D01240(self, &xform);

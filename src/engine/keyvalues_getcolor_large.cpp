@@ -1,5 +1,5 @@
 // Source Engine: Reads a Color field from a KeyValues node with fallback default.
-#include "tier0/platform.h"
+#include "tier1/keyvalues_lookup.h"
 
 namespace KeyValueRead
 {
@@ -16,7 +16,6 @@ struct Key
     byte reserved[12];
     signed char type;
 };
-extern "C" Key* FindKey_1404744E0(Key*, const char*, bool);
 }
 using namespace KeyValueRead;
 
@@ -26,7 +25,7 @@ extern "C" int Scan_1401DBD60(const char*, const char*, ...);
 extern "C" DECOMP_NOINLINE Color* KeyValues_GetColor_140474EB0(Key* key, Color* out, const char* name, const Color& fallback)
 {
     *out = fallback;
-    Key* field = FindKey_1404744E0(key, name, false);
+    Key* field = KeyValueTree::FindKey<Key>(key, name, false);
     if (field)
     {
         if (field->type == 6)

@@ -1,16 +1,9 @@
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
+#include "game/server/entity_handle_lookup.h"
 
 namespace
 {
-struct CEntInfo48
-{
-    u8* m_pEntity;          // +0x00
-    s32 m_SerialNumber;     // +0x08
-    u8 pad0C[0x24];
-};
-
-extern "C" CEntInfo48 g_EntList_14241F1A8[];
 
 extern "C" u8* AI_FirstContact_140F02250(u8*, u64*);
 extern "C" u8* AI_NextContact_140F02310(u8*, u64*);
@@ -18,9 +11,9 @@ extern "C" void UpdateEnemyMemory_140E94180(u8*, u8*, u8*, int, u8*);
 
 static inline u8* ResolveHandle(u32 h)
 {
-    if (h == ~0u || g_EntList_14241F1A8[u16(h)].m_SerialNumber != (h >> 16))
+    if (h == ~0u || ServerHandles::g_EntInfoList_14241F1A8[u16(h)].serial != (h >> 16))
         return nullptr;
-    return g_EntList_14241F1A8[u16(h)].m_pEntity;
+    return ServerHandles::g_EntInfoList_14241F1A8[u16(h)].entity;
 }
 }
 

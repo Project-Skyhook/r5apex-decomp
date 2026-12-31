@@ -1,16 +1,6 @@
-#include "tier0/platform.h"
+#include "render_texture_array.h"
 
-namespace
-{
-struct TextureDimensionsPage
-{
-    u8 bytes[128 * 0x58 + 2];
-};
-
-extern "C" u16 g_TexHandleBase_141322DF8;
-extern "C" s16 g_TexPoolBase_141322F68;
-extern "C" TextureDimensionsPage** g_TexPool_167200588;
-}
+using namespace RenderTexture;
 
 // @decomp va=0x1403d4730 size=154 symbol=Render_GetTextureDimensions status=cleaned subsys=rendering
 extern "C" DECOMP_NOINLINE void Render_GetTextureDimensions(void*, s32* outW, s32* outH, s32 id)

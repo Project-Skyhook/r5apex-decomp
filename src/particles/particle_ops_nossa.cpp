@@ -1,6 +1,6 @@
 // @decomp-flags /d2SSAOptimizer-
 // Consolidated Source Engine decompilation unit.
-#include "tier1/utl_tree_ops.h"
+#include "particle_tree_byte.h"
 #include "tier0/platform.h"
 
 // --- Merged from particle_ops_nossa.cpp ---
@@ -97,18 +97,16 @@ static FORCEINLINE void RotateRightByte(TreeT* self, IdxT elem)
 }
 } // namespace AgW4lTree8
 
-extern "C" RBNode<u8, 24>* TreeLinksByte_140F3F8A0(CUtlRBTree<u8, 24>*, u8);
-
 // @decomp va=0x140f41610 symbol=Tree_RotateLeftByte_140F41610 status=cleaned name=sub_140f41610 subsys=particles
 extern "C" DECOMP_NOINLINE void Tree_RotateLeftByte_140F41610(CUtlRBTree<u8, 24>* self, u8 elem)
 {
-    AgW4lTree8::RotateLeftByte<CUtlRBTree<u8, 24>, RBNode<u8, 24>, u8, TreeLinksByte_140F3F8A0>(self, elem);
+    AgW4lTree8::RotateLeftByte<CUtlRBTree<u8, 24>, RBNode<u8, 24>, u8, TreeLinks_140F3F8A0>(self, elem);
 }
 
 // @decomp va=0x140f41750 symbol=Tree_RotateRightByte_140F41750 status=cleaned name=sub_140f41750 subsys=particles
 extern "C" DECOMP_NOINLINE void Tree_RotateRightByte_140F41750(CUtlRBTree<u8, 24>* self, u8 elem)
 {
-    AgW4lTree8::RotateRightByte<CUtlRBTree<u8, 24>, RBNode<u8, 24>, u8, TreeLinksByte_140F3F8A0>(self, elem);
+    AgW4lTree8::RotateRightByte<CUtlRBTree<u8, 24>, RBNode<u8, 24>, u8, TreeLinks_140F3F8A0>(self, elem);
 }
 } // namespace ag_u0
 

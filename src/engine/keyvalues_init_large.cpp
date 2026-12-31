@@ -1,6 +1,6 @@
 // Source Engine: KeyValues constructors/initializers attaching wide-string or uint64 child fields.
 
-#include "tier0/platform.h"
+#include "keyvalues_storage.h"
 
 namespace KeyValueInit
 {
@@ -58,23 +58,19 @@ struct Key
 }
 using namespace KeyValueInit;
 
-extern "C" void SetWString_1404750F0(Key*, const char*, const wchar_t*);
-
 // @decomp va=0x140472e70 symbol=InitKeyValueWString_140472E70 status=cleaned name=InitKeyValueWString_140472E70 subsys=engine_core
 extern "C" DECOMP_NOINLINE Key* InitKeyValueWString_140472E70(Key* key, const char* name, const char* field, const wchar_t* value)
 {
     key->Init(name);
-    SetWString_1404750F0(key, field, value);
+    SetWString_1404750F0(reinterpret_cast<KeyValueStorage::Key*>(key), field, value);
     return key;
 }
-
-extern "C" void SetUint64_140475240(Key*, const char*, u64);
 
 // @decomp va=0x140472f10 symbol=InitKeyValueUint64_140472F10 status=cleaned name=InitKeyValueUint64_140472F10 subsys=engine_core
 extern "C" DECOMP_NOINLINE Key* InitKeyValueUint64_140472F10(Key* key, const char* name, const char* field, u64 value)
 {
     key->Init(name);
-    SetUint64_140475240(key, field, value);
+    SetUint64_140475240(reinterpret_cast<KeyValueStorage::Key*>(key), field, value);
     return key;
 }
 

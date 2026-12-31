@@ -3,7 +3,7 @@
 #include <emmintrin.h>
 #include <string.h>
 #include <wchar.h>
-#include "tier0/platform.h"
+#include "keyvalues_storage.h"
 
 namespace KeyValueCopy
 {
@@ -70,7 +70,6 @@ using namespace KeyValueCopy;
 
 static_assert(sizeof(Key) == 0x50, "KeyValues size");
 
-
 static FORCEINLINE const char* Name(Key* key)
 {
     if (key)
@@ -79,33 +78,6 @@ static FORCEINLINE const char* Name(Key* key)
 }
 
 extern "C" void CopyChildren_140475700(Key*, Key*);
-struct Allocator
-{
-    virtual void Slot0() = 0;
-    virtual void* Alloc(size_t) = 0;
-    virtual void Slot2() = 0;
-    virtual void Slot3() = 0;
-    virtual void Slot4() = 0;
-    virtual void Free(void*) = 0;
-};
-extern "C" Allocator* g_pMemAlloc;
-extern "C" Allocator* CreateGlobalMemAlloc();
-
-static FORCEINLINE Allocator* Memory()
-{
-    if (!g_pMemAlloc)
-        g_pMemAlloc = CreateGlobalMemAlloc();
-    return g_pMemAlloc;
-}
-extern "C" void* Copy_14119E100(void*, const void*, size_t);
-
-
-struct KeyStorage {};
-FORCEINLINE void* operator new[](size_t bytes, KeyStorage)
-{
-    return Memory()->Alloc(bytes);
-}
-
 
 // @decomp va=0x140475760 symbol=MakeCopy_140475760 status=cleaned name=MakeCopy_140475760 subsys=engine_core
 extern "C" DECOMP_NOINLINE Key* MakeCopy_140475760(Key* key)
@@ -118,7 +90,7 @@ extern "C" DECOMP_NOINLINE Key* MakeCopy_140475760(Key* key)
         if (key->string)
         {
             size_t n = strlen(key->string);
-            copy->string = new (KeyStorage{}) char[n + 1];
+            copy->string = new (KeyValueStorage::StringAllocation{}) char[n + 1];
             Copy_14119E100(copy->string, key->string, n + 1);
         }
         break;
@@ -126,7 +98,7 @@ extern "C" DECOMP_NOINLINE Key* MakeCopy_140475760(Key* key)
         if (key->wideString)
         {
             size_t n = wcslen(key->wideString);
-            copy->wideString = new (KeyStorage{}) wchar_t[n + 1];
+            copy->wideString = new (KeyValueStorage::StringAllocation{}) wchar_t[n + 1];
             Copy_14119E100(copy->wideString, key->wideString, (n + 1) * sizeof(wchar_t));
         }
         break;
@@ -144,7 +116,7 @@ extern "C" DECOMP_NOINLINE Key* MakeCopy_140475760(Key* key)
             copy->color[i] = key->color[i];
         break;
     case 7:
-        copy->string = new (KeyStorage{}) char[8];
+        copy->string = new (KeyValueStorage::StringAllocation{}) char[8];
         _mm_store_sd(reinterpret_cast<double*>(copy->string), _mm_load_sd(reinterpret_cast<const double*>(key->string)));
         break;
     }

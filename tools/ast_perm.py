@@ -437,11 +437,53 @@ def read_edits(source, *, parse=None):
     yield from _value_edits(source, parse, _read_inputs, "read", limit=20)
 
 
-def _read_inputs(fn, data):
+_DEFAULT_KINDS = ("INT", "UINT", "POINTER")
+_SIZED_KINDS = ("UCHAR", "SCHAR", "CHAR_S", "CHAR_U", "SHORT", "USHORT", "LONGLONG", "ULONGLONG")
+
+
+def size_edits(source, *, parse=None):
+    """Try integer loads of 8, 16 or 64 bits without changing their signedness."""
+    yield from _value_edits(source, parse, _sized_inputs, "size", limit=20, kinds=_SIZED_KINDS)
+
+
+def _sized_inputs(fn, data):
+    # Narrow integer operands may be promoted to int before the expression is evaluated.
+    yield from _read_inputs(fn, data, _SIZED_KINDS + ("INT", "UINT"))
+
+
+def element_edits(source, *, parse=None):
+    """Stage a scalar read through a pointer or a built-in array subscript."""
+    yield from _value_edits(source, parse, _element_inputs, "elem", limit=18,
+                            kinds=_DEFAULT_KINDS + _SIZED_KINDS)
+
+
+def _element_inputs(fn, data):
     for node in fn.walk_preorder():
         if node.kind.name != "UNEXPOSED_EXPR":
             continue
-        if node.type.get_canonical().kind.name not in ("INT", "UINT", "POINTER"):
+        value = unwrap(node)
+        a, b = value.extent.start.offset, value.extent.end.offset
+        if value.kind.name == "UNARY_OPERATOR":
+            if data[a:a + 1] != b"*":
+                continue
+        elif value.kind.name != "ARRAY_SUBSCRIPT_EXPR":
+            continue
+        if re.match(rb"\s*(?:->|\.|\[|\+\+|--|=(?!=))", data[b:b + 32]):
+            continue
+        if re.search(rb"\b(?:ThroughSimd|ThroughCarry)\s*\(\s*$", data[max(0, a - 48):a]):
+            continue
+        if b - a > 120 or re.search(rb"\+\+|--|[=;{},#]|\bvolatile\b", data[a:b]):
+            continue
+        if any(child.type.is_volatile_qualified() for child in value.walk_preorder()):
+            continue
+        yield value
+
+
+def _read_inputs(fn, data, kinds=_DEFAULT_KINDS):
+    for node in fn.walk_preorder():
+        if node.kind.name != "UNEXPOSED_EXPR":
+            continue
+        if node.type.get_canonical().kind.name not in kinds:
             continue
         value = unwrap(node)
         a, b = value.extent.start.offset, value.extent.end.offset
@@ -483,29 +525,36 @@ def _guard_inputs(fn, data):
                 yield unwrap(left)
 
 
-def _value_edits(source, parse, inputs, kind, *, limit=None):
+def _value_edits(source, parse, inputs, kind, *, limit=None, kinds=_DEFAULT_KINDS):
     data = source.encode("utf-8")
     directives = vm.parse_source_directives(source)[3]
     if len(directives) != 1 or not directives[0].get("symbol"):
         return
-    if re.search(rb"(?m)^\s*#\s*define\s+(?:PointerOps|IndexOps|ThroughCarry|ThroughSimd)\b", data):
+    if re.search(rb"(?m)^\s*#\s*define\s+(?:PointerOps|IndexOps|WideOps|ThroughCarry|ThroughSimd)\b", data):
         return
     seen = set()
     for fn in (parse or parse_functions)(data):
         if fn.spelling != directives[0]["symbol"] and fn.linkage.name != "INTERNAL":
             continue
         for value in inputs(fn, data):
-            if value.kind.name not in ("DECL_REF_EXPR", "MEMBER_REF_EXPR") or not value.referenced:
-                continue
-            if value.referenced.kind.name not in ("VAR_DECL", "PARM_DECL", "FIELD_DECL"):
-                continue
             t = value.type.get_canonical()
-            if t.is_volatile_qualified() or t.kind.name not in ("POINTER", "INT", "UINT"):
+            if t.is_volatile_qualified() or t.kind.name not in kinds:
                 continue
             a, b = value.extent.start.offset, value.extent.end.offset
             text = data[a:b]
-            path = re.fullmatch(rb"(?:\w+(?:->|\.))*(\w+)", text)
-            if not path or path[1] != value.spelling.encode() or (a, b) in seen:
+            if not text.strip() or (a, b) in seen:
+                continue
+            if value.kind.name not in ("ARRAY_SUBSCRIPT_EXPR", "UNARY_OPERATOR"):
+                if value.kind.name not in ("DECL_REF_EXPR", "MEMBER_REF_EXPR") or not value.referenced:
+                    continue
+                if value.referenced.kind.name not in ("VAR_DECL", "PARM_DECL", "FIELD_DECL"):
+                    continue
+                if value.referenced.kind.name == "FIELD_DECL" and value.referenced.is_bitfield():
+                    continue
+                path = re.fullmatch(rb"(?:\w+(?:->|\.))*(\w+)", text)
+                if not path or path[1] != value.spelling.encode():
+                    continue
+            elif kind != "elem":
                 continue
             if any(c.kind.name == "DECL_REF_EXPR" and
                    data[c.extent.start.offset:c.extent.end.offset] != c.spelling.encode()
@@ -515,6 +564,8 @@ def _value_edits(source, parse, inputs, kind, *, limit=None):
                 continue
             seen.add((a, b))
             ns = "Pointer" if t.kind.name == "POINTER" else "Index"
+            if t.kind.name in ("LONGLONG", "ULONGLONG"):
+                ns = "Wide"
             include = f'#include "tier0/{ns.lower()}_bits.h"\n'.encode()
             for method in ("ThroughSimd", "ThroughCarry"):
                 expr = f"{ns}Ops::{method}(".encode() + text + b")"

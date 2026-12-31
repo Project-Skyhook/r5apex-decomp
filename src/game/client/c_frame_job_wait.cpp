@@ -1,4 +1,4 @@
-#include "tier0/platform.h"
+#include "tier0/job_wait.h"
 #include "tier0/index_bits.h"
 
 namespace
@@ -26,14 +26,11 @@ struct ScopedContext
 struct MaterialSystem;
 struct MaterialMethods { void* pad[126]; Context* (*GetContext)(MaterialSystem*); };
 struct MaterialSystem { MaterialMethods* methods; };
-struct Job { u64 state; byte pad[56]; };
-extern "C" Job g_Jobs_167EE3E20[];
 extern "C" u32 g_Handles_1655B4774[16];
 extern "C" u32 g_HandleCount_1655B47B4;
 extern "C" u32 g_FrameJobs_14D414738[2];
 extern "C" MaterialSystem* g_Materials_14D40B378;
 extern "C" u8 g_Thread_14B383390;
-extern "C" void WaitForJob_14045BF20(u32, u64, u64);
 extern "C" void FinishFrame_1405CC1E0(Frame*, int);
 extern "C" void DrawFrame_14075EBE0(Context*, void*, Frame*, int);
 }
@@ -68,7 +65,7 @@ extern "C" DECOMP_NOINLINE bool HasStaleHandle_140917640()
     {
         const u32 index = IndexOps::ThroughSimd(i);
         const u32 handle = g_Handles_1655B4774[index];
-        const u64 state = static_cast<volatile Job&>(g_Jobs_167EE3E20[handle & 0xfff]).state;
+        const u64 state = static_cast<volatile EngineJobs::JobSlot&>(g_Jobs_167EE3E20[handle & 0xfff]).state;
         const u32 serial = static_cast<u32>(state >> 32);
         unsigned serialBits, handleBits;
         _addcarry_u32(0, serial & 0xffffc000, 0, &serialBits);

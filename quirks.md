@@ -157,6 +157,18 @@ With the same compiler and `/d2SSAOptimizerCFG-`, the 337-byte body in `src/game
 
 With MSVC 19.13.26132.1, removing `/fp:fast` and adding `/fp:precise`, the XY send proxy in `src/game/server/send_cell_origin.cpp` uses one floating-point width for both axes. In `send_cell_offset.h`, computing it after the first delta and returning immediately after a negative Y store gives the 317-byte target. Moving the conversion ahead of both deltas changes XMM allocation. Combining both Y stores into one conditional assignment changes the final branch at +0x121. The three-component proxy has its own clamping order and reuses the same cell and history layout.
 
+### Narrow and wide operands
+
+With MSVC 19.13.26132.1, a register transfer on a byte or a 64-bit integer can change allocation even when the compiled length stays fixed. Use `python tools/search_drafts.py --mode sizes --list build/drafts.txt` for this pass. The list contains paths relative to `build/wip`.
+
+| Verified source | Extra flags | Change in a scratch copy | Result with the change |
+| --- | --- | --- | --- |
+| `engine/complete_flag_names.cpp` | None | Substitute `delta` for `WideOps::ThroughCarry(delta)` | 419 bytes, R9 and R8 exchange roles at +0xd3 |
+| `game/server/weapon_mod_mask.cpp` | `/d2SSAOptimizer-` | Substitute `shiftOp` for `WideOps::ThroughSimd(shiftOp)` | 132 bytes, RAX replaces RDX at +0x57 |
+| `networksystem/lookup_field.cpp` | None | Substitute `b->mul` for `IndexOps::ThroughSimd(b->mul)` | 288 bytes, RDI and RSI exchange roles at +0x0a |
+
+Run `python tools/verify_match.py --check-only` with each modified file to reproduce the differences. These changes affect the whole function's register allocation, including earlier instructions.
+
 ## Adding a finding
 
 Record the compiler version, complete flag delta, smallest source change, comparison case, emitted size or instruction difference, and a reproducible command or verified source path. Include counterexamples when a change has no effect. Keep probe results separate from observations on a single function.

@@ -1,6 +1,6 @@
 // Source Engine: KeyValues constructors/initializers attaching one or two string child fields.
 
-#include "tier0/platform.h"
+#include "keyvalues_storage.h"
 
 namespace KeyValuePair
 {
@@ -58,14 +58,10 @@ struct Key
 }
 using namespace KeyValuePair;
 
-
-extern "C" Key* FindKey_1404744E0(Key*, const char*, bool);
-extern "C" void SetString_140474FD0(Key*, const char*);
-
 static FORCEINLINE void SetField(Key* key, const char* field, const char* value)
 {
-    if (Key* child = FindKey_1404744E0(key, field, true))
-        SetString_140474FD0(child, value);
+    if (Key* child = KeyValueTree::FindKey<Key>(key, field, true))
+        SetString_140474FD0(reinterpret_cast<KeyValueStorage::Key*>(child), value);
 }
 
 // @decomp va=0x140472dc0 symbol=InitKeyValueString_140472DC0 status=cleaned name=InitKeyValueString_140472DC0 subsys=engine_core

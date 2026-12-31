@@ -1,4 +1,4 @@
-#include "tier0/platform.h"
+#include "tier0/job_wait.h"
 #include <intrin.h>
 
 namespace
@@ -12,26 +12,19 @@ struct State
     bool active;
 };
 #pragma pack(pop)
-struct JobSlot
-{
-    u64 handle;
-    byte pad[56];
-};
-extern "C" JobSlot g_Jobs_167EE3E20[];
 extern "C" u64 g_PendingJob_1418079F8;
-extern "C" void WaitForJob_14045BF20(u64, u64, u64);
 
 static FORCEINLINE void WaitForPendingJob()
 {
     u64 job = g_PendingJob_1418079F8;
     if (u32(job))
     {
-        u64 entry = g_Jobs_167EE3E20[job & 0xfff].handle;
+        u64 entry = g_Jobs_167EE3E20[job & 0xfff].state;
         u32 generation = u32(entry >> 32);
         u32 id = u32(job);
         generation = _mm_cvtsi128_si32(_mm_cvtsi32_si128(generation & 0xffffc000));
         if (generation == (id & 0xffffc000))
-            WaitForJob_14045BF20(job, 0, ~0ull);
+            WaitForJob_14045BF20(id, 0, ~0ull);
     }
 }
 }

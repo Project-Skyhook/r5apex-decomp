@@ -1,3 +1,4 @@
+#include "tier0/index_bits.h"
 #include "tier0/pointer_bits.h"
 #include "tier0/platform.h"
 
@@ -27,6 +28,14 @@ extern "C" DECOMP_NOINLINE bool Draw_IsComplete_1402FD2A0(u64 handle)
     byte done = g_DrawCompleted_14C03F134[index];
     _ReadBarrier();
     return s8(u8(handle) - done) <= 0;
+}
+
+// @decomp va=0x1402fd2c0 symbol=Draw_HasCompleted_1402FD2C0 status=cleaned name=Draw_HasCompleted subsys=network
+extern "C" DECOMP_NOINLINE bool Draw_HasCompleted_1402FD2C0(u16 index, u8 generation)
+{
+    const byte done = IndexOps::ThroughSimd(g_DrawCompleted_14C03F134[index]);
+    _ReadBarrier();
+    return s8(generation - done) <= 0;
 }
 
 // @decomp va=0x1402fd2e0 symbol=Draw_IsReady_1402FD2E0 status=cleaned name=Draw_IsReady subsys=network

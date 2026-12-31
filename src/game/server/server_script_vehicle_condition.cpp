@@ -1,24 +1,17 @@
 #include "vscript/script_numeric.h"
+#include "game/server/entity_handle_lookup.h"
 
 using namespace ScriptNumeric;
 
 namespace
 {
-struct EntitySlot
-{
-    void* entity;
-    u32 serial;
-    byte pad[0x24];
-};
-
-extern "C" EntitySlot g_EntList_14241F1A8[];
 extern "C" void* Server_GetActiveHandleEnt_140FD89F0(void*);
 
 static FORCEINLINE void* ResolveHandle(u32 handle)
 {
     if (handle != 0xffffffffu)
     {
-        EntitySlot& slot = g_EntList_14241F1A8[static_cast<u16>(handle)];
+        ServerHandles::Entry& slot = ServerHandles::g_EntInfoList_14241F1A8[static_cast<u16>(handle)];
         if (slot.serial == (handle >> 16))
             return slot.entity;
     }

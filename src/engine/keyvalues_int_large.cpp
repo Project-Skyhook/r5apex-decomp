@@ -1,6 +1,6 @@
 // Source Engine: KeyValues constructors/initializers attaching one or two integer child fields.
 
-#include "tier0/platform.h"
+#include "tier1/keyvalues_lookup.h"
 
 namespace KeyValuePair
 {
@@ -58,12 +58,9 @@ struct Key
 }
 using namespace KeyValuePair;
 
-
-extern "C" Key* FindKey_1404744E0(Key*, const char*, bool);
-
 static FORCEINLINE void SetField(Key* key, const char* field, int value)
 {
-    if (Key* child = FindKey_1404744E0(key, field, true))
+    if (Key* child = KeyValueTree::FindKey<Key>(key, field, true))
     {
         child->integer = value;
         child->type = 2;

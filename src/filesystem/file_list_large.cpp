@@ -1,20 +1,7 @@
-// Source Engine filesystem: FileList_Unlink implementation.
-#include "tier0/platform.h"
+#include "filesystem/file_list.h"
 
-namespace {
-struct Node {
-    void* object;
-    u16 prev, next;
-};
-struct FileList {
-    Node* nodes;
-    u16 capacity;
-    u8 reserved[14];
-    u16 head, tail, freeHead, count, allocated, last;
-};
-}
-extern "C" FileList g_FileList_141877440;
-
+namespace FileSystemList
+{
 // @decomp va=0x140393790 symbol=FileList_Unlink_393790 status=cleaned name=FileList_Unlink subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE void FileList_Unlink_393790(void*, u16 index)
 {
@@ -34,4 +21,5 @@ extern "C" DECOMP_NOINLINE void FileList_Unlink_393790(void*, u16 index)
         list.tail = node.prev;
     node.prev = node.next = index;
     --list.count;
+}
 }

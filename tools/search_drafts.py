@@ -24,6 +24,7 @@ import verify_match as vm
 
 TYPED_MODES = {
     "addresses": ast_perm.address_edits,
+    "alignment": ast_perm.alignment_edits,
     "arithmetic": ast_perm.arithmetic_edits,
     "ast": ast_perm.edits,
     "branches": ast_perm.branch_edits,

@@ -1,53 +1,9 @@
-// Source Engine: BSP lump write and file load helpers managing header lump metadata and I/O errors.
+#include "engine/bsp_io.h"
+#include "tier0/memalloc.h"
 
-#include "tier0/platform.h"
+using namespace BSP;
 
-namespace
-{
-struct Lump
-{
-    int offset, length;
-    u64 metadata;
-};
-struct Header
-{
-    int magic, version, revision;
-    unsigned last;
-    Lump lumps[];
-};
-struct FileSystem
-{
-    struct Methods
-    {
-        s64 (*read)(FileSystem*, void*, s64, void*);
-        s64 (*write)(FileSystem*, const void*, s64, void*);
-        void* reserved;
-        void (*close)(FileSystem*, void*);
-        void* pad;
-        s64 (*tell)(FileSystem*, void*);
-        void* pad2;
-        s64 (*size)(FileSystem*, void*);
-    }* methods;
-};
-struct Allocator
-{
-    struct Methods
-    {
-        void* pad;
-        void* (*allocate)(Allocator*, size_t);
-    }* methods;
-};
-}
-
-extern "C" Header* g_header_14832D538;
-extern "C" void* g_file_14832D530;
-extern "C" int g_lumpStatus_148185290[];
-extern "C" FileSystem* g_fs_14B35CC68;
-extern "C" Allocator* g_allocator_14D40B538;
-extern "C" Allocator* CreateAllocator_140462930();
 extern "C" void* Open_1401E0E00(const char*);
-extern "C" void Error_140464C60(const char*);
-extern "C" void Pad_1401DBE30(void*, int, s64);
 
 // @decomp va=0x1401dec90 symbol=BSP_WriteLump status=cleaned name=BSP_WriteLump subsys=engine_core
 extern "C" DECOMP_NOINLINE void BSP_WriteLump(int index, const void* bytes, int size)
@@ -74,9 +30,7 @@ extern "C" DECOMP_NOINLINE int BSP_LoadFile(const char* path)
     if (file)
     {
         int size = int(g_fs_14B35CC68->methods->size(g_fs_14B35CC68, file));
-        if (!g_allocator_14D40B538)
-            g_allocator_14D40B538 = CreateAllocator_140462930();
-        char* data = static_cast<char*>(g_allocator_14D40B538->methods->allocate(g_allocator_14D40B538, size_t(size) + 1));
+        char* data = static_cast<char*>(MemAlloc_Get()->AllocImpl(size_t(size) + 1));
         FileSystem* fs = g_fs_14B35CC68;
         data[size] = 0;
         if (fs->methods->read(fs, data, size, file) != size)

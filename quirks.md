@@ -474,6 +474,40 @@ Keep the shared header beside both scratch copies and run
 Changing the type of the literal alone still converts it to the type
 of the destination. Use the intended union member for each write.
 
+## Half-texel divisions and two-float stores
+
+With MSVC 14.13.26128 and the file's `/fp:strict` flag,
+`src/materialsystem/draw_with_texel_size.cpp` matches all 634 bytes.
+In a scratch copy, replace the three lines defining `width`, defining
+`horizontal` and subtracting it from `x` with the single statement
+`x -= 0.5f / p->texture->methods->Width(p->texture);`. The body stays
+634 bytes long, but five bytes differ starting at +0x144. Folding just
+the height calculation leaves all bytes exact. Folding both gives the
+same five differences as folding width alone.
+
+In a fresh copy, change the type of `Constants::scale` from `u64` to
+`Pair` and replace the eight-byte `memcpy` with `data->scale = scale;`.
+The body shrinks to 614 bytes and the stack offsets change in the
+prologue. Run `python tools/verify_match.py --check-only <scratch.cpp>`
+after each edit. Keep the later texture queries in place in all cases.
+
+## Stack alignment in the BSP writer
+
+With MSVC 14.13.26128 and the existing LTCG settings in
+`src/engine/bsp_write.cpp`, the 2,588-byte writer stores the first
+16 bytes of the local archive buffer with `movdqa` at +0x81e.
+Remove `alignas(16)` from `Buffer buffer;` in a scratch copy and
+the store becomes `movdqu`. The size stays the same and one byte
+differs. Aligning the local header alone leaves that difference.
+Aligning the buffer alone or both locals restores the exact match.
+Keep the shared structure layouts unchanged.
+
+For unclaimed drafts, `tools/search_drafts.py --mode alignment`
+tests local arrays and records individually and together. Include
+`--linked` for LTCG inputs and raise `--max-size` for larger functions.
+Check the final translation unit with `tools/verify_match.py --check-only`
+and the usual relocation and reference audits.
+
 ## Adding a finding
 
 Record the compiler version, complete flag delta, smallest source change, comparison case, emitted size or instruction difference, and a reproducible command or verified source path. Include counterexamples when a change has no effect. Keep probe results separate from observations on a single function.

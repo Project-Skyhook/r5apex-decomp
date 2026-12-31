@@ -26,6 +26,40 @@ class TypedEdits(unittest.TestCase):
                 raise
             raise unittest.SkipTest(str(error))
 
+    def test_alignment_keeps_layout_and_tests_local_storage_separately(self):
+        src = """// UTF-8 α
+// @decomp-ltcg
+struct Buffer { void* data; long long capacity; };
+// @decomp va=0x140001000 symbol=Test
+void Test() {
+    Buffer buffer;
+    unsigned char block[16] = {};
+}
+"""
+        outputs = [code for _, code in ast_perm.alignment_edits(src)]
+        one = src.replace("Buffer buffer", "alignas(16) Buffer buffer")
+        two = src.replace("unsigned char", "alignas(16) unsigned char")
+        self.assertEqual(outputs, [one, two, one.replace("unsigned char", "alignas(16) unsigned char")])
+        self.assertEqual(list(ast_perm.alignment_edits(outputs[-1])), [])
+
+    def test_alignment_skips_ineligible_storage_and_unrelated_functions(self):
+        src = """struct Buffer { long long first, second; };
+struct alignas(32) Wide { Buffer item; };
+void Other() { Buffer other; }
+// @decomp va=0x140001000 symbol=Test
+void Test() {
+    static Buffer cache;
+    volatile Buffer shared;
+    Buffer *pointer;
+    Buffer a, b;
+    Wide wide;
+    alignas(16) Buffer aligned;
+    char small[8];
+}
+"""
+        self.assertTrue(ast_perm.parse_functions(src.encode()))
+        self.assertEqual(list(ast_perm.alignment_edits(src)), [])
+
     def test_components_stage_adjacent_and_repeated_float_members(self):
         src = """// UTF-8 α
 struct Point { float x, y; };

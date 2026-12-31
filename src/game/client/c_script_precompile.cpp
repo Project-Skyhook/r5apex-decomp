@@ -52,7 +52,7 @@ extern "C" DECOMP_NOINLINE u32 Client_PrecompileScripts_1405BB510()
         job.flags = 0;
         job.reserved = 0;
         job.count = 1;
-        job.start = 0;
+        job.parent = 0;
         job.end = 0;
         job.next = nullptr;
         _ReadWriteBarrier();

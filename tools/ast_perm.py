@@ -536,6 +536,52 @@ def component_edits(source, *, parse=None):
                 yield f"component_{kind}_{offsets}", (include + result).decode()
 
 
+def alignment_edits(source, *, parse=None):
+    """Test 16-byte stack alignment for aggregate locals without changing their types."""
+    entries = vm.parse_source_directives(source)[3]
+    if len(entries) != 1 or not entries[0].get("symbol"):
+        return
+    data = source.encode()
+    sites = set()
+    for fn in (parse or parse_functions)(data):
+        if fn.spelling != entries[0]["symbol"] and fn.linkage.name != "INTERNAL":
+            continue
+        for block in fn.walk_preorder():
+            if block.kind.name != "COMPOUND_STMT":
+                continue
+            for stmt in block.get_children():
+                if stmt.kind.name != "DECL_STMT":
+                    continue
+                children = list(stmt.get_children())
+                if len(children) != 1 or children[0].kind.name != "VAR_DECL":
+                    continue
+                var = children[0]
+                if var.storage_class.name not in ("AUTO", "NONE") or not var.spelling:
+                    continue
+                ty = var.type.get_canonical()
+                if ty.kind.name not in ("RECORD", "CONSTANTARRAY") or ty.is_volatile_qualified():
+                    continue
+                if not 0 < ty.get_align() < 16 or ty.get_size() < 12:
+                    continue
+                a, b = stmt.extent.start.offset, stmt.extent.end.offset
+                text = data[a:b]
+                if not re.match(rb"[a-zA-Z_]", text) or re.search(
+                        rb"\b(?:alignas|__declspec|__attribute__|static|thread_local|register|extern)\b", text):
+                    continue
+                # A macro may spell the variable outside the declaration range.
+                pos = var.location.offset
+                if not a <= pos < b or not data.startswith(var.spelling.encode(), pos, b):
+                    continue
+                sites.add(a)
+    offsets = sorted(sites)[:16]
+    for pos in offsets:
+        yield f"align16_{pos}", (data[:pos] + b"alignas(16) " + data[pos:]).decode()
+    if 1 < len(sites) <= 16:
+        for pos in reversed(offsets):
+            data = data[:pos] + b"alignas(16) " + data[pos:]
+        yield "align16_all", data.decode()
+
+
 def float_edits(source, *, parse=None):
     """Try explicit grouping and scalar SSE for a single float operation."""
     directives = vm.parse_source_directives(source)[3]

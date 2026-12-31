@@ -5,6 +5,7 @@
 #include "vscript/native_calls.h"
 #include "vscript/script_diagnostics.h"
 #include "game/shared/weapon_recoil_decay.h"
+#include "game/shared/weapon_grace_window.h"
 #include "mathlib/vector.h"
 #include <string.h>
 #include <math.h>
@@ -971,24 +972,10 @@ struct IClIsPlayer_W2
 };
 
 // --- HI_FAM 26: Float time window check (2x 86B = 172B) ---
-template <u32 TimeAOff, u32 TimeBOff, u32 FlagOff, u32 DurOff>
-static DECOMP_FORCEINLINE bool Weapon_IsInGraceWindow_W2(u8* self, GlobalVars_W2* globals)
-{
-    f32 tA = *(f32*)(self + TimeAOff);
-    bool active = (tA > *(f32*)(self + TimeBOff)) && (tA != 0.0f);
-    if (*(u8*)(self + FlagOff))
-    {
-        f32 dur = *(f32*)(self + DurOff);
-        if ((globals->m_flCurTime - tA < dur || !(dur > 0.0f)) && active)
-            return true;
-    }
-    return false;
-}
-
 // @decomp va=0x140feab90 symbol=Weapon_IsInGraceWindow_Sv_140feab90 status=cleaned name=sub_140feab90 subsys=weapons_and_combat
 extern "C" DECOMP_NOINLINE bool Weapon_IsInGraceWindow_Sv_140feab90(u8* self)
 {
-    return Weapon_IsInGraceWindow_W2<0x153c, 0x1540, 0x1ccc, 0x1ca4>(self, g_pGlobals_Sv_W2);
+    return WeaponGraceWindow<0x153c, 0x1540, 0x1ccc, 0x1ca4>(self, g_pGlobals_Sv_W2);
 }
 
 // --- HI_FAM 27: Reload cooldown check (2x 85B = 170B) ---

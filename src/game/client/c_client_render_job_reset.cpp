@@ -37,7 +37,7 @@ extern "C" DECOMP_NOINLINE void ResetRenderJob_14071CBA0()
         job.flags = 0;
         job.reserved = 0;
         job.count = 1;
-        job.start = 0;
+        job.parent = 0;
         job.end = 0;
         job.next = nullptr;
         const u32 generation = static_cast<u32>(job.state >> 32);

@@ -214,6 +214,12 @@ The same compiler with the default flags gave two 338-byte versions of `IsEntity
 
 Reproduce both accepted forms with `python tools/verify_match.py --check-only src/game/client/c_particle_manager_shutdown.cpp src/game/client/c_entity_visibility.cpp`.
 
+Use `python tools/classify_drafts.py --list build/drafts.txt --limit 8` to find these cases. Supply one path per line relative to `build/wip`. The `branch-target` group requires every reported byte difference to belong to a direct jump with the same opcode and instruction size. A `review` row still needs the usual verification and reference checks.
+
+## Widen before shifting a packed command index
+
+In `src/game/shared/command_registry_find.cpp`, MSVC 19.13.26132.1 with the default flags emits `shr r8, 0x10` when the unsigned index is widened to 64 bits before the shift. Shifting the 32-bit value first gave `shr r8d, 0x10` at offset `0x33` and the same 85-byte length. Keep the transfer on the original unsigned index. The low 16 bits still select the item inside the bucket.
+
 ## Adding a finding
 
 Record the compiler version, complete flag delta, smallest source change, comparison case, emitted size or instruction difference, and a reproducible command or verified source path. Include counterexamples when a change has no effect. Keep probe results separate from observations on a single function.

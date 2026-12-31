@@ -27,6 +27,7 @@ TYPED_MODES = {
     "floats": ast_perm.float_edits,
     "guards": ast_perm.guard_edits,
     "handles": ast_perm.handle_edits,
+    "reads": ast_perm.read_edits,
     "tables": ast_perm.table_edits,
     "wide": ast_perm.index_edits,
 }

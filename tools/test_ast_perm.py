@@ -61,6 +61,24 @@ int* Test(E* p, int slot) { return p->data + slot * p->count; }
             self.assertEqual(sum(site in text for _, text in rows), 1, site)
         self.assertFalse(list(ast_perm.guard_edits(src)))
 
+    def test_loads_outside_arithmetic(self):
+        src = """struct Node { int index; };
+// @decomp va=0x140001000 symbol=Test
+int Test(Node* first) { Node* current = first; return current->index; }
+"""
+        edits = dict(ast_perm.read_edits(src))
+        self.assertEqual(len(edits), 4)
+        self.assertTrue(any("PointerOps::ThroughSimd(first)" in v for v in edits.values()))
+        self.assertTrue(any("IndexOps::ThroughCarry(current->index)" in v for v in edits.values()))
+        self.assertFalse(list(ast_perm.arithmetic_edits(src)))
+
+    def test_skip_writes_and_volatile_reads(self):
+        src = """struct Node { volatile int state; int index; };
+// @decomp va=0x140001000 symbol=Test
+int Test(Node* p) { p->index = 3; return p->state; }
+"""
+        self.assertFalse(list(ast_perm.read_edits(src)))
+
     def test_restricted_arithmetic(self):
         src = """struct E { volatile int count; };
 E* get();

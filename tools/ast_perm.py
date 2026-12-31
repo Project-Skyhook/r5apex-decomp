@@ -424,12 +424,33 @@ def float_edits(source, *, parse=None):
 
 def guard_edits(source, *, parse=None):
     """Stage one pointer or 32-bit integer at a truth test or comparison with zero."""
-    yield from _value_edits(source, parse, arithmetic=False)
+    yield from _value_edits(source, parse, _guard_inputs, "guard")
 
 
 def arithmetic_edits(source, *, parse=None):
     """Stage a single pointer or integer operand of a built-in operation."""
-    yield from _value_edits(source, parse, arithmetic=True)
+    yield from _value_edits(source, parse, _arithmetic_inputs, "arithmetic", limit=20)
+
+
+def read_edits(source, *, parse=None):
+    """Try one integer or pointer load, including initializers and return values."""
+    yield from _value_edits(source, parse, _read_inputs, "read", limit=20)
+
+
+def _read_inputs(fn, data):
+    for node in fn.walk_preorder():
+        if node.kind.name != "UNEXPOSED_EXPR":
+            continue
+        if node.type.get_canonical().kind.name not in ("INT", "UINT", "POINTER"):
+            continue
+        value = unwrap(node)
+        a, b = value.extent.start.offset, value.extent.end.offset
+        # Avoid receiver and comparison trials already covered by other modes.
+        if re.match(rb"\s*(?:->|\.|\[|==|!=|<=|>=|<[^<]|>[^>])", data[b:b + 32]):
+            continue
+        if re.search(rb"\b(?:if|while|ThroughSimd|ThroughCarry)\s*\(\s*!?\s*$", data[max(0, a - 48):a]):
+            continue
+        yield value
 
 
 def _arithmetic_inputs(fn, data):
@@ -462,7 +483,7 @@ def _guard_inputs(fn, data):
                 yield unwrap(left)
 
 
-def _value_edits(source, parse, *, arithmetic):
+def _value_edits(source, parse, inputs, kind, *, limit=None):
     data = source.encode("utf-8")
     directives = vm.parse_source_directives(source)[3]
     if len(directives) != 1 or not directives[0].get("symbol"):
@@ -473,7 +494,6 @@ def _value_edits(source, parse, *, arithmetic):
     for fn in (parse or parse_functions)(data):
         if fn.spelling != directives[0]["symbol"] and fn.linkage.name != "INTERNAL":
             continue
-        inputs = _arithmetic_inputs if arithmetic else _guard_inputs
         for value in inputs(fn, data):
             if value.kind.name not in ("DECL_REF_EXPR", "MEMBER_REF_EXPR") or not value.referenced:
                 continue
@@ -499,9 +519,8 @@ def _value_edits(source, parse, *, arithmetic):
             for method in ("ThroughSimd", "ThroughCarry"):
                 expr = f"{ns}Ops::{method}(".encode() + text + b")"
                 variant = (b"" if include in data else include) + data[:a] + expr + data[b:]
-                kind = "arithmetic" if arithmetic else "guard"
                 yield f"{kind}_{a}_{method}", variant.decode()
-            if arithmetic and len(seen) >= 20:
+            if limit is not None and len(seen) >= limit:
                 return
 
 

@@ -1,34 +1,10 @@
 #include <intrin.h>
 // @decomp-flags /fp:precise
-#include "tier0/platform.h"
+#include "entity_send_state.h"
 
 namespace ServerAngleProxy
 {
-struct State
-{
-    byte reserved[5];
-    bool valid;
-    byte gap[0xdc - 6];
-    float angles[3];
-};
-struct Entity;
-struct Provider
-{
-    virtual void Reserved() = 0;
-    virtual State* Get(Entity*) = 0;
-};
-struct Entity
-{
-    byte base[0x22c];
-    unsigned flags;
-    byte gap[0x308 - 0x230];
-    byte mode;
-    byte pad[0x560 - 0x309];
-    float angles[3];
-};
-extern "C" bool g_Enabled_14D4EBF4C;
-extern "C" Provider* g_Provider_14238DC98;
-extern "C" void Update_140D03560(Entity*, State*);
+using namespace ServerEntityProxy;
 extern "C" float Floor_141201848(float);
 
 static FORCEINLINE float Wrap(float degrees)
@@ -50,7 +26,7 @@ static FORCEINLINE void Send(Entity* entity, float* out)
         else
             state = g_Provider_14238DC98->Get(entity);
         Update_140D03560(entity, state);
-        valid = state->valid;
+        valid = state->hasAngles;
         overrideAngles = reinterpret_cast<const float*>(_mm_cvtsi128_si64(_mm_cvtsi64_si128(reinterpret_cast<s64>(state->angles))));
     }
     else

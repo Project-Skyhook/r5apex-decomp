@@ -404,7 +404,10 @@ extern "C" {
 }
 
 // @decomp va=0x1410b1dd0 symbol=SQ_DeallocThunk_b1dd0 status=cleaned name=SQ_DeallocThunk_b1dd0 subsys=squirrel_vm
-extern "C" DECOMP_NOINLINE void SQ_DeallocThunk_b1dd0(void* unused, void* p) { (void)unused; OriginFree_1410E8670(p); }
+extern "C" DECOMP_NOINLINE void SQ_DeallocThunk_b1dd0(void*, void* node, size_t)
+{
+    OriginFree_1410E8670(node);
+}
 
 // @decomp va=0x1410b4be0 symbol=SQ_DeallocThunk_b4be0 status=cleaned name=SQ_DeallocThunk_b4be0 subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE void SQ_DeallocThunk_b4be0(void* unused, void* p) { (void)unused; Origin_SSO3_Dtor_a7380(static_cast<u8*>(p)); }

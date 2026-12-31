@@ -222,7 +222,7 @@ extern "C" {
 // Potentially-throwing C++ declarations for FH3 exception frame matching
 void* Origin_AllocMem_1410E8660(u64 size);
 void OriginFree_1410E8670(void* p);
-void Origin_DeallocCtx(void* ctx, void* p);
+extern "C" void SQ_DeallocThunk_b1dd0(void* allocator, void* node, size_t count);
 void Origin_FreeSized_1401B3280(void* p, u64 size);
 void Origin_DeleteSized_14117FCF0(void* p, u64 size);
 extern "C" void Origin_EventHandler_DtorA_b9310(OriginEventHandlerRaw*);
@@ -1342,7 +1342,7 @@ extern "C" DECOMP_NOINLINE OriginRBHeadNode* SYM(void* self) \
     } \
     catch (...) \
     { \
-        Origin_DeallocCtx(self, p); \
+        SQ_DeallocThunk_b1dd0(self, p, 1); \
         throw; \
     } \
     p->_color = 1; \
@@ -1362,7 +1362,7 @@ extern "C" DECOMP_NOINLINE OriginRBHeadNode* SYM(OriginRBHeadNode** self) \
     } \
     catch (...) \
     { \
-        Origin_DeallocCtx(self, p); \
+        SQ_DeallocThunk_b1dd0(self, p, 1); \
         throw; \
     } \
     return p; \

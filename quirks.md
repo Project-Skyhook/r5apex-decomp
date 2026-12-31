@@ -143,6 +143,16 @@ MSVC can emit a catch handler separately from the main function. A matching main
 
 This diagnostic checks the lengths of recognized split COFF catch blocks against single-try, single-catch FH3 records. It returns a failure for a different length or an unsupported pair. Equal lengths still require instruction, relocation and unwind checks. Linked units are outside this diagnostic.
 
+### Single-node cleanup
+
+With MSVC 19.13.26132.1 and `/EHsc /fp:precise`, passing the allocation count of one to `SQ_DeallocThunk_b1dd0` in the two allocation templates in `src/vscript/sq_ops_2.cpp` changed four separate cleanup handlers from 36 to 42 bytes. The parent function bytes stayed unchanged. All four handlers matched after resolving the two relative calls in each. To reproduce the length difference in a scratch copy, remove the third argument from the declaration and calls and rerun the catch diagnostic above.
+
+### List initializers and tree addressing
+
+With MSVC 19.13.26132.1 and default flags, changing only the first loop initializer in `src/game/client/c_build_bones_list.cpp` from `PointerOps::ThroughSimd(first)` to `first` changed register allocation from the first instruction. Both bodies were 232 bytes. The plain initializer scored 77.59%. The `reads` search mode includes these loads.
+
+With the same compiler and `/d2SSAOptimizerCFG-`, the 337-byte body in `src/game/client/utl_tree_clear_vectors.cpp` needs a common byte offset for both vector accesses. Using ordinary typed indexing throughout swapped base and index registers at eleven sites starting at +0x6d. Swapping the order of the pointer and offset in `NodeAt` had no effect. Compare scratch copies with `python tools/verify_match.py --check-only` one at a time.
+
 ## Adding a finding
 
 Record the compiler version, complete flag delta, smallest source change, comparison case, emitted size or instruction difference, and a reproducible command or verified source path. Include counterexamples when a change has no effect. Keep probe results separate from observations on a single function.

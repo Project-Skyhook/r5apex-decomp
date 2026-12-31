@@ -1,5 +1,6 @@
 // HUD element positioning, dimensions, colors, slider controls, and parent handles.
 
+#include "tier1/strformat.h"
 #include "tier0/platform.h"
 #include "vscript/script_diagnostics.h"
 
@@ -205,7 +206,6 @@ extern void Panel_SetProp2EC(IVGuiPanelHE* pPanel, int val);
 extern void Panel_SetProp2EE(IVGuiPanelHE* pPanel, int val);
 extern CAnimMsgTargetHE* GetAnimController_HE();
 extern void AnimController_CancelMsg(CAnimMsgTargetHE* pAnim, IVGuiPanelHE* pPanel, int msg, int seq);
-extern int V_snprintf_HE(char* pDest, int maxLen, const char* fmt, ...);
 }
 
 static DECOMP_NOINLINE void* HudHE_CastType(void* pUnused, const SQObjectHE* pObj, const SQTypeTagHE* pTargetType)
@@ -337,7 +337,7 @@ extern "C" DECOMP_NOINLINE bool CCockpitLightsMaterialProxy_Init(CCockpitLightsM
     for (int i = 0; i < 4; ++i)
     {
         char szVarName[1024];
-        V_snprintf_HE(szVarName, sizeof(szVarName), "$cockpitlight%d_screenpos", i);
+        Format_14047CBE0(szVarName, sizeof(szVarName), "$cockpitlight%d_screenpos", i);
         self->m_nLightScreenPosVars[i] = pMaterial->FindVarIndex(szVarName, 2, 0);
         if (self->m_nLightScreenPosVars[i] == -1)
             return false;

@@ -1,5 +1,6 @@
 // Squirrel VM core operations, bytecode compiler, lexer, and function prototypes
 
+#include "tier1/strformat.h"
 #include "tier0/platform.h"
 #include <cstdarg>
 #include <cstring>
@@ -254,7 +255,6 @@ struct CSquirrelVM
 // ---------------------------------------------------------------------------
 
 extern "C" {
-    s32 V_snprintf_sq(char* pDest, s64 maxLen, const char* pFormat, ...);
     s64 CSquirrelVM__RegisterFunctionGuts(CSquirrelVM* self, void* binding, s32 a3, bool a4, bool a5);
     void SQVM_RaiseError_Fn(SQVM* v, const char* fmt, ...);
     void* sq_vm_realloc(void* p, u32 oldsize, u32 newsize, s32 context);
@@ -272,7 +272,7 @@ extern "C" {
 extern "C" DECOMP_NOINLINE s32 SQVM_Describe(void* self, char* buf, s32 bufSize)
 {
     (void)self;
-    return V_snprintf_sq(buf, bufSize, "/*thread*/");
+    return Format_14047CBE0(buf, bufSize, "/*thread*/");
 }
 
 // @decomp va=0x141056040 symbol=CSquirrelVM_RegisterFunction status=cleaned name=CSquirrelVM__RegisterFunction subsys=squirrel_vm
@@ -284,7 +284,7 @@ extern "C" DECOMP_NOINLINE s64 CSquirrelVM_RegisterFunction(CSquirrelVM* self, v
 // @decomp va=0x141083fc0 symbol=SQFunctionProto_Describe status=cleaned name=SQFunctionProto::Describe subsys=squirrel_vm
 extern "C" DECOMP_NOINLINE s32 SQFunctionProto_Describe(SQFunctionProto* self, char* buf, s32 bufSize)
 {
-    return V_snprintf_sq(buf, bufSize, "/*funcproto*/ %s", static_cast<SQString*>(self->name._unVal.pRaw)->_val);
+    return Format_14047CBE0(buf, bufSize, "/*funcproto*/ %s", static_cast<SQString*>(self->name._unVal.pRaw)->_val);
 }
 
 // @decomp va=0x141086a80 symbol=SQFuncState_ResetInstructionBase status=cleaned name=SQFuncState::ResetInstructionBase subsys=squirrel_vm

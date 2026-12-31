@@ -1,3 +1,4 @@
+#include "tier1/strformat.h"
 #include "tier0/platform.h"
 
 namespace vgui
@@ -151,7 +152,6 @@ extern const char g_szScalableImageDescFmt[];
 extern const char g_szLabelDescFmt[];
 
 extern int V_snprintf_panel(char* dest, int destLen, const char* fmt, ...);
-extern int V_snprintf_alt(char* dest, int destLen, const char* fmt, ...);
 extern void Panel_ApplySchemeSettings(vgui::Panel* panel, vgui::ISchemePanel* pScheme);
 extern int __cdecl iswalnum(u16 c);
 extern u16 __cdecl towlower(u16 c);
@@ -219,7 +219,7 @@ extern "C" DECOMP_NOINLINE const char* PanelListPanel_GetDescription(void* self)
 {
     (void)self;
     static char buf[1024];
-    V_snprintf_alt(buf, sizeof(buf), "%s, bool showScrollBar, bool allowMouseWheel, bool overrideChildPanelWidth", g_szBasePanelDesc);
+    Format_14047CBE0(buf, sizeof(buf), "%s, bool showScrollBar, bool allowMouseWheel, bool overrideChildPanelWidth", g_szBasePanelDesc);
     return buf;
 }
 
@@ -246,7 +246,7 @@ extern "C" DECOMP_NOINLINE const char* Slider_GetDescription(void* self)
 {
     (void)self;
     static char buf[1024];
-    V_snprintf_alt(buf, sizeof(buf), "%s, string leftText, string rightText", g_szBasePanelDesc);
+    Format_14047CBE0(buf, sizeof(buf), "%s, string leftText, string rightText", g_szBasePanelDesc);
     return buf;
 }
 
@@ -256,7 +256,7 @@ extern "C" DECOMP_NOINLINE const char* URLLabel_GetDescription(void* self)
     (void)self;
     static char labelBuf[1024];
     static char urlBuf[1024];
-    V_snprintf_alt(labelBuf, sizeof(labelBuf), g_szLabelDescFmt, g_szBasePanelDesc);
+    Format_14047CBE0(labelBuf, sizeof(labelBuf), g_szLabelDescFmt, g_szBasePanelDesc);
     V_snprintf_panel(urlBuf, sizeof(urlBuf), "%s, string URLText", labelBuf);
     return urlBuf;
 }
@@ -268,9 +268,9 @@ extern "C" DECOMP_NOINLINE const char* RadioButton_GetDescription(void* self)
     static char labelBuf[1024];
     static char buttonBuf[1024];
     static char radioBuf[1024];
-    V_snprintf_alt(labelBuf, sizeof(labelBuf), g_szLabelDescFmt, g_szBasePanelDesc);
-    V_snprintf_alt(buttonBuf, sizeof(buttonBuf), "%s, string command, int default", labelBuf);
-    V_snprintf_alt(radioBuf, sizeof(radioBuf), "%s, int SubTabPosition", buttonBuf);
+    Format_14047CBE0(labelBuf, sizeof(labelBuf), g_szLabelDescFmt, g_szBasePanelDesc);
+    Format_14047CBE0(buttonBuf, sizeof(buttonBuf), "%s, string command, int default", labelBuf);
+    Format_14047CBE0(radioBuf, sizeof(radioBuf), "%s, int SubTabPosition", buttonBuf);
     return radioBuf;
 }
 

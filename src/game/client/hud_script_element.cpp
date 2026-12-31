@@ -1,3 +1,4 @@
+#include "tier1/strformat.h"
 #include "tier0/platform.h"
 #include "vscript/script_diagnostics.h"
 
@@ -238,7 +239,6 @@ void CClientScriptHudElement_SetEntityImpl(CClientScriptHudElement* self, void* 
 void CClientScriptHudElement_SetPosImpl(CClientScriptHudElement* self, int x, int y);
 void CClientScriptHudElement_SetSizeImpl(CClientScriptHudElement* self, int w, int h);
 void HudAutoText_SetAutoText(CClientScriptHudElement* self, int nType, const char* pszArg1, const char* pszArg2, int nArg3, float flArg4);
-int V_snprintf(char* pDest, int maxLen, const char* pFormat, ...);
 const char* Ent_GetScriptDebugName(CSoundEntity* pEnt);
 void CSOM_AddEventToQueue(const char* pszSoundName);
 void CSOM_DispatchEvent(int nEvent);
@@ -590,14 +590,14 @@ extern "C" DECOMP_NOINLINE void HudAnim_CancelPosY(IVGuiHudPanel* pPanel)
 // @decomp va=0x140979000 symbol=CHudProgressBar_GetDescription status=cleaned name=vgui::CHudProgressBar::GetDescription subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE const char* CHudProgressBar_GetDescription()
 {
-    V_snprintf(g_szProgressBarDescBuf, 0x400, "%s, progress bar", g_szBasePanelDesc);
+    Format_14047CBE0(g_szProgressBarDescBuf, 0x400, "%s, progress bar", g_szBasePanelDesc);
     return g_szProgressBarDescBuf;
 }
 
 // @decomp va=0x1409798f0 symbol=CNestedPanel_GetDescription status=cleaned name=CNestedPanel::GetDescription subsys=hud_and_rui
 extern "C" DECOMP_NOINLINE const char* CNestedPanel_GetDescription()
 {
-    V_snprintf(g_szNestedPanelDescBuf, 0x400, "%s, string controlSettingsFile", g_szBasePanelDesc);
+    Format_14047CBE0(g_szNestedPanelDescBuf, 0x400, "%s, string controlSettingsFile", g_szBasePanelDesc);
     return g_szNestedPanelDescBuf;
 }
 

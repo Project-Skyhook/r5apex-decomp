@@ -1,3 +1,4 @@
+#include "tier1/strformat.h"
 #include <intrin.h>
 #include "tier0/platform.h"
 
@@ -31,7 +32,6 @@ extern "C" char* crt_strncpy(char* dst, const char* src, size_t n);
 extern "C" const char* crt_strstr(const char* s, const char* sub);
 
 extern "C" void Error(const char* fmt, ...);
-extern "C" int Q_snprintf(char* dst, int maxLen, const char* fmt, ...);
 extern "C" const char* Q_stristr(const char* s, const char* sub);
 extern "C" void CUtlBuffer_Put(void* buf, const void* src, int size);
 extern "C" int CBaseFileSystem_ReadEx(void* self, void* pOutput, int64 sizeDest, int64 size, void* file);
@@ -428,7 +428,7 @@ DECOMP_NOINLINE VPKFileHandle CBaseFileSystemState::LoadFromVPK(const char* path
     char fullPath[260];
 
     VPK_SplitPath(path, dir, name, ext);
-    Q_snprintf(fullPath, sizeof(fullPath), "%s/%s.%s", dir, name, ext);
+    Format_14047CBE0(fullPath, sizeof(fullPath), "%s/%s.%s", dir, name, ext);
 
     VPKFileHandle result;
     result.m_nIndex = -1;

@@ -90,7 +90,6 @@ extern vgui::ConVarInput* g_pConVarIME;
 extern vgui::IIMEController* g_pIMEController;
 
 extern void CInputWin32_OnChangeIMEByLangID(u16 langId);
-extern void CInputWin32_ResetInputContextInternal(vgui::CInputWin32Layout* self, vgui::InputContext_t* pContext);
 extern wchar_t* __cdecl wcsncpy(wchar_t* dst, const wchar_t* src, size_t count);
 
 __declspec(dllimport) void* __stdcall ActivateKeyboardLayout(void* hkl, u32 flags);
@@ -165,15 +164,6 @@ extern "C" DECOMP_NOINLINE int CInputWin32_GetIMECandidateListCount(vgui::CInput
     if (g_pConVarIME->m_nValue && g_pIMEController)
         return g_pIMEController->GetIMECandidateListCount();
     return 0;
-}
-
-// @decomp va=0x14051bb80 symbol=CInputWin32_ResetInputContext status=cleaned name=CInputWin32::ResetInputContext subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void CInputWin32_ResetInputContext(vgui::CInputWin32Layout* self, vgui::HInputContext context)
-{
-    if (context == -1)
-        CInputWin32_ResetInputContextInternal(self, vgui::GetDefaultInputContext(self));
-    else
-        CInputWin32_ResetInputContextInternal(self, &self->m_Contexts[context]);
 }
 
 // @decomp va=0x140521ca0 symbol=CInputWin32_GetCurrentKeyFocus status=cleaned name=CInputWin32::GetCurrentKeyFocus subsys=vgui_and_input

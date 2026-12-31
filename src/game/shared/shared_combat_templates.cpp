@@ -1,6 +1,7 @@
 // Shared combat templates, container cleanup, and paired client/server helpers.
 
 #include "tier0/platform.h"
+#include "tier1/utl_tree_ops.h"
 #include "vscript/script_diagnostics.h"
 #include <intrin.h>
 
@@ -14,90 +15,18 @@
 // CUtlRBTree<T, int> Rebalance
 // ============================================================================
 
-struct RBNode32_20_SCT
-{
-    s32 m_Left;             // +0x00
-    s32 m_Right;            // +0x04
-    s32 m_Parent;           // +0x08
-    s32 m_Tag;              // +0x0c
-    u8 pad_10[0x10];        // stride 0x20
-};
+using CombatTree = UtlTree::CUtlRBTree<int, 32>;
+using CombatNode = UtlTree::RBNode<int, 32>;
 
-struct CUtlRBTree32_20_SCT
-{
-    u64 pad_00;
-    RBNode32_20_SCT* m_pElements; // +0x08
-    s64 m_nAllocCount;      // +0x10
-    s64 m_nGrowSize;        // +0x18
-    s32 m_Root;             // +0x20
-    s32 m_NumElements;      // +0x24
-    s32 m_FirstFree;        // +0x28
-    s32 m_LastAlloc;        // +0x2c
-};
-
-extern "C" RBNode32_20_SCT* RBTree32_20_Links_SCT(CUtlRBTree32_20_SCT* tree, s32 elem);
-extern "C" void RBTree32_20_RotateLeft_SCT(CUtlRBTree32_20_SCT* tree, s32 elem);
-extern "C" void RBTree32_20_RotateRight_SCT(CUtlRBTree32_20_SCT* tree, s32 elem);
+extern "C" CombatNode* TreeLinks_140A6D860(CombatTree*, int);
+extern "C" void RotateLeft_140A6DB10(CombatTree*, int);
+extern "C" void RotateRight_140A6DC30(CombatTree*, int);
 
 // @decomp va=0x140a6d8f0 symbol=CUtlRBTree32_20_InsertRebalance_140a6d8f0 status=cleaned name=sub_140a6d8f0 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE void CUtlRBTree32_20_InsertRebalance_140a6d8f0(CUtlRBTree32_20_SCT* self, s32 elem)
+extern "C" DECOMP_NOINLINE void CUtlRBTree32_20_InsertRebalance_140a6d8f0(CombatTree* self, s32 elem)
 {
-    while (elem != self->m_Root && RBTree32_20_Links_SCT(self, RBTree32_20_Links_SCT(self, elem)->m_Parent)->m_Tag == 0)
-    {
-        s32 parent = RBTree32_20_Links_SCT(self, elem)->m_Parent;
-        s32 grandparent = RBTree32_20_Links_SCT(self, parent)->m_Parent;
-        s32 gpLeft = RBTree32_20_Links_SCT(self, RBTree32_20_Links_SCT(self, parent)->m_Parent)->m_Left;
-        RBNode32_20_SCT* gpNode = RBTree32_20_Links_SCT(self, grandparent);
-        if (gpLeft == parent)
-        {
-            s32 uncle = gpNode->m_Right;
-            if (RBTree32_20_Links_SCT(self, uncle)->m_Tag == 0)
-            {
-                self->m_pElements[parent].m_Tag = 1;
-                self->m_pElements[uncle].m_Tag = 1;
-                self->m_pElements[grandparent].m_Tag = 0;
-                elem = grandparent;
-            }
-            else
-            {
-                if (RBTree32_20_Links_SCT(self, RBTree32_20_Links_SCT(self, elem)->m_Parent)->m_Right == elem)
-                {
-                    elem = parent;
-                    RBTree32_20_RotateLeft_SCT(self, elem);
-                    parent = RBTree32_20_Links_SCT(self, elem)->m_Parent;
-                    grandparent = RBTree32_20_Links_SCT(self, parent)->m_Parent;
-                }
-                self->m_pElements[parent].m_Tag = 1;
-                self->m_pElements[grandparent].m_Tag = 0;
-                RBTree32_20_RotateRight_SCT(self, grandparent);
-            }
-        }
-        else
-        {
-            s32 uncle = gpNode->m_Left;
-            if (RBTree32_20_Links_SCT(self, uncle)->m_Tag == 0)
-            {
-                self->m_pElements[parent].m_Tag = 1;
-                self->m_pElements[uncle].m_Tag = 1;
-                self->m_pElements[grandparent].m_Tag = 0;
-                elem = grandparent;
-            }
-            else
-            {
-                if (RBTree32_20_Links_SCT(self, RBTree32_20_Links_SCT(self, elem)->m_Parent)->m_Left == elem)
-                {
-                    elem = parent;
-                    RBTree32_20_RotateRight_SCT(self, elem);
-                    parent = RBTree32_20_Links_SCT(self, elem)->m_Parent;
-                    grandparent = RBTree32_20_Links_SCT(self, parent)->m_Parent;
-                }
-                self->m_pElements[parent].m_Tag = 1;
-                self->m_pElements[grandparent].m_Tag = 0;
-                RBTree32_20_RotateLeft_SCT(self, grandparent);
-            }
-        }
-    }
-    self->m_pElements[self->m_Root].m_Tag = 1;
+    UtlTree::InsertRebalance<CombatTree, CombatNode, int,
+        TreeLinks_140A6D860, RotateLeft_140A6DB10, RotateRight_140A6DC30>(self, elem);
 }
 
 // ============================================================================
@@ -4541,4 +4470,3 @@ struct ColGroupTbl_B9T { u8 pad[0x40]; u32 flags[64]; };
 extern "C" ColGroupTbl_B9T* g_pColGroupTbl_B9T;
 
 extern "C" void GlowQueue_Add5_B9T(void* q, u32* pHandle, s32 a3, s32 a4, u64 a5);
-

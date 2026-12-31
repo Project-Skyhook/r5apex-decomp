@@ -1,5 +1,6 @@
 // Source Engine: Tier0/Tier1 ConVar, TSListTests, Job Threading, StudioRender, and FileSystem helpers
 
+#include "tier1/strformat.h"
 #include "tier0/platform.h"
 #include <cstring>
 #include <intrin.h>
@@ -20,7 +21,6 @@ __declspec(dllimport) void* __stdcall InterlockedPushEntrySList(void* pList, voi
 __declspec(dllimport) void  __stdcall Sleep(u32 dwMilliseconds);
 __declspec(dllimport) u32   __stdcall timeBeginPeriod(u32 uPeriod);
 
-int  V_snprintf(char* dest, size_t destLen, const char* fmt, ...);
 char* Strncpy_1411BD6D0(char* dst, const char* src, size_t maxLen);
 }
 
@@ -125,7 +125,7 @@ extern "C" void CEmptyConVar_vfunc_15(ConVarData* self, float flValue)
     if (!(self->m_nFlags & 0x1000))
     {
         char szTemp[32];
-        V_snprintf(szTemp, sizeof(szTemp), "%f", static_cast<double>(flValue));
+        Format_14047CBE0(szTemp, sizeof(szTemp), "%f", static_cast<double>(flValue));
         self->AsIface()->ChangeStringValue(szTemp, flOld);
     }
 }
@@ -156,7 +156,7 @@ extern "C" void CEmptyConVar_vfunc_16(ConVarData* self, int nValue)
     if (!(self->m_nFlags & 0x1000))
     {
         char szTemp[32];
-        V_snprintf(szTemp, sizeof(szTemp), "%d", nValue);
+        Format_14047CBE0(szTemp, sizeof(szTemp), "%d", nValue);
         self->AsIface()->ChangeStringValue(szTemp, flOld);
     }
 }
@@ -391,7 +391,7 @@ extern "C" void FileSystem_InitGameInfoFilename()
     const char* pszGameInfo = nullptr;
     if (g_bCommandLineInit && (g_CommandLine.AsIface()->CheckParm("-gameinfo", &pszGameInfo), pszGameInfo != nullptr))
     {
-        V_snprintf(g_szGameInfoFilename, 260, "GameInfo_%s.%s", pszGameInfo, "txt");
+        Format_14047CBE0(g_szGameInfoFilename, 260, "GameInfo_%s.%s", pszGameInfo, "txt");
     }
     else
     {

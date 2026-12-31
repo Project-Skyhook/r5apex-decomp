@@ -1,3 +1,4 @@
+#include "tier1/strformat.h"
 #include "networksystem/polygon_transform.h"
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
@@ -581,7 +582,6 @@ struct SVC_CrosshairAngle
 };
 
 extern char g_MsgFormatBuf[]; // 0x16710fc10
-extern "C" void __cdecl V_snprintf(char* dest, s32 destLen, const char* fmt, ...); // 0x14047cbe0
 
 // @decomp va=0x140357050 symbol=SVC_CrosshairAngle_ToString status=cleaned name=SVC_CrosshairAngle__ToString subsys=network
 extern "C" DECOMP_NOINLINE const char* SVC_CrosshairAngle_ToString(SVC_CrosshairAngle* self)
@@ -590,7 +590,7 @@ extern "C" DECOMP_NOINLINE const char* SVC_CrosshairAngle_ToString(SVC_Crosshair
     f64 y = (f64)self->y;
     f64 x = (f64)self->x;
     const char* name = self->vtbl->GetName(self);
-    V_snprintf(g_MsgFormatBuf, 0x1000, "%s: (%.1f %.1f %.1f)", name, x, y, z);
+    Format_14047CBE0(g_MsgFormatBuf, 0x1000, "%s: (%.1f %.1f %.1f)", name, x, y, z);
     return g_MsgFormatBuf;
 }
 } // namespace ag_u1

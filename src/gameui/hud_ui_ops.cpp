@@ -1,4 +1,5 @@
 // Consolidated Source Engine decompilation unit.
+#include "tier1/strformat.h"
 #include <string.h>
 #include "tier0/platform.h"
 #include "tier1/keyvalues_lookup.h"
@@ -745,7 +746,6 @@ extern "C" {
     Localize* g_localize_ha;
     Globals* g_globals_ha;
     float MathCeil_12009e0_ha(float);
-    s32 Format_47cbe0_ha(char*, size_t, const char*, ...);
     void SetText_4fee10_ha(Image*, const char*, const char**, s32);
     void UtlString_Set_47fa30_ha(UtlString*, const char*, s64);
     u8 g_vtbl_AutoText_971e80_ha;
@@ -777,8 +777,8 @@ extern "C" DECOMP_NOINLINE void HudAutoText_Uptime__Update_ha(HudTimer* timer) {
     s32 seconds = total % 60;
     if (minutes != timer->minutes || seconds != timer->seconds) {
         char m[3], s[3];
-        Format_47cbe0_ha(m, sizeof(m), "%d", minutes);
-        Format_47cbe0_ha(s, sizeof(s), "%02d", seconds);
+        Format_14047CBE0(m, sizeof(m), "%d", minutes);
+        Format_14047CBE0(s, sizeof(s), "%02d", seconds);
         const char* args[2] = { m, s };
         UpdateTwo(timer->label, "#HudAutoText_Uptime", args);
     }
@@ -794,8 +794,8 @@ extern "C" DECOMP_NOINLINE void HudAutoText_CountdownTime__Update_ha(HudTimer* t
     s32 seconds = total % 60;
     if (minutes != timer->minutes || seconds != timer->seconds) {
         char m[3], s[3];
-        Format_47cbe0_ha(m, sizeof(m), "%d", minutes);
-        Format_47cbe0_ha(s, sizeof(s), "%02d", seconds);
+        Format_14047CBE0(m, sizeof(m), "%d", minutes);
+        Format_14047CBE0(s, sizeof(s), "%02d", seconds);
         const char* args[2] = { m, s };
         UpdateTwo(timer->label, "#HudAutoText_CountdownTime", args);
     }

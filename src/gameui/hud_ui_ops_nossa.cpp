@@ -1,6 +1,7 @@
 // @decomp-flags /d2SSAOptimizer-
 // HUD auto-text elements requiring /d2SSAOptimizer-.
 
+#include "tier1/strformat.h"
 #include <stdint.h>
 #include "tier0/platform.h"
 
@@ -75,7 +76,6 @@ extern "C" {
     Team** g_teams_han;
     s32 g_teamCount_han;
     Localize* g_localize_han;
-    s32 Format_47cbe0_han(char*, size_t, const char*, ...);
     void SetText_4fee10_han(Image*, const char*, const char**, s32);
 }
 
@@ -128,7 +128,7 @@ extern "C" DECOMP_NOINLINE void HudAutoText_TopCompetitorScore__Update_han(HudSc
         UpdateOne(self->label, "", nullptr, 0);
     } else {
         char text[10];
-        Format_47cbe0_han(text, sizeof(text), "%d", score);
+        Format_14047CBE0(text, sizeof(text), "%d", score);
         const char* arg = text;
         UpdateOne(self->label, "#HudAutoText_TopCompetitorScore", &arg, 1);
     }

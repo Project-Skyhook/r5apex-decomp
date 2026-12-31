@@ -1,3 +1,4 @@
+#include "tier0/dbg.h"
 #include "tier1/keyvalues_lookup.h"
 // Shared projectile, ODE physics geometry, particle operator, and weapon script helpers.
 
@@ -90,7 +91,6 @@ extern "C" void* g_vtable_CPhysicsBase_PS[];
 extern "C" void* g_vtable_IPhysicsObject_PS[];
 
 extern "C" void OperatorDeleteSized_PS(void* ptr, size_t sz);
-extern "C" void Script_RaiseError_PS(const char* fmt, ...);
 extern "C" void KeyValues_ReadOut_PS(void* kv, CProjectileKeyOut_PS* out);
 extern "C" void CPhysicsWorld_BeginStep_PS(CPhysicsWorld_PS* self, s32 arg2, s32 worldId);
 extern "C" s32 CPhysicsWorld_EndStep_PS(CPhysicsWorld_PS* self, s32 token);
@@ -126,7 +126,7 @@ extern "C" DECOMP_NOINLINE const char* C_BaseProjectile_GetWeaponClassName(C_Bas
     u8* info = self->m_pWeaponInfo;
     if (!info)
     {
-        Script_RaiseError_PS("Projectile does not have a weapon class set.");
+        DevWarning_8ddb70("Projectile does not have a weapon class set.");
         return NULL;
     }
     return (const char*)(info + 6);

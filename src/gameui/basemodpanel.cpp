@@ -1,3 +1,4 @@
+#include "tier1/strformat.h"
 #include "tier0/platform.h"
 #include "tier0/sized_delete.h"
 #include "mathlib/vector.h"
@@ -354,7 +355,6 @@ void BaseModPanel_OnGameUIActivated(CVGuiPanelBM* pPanel);
 void SafeStrCopyBM(char* dst, const char* src, int maxLen);
 void Label_PaintBackgroundBM(CVGuiPanelBM* self);
 void* KeyValues_InitCommand(void* pMem, const char* pszName, const char* pszKey, const char* pszVal);
-void V_snprintfBM(char* dst, int maxLen, const char* fmt, ...);
 void Panel_ApplySchemeSettings(void* self, ISchemeBM* pScheme);
 double AtofBM(const char* str);
 void LoadingProgress_StopWork(CLoadingProgressObj* self);
@@ -490,8 +490,8 @@ extern "C" DECOMP_NOINLINE void URLButton_SetCommandString(CVGuiPanelBM* self, c
 extern "C" DECOMP_NOINLINE const char* URLButton_GetDescription(void* self)
 {
     (void)self;
-    V_snprintfBM(g_szURLButtonScratchA, 0x400, g_szURLButtonFmt, g_szURLButtonBaseDesc);
-    V_snprintfBM(g_szURLButtonScratchB, 0x400, "%s, string command, int default", g_szURLButtonScratchA);
+    Format_14047CBE0(g_szURLButtonScratchA, 0x400, g_szURLButtonFmt, g_szURLButtonBaseDesc);
+    Format_14047CBE0(g_szURLButtonScratchB, 0x400, "%s, string command, int default", g_szURLButtonScratchA);
     return g_szURLButtonScratchB;
 }
 

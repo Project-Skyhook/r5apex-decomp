@@ -1,4 +1,5 @@
 // Consolidated Source Engine decompilation unit.
+#include "tier1/strformat.h"
 #include "tier0/platform.h"
 #include <string.h>
 #include <new>
@@ -217,7 +218,6 @@ extern NetConVarInner* g_cvCooldown;  // 0x14173f668
 extern float g_userRetryTime;         // 0x141716e58
 
 extern "C" {
-    s32 Net_Snprintf(char* dst, size_t sz, const char* fmt, ...); // 0x14047cbe0
     void Net_DisconnectAndClear();                                // 0x140334430
 }
 
@@ -231,7 +231,7 @@ extern "C" DECOMP_NOINLINE void Net_SyncUserIdentity()
         idStr = g_cvUserIdA.inner->strVal ? g_cvUserIdA.inner->strVal : "";
 
     char buf[0x24];
-    Net_Snprintf(buf, 0x24, idStr);
+    Format_14047CBE0(buf, 0x24, idStr);
 
     if (strcmp(buf, g_userIdBuf) == 0)
         return;

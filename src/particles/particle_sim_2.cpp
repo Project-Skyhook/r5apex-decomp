@@ -1,6 +1,7 @@
 // @decomp-flags /fp:precise
 // Particle simulation helpers, entity animation/studio queries, physics trees, and script utilities.
 
+#include "tier0/dbg.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
@@ -202,7 +203,6 @@ void SQ_PushBoolSim(SQVMSimStub* v, u8 bVal);
 void SQ_RaiseErrorSim(void* pShared, SQVMSimStub* v);
 u8 TraceFilter_CheckBase(void* pEnt, void* pIgnore, void* pExtra, u32 nMask, u32 nGroup);
 s32 StrtolSim(const char* pszStr, char** ppEnd, s32 nBase);
-void DevWarning_Sim(const char* fmt, ...);
 u8 PlayerFlagMap_Lookup(void* pMap, const char* pszName, u64* pBitOut);
 s32 V_stricmp_Sim(const char* a, const char* b);
 void CParticleCollection_StopEmission(void* pColl, u8 bA, u8 bB, u8 bC, u8 bD);
@@ -264,12 +264,12 @@ extern "C" s32 SQ_GetClientName(SQVMSimStub* v) {
 // @decomp va=0x140be1ee0 symbol=CPlayer_HasFlagByName status=cleaned name=sub_140be1ee0 subsys=particles
 extern "C" bool CPlayer_HasFlagByName(u8* self, const char* pszFlag) {
     if (!pszFlag || *pszFlag == 0) {
-        DevWarning_Sim(g_szFlagEmptyWarnSim);
+        DevWarning_8ddb70(g_szFlagEmptyWarnSim);
         return false;
     }
     u64 nBit;
     if (!PlayerFlagMap_Lookup(*(void**)(self + 0x5df0), pszFlag, &nBit)) {
-        DevWarning_Sim(g_szFlagUnknownWarnSim, pszFlag, *(const char**)(*(u8**)(self + 0x5f10) + 0x10));
+        DevWarning_8ddb70(g_szFlagUnknownWarnSim, pszFlag, *(const char**)(*(u8**)(self + 0x5f10) + 0x10));
         return false;
     }
     return ((*(u64*)(self + 0x5ef8) & (1ULL << nBit)) != 0);
@@ -310,7 +310,7 @@ extern "C" u8 Playlist_GetOverrideBool(const char* pszPlaylist, const char* pszK
         if (c == '0')
             return 0;
         if (g_pConVarPlaylistSim->m_nIntValue) {
-            DevWarning_Sim(g_szPlaylistBoolFmtSim, g_szPlaylistBoolTag2Sim, pszPlaylist, pszKey, bDefault ? g_szTrueStrSim : g_szFalseStrSim, pszVal);
+            DevWarning_8ddb70(g_szPlaylistBoolFmtSim, g_szPlaylistBoolTag2Sim, pszPlaylist, pszKey, bDefault ? g_szTrueStrSim : g_szFalseStrSim, pszVal);
         }
     }
     return bDefault;
@@ -341,7 +341,7 @@ extern "C" s32 CBaseAnimating_LookupAttachmentChecked(u8* self, const char* pszN
     }
     u8* pHdr = *(u8**)(self + 0xfd8);
     if (!pHdr || !*(void**)(pHdr + 8)) {
-        DevWarning_Sim(g_szNoStudioHdrWarn, pszName);
+        DevWarning_8ddb70(g_szNoStudioHdrWarn, pszName);
         return -1;
     }
     return CStudioHdr_FindAttachmentSim(pHdr, pszName);
@@ -353,9 +353,9 @@ extern "C" s32 SQ_Entity_TriggerAction(SQVMSimStub* v) {
     if (SQ_GetEntityParamSim(v, &pEnt)) {
         u8* pE = (u8*)pEnt;
         if (pE[0x24b0]) {
-            DevWarning_Sim(g_szActionBlockedA);
+            DevWarning_8ddb70(g_szActionBlockedA);
         } else if (pE[0x24a0]) {
-            DevWarning_Sim(g_szActionBlockedB);
+            DevWarning_8ddb70(g_szActionBlockedB);
         } else {
             CBaseEntity_DoActionSim(pE);
         }
@@ -750,7 +750,7 @@ void MatrixAnglesSim(Matrix3x4Sim* pMat, Vec3Sim* pAng);
 // @decomp va=0x140b48690 symbol=CBaseAnimating_GetAttachmentAxis status=cleaned name=sub_140b48690 subsys=particles
 extern "C" Vec3Sim* CBaseAnimating_GetAttachmentAxis(void* self, s32 nAttach, s32 nAxis) {
     if (!CBaseAnimating_GetAttachMatSim(self, nAttach, g_AttachAxisMatrix_16a30cd40)) {
-        DevWarning_Sim(g_szAttachMatWarnSim, nAttach);
+        DevWarning_8ddb70(g_szAttachMatWarnSim, nAttach);
     }
     g_vecAttachAxisOutSim.x = g_AttachAxisMatrix_16a30cd40[nAxis];
     g_vecAttachAxisOutSim.y = g_AttachAxisMatrix_16a30cd40[nAxis + 4];
@@ -761,7 +761,7 @@ extern "C" Vec3Sim* CBaseAnimating_GetAttachmentAxis(void* self, s32 nAttach, s3
 // @decomp va=0x140b485d0 symbol=CBaseAnimating_GetAttachmentPos status=cleaned name=sub_140b485d0 subsys=particles
 extern "C" Vec3Sim* CBaseAnimating_GetAttachmentPos(void* self, s32 nAttach) {
     if (!CBaseAnimating_GetAttachMatSim(self, nAttach, g_AttachPosMatrix_16a30aa08)) {
-        DevWarning_Sim(g_szAttachMatWarnSim, nAttach);
+        DevWarning_8ddb70(g_szAttachMatWarnSim, nAttach);
     }
     g_AttachPosition_16a30b760.x = g_AttachPosMatrix_16a30aa08[3];
     g_AttachPosition_16a30b760.y = g_AttachPosMatrix_16a30aa08[7];
@@ -943,7 +943,7 @@ extern "C" const char* CBaseAnimating_GetCurSeqName(u8* self) {
     if (pHdr && *(void**)(pHdr + 8)) {
         return CBaseAnimating_GetSeqNameSim2(self, *(s32*)(self + 0xfe0));
     }
-    DevWarning_Sim(g_szNoStudioWarnSim2);
+    DevWarning_8ddb70(g_szNoStudioWarnSim2);
     return g_szDefaultSeqNameSim2;
 }
 
@@ -1052,7 +1052,7 @@ extern "C" void Player_SendClientEvent(u8* pTarget, u8* pOther) {
         pOther = 0;
     }
     if (!pTarget) {
-        DevWarning_Sim(g_szClientEvtNullPlayerSim3);
+        DevWarning_8ddb70(g_szClientEvtNullPlayerSim3);
         return;
     }
     s32 nOtherIdx = pOther ? ((s32)*(s16*)(pOther + 0x58) - 1) : -1;

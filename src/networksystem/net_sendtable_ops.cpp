@@ -1,4 +1,5 @@
 // Source Engine networksystem: Base_CmdKeyValues formatting and network broadcast/debug volume command helpers.
+#include "tier1/strformat.h"
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <string.h>
@@ -37,7 +38,6 @@ public:
 
 extern "C" uint8 g_KeyValuesSysRaw[16];
 extern "C" char  g_szCmdKvFmtBuf[0x1000];
-extern "C" int32 Net_Snprintf(char* dst, int32 maxLen, const char* fmt, ...);
 
 // 1. 0x140353700 Base_CmdKeyValues_ToString (123B)
 // @decomp va=0x140353700 symbol=Base_CmdKeyValues_ToString status=cleaned name=Base_CmdKeyValues::ToString subsys=network
@@ -54,7 +54,7 @@ extern "C" DECOMP_NOINLINE const char* Base_CmdKeyValues_ToString(IBaseCmdKVNet*
         kvName = "<<null>>";
     }
     const char* msgName = self->GetName48();
-    Net_Snprintf(g_szCmdKvFmtBuf, 0x1000, "%s: %s", msgName, kvName);
+    Format_14047CBE0(g_szCmdKvFmtBuf, 0x1000, "%s: %s", msgName, kvName);
     return g_szCmdKvFmtBuf;
 }
 

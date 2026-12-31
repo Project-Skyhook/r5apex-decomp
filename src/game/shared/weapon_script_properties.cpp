@@ -2,6 +2,7 @@
 
 // Shared weapon Squirrel networked property setters, timers, and query bindings.
 
+#include "tier0/dbg.h"
 #include "vscript/script_numeric.h"
 #include <intrin.h>
 
@@ -179,7 +180,6 @@ struct NetworkChangeListener
 };
 
 extern "C" CLimitConfig* g_pMaxValLimit;
-extern "C" void ScriptLogWarning(const char* fmt, ...);
 extern "C" const char g_ErrBoundedMax[];
 extern "C" const char g_ErrNonNegInt[];
 extern "C" const char g_ErrByteRange[];
@@ -220,7 +220,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Weapon_SetBoundedMaxB38(VM* vm)
     s32 val = (arg.type == 0x05000002) ? arg.integer : static_cast<s32>(arg.number);
     if (val < -1 || val >= g_pMaxValLimit->maxVal)
     {
-        ScriptLogWarning(g_ErrBoundedMax);
+        DevWarning_8ddb70(g_ErrBoundedMax);
     }
     else
     {
@@ -246,7 +246,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Weapon_SetNonNegInt155C(VM* vm)
     s32 val = (arg.type == 0x05000002) ? arg.integer : static_cast<s32>(arg.number);
     if (val < 0)
     {
-        ScriptLogWarning(g_ErrNonNegInt);
+        DevWarning_8ddb70(g_ErrNonNegInt);
     }
     else
     {
@@ -275,7 +275,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Weapon_SetByteRange1218(VM* vm)
     s32 val = (arg.type == 0x05000002) ? arg.integer : static_cast<s32>(arg.number);
     if (val < 0 || val > 255)
     {
-        ScriptLogWarning(g_ErrByteRange, val);
+        DevWarning_8ddb70(g_ErrByteRange, val);
     }
     else
     {
@@ -301,7 +301,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Weapon_SetBoundedInt4_1214(VM* vm)
     s32 val = (arg.type == 0x05000002) ? arg.integer : static_cast<s32>(arg.number);
     if (val < 0 || val > 4)
     {
-        ScriptLogWarning("Index must be in the range of [0,%d]", 4);
+        DevWarning_8ddb70("Index must be in the range of [0,%d]", 4);
     }
     else
     {
@@ -330,7 +330,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Weapon_SetNonNegInt1580(VM* vm)
     s32 val = (arg.type == 0x05000002) ? arg.integer : static_cast<s32>(arg.number);
     if (val < 0)
     {
-        ScriptLogWarning(g_ErrNonNeg1580, val);
+        DevWarning_8ddb70(g_ErrNonNeg1580, val);
     }
     else
     {
@@ -356,7 +356,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Weapon_SetNonNegInt122C(VM* vm)
     s32 val = (arg.type == 0x05000002) ? arg.integer : static_cast<s32>(arg.number);
     if (val < 0)
     {
-        ScriptLogWarning(g_ErrNonNeg122C);
+        DevWarning_8ddb70(g_ErrNonNeg122C);
     }
     else
     {
@@ -392,7 +392,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Weapon_GetSubName1228(VM* vm)
         return -1;
     const char* p = *reinterpret_cast<const char**>(static_cast<u8*>(raw) + 0x1228);
     if (!p)
-        ScriptLogWarning(g_ErrMissingWeaponName);
+        DevWarning_8ddb70(g_ErrMissingWeaponName);
     SQ_PushString_141061A50(vm, !p ? nullptr : (p + 6), -1);
     return FinishOne(vm);
 }
@@ -410,7 +410,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Weapon_SetBoundedListener12C8(VM* vm)
     s32 val = (arg.type == 0x05000002) ? arg.integer : static_cast<s32>(arg.number);
     if (val < 0 || val > 4)
     {
-        ScriptLogWarning("Invalid index #%d. Must be within [0,%d).", val, 5);
+        DevWarning_8ddb70("Invalid index #%d. Must be within [0,%d).", val, 5);
     }
     else
     {

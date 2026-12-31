@@ -1,5 +1,6 @@
 // vgui::TextEntry control methods (part 3)
 
+#include "tier1/strformat.h"
 #include "tier0/platform.h"
 
 #include <emmintrin.h>
@@ -222,7 +223,6 @@ int Vgui_IsWspace3(wchar_t ch);
 int Vgui_Atoi3(const char* s);
 double Vgui_Atof3(const char* s);
 const char* Panel_GetDescription3(vgui::TextEntry3* self);
-int Vgui_Snprintf3(char* dst, int maxLen, const char* fmt, ...);
 void Panel_GetSettings3(vgui::TextEntry3* self, void* outResourceData);
 void KV_SetBool3(void* kv, const char* key, bool value);
 void KV_SetInt3(void* kv, const char* key, int value);
@@ -437,7 +437,7 @@ void TextEntry_SetMinFontSize(vgui::TextEntry3* self, int fontSize) {
 // @decomp va=0x1404fc560 symbol=TextEntry_GetDescription status=cleaned name=vgui::TextEntry::GetDescription subsys=vgui_and_input
 const char* TextEntry_GetDescription(vgui::TextEntry3* self) {
     static char buf[1024];
-    Vgui_Snprintf3(
+    Format_14047CBE0(
         buf,
         sizeof(buf),
         "%s, bool textHidden, bool editable, bool unicode, bool NumericInputOnly, int maxchars",
@@ -585,7 +585,7 @@ int TextEntry_SetFont(vgui::TextEntry3* self, int font) {
 // @decomp va=0x1404fbab0 symbol=TextEntry_SetTextInt status=cleaned name=TextEntry_SetTextInt subsys=vgui_and_input
 int TextEntry_SetTextInt(vgui::TextEntry3* self, int value) {
     char buf[64];
-    Vgui_Snprintf3(buf, sizeof(buf), "%d", value);
+    Format_14047CBE0(buf, sizeof(buf), "%d", value);
     return self->SetTextA(buf);
 }
 

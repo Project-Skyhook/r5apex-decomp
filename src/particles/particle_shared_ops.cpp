@@ -1,3 +1,4 @@
+#include "tier0/dbg.h"
 #include "tier0/memalloc_init.h"
 // @decomp-flags /fp:precise
 // Shared entity, movement, collision, and physics helper virtual methods.
@@ -306,7 +307,6 @@ s32 SQ_OpHelperF(void* v);
 s32 SQ_OpHelperG(void* v, s32 arg);
 void SQArray_ResizeZero(void* pVec, s32 nNewSize, void* pFill);
 void SQArray_Shrink(void* self);
-void DevWarning_Shared(const char* fmt, ...);
 u8 Playlist_HasKey(const char* pszKey, u8 bFlag);
 void SQ_PushBoolShared(SQVMSharedStub* v, u8 bVal);
 void SQ_RaiseErrorShared(void* pShared, SQVMSharedStub* v);
@@ -586,7 +586,7 @@ extern "C" u8* SQTable_GetFieldPtr(u8* self, s32 idx) {
 // @decomp va=0x140bb5af0 symbol=Playlist_GetHistoryRecord status=cleaned name=sub_140bb5af0 subsys=particles
 extern "C" u8* Playlist_GetHistoryRecord(s32 nBack) {
     if (nBack < 0) {
-        DevWarning_Shared(g_szHistoryNegWarn, nBack);
+        DevWarning_8ddb70(g_szHistoryNegWarn, nBack);
     }
     u32 idx = (u32)(g_nPlaylistHistoryIdx - nBack + 100) % 100u;
     return g_arrPlaylistRecords[idx];
@@ -595,7 +595,7 @@ extern "C" u8* Playlist_GetHistoryRecord(s32 nBack) {
 // @decomp va=0x140bb5b50 symbol=Playlist_GetHistoryName status=cleaned name=sub_140bb5b50 subsys=particles
 extern "C" char* Playlist_GetHistoryName(s32 nBack) {
     if (nBack < 0) {
-        DevWarning_Shared(g_szHistoryNegWarn, nBack);
+        DevWarning_8ddb70(g_szHistoryNegWarn, nBack);
     }
     u32 idx = (u32)(g_nPlaylistHistoryIdx - nBack + 100) % 100u;
     return g_arrPlaylistNames[idx];
@@ -655,7 +655,7 @@ extern "C" u32 PhysPool_EncodeHandle(u8* self, u8* pItem) {
 // @decomp va=0x140b53040 symbol=CEntity_CheckSlotA status=cleaned name=sub_140b53040 subsys=particles
 extern "C" s32 CEntity_CheckSlotA(void* self, u32 nSlot) {
     if (nSlot >= 3) {
-        DevWarning_Shared(g_szRangeWarnA, nSlot);
+        DevWarning_8ddb70(g_szRangeWarnA, nSlot);
         return 0;
     }
     return CEntity_GetSlotValueA(self, (s32)nSlot);
@@ -664,7 +664,7 @@ extern "C" s32 CEntity_CheckSlotA(void* self, u32 nSlot) {
 // @decomp va=0x140b53390 symbol=CEntity_CheckSlotB status=cleaned name=sub_140b53390 subsys=particles
 extern "C" s32 CEntity_CheckSlotB(void* self, u32 nSlot) {
     if (nSlot >= 3) {
-        DevWarning_Shared(g_szRangeWarnB, nSlot);
+        DevWarning_8ddb70(g_szRangeWarnB, nSlot);
         return 0;
     }
     return CEntity_GetSlotValueB(self, (s32)nSlot);
@@ -673,7 +673,7 @@ extern "C" s32 CEntity_CheckSlotB(void* self, u32 nSlot) {
 // @decomp va=0x140b54380 symbol=shared_vfunc_b54380 status=cleaned name=shared_vfunc_b54380 subsys=particles
 extern "C" void shared_vfunc_b54380(void* self, u32 nSlot) {
     if (nSlot >= 3) {
-        DevWarning_Shared(g_szRangeWarnC, nSlot);
+        DevWarning_8ddb70(g_szRangeWarnC, nSlot);
         return;
     }
     CEntity_HandleSlotC(self, (s32)nSlot);
@@ -693,7 +693,7 @@ extern "C" u8* PhysSave_GetTableEntry(s32 idx) {
 // @decomp va=0x140b803f0 symbol=CClientMgr_CheckAndSend status=cleaned name=sub_140b803f0 subsys=particles
 extern "C" u8 CClientMgr_CheckAndSend(void* self, s32 nClient, s32 a, s32 b) {
     if (nClient < 0 || nClient > g_pClientList->GetMaxClients()) {
-        DevWarning_Shared(g_szClientRangeWarn, nClient);
+        DevWarning_8ddb70(g_szClientRangeWarn, nClient);
         return 0;
     }
     return CClientMgr_SendEvent(self, a, b);
@@ -717,7 +717,7 @@ extern "C" void CPlayer_SetScriptTarget(void* self, IScriptTargetStub* pTarget) 
     }
     void* pObj = pTarget->GetScriptObj();
     if (!pObj) {
-        DevWarning_Shared(g_szNullScriptObjWarn);
+        DevWarning_8ddb70(g_szNullScriptObjWarn);
         return;
     }
     CPlayer_SetScriptTargetInternal(self, pObj);
@@ -753,7 +753,7 @@ extern "C" s32 CBaseAnimating_LookupSeqChecked(u8* self, const char* pszName) {
     u8* pHdr = *(u8**)(self + 0xfd8);
     if (!pHdr || !*(void**)(pHdr + 8)) {
         pHdr = 0;
-        DevWarning_Shared(g_szNoStudioHdrSharedWarn);
+        DevWarning_8ddb70(g_szNoStudioHdrSharedWarn);
     }
     return CStudioHdr_LookupSeqShared(pHdr, pszName);
 }

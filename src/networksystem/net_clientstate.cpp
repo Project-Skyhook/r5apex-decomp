@@ -1,3 +1,4 @@
+#include "tier1/strformat.h"
 #include "tier0/platform.h"
 #include "vscript/native_calls.h"
 
@@ -36,7 +37,6 @@ extern "C" bool bf_read_ReadString(void* buf, char* out, int32 maxLen, bool bLin
 extern "C" void bf_read_ReadBits(void* buf, void* dst, int32 numBits);
 extern "C" float bf_read_ReadBitAngle(void* buf);
 extern "C" float crt_floorf(float x);
-extern "C" int32 Q_snprintf(char* dst, int32 maxLen, const char* fmt, ...);
 class IMemAllocNet;
 extern "C" IMemAllocNet* CreateGlobalMemAlloc();
 extern "C" void NetMsg_FreeSized(void* ptr, size_t size);
@@ -667,7 +667,7 @@ extern "C" DECOMP_NOINLINE void* sym(VTableObjNet* self, uint32 flags) \
 // @decomp va=0x1403553a0 symbol=SVC_PlaylistChange_ToString status=cleaned name=SVC_PlaylistChange::ToString subsys=network
 extern "C" DECOMP_NOINLINE const char* SVC_PlaylistChange_ToString(SVC_PlaylistChangeNamed* self)
 {
-    Q_snprintf(g_netMsgToStringBuf, sizeof(g_netMsgToStringBuf), "%s: playlist \"%s\"", self->GetName(), self->m_szName20);
+    Format_14047CBE0(g_netMsgToStringBuf, sizeof(g_netMsgToStringBuf), "%s: playlist \"%s\"", self->GetName(), self->m_szName20);
     return g_netMsgToStringBuf;
 }
 
@@ -675,7 +675,7 @@ extern "C" DECOMP_NOINLINE const char* SVC_PlaylistChange_ToString(SVC_PlaylistC
 extern "C" DECOMP_NOINLINE const char* CLC_VoiceData_ToString(CLC_VoiceDataNamed* self)
 {
     int32 bytes = (self->m_nLengthBits20 + 7) >> 3;
-    Q_snprintf(g_netMsgToStringBuf, sizeof(g_netMsgToStringBuf), "%s: %i bytes", self->GetName(), bytes);
+    Format_14047CBE0(g_netMsgToStringBuf, sizeof(g_netMsgToStringBuf), "%s: %i bytes", self->GetName(), bytes);
     return g_netMsgToStringBuf;
 }
 

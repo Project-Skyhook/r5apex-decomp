@@ -1,3 +1,4 @@
+#include "tier1/strformat.h"
 #include "tier0/platform.h"
 #include "tier1/keyvalues_lookup.h"
 
@@ -96,7 +97,6 @@ extern const char* KeyValues_GetString(vgui::KeyValues* kv, const char* keyName,
 extern float roundf(float x);
 extern int CSchemeManager_GetProportionalScaledValueInternal(vgui::CSchemeManager* self, vgui::CScheme* scheme, int normalizedValue);
 extern const char* CScheme_LookupSchemeSetting(vgui::CScheme* self, const char* settingName);
-extern int V_snprintf(char* dest, int destLen, const char* fmt, ...);
 extern int sscanf_impl(const char* str, const char* fmt, ...);
 }
 
@@ -178,11 +178,11 @@ extern "C" DECOMP_NOINLINE const char* CScheme_GetMungedFontName(vgui::CScheme* 
     static char mungeBuffer[64];
     if (scheme)
     {
-        V_snprintf(mungeBuffer, sizeof(mungeBuffer), "%s%s-%s", fontName, scheme, proportional ? "p" : "no");
+        Format_14047CBE0(mungeBuffer, sizeof(mungeBuffer), "%s%s-%s", fontName, scheme, proportional ? "p" : "no");
     }
     else
     {
-        V_snprintf(mungeBuffer, sizeof(mungeBuffer), "%s-%s", fontName, proportional ? "p" : "no");
+        Format_14047CBE0(mungeBuffer, sizeof(mungeBuffer), "%s-%s", fontName, proportional ? "p" : "no");
     }
     return mungeBuffer;
 }

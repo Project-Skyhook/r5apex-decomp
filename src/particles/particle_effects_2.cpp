@@ -1,6 +1,7 @@
 // @decomp-flags /fp:precise
 // Particle attribute accessors, Squirrel helpers, and gameplay effect utilities.
 
+#include "tier0/dbg.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <intrin.h>
@@ -350,7 +351,6 @@ void CEntityLink_Update(void* a, void* b);
 s32 dxCollide_Test(void* pGeom1, void* pGeom2, void* pGeom3, void* pBuf);
 void dxCollide_ProcessContacts(void* pSpace, void* pGeom1, void* pGeom2, void* pContacts, s32 nContacts);
 s32 V_stricmp_Eff(const char* a, const char* b);
-void DevWarning_Eff(const char* fmt, ...);
 u8* Player_GetWeaponEntity(void* self);
 void SQ_Script_SetWeaponVar(void* pEntObj, const char* pszVal);
 void SQ_Script_SetWeaponVec(void* pEntObj, const void* pVec);
@@ -576,7 +576,7 @@ extern "C" s32 SQ_Playlist_SetVar(SQVMStub* v) {
     u8* pKey = pBase[1].ptr;
     const char* pszMap = g_pGlobalsEff->m_pszMapName;
     if (V_stricmp_Eff(pszMap ? pszMap : g_szEmptyStr, g_szLobbyMapName) != 0) {
-        DevWarning_Eff(g_szPlaylistWarn);
+        DevWarning_8ddb70(g_szPlaylistWarn);
     }
     g_pEnginePlaylist->SetPlaylistVar((const char*)(pKey + 0x40), (const char*)(pVal + 0x40));
     u8* pShared = v->m_pSharedState;
@@ -591,7 +591,7 @@ extern "C" s32 SQ_Playlist_SetVar(SQVMStub* v) {
 extern "C" s32 SQ_Playlist_ResetVars(SQVMStub* v) {
     const char* pszMap = g_pGlobalsEff->m_pszMapName;
     if (V_stricmp_Eff(pszMap ? pszMap : g_szEmptyStr, g_szLobbyMapName) != 0) {
-        DevWarning_Eff(g_szPlaylistWarn);
+        DevWarning_8ddb70(g_szPlaylistWarn);
     }
     g_pEnginePlaylist->ResetPlaylistVars();
     u8* pShared = v->m_pSharedState;
@@ -605,7 +605,7 @@ extern "C" s32 SQ_Playlist_ResetVars(SQVMStub* v) {
 // @decomp va=0x140b61bf0 symbol=CBaseEntity_SetModelChecked status=cleaned name=sub_140b61bf0 subsys=particles
 extern "C" bool CBaseEntity_SetModelChecked(u8* self, const char* pszModel) {
     if (g_pGlobalsEff->m_nLoadType != 2 && ((IEntityModelCheckStub*)self)->NeedsModelCheck()) {
-        DevWarning_Eff(g_szModelPrecacheWarn);
+        DevWarning_8ddb70(g_szModelPrecacheWarn);
         return false;
     }
     CBaseEntity_SetModelInternal(self, pszModel);
@@ -617,7 +617,7 @@ extern "C" s32 SQ_Playlist_HasVar(SQVMStub* v) {
     u8* pKey = v->m_pStackBase[1].ptr;
     u8 bFound = g_pEnginePlaylist->HasPlaylistVar((const char*)(pKey + 0x40));
     if (!bFound) {
-        DevWarning_Eff(g_szPlaylistHasVarWarn, (const char*)(pKey + 0x40));
+        DevWarning_8ddb70(g_szPlaylistHasVarWarn, (const char*)(pKey + 0x40));
     }
     SQ_PushBoolEff(v, bFound);
     u8* pShared = v->m_pSharedState;
@@ -1513,7 +1513,7 @@ extern "C" f32 CBaseAnimating_GetAttachDuration(u8* self, const char* pszName) {
     }
     u8* pHdr = *(u8**)(self + 0xfd8);
     if (!pHdr || !*(void**)(pHdr + 8)) {
-        DevWarning_Eff(g_szAttachNoModelWarnEff6, CBaseEnt_GetModelNameEff6(self));
+        DevWarning_8ddb70(g_szAttachNoModelWarnEff6, CBaseEnt_GetModelNameEff6(self));
         return 0.0f;
     }
     s32 nIdx = CBaseAnim_LookupAttachEff6(self, pszName);
@@ -1522,7 +1522,7 @@ extern "C" f32 CBaseAnimating_GetAttachDuration(u8* self, const char* pszName) {
         if (!pszClass) {
             pszClass = g_szEmptyModelNameEff6;
         }
-        DevWarning_Eff(g_szAttachBadIdxWarnEff6, pszName, CBaseEnt_GetModelNameEff6(self), pszClass);
+        DevWarning_8ddb70(g_szAttachBadIdxWarnEff6, pszName, CBaseEnt_GetModelNameEff6(self), pszClass);
         return 0.0f;
     }
     return CBaseAnim_GetAttachDurInnerEff6(self, pHdr, nIdx);

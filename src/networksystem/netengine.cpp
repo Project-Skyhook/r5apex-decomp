@@ -1,3 +1,4 @@
+#include "tier1/strformat.h"
 #include <string.h>
 #include "tier0/platform.h"
 
@@ -7,7 +8,6 @@
 // Source Engine Network, SplitScreen, Registry, & Engine API Subsystems
 // ============================================================================
 
-extern "C" int Q_snprintf(char* pDest, size_t maxLen, const char* pFormat, ...);
 extern "C" int Datacenters_Compare(int a, int b);
 extern "C" void Host_Error(const char* fmt, ...);
 extern "C" int CServer_FindModel(void* server, const char* name);
@@ -394,7 +394,7 @@ extern "C" DECOMP_NOINLINE void CRegistry_WriteInt(CRegistry* self, const char* 
 extern "C" DECOMP_NOINLINE bool CRegistry_Init(CRegistry* self, const char* platformName)
 {
     char subKey[512];
-    Q_snprintf(subKey, sizeof(subKey), "%s\\Settings", platformName);
+    Format_14047CBE0(subKey, sizeof(subKey), "%s\\Settings", platformName);
     return self->DirectInit(subKey);
 }
 
@@ -459,7 +459,7 @@ extern "C" DECOMP_NOINLINE const char* UI_ImageToIconString(void* buf, int image
 extern "C" DECOMP_NOINLINE void CEngineAPI_SetMap(void* self, const char* mapName)
 {
     char cmd[260];
-    Q_snprintf(cmd, sizeof(cmd), "map %s", mapName);
+    Format_14047CBE0(cmd, sizeof(cmd), "map %s", mapName);
     EnterCriticalSection(g_CbufCritSec);
     CCommandBuffer_AddText(g_CbufMainQueue, cmd, 0, -1);
     LeaveCriticalSection(g_CbufCritSec);
@@ -487,7 +487,7 @@ extern "C" DECOMP_NOINLINE bool CRegistry_DirectInit(CRegistry* self, const char
 {
     char fullKey[1024];
     uint32 disposition;
-    Q_snprintf(fullKey, sizeof(fullKey), "Software\\Valve\\%s", subKey);
+    Format_14047CBE0(fullKey, sizeof(fullKey), "Software\\Valve\\%s", subKey);
     int32 err = RegCreateKeyExA((void*)(intptr_t)0xFFFFFFFF80000001LL, fullKey, 0, NULL, 0, 0xF003F, NULL, &self->m_hKey, &disposition);
     if (err != 0)
     {
@@ -541,7 +541,7 @@ extern "C" DECOMP_NOINLINE int CRegistry_ReadIntSubKey(CRegistry* self, const ch
     size_t len2 = strlen(key);
     size_t total = len1 + len2 + 2;
     char* fullKey = (char*)_alloca(total);
-    Q_snprintf(fullKey, total, "%s\\%s", subKey, key);
+    Format_14047CBE0(fullKey, total, "%s\\%s", subKey, key);
     return self->ReadInt(fullKey, defaultValue);
 }
 
@@ -552,7 +552,7 @@ extern "C" DECOMP_NOINLINE void CRegistry_WriteIntSubKey(CRegistry* self, const 
     size_t len2 = strlen(key);
     size_t total = len1 + len2 + 2;
     char* fullKey = (char*)_alloca(total);
-    Q_snprintf(fullKey, total, "%s\\%s", subKey, key);
+    Format_14047CBE0(fullKey, total, "%s\\%s", subKey, key);
     self->WriteInt(fullKey, value);
 }
 
@@ -563,7 +563,7 @@ extern "C" DECOMP_NOINLINE const char* CRegistry_ReadStringSubKey(CRegistry* sel
     size_t len2 = strlen(key);
     size_t total = len1 + len2 + 2;
     char* fullKey = (char*)_alloca(total);
-    Q_snprintf(fullKey, total, "%s\\%s", subKey, key);
+    Format_14047CBE0(fullKey, total, "%s\\%s", subKey, key);
     return self->ReadString(fullKey, defaultValue);
 }
 
@@ -574,7 +574,7 @@ extern "C" DECOMP_NOINLINE void CRegistry_WriteStringSubKey(CRegistry* self, con
     size_t len2 = strlen(key);
     size_t total = len1 + len2 + 2;
     char* fullKey = (char*)_alloca(total);
-    Q_snprintf(fullKey, total, "%s\\%s", subKey, key);
+    Format_14047CBE0(fullKey, total, "%s\\%s", subKey, key);
     self->WriteString(fullKey, value);
 }
 

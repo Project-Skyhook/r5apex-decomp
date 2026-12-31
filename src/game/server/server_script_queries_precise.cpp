@@ -2,6 +2,7 @@
 
 // Server-side Squirrel entity vector, edict float, timer, basis, and slot query bindings.
 
+#include "tier0/dbg.h"
 #include "vscript/script_numeric.h"
 
 using namespace ScriptNumeric;
@@ -355,7 +356,6 @@ extern "C" const char g_ErrSlotCNegative[];
 extern "C" bool Entity_CheckSlotA(void* ent, s32 slot);
 extern "C" bool Entity_CheckSlotB(void* ent, s32 slot);
 extern "C" bool Entity_CheckSlotC(void* ent, s32 slot);
-extern "C" void ScriptLogWarning(const char* fmt, ...);
 
 static FORCEINLINE s32 FinishOne(VM* vm)
 {
@@ -378,7 +378,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Server_CheckSlotA(VM* vm)
     bool res;
     if (static_cast<u32>(slot) >= 3)
     {
-        ScriptLogWarning(g_ErrSlotAOutOfRange);
+        DevWarning_8ddb70(g_ErrSlotAOutOfRange);
         res = false;
     }
     else
@@ -401,7 +401,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Server_CheckSlotB(VM* vm)
     bool res;
     if (static_cast<u32>(slot) >= 3)
     {
-        ScriptLogWarning(g_ErrSlotBOutOfRange);
+        DevWarning_8ddb70(g_ErrSlotBOutOfRange);
         res = false;
     }
     else
@@ -424,7 +424,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Server_CheckSlotC(VM* vm)
     bool res;
     if (slot < 0)
     {
-        ScriptLogWarning(g_ErrSlotCNegative);
+        DevWarning_8ddb70(g_ErrSlotCNegative);
         res = false;
     }
     else

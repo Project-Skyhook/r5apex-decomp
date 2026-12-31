@@ -1,4 +1,5 @@
 // Client entity ConVar, team, prediction copy, KeyValues, and utility operations.
+#include "tier1/strformat.h"
 #include "tier0/platform.h"
 #include "tier0/memalloc_init.h"
 #include "vscript/script_diagnostics.h"
@@ -2048,7 +2049,6 @@ extern "C" u32 T4_46CB70(u64 key);
 extern "C" u32 T4_46CC50(u64 key);
 extern "C" void* T4_119FA5C(void* p, s32 a, void* k1, void* k2, s32 b);
 extern "C" s32 T4_11ADD80(const char* s);
-extern "C" void T4_47CBE0(char* dst, s32 cap, const char* fmt, ...);
 extern "C" void T4_11BD6D0(char* dst, const char* src, s64 cap);
 extern "C" u64 T4_47BD30(void* ctx, const char* s);
 extern "C" void T4_5B9410(const char* s);
@@ -2153,7 +2153,7 @@ extern "C" DECOMP_NOINLINE const char* T4_789660(void)
     const char* name = (*(StrFn*)(*(u8**)g_pT4_787_Engine + 0xa48))(g_pT4_787_Engine);
     if ((*(IntFn*)(*(u8**)g_pT4_787_Engine + 0x5f0))(g_pT4_787_Engine))
     {
-        T4_47CBE0(g_szT4_789_Buf, 0x40, "*mm* %s", name);
+        Format_14047CBE0(g_szT4_789_Buf, 0x40, "*mm* %s", name);
         return g_szT4_789_Buf;
     }
     return name;

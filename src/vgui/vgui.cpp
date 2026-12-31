@@ -1,3 +1,4 @@
+#include "tier1/strformat.h"
 #include "tier0/platform.h"
 #include "tier1/keyvalues_lookup.h"
 
@@ -134,7 +135,6 @@ extern vgui::IInputSystem* g_pInputSystem_14D40B380;
 extern u8 g_KeyValuesSystemVGui[];
 
 extern void CVGui_DispatchMessages(vgui::CVGui* self);
-extern int V_snprintf_vgui(char* dest, int destLen, const char* fmt, ...);
 extern void KeyValues_Destroy(vgui::KeyValues* kv);
 extern char* strstr(const char* str, const char* substr);
 
@@ -286,7 +286,7 @@ extern "C" DECOMP_NOINLINE vgui::KeyValues* CSystem_GetUserConfigFileData(vgui::
     char buf[256];
     if (dialogID != 0)
     {
-        V_snprintf_vgui(buf, sizeof(buf), "%s_%d", dialogName, dialogID);
+        Format_14047CBE0(buf, sizeof(buf), "%s_%d", dialogName, dialogID);
         dialogName = buf;
         kv = self->m_pUserConfigData;
     }

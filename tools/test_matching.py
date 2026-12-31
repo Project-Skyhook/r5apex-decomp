@@ -1082,7 +1082,7 @@ extern "C" void Example(
         self.assertEqual(_literal_bytes("??_C@_03ABC@", b"abc\0next"), b"abc\0")
 
     def test_key_name_after_zero_prefix(self):
-        source = (vm.ROOT / "src/inputsystem/input_events.cpp").read_text()
+        source = (vm.ROOT / "src/inputsystem/win32_context.cpp").read_text()
         self.assertIn(r'"\0\0KEY_F12"', source)
         self.path.write_text(source.replace(r'"\0\0KEY_F12"', r'"\0\0KEY_Z12"'))
         run = self.tool("audit_relocs.py", "--compile", "--strict")

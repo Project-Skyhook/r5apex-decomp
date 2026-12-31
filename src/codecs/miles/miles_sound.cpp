@@ -2,6 +2,7 @@
 // Source Engine codecs/miles module (r5apex.exe)
 // @decomp-flags /fp:precise
 
+#include "tier1/strformat.h"
 #include "tier0/platform.h"
 #include "vscript/native_calls.h"
 #include "mathlib/vector.h"
@@ -63,7 +64,6 @@ extern "C" SQObject g_SQNullObject;
 extern "C" Vector g_vecAudioListenerPos;
 
 extern "C" __declspec(noreturn) void CRT_longjmp(void* pJmpBuf, s32 nVal);
-extern "C" s32 V_snprintf_sq(char* pDest, s64 nSize, const char* pszFmt, ...);
 extern "C" s32 V_vsnprintf_fmt(char* pDest, s64 nSize, const char* pszFmt, va_list ap);
 extern "C" void V_FixupTruncatedString(char* pBuf, s32 nMaxLen);
 extern "C" s32 sq_throwerror(SQVM* pVM, const char* pszErr);
@@ -86,7 +86,7 @@ extern "C" void SQScript_ExecBound(void* pArg1, const char* pszArg2);
 extern "C" DECOMP_NOINLINE s32 SQUserData_Describe(
     void* self, char* pBuf, s32 nBufSize)
 {
-    return V_snprintf_sq(pBuf, (s64)nBufSize, "/*userdata*/");
+    return Format_14047CBE0(pBuf, (s64)nBufSize, "/*userdata*/");
 }
 
 // @decomp va=0x1410601d0 symbol=CScriptVM_CallWithArg status=cleaned name=CScriptVM::CallWithArg subsys=audio_and_miles

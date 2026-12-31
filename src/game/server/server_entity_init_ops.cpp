@@ -1,5 +1,6 @@
 // Server-side entity destructors, copy operators, trace helpers, and initialization routines.
 
+#include "tier1/strformat.h"
 #include "tier0/platform.h"
 #include "tier1/keyvalues_lookup.h"
 #include "tier0/sized_delete.h"
@@ -278,7 +279,6 @@ extern "C" void TraceFilter_Init_SEIO(void* filter, void* ent, s32 collGroup);
 extern "C" bool TraceEntity_FastPath_SEIO(void* ent, const void* start, const void* end, u32 mask, void* filter, void* trace);
 extern "C" void Trace_CopyOut_SEIO(void* dst, const void* src);
 extern "C" void TraceFilter_Dtor_SEIO(void* filter);
-extern "C" s32 V_snprintf_SEIO(char* dst, s32 len, const char* fmt, ...);
 
 // ============================================================================
 // Entity Destructors
@@ -481,7 +481,7 @@ extern "C" DECOMP_NOINLINE bool CBaseEntity_ScopedBoundsCheck_0x140c70b80(u8* se
 extern "C" DECOMP_NOINLINE void CPlayer_StopTransitionFadeout_0x140dd86e0(u8* self)
 {
     char cmd[256];
-    V_snprintf_SEIO(cmd, sizeof(cmd), "%s %f\n", "stop_transition_videos_fadeout", 1.5);
+    Format_14047CBE0(cmd, sizeof(cmd), "%s %f\n", "stop_transition_videos_fadeout", 1.5);
     g_pEngineServer_SEIO->ClientCommand(*(s16*)(self + 0x58), cmd);
     *(void**)(self + 0x38) = (void*)&FadeoutThinkFunc_SEIO;
     CBaseEntity_SetNextThink_SEIO(self, g_pGlobals_SEIO->curtime + 0.1f, NULL);
@@ -681,11 +681,11 @@ extern "C" DECOMP_NOINLINE void CSpawnPointC_PostSpawn_0x140e19ac0(u8* self)
 extern "C" DECOMP_NOINLINE void* CResourceMgr_FindVariant_0x140c73480(void* self, const char* name)
 {
     char buf[256];
-    V_snprintf_SEIO(buf, sizeof(buf), "scripts/weapons/%s", name);
+    Format_14047CBE0(buf, sizeof(buf), "scripts/weapons/%s", name);
     void* res = FindNamedResource_SEIO(self, buf);
     if (res == NULL)
     {
-        V_snprintf_SEIO(buf, sizeof(buf), "scripts/%s", name);
+        Format_14047CBE0(buf, sizeof(buf), "scripts/%s", name);
         res = FindNamedResource_SEIO(self, buf);
     }
     return res;

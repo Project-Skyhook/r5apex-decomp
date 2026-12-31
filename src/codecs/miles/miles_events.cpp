@@ -1,3 +1,4 @@
+#include "tier1/strformat.h"
 #include <intrin.h>
 // Scripted Audio / VScript VM & Compiler Helpers
 // Source Engine codecs/miles module (r5apex.exe)
@@ -86,7 +87,6 @@ bool SQCompiler_TypesCompatible(SQCompilerAudio* self, SQSharedStateAudio* pSS, 
 const char* SQCompiler_UnknownTypeExplanation(SQCompilerAudio* self, SQExpNodeAudio* pExpr);
 const char* SQType_ToString(void* pType);
 __declspec(noreturn) void SQCompiler_Error(SQCompilerAudio* self, const char* pszFmt, ...);
-s64 SQ_SnprintfAudio(char* pBuf, s64 nSize, const char* pszFmt, ...);
 const char* SQLexer_TokenToString(void* pLexer, s32 nTok);
 s32 C_isalphaAudio(s32 ch);
 s32 SQ_ThrowScriptErrorAudio(SQVMAudio* v, const char* pszFmt, ...);
@@ -115,7 +115,7 @@ extern "C" DECOMP_NOINLINE const char* SQCompiler_TokenIdToName(SQCompilerAudio*
 {
     if (nTok < 0x100)
     {
-        SQ_SnprintfAudio(pBuf, 0x80, "\"%c\"", nTok);
+        Format_14047CBE0(pBuf, 0x80, "\"%c\"", nTok);
         return pBuf;
     }
     switch (nTok)
@@ -134,7 +134,7 @@ extern "C" DECOMP_NOINLINE const char* SQCompiler_TokenIdToName(SQCompilerAudio*
     {
         const char* pszTok = SQLexer_TokenToString(self->m_Lexer, nTok);
         const char* pszFmt = (C_isalphaAudio(pszTok[0]) || pszTok[0] == '#') ? "keyword \"%s\"" : "\"%s\"";
-        SQ_SnprintfAudio(pBuf, 0x80, pszFmt, pszTok);
+        Format_14047CBE0(pBuf, 0x80, pszFmt, pszTok);
         return pBuf;
     }
     }
@@ -173,13 +173,13 @@ extern "C" DECOMP_NOINLINE const char* SQCompiler_CurrentTokenName(SQCompilerAud
     s32 nTok = self->m_nToken;
     if (nTok < 0x100)
     {
-        SQ_SnprintfAudio(pBuf, 0x80, "\"%c\"", nTok);
+        Format_14047CBE0(pBuf, 0x80, "\"%c\"", nTok);
         return pBuf;
     }
     switch (nTok)
     {
     case 0x102:
-        SQ_SnprintfAudio(pBuf, 0x80, "identifier \"%s\"", self->m_pszTokenStr);
+        Format_14047CBE0(pBuf, 0x80, "identifier \"%s\"", self->m_pszTokenStr);
         return pBuf;
     case 0x103:
     {
@@ -188,23 +188,23 @@ extern "C" DECOMP_NOINLINE const char* SQCompiler_CurrentTokenName(SQCompilerAud
         const char* text = reinterpret_cast<const char*>(_mm_cvtsi128_si64(_mm_cvtsi64_si128(reinterpret_cast<u64>(pszStr))));
         do { ++nLen; } while (text[nLen]);
         const char* pszFmt = ((u64)nLen >= 0x14) ? "string \"%.16s...\"" : "string \"%s\"";
-        SQ_SnprintfAudio(pBuf, 0x80, pszFmt, pszStr);
+        Format_14047CBE0(pBuf, 0x80, pszFmt, pszStr);
         return pBuf;
     }
     case 0x104:
-        SQ_SnprintfAudio(pBuf, 0x80, "integer \"%d\"", self->m_nTokenInt);
+        Format_14047CBE0(pBuf, 0x80, "integer \"%d\"", self->m_nTokenInt);
         return pBuf;
     case 0x105:
-        SQ_SnprintfAudio(pBuf, 0x80, "float \"%g\"", (f64)self->m_flTokenFloat);
+        Format_14047CBE0(pBuf, 0x80, "float \"%g\"", (f64)self->m_flTokenFloat);
         return pBuf;
     case 0x177:
-        SQ_SnprintfAudio(pBuf, 0x80, "asset $\"%s\"", self->m_pszTokenStr);
+        Format_14047CBE0(pBuf, 0x80, "asset $\"%s\"", self->m_pszTokenStr);
         return pBuf;
     default:
     {
         const char* pszTok = SQLexer_TokenToString(self->m_Lexer, nTok);
         const char* pszFmt = (C_isalphaAudio(pszTok[0]) || pszTok[0] == '#') ? "keyword \"%s\"" : "\"%s\"";
-        SQ_SnprintfAudio(pBuf, 0x80, pszFmt, pszTok);
+        Format_14047CBE0(pBuf, 0x80, pszFmt, pszTok);
         return pBuf;
     }
     }

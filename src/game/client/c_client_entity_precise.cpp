@@ -1,4 +1,5 @@
 // Client player, sprite, trace filter, particle query, and kinematics helpers (float_control precise).
+#include "tier1/strformat.h"
 #include "tier0/platform.h"
 #include "vscript/script_diagnostics.h"
 #include "vscript/native_calls.h"
@@ -2435,7 +2436,6 @@ extern "C" int   TC2_StrCmp_466D30(const char* a, const char* b);
 extern "C" int   TC2_StrICmp_11C3A50(const char* a, const char* b);
 extern "C" void  TC2_Call_61C290(u8* self, int mode);
 extern "C" void  TC2_Call_88DE10(void* p, u8* self, int a, u8 b);
-extern "C" int   TC2_Vsnprintf(char* dst, size_t n, const char* fmt, ...);
 extern "C" const char* TC2_Call_474AE0(void* p, const char* k, const char* d);
 extern "C" u8*   TC2_Call_5B8F00(u8* self);
 extern "C" void  TC2_Call_5C8870(u8* self);
@@ -2480,11 +2480,11 @@ extern "C" DECOMP_NOINLINE void TC2_928020(u8* self, const char* s, char* out)
 {
     if (s[0] != '^')
     {
-        TC2_Vsnprintf(out, 0x100, g_szTC2Fmt_928A, s);
+        Format_14047CBE0(out, 0x100, g_szTC2Fmt_928A, s);
         return;
     }
     const char* prefix = TC2_Call_474AE0(*(void**)(self + 0x6e8), g_szTC2Key_928, g_szTC2Def_928);
-    TC2_Vsnprintf(out, 0x100, g_szTC2Fmt_928B, s + 1, prefix);
+    Format_14047CBE0(out, 0x100, g_szTC2Fmt_928B, s + 1, prefix);
 }
 
 

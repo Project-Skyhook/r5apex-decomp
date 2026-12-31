@@ -1,3 +1,4 @@
+#include "tier1/strformat.h"
 #include "tier0/platform.h"
 
 #include <cstring>
@@ -7,7 +8,6 @@
 // ============================================================================
 
 extern "C" double Plat_FloatTime();
-extern "C" int Q_snprintf(char* pDest, int maxLen, const char* pFormat, ...);
 extern "C" void operator_delete_sized(void* ptr, size_t size);
 extern "C" float crt_floorf(float x);
 extern "C" void Error(const char* fmt, ...);
@@ -686,14 +686,14 @@ extern "C" DECOMP_NOINLINE void* INetMessageHandler_ScalarDeletingDtor(VTableHol
 // @decomp va=0x140352480 symbol=CNetMessage_ToStringDefault status=cleaned name=shared_vfunc_352480 subsys=network
 extern "C" DECOMP_NOINLINE const char* CNetMessage_ToStringDefault(CNetMessageBase* self)
 {
-    Q_snprintf(g_netMsgText, sizeof(g_netMsgText), "%s", self->GetName());
+    Format_14047CBE0(g_netMsgText, sizeof(g_netMsgText), "%s", self->GetName());
     return g_netMsgText;
 }
 
 // @decomp va=0x140355680 symbol=SVC_PlaylistOverrides_ToString status=cleaned name=SVC_PlaylistOverrides::ToString subsys=network
 extern "C" DECOMP_NOINLINE const char* SVC_PlaylistOverrides_ToString(CNetMessageBase* self)
 {
-    Q_snprintf(g_netMsgText, sizeof(g_netMsgText), "%s: playlist overrides", self->GetName());
+    Format_14047CBE0(g_netMsgText, sizeof(g_netMsgText), "%s: playlist overrides", self->GetName());
     return g_netMsgText;
 }
 

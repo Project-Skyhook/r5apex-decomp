@@ -1,4 +1,5 @@
 // Source Engine networksystem: string/peer/PData tables, CVEngineServer queries, user messages, and relay heartbeats.
+#include "tier1/strformat.h"
 #include "tier0/platform.h"
 
 extern "C" __declspec(dllimport) void __stdcall AcquireSRWLockExclusive(void* lock);
@@ -955,7 +956,6 @@ extern "C" float g_flDemoTickInterval;
 extern "C" double g_dDemoNextTime;
 extern "C" double g_dDemoTime;
 extern "C" double g_dDemoLimit;
-extern "C" int32 __fastcall V_snprintf_net(char* dst, int64 maxLen, const char* fmt, ...);
 extern "C" char g_szSvcMsgToStringBuf[0x1000];
 extern "C" PDataFieldDesc32 g_PDataFieldDescs[256];
 extern "C" const char* __fastcall V_strrchr_net(const char* s, int32 c);
@@ -1583,7 +1583,7 @@ extern "C" DECOMP_NOINLINE void Net_AdvanceDemoQueue()
         idx = 0;
     }
     char cmd[0x400];
-    V_snprintf_net(cmd, 0x400, "playdemo %s", g_BatchI_DemoQueue[idx]);
+    Format_14047CBE0(cmd, 0x400, "playdemo %s", g_BatchI_DemoQueue[idx]);
     EnterCriticalSection(g_BatchI_CmdCS);
     BatchI_CmdAppend(g_BatchI_CmdBuf, cmd, 0, -1);
     LeaveCriticalSection(g_BatchI_CmdCS);

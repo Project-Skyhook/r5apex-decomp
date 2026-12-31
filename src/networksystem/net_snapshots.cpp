@@ -1,4 +1,5 @@
 // Source Engine networksystem: snapshot/relay helpers, CVEngineServer queries, movie capture, and presence updates.
+#include "tier1/strformat.h"
 #include "tier0/platform.h"
 
 extern "C" __declspec(dllimport) void __stdcall AcquireSRWLockExclusive(void* lock);
@@ -887,7 +888,6 @@ extern "C" uint8 g_bBatchG_MovieE;
 extern "C" int32 g_nBatchG_MovieFlags;
 extern "C" struct { uint8 pad[0x58]; const char* m_pszVal; }* g_pBatchG_MovieCvar;
 extern "C" char* __fastcall BatchG_Strncpy(char* dst, const char* src, size_t n);
-extern "C" int32 __cdecl BatchG_Snprintf(char* dst, int64 maxLen, const char* fmt, ...);
 extern "C" IBatchG_CacheLoader68* g_pBatchG_CacheLoader;
 extern "C" int32 g_nBatchG_CacheErrCount;
 extern "C" uint8 g_BatchG_PresCS[40];
@@ -970,7 +970,7 @@ extern "C" DECOMP_NOINLINE void Net_StartMovieCapture(const char* path)
     if (static_cast<int64>(strlen(s)) > 0)
     {
         const char* s2 = flags ? "FCVAR_NEVER_AS_STRING" : (g_pBatchG_MovieCvar->m_pszVal ? g_pBatchG_MovieCvar->m_pszVal : "");
-        BatchG_Snprintf(g_szBatchG_MoviePath, 0x104, "%s", s2);
+        Format_14047CBE0(g_szBatchG_MoviePath, 0x104, "%s", s2);
     }
     g_bBatchG_MovieE = 0;
 }

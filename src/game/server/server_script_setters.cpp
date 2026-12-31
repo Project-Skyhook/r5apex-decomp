@@ -2,6 +2,7 @@
 
 // Server-side Squirrel entity vector, edict, flag, float, and global state setter/query bindings.
 
+#include "tier0/dbg.h"
 #include "vscript/script_numeric.h"
 #include <intrin.h>
 
@@ -68,7 +69,6 @@ extern "C" CGlobalVars* g_pServerGlobals_14D4EC368;
 extern "C" void*** g_pEdictServiceA;
 extern "C" void*** g_pEdictServiceB;
 extern "C" const char g_ErrBoundedInt4[];
-extern "C" void ScriptLogWarning(const char* fmt, ...);
 
 static FORCEINLINE void MarkEdictChanged(u8* ent)
 {
@@ -121,7 +121,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Server_SetBoundedInt4_628(VM* vm)
     s32 val = (arg.type == 0x05000002) ? arg.integer : static_cast<s32>(arg.number);
     if (val < 0 || val > 4)
     {
-        ScriptLogWarning(g_ErrBoundedInt4, 4);
+        DevWarning_8ddb70(g_ErrBoundedInt4, 4);
     }
     else
     {
@@ -150,7 +150,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Server_SetNonNegInt15DC(VM* vm)
     s32 val = (arg.type == 0x05000002) ? arg.integer : static_cast<s32>(arg.number);
     if (val < 0)
     {
-        ScriptLogWarning(g_ErrNonNegInt15DC, val);
+        DevWarning_8ddb70(g_ErrNonNegInt15DC, val);
     }
     else
     {
@@ -248,7 +248,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Server_SetNonNegFloat224(VM* vm)
     const Value& arg = vm->args[1];
     f32 v = (arg.type == 0x05000004) ? arg.number : static_cast<f32>(arg.integer);
     if (v < 0.0f)
-        ScriptLogWarning(g_ErrNegFloat224);
+        DevWarning_8ddb70(g_ErrNegFloat224);
     else
         *reinterpret_cast<f32*>(static_cast<u8*>(raw) + 0x224) = v;
     return FinishVoid(vm);
@@ -311,11 +311,11 @@ extern "C" DECOMP_NOINLINE s32 SQ_Server_SetGlobalFloatPair(VM* vm)
     f32 a = (args[1].type == 0x05000004) ? args[1].number : static_cast<f32>(args[1].integer);
     if (a < 0.0f)
     {
-        ScriptLogWarning(g_ErrPairA, static_cast<double>(a));
+        DevWarning_8ddb70(g_ErrPairA, static_cast<double>(a));
     }
     else if (b < g_MinPairB)
     {
-        ScriptLogWarning(g_ErrPairB, static_cast<double>(b));
+        DevWarning_8ddb70(g_ErrPairB, static_cast<double>(b));
     }
     else
     {
@@ -333,11 +333,11 @@ extern "C" DECOMP_NOINLINE s32 SQ_Server_SetActiveContextInt(VM* vm)
     s32 val = (arg.type == 0x05000002) ? arg.integer : static_cast<s32>(arg.number);
     u8* cur = g_pActiveContext;
     if (!cur)
-        ScriptLogWarning(g_ErrCtxNull);
+        DevWarning_8ddb70(g_ErrCtxNull);
     else if (cur != g_pExpectedContext)
-        ScriptLogWarning(g_ErrCtxMismatch, g_ErrCtxMismatchArg);
+        DevWarning_8ddb70(g_ErrCtxMismatch, g_ErrCtxMismatchArg);
     else if (val <= -1)
-        ScriptLogWarning(g_ErrCtxRange, -1);
+        DevWarning_8ddb70(g_ErrCtxRange, -1);
     else
         *reinterpret_cast<s32*>(cur + 0x9c) = val;
     return FinishVoid(vm);
@@ -349,11 +349,11 @@ extern "C" DECOMP_NOINLINE s32 SQ_Server_ResetGlobalPhaseState(VM* vm)
 {
     if (g_GlobalPhaseState < 2)
     {
-        ScriptLogWarning(g_ErrPhaseTooLow);
+        DevWarning_8ddb70(g_ErrPhaseTooLow);
     }
     else if (g_GlobalPhaseState > 2)
     {
-        ScriptLogWarning(g_ErrPhaseTooHigh);
+        DevWarning_8ddb70(g_ErrPhaseTooHigh);
     }
     else
     {
@@ -388,7 +388,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Server_GetGlobalEntFloat(VM* vm)
     f32 val;
     if (idx < 0 || idx >= g_nGlobalEntCount || !g_ppGlobalEnts[idx])
     {
-        ScriptLogWarning(g_ErrEntIndexInvalid, idx);
+        DevWarning_8ddb70(g_ErrEntIndexInvalid, idx);
         val = 0.0f;
     }
     else
@@ -409,7 +409,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_Server_SetBoundedListener6EE0(VM* vm)
     s32 val = (arg.type == 0x05000002) ? arg.integer : static_cast<s32>(arg.number);
     if (val < 0 || val > 8)
     {
-        ScriptLogWarning(g_ErrBoundedInt8, val, 9);
+        DevWarning_8ddb70(g_ErrBoundedInt8, val, 9);
     }
     else
     {

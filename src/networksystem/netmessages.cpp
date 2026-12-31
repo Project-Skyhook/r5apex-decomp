@@ -1,10 +1,10 @@
+#include "tier1/strformat.h"
 #include "tier0/platform.h"
 
 // ============================================================================
 // Source Engine Network Messages & Channel Helpers
 // ============================================================================
 
-extern "C" int Q_snprintf(char* pDest, int maxLen, const char* pFormat, ...);
 extern "C" void bf_write_WriteString(void* buf, const char* str);
 extern "C" uint64 bf_read_ReadLongLong(void* buf);
 extern "C" void bf_write_WritePlayerTAG(void* buf, const void* tag);
@@ -152,7 +152,7 @@ extern "C" DECOMP_NOINLINE void* CEngineSingleUserFilter_VectorDeletingDtor(VTab
 extern "C" DECOMP_NOINLINE const char* NET_SetConVar_ToString(NET_SetConVar* self)
 {
     const int count = self->m_nCount;
-    Q_snprintf(g_netMsgText, sizeof(g_netMsgText), "%s: %i cvars, \"%s\"=\"%s\"",
+    Format_14047CBE0(g_netMsgText, sizeof(g_netMsgText), "%s: %i cvars, \"%s\"=\"%s\"",
         self->GetName(), count, self->m_pConVars[0].m_szName, self->m_pConVars[0].m_szValue);
     return g_netMsgText;
 }
@@ -160,7 +160,7 @@ extern "C" DECOMP_NOINLINE const char* NET_SetConVar_ToString(NET_SetConVar* sel
 // @decomp va=0x14035a590 symbol=SVC_Sounds_ToString status=cleaned name=SVC_Sounds::ToString subsys=network
 extern "C" DECOMP_NOINLINE const char* SVC_Sounds_ToString(SVC_Sounds* self)
 {
-    Q_snprintf(g_netMsgText, sizeof(g_netMsgText), "%s: time %f, %s bytes %i",
+    Format_14047CBE0(g_netMsgText, sizeof(g_netMsgText), "%s: time %f, %s bytes %i",
         self->GetName(), (float)self->m_nTick * g_flTickInterval,
         self->m_bReliableSound ? " reliable," : "", (self->m_nLengthBits + 7) >> 3);
     return g_netMsgText;

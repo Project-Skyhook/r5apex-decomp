@@ -1,3 +1,4 @@
+#include "tier1/strformat.h"
 #include "tier0/platform.h"
 #include "tier1/keyvalues_lookup.h"
 
@@ -35,7 +36,6 @@ extern "C" void CBaseFileSystem_Dtor(void* self);
 extern "C" void CInputStack_UpdateFocus(void* self);
 extern "C" void CZip_DtorInner(void* inner);
 extern "C" void Localize_InitHelper(int32 a, int32 b);
-extern "C" int32 Q_snprintf_fs(char* dst, int32 maxLen, const char* fmt, ...);
 extern "C" void* MatSys_FindTexture(const char* name);
 extern "C" void* MatSys_CreateTextureFallback(const char* name, int32 a, int32 b, int32 c, void* d);
 extern "C" void UtlBuf8_Resize(void* buf, uint32 newSize);
@@ -750,7 +750,7 @@ extern "C" DECOMP_NOINLINE void* Material_FindPatchKV(const char* prefix, const 
     if (found)
         return found;
     char buf[0x100];
-    Q_snprintf_fs(buf, sizeof(buf), "%s_%s", prefix, name);
+    Format_14047CBE0(buf, sizeof(buf), "%s_%s", prefix, name);
     return KeyValueTree::FindKey(kv, buf, false);
 }
 

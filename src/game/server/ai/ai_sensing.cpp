@@ -1,5 +1,6 @@
 // Server AI sensing, behavior initialization, motor, navigator, and memory routines.
 
+#include "tier1/strformat.h"
 #include "tier0/platform.h"
 #include "tier0/sized_delete.h"
 #include "vscript/script_diagnostics.h"
@@ -682,7 +683,6 @@ extern "C"
     extern void AI_StartAnimInternal(void* pActor, s32 nSeq, Vector* pPos, Vector* pAng, f32 flTime);
     extern void AI_OnAnimStarted(void* pActor);
     extern const char* AI_GetDebugEntityName(void* pActor);
-    extern void AI_FormatBuf(char* pDst, s32 nSize, const char* pszFmt, ...);
     extern void AI_EntityDebugText(void* pOuter, s32 nLine, const char* pszText, f32 flDuration, s32 r, s32 g, s32 b, s32 a);
     extern void AI_OnDamageTakenPost(void* pActor);
     extern void AI_NavigatorClearPath(void* pNav, s32 nMode);
@@ -820,7 +820,7 @@ extern "C" DECOMP_NOINLINE s32 CAI_PatrolBehavior_DrawDebug(AI_PatrolBehaviorObj
     if ((pThis->m_pOuter[0x5E0] & 1) != 0)
     {
         char szBuf[0x200];
-        AI_FormatBuf(szBuf, sizeof(szBuf), "Behv: %s, ", pThis->GetName());
+        Format_14047CBE0(szBuf, sizeof(szBuf), "Behv: %s, ", pThis->GetName());
         AI_EntityDebugText(pThis->m_pOuter, nLine, szBuf, 0.0f, 255, 255, 255, 255);
         return nLine + 1;
     }

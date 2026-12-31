@@ -1,4 +1,5 @@
 // Client UI panels, heap/sort helpers, status effects, and misc operations (float_control precise).
+#include "tier1/strformat.h"
 #include "tier0/platform.h"
 #include "tier1/keyvalues_lookup.h"
 #include "vscript/script_diagnostics.h"
@@ -2715,7 +2716,6 @@ extern void* g_pT11_ParticleMgr;
 extern void* g_pT11_904_Mgr;
 extern u8 g_T11_90C_Tbl[];
 
-extern "C" void T11_47CBE0(char* dst, s32 cap, const char* fmt, ...);
 extern "C" void T11_11BD6D0(char* dst, const char* src, s64 cap);
 extern "C" void T11_1061CD0(T11_VM* v, s32 b);
 extern "C" void T11_SQThrow(void* err, T11_VM* v);
@@ -2788,10 +2788,10 @@ extern "C" DECOMP_NOINLINE void T11_8206B0(u8* self, const char* suffix, s32 id,
     u8* info = (*(GetFn*)(*(u8**)g_pT11_820_Sys + 0x30))(g_pT11_820_Sys, id);
     const char* surf = (*(NameFn*)(*(u8**)g_pT11_820_Sys + 0x38))(g_pT11_820_Sys, *(u16*)(info + 0x2c));
     char buf[0x80];
-    T11_47CBE0(buf, 0x80, "%s.%s.%s", cls, suffix, surf);
+    Format_14047CBE0(buf, 0x80, "%s.%s.%s", cls, suffix, surf);
     if (*(u8*)(*(u8**)(self + 0x2240) + g_nT11_Off_820B))
     {
-        T11_47CBE0(out, 0x80, "%s.stealth", buf);
+        Format_14047CBE0(out, 0x80, "%s.stealth", buf);
     }
     else
     {

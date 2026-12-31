@@ -1,3 +1,4 @@
+#include "tier1/strformat.h"
 #include <intrin.h>
 #include "tier0/platform.h"
 #include <cstdarg>
@@ -53,7 +54,6 @@ static_assert(sizeof(EbisuStateBlock) == 0x2C18, "EbisuStateBlock");
 extern "C" char g_sayTextBuf[0x120];
 extern "C" char g_netMsgTextBuf[0x1000];
 extern "C" EbisuStateBlock g_EbisuState;
-extern "C" int32 Q_snprintf(char* dst, size_t maxLen, const char* fmt, ...);
 extern "C" int32 V_vsnprintf(char* dst, size_t maxLen, const char* fmt, va_list ap);
 extern "C" void bf_write_WriteSBitLong(bf_write_raw* buf, int32 val, int32 numBits);
 extern "C" bool bf_write_WriteString(bf_write_raw* buf, const char* str);
@@ -90,14 +90,14 @@ class SVC_ServerTickRaw : public INetMessageBase { public: uint8 m_pad08[0x18]; 
 // @decomp va=0x1403580e0 symbol=CLC_ClientSayText_ToString status=cleaned name=CLC_ClientSayText::ToString subsys=network
 extern "C" DECOMP_NOINLINE const char* CLC_ClientSayText_ToString(CLC_ClientSayTextRaw* self)
 {
-    Q_snprintf(g_sayTextBuf, 0x120, "%d - %s", self->m_bTeamOnly, self->m_szText);
+    Format_14047CBE0(g_sayTextBuf, 0x120, "%d - %s", self->m_bTeamOnly, self->m_szText);
     return g_sayTextBuf;
 }
 
 // @decomp va=0x140358ca0 symbol=SVC_SetPause_ToString status=cleaned name=SVC_SetPause::ToString subsys=network
 extern "C" DECOMP_NOINLINE const char* SVC_SetPause_ToString(SVC_SetPauseRaw* self)
 {
-    Q_snprintf(g_netMsgTextBuf, sizeof(g_netMsgTextBuf), "%s: %s",
+    Format_14047CBE0(g_netMsgTextBuf, sizeof(g_netMsgTextBuf), "%s: %s",
         self->GetName(), self->m_bPaused ? "paused" : "unpaused");
     return g_netMsgTextBuf;
 }
@@ -105,7 +105,7 @@ extern "C" DECOMP_NOINLINE const char* SVC_SetPause_ToString(SVC_SetPauseRaw* se
 // @decomp va=0x1403531e0 symbol=CLC_FileCRCCheck_ToString status=cleaned name=CLC_FileCRCCheck::ToString subsys=network
 extern "C" DECOMP_NOINLINE const char* CLC_FileCRCCheck_ToString(CLC_FileCRCCheckRaw* self)
 {
-    Q_snprintf(g_netMsgTextBuf, sizeof(g_netMsgTextBuf), "%s: path: %s, file: %s",
+    Format_14047CBE0(g_netMsgTextBuf, sizeof(g_netMsgTextBuf), "%s: path: %s, file: %s",
         self->GetName(), self->m_szPath, self->m_szFile);
     return g_netMsgTextBuf;
 }
@@ -113,7 +113,7 @@ extern "C" DECOMP_NOINLINE const char* CLC_FileCRCCheck_ToString(CLC_FileCRCChec
 // @decomp va=0x14035b3d0 symbol=SVC_SendTable_ToString status=cleaned name=SVC_SendTable::ToString subsys=network
 extern "C" DECOMP_NOINLINE const char* SVC_SendTable_ToString(SVC_SendTableRaw* self)
 {
-    Q_snprintf(g_netMsgTextBuf, sizeof(g_netMsgTextBuf), "%s: needs decoder: %s, bytes %i",
+    Format_14047CBE0(g_netMsgTextBuf, sizeof(g_netMsgTextBuf), "%s: needs decoder: %s, bytes %i",
         self->GetName(), self->m_bNeedsDecoder ? "yes" : "no", (self->m_nLength + 7) >> 3);
     return g_netMsgTextBuf;
 }

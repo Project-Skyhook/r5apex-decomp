@@ -2,6 +2,7 @@
 // Source Engine: EngineVGui, Host, Net, RuiUtil, VGui Panels,
 // MixerControls, VoiceRecord & RenderState Helpers
 
+#include "tier1/strformat.h"
 #include "tier0/platform.h"
 #include "tier0/sized_delete.h"
 #include <cstdarg>
@@ -493,7 +494,6 @@ extern void               EngineVGui_SetStatusText(void* a, void* b, const char*
 extern void               RenderView_DrawInternal(void* a, void* b, s32 c, s32 d);
 extern void               CEngine_UnloadInternal(EngineObj_t* self);
 extern bool               BikMaterial_Update(BikMaterial_t* pMat);
-extern s64                EG_snprintf(char* dst, s64 nSize, const char* fmt, ...);
 extern void               EG_LoadMapInternal(const char* pszPath, const char* pszName, u8 bFlag);
 extern void*              EG_ResolvePlayerName(void* pArg);
 extern char*              CRT_strncpy_EG(char* dst, const char* src, size_t n);
@@ -883,7 +883,7 @@ extern "C" DECOMP_NOINLINE bool Engine_InitGlobalPtr()
 extern "C" DECOMP_NOINLINE void Engine_FormatAndLoadMap(const char* pszName, u8 bFlag)
 {
     char szPath[260];
-    EG_snprintf(szPath, sizeof(szPath), "vpk/client_%s.bsp", pszName);
+    Format_14047CBE0(szPath, sizeof(szPath), "vpk/client_%s.bsp", pszName);
     EG_LoadMapInternal(szPath, pszName, bFlag);
 }
 
@@ -954,7 +954,7 @@ extern "C" DECOMP_NOINLINE void Host_FormatServerId()
         if (!pszB)
             pszB = "";
     }
-    EG_snprintf(g_szServerIdBuf, sizeof(g_szServerIdBuf), "%s:%s:%I64u", pszB, pszA, nTime);
+    Format_14047CBE0(g_szServerIdBuf, sizeof(g_szServerIdBuf), "%s:%s:%I64u", pszB, pszA, nTime);
 }
 
 // @decomp va=0x1402a1f90 symbol=Host_ToggleConVarCmd status=cleaned name=Host_ToggleConVarCmd subsys=engine_core

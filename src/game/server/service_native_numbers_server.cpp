@@ -1,4 +1,5 @@
 // Server script bindings querying service byte/numeric values and stopping status effects.
+#include "tier0/dbg.h"
 #include "vscript/script_instance.h"
 
 using namespace ScriptBinding;
@@ -156,7 +157,6 @@ extern "C" DECOMP_NOINLINE int SQ_ServerLastFloat_C87B40(VM* vm)
 }
 
 extern "C" const SQTypeTag g_entityTag_1423A29D0;
-extern "C" void SQ_FieldError_8DDB70(const char*, ...);
 extern "C" int StatusStop_140C34120(void*, int);
 
 // @decomp va=0x140c87530 symbol=SQ_ServerStatusEffect_StopAllOfType_C87530 status=cleaned name=SQ_ServerStatusEffect_StopAllOfType subsys=server_and_world
@@ -169,7 +169,7 @@ extern "C" DECOMP_NOINLINE int SQ_ServerStatusEffect_StopAllOfType_C87530(VM* vm
     int value;
     if (!entity)
     {
-        SQ_FieldError_8DDB70("%s passed null ent", "StatusEffect_StopAllOfType");
+        DevWarning_8ddb70("%s passed null ent", "StatusEffect_StopAllOfType");
         value = 0;
     }
     else

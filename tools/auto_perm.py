@@ -139,6 +139,66 @@ def _materialize_code(src: str, *, keep_annotations: bool = False, keep_intrin: 
     return "".join(lines)
 
 
+_TRANSFER_ARG = r'(?:[^(),;{}"\n]|\([^();{}"\n]*\))+'
+_TRANSFER_HELPER = re.compile(
+    r'(?<![:.\w])(?:PointerOps|IndexOps|WideOps)::Through(?:Carry|Simd)\((?P<arg>' + _TRANSFER_ARG + r')\)')
+_TRANSFER_SIMD = re.compile(
+    r'\b_mm_cvtsi128_si(?P<bits>32|64)\(_mm_cvtsi(?P=bits)_si128\((?P<arg>' + _TRANSFER_ARG + r')\)\)')
+_TRANSFER_CARRY = re.compile(
+    r'\b_addcarry_u(?P<bits>32|64)\(0,\s*(?P<arg>' + _TRANSFER_ARG + r'),\s*0,\s*&(?P<out>\w+)\);')
+
+
+def simplify_transfers(source: str):
+    """Try simplifying redundant integer round trips in a scratch draft."""
+    if not any(word in source for word in ("_addcarry_u", "_mm_cvtsi128_si", "ThroughCarry", "ThroughSimd")):
+        return
+    if re.search(r'(?m)^\s*#\s*define\s+(?:Through\w+|\w+Ops|_mm_cvtsi\w*|_addcarry\w*)\b', source):
+        return
+    code = _materialize_code(source)
+    sites = []
+    for pattern in (_TRANSFER_HELPER, _TRANSFER_SIMD, _TRANSFER_CARRY):
+        for match in pattern.finditer(code):
+            start, end = match.span()
+            if source[start:end] != match[0] or not match["arg"].strip():
+                continue
+            arg = match["arg"]
+            if pattern is _TRANSFER_CARRY:
+                # The carry result must be unused. Retain the width of the output store.
+                if not code[:start].rstrip().endswith((";", "{", "}")):
+                    continue
+                value_type = "unsigned" if match["bits"] == "32" else "unsigned __int64"
+                replacement = f'{match["out"]} = static_cast<{value_type}>({arg});'
+            elif pattern is _TRANSFER_SIMD:
+                value_type = "int" if match["bits"] == "32" else "__int64"
+                replacement = f"static_cast<{value_type}>({arg})"
+            else:
+                # Keep the by-value result even for lvalue and array arguments.
+                if any(marker in arg for marker in ("++", "--", "=", "__COUNTER__", "__LINE__")):
+                    continue
+                replacement = f"static_cast<decltype({match[0]})>({arg})"
+            sites.append((start, end, replacement))
+    sites.sort()
+
+    def edit(group):
+        end = len(source)
+        text = source
+        for i in reversed(group):
+            start, stop, value = sites[i]
+            if stop > end:
+                return
+            text = text[:start] + value + text[stop:]
+            end = start
+        yield "simplify_" + "_".join(map(str, group)), text
+
+    for i in range(min(len(sites), 12)):
+        yield from edit([i])
+    if 3 <= len(sites) <= 4:
+        for pair in itertools.combinations(range(len(sites)), 2):
+            yield from edit(pair)
+    if 2 <= len(sites) <= 7:
+        yield from edit(list(range(len(sites))))
+
+
 def _materialize_bits(declared, name, *, pointer, narrow, simd):
     storage = "unsigned" if narrow else "unsigned __int64"
     cast = "reinterpret_cast" if pointer else "static_cast"

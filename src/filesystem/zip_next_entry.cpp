@@ -1,4 +1,4 @@
-#include <intrin.h>
+#include "tier0/index_bits.h"
 #include "tier0/platform.h"
 #include <string.h>
 
@@ -72,4 +72,41 @@ extern "C" DECOMP_NOINLINE int Zip_GetNext_140392320(Zip* zip, int index, char* 
         *size = entry.size;
     }
     return index;
+}
+
+// @decomp va=0x140392400 symbol=Zip_GetSize_140392400 status=cleaned name=CZip::GetSize subsys=files_and_rpak
+extern "C" DECOMP_NOINLINE u32 Zip_GetSize_140392400(Zip* zip)
+{
+    u32 bytes = 0;
+    u32 directory = 0;
+    int index = zip->entries.root;
+    while (TreeLinks_140392C90(&zip->entries, index)->left != -1)
+        index = TreeLinks_140392C90(&zip->entries, index)->left;
+    while (index != -1)
+    {
+        Entry& entry = zip->entries.nodes[index].entry;
+        if (entry.size)
+        {
+            u16 symbol = entry.name;
+            EnsureSymbols_14047FDC0();
+            bytes += 30 + strlen(NameForSymbol_14033D690(g_SymbolTable_14D40E7D0, &symbol));
+            symbol = entry.name;
+            EnsureSymbols_14047FDC0();
+            directory += 46 + strlen(NameForSymbol_14033D690(g_SymbolTable_14D40E7D0, &symbol));
+            if (zip->alignment)
+            {
+                u32 aligned = (bytes + zip->alignment) & -zip->alignment;
+                directory += aligned - bytes;
+                bytes = aligned;
+            }
+            bytes += entry.size;
+        }
+        index = NextInorder_1403929E0(&zip->entries, index);
+    }
+
+    bytes += directory;
+    char comment[32] = {};
+    int version = zip->legacy ? '1' : zip->compressed ? '3' : '2';
+    Format_14047CBE0(comment, sizeof(comment), "XZP%c %d", version, zip->alignment);
+    return IndexOps::ThroughSimd(bytes) + sizeof(comment) + 22;
 }

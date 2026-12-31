@@ -3,6 +3,7 @@
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
 #include "mathlib/vector.h"
+#include "game/server/entity_range.h"
 #include <math.h>
 #include <xmmintrin.h>
 #include <intrin.h>
@@ -1531,35 +1532,35 @@ extern "C" DECOMP_NOINLINE Entity* InitOverlay_140B69700(Entity* self)
 
 // --- Merged from zqpt_physics.cpp ---
 namespace src_m14 {
-struct VecZQ { float x, y, z; };
+
 
 extern "C" void RecomputeTransform_140d00790(u8* self);
 extern "C" void RecomputeVelocity_140d00f10(u8* self);
-extern "C" void AdjustVelocity_140bf7bf0(u8*, VecZQ*, bool);
-extern "C" void SetVelocity_140d01d90(u8*, VecZQ*);
-extern "C" float DistanceSquared_140b73a80(u8*, const VecZQ*);
+extern "C" void AdjustVelocity_140bf7bf0(u8*, Vector*, bool);
+extern "C" void SetVelocity_140d01d90(u8*, Vector*);
+extern "C" float DistanceSquared_140b73a80(u8*, const Vector*);
 struct ITriggerCheckStub;
-extern "C" ITriggerCheckStub* CreatePhysics_140f64230(u8*, const VecZQ*, const VecZQ*);
+extern "C" ITriggerCheckStub* CreatePhysics_140f64230(u8*, const Vector*, const Vector*);
 extern "C" void CBaseEntity_SetTriggerCallback(u8*, ITriggerCheckStub*);
 extern "C" void EntBf0_Forward(u8*, void*, void*, void*, float);
-extern VecZQ g_ZeroVector_167215060;
+extern Vector g_ZeroVector_167215060;
 extern u8* g_pNetGlobals_14d4ec368;
 
-static __forceinline VecZQ* TransformVector(u8* self, int offset)
+static __forceinline Vector* TransformVector(u8* self, int offset)
 {
     if (static_cast<u8>(*reinterpret_cast<u32*>(self + 0x230) >> 11) & 1)
         RecomputeTransform_140d00790(self);
-    return reinterpret_cast<VecZQ*>(self + offset);
+    return reinterpret_cast<Vector*>(self + offset);
 }
 
-static __forceinline VecZQ* VelocityVector(u8* self)
+static __forceinline Vector* VelocityVector(u8* self)
 {
     if (static_cast<u8>(*reinterpret_cast<u32*>(self + 0x230) >> 12) & 1)
         RecomputeVelocity_140d00f10(self);
-    return reinterpret_cast<VecZQ*>(self + 0x3dc);
+    return reinterpret_cast<Vector*>(self + 0x3dc);
 }
 
-static __forceinline void CopyVector(VecZQ* dst, const VecZQ* src)
+static __forceinline void CopyVector(Vector* dst, const Vector* src)
 {
     dst->x = src->x;
     dst->y = src->y;
@@ -1567,15 +1568,15 @@ static __forceinline void CopyVector(VecZQ* dst, const VecZQ* src)
 }
 
 // @decomp va=0x140b59b30 symbol=CopyAbsAngles status=cleaned name=sub_140b59b30 subsys=particles
-extern "C" DECOMP_NOINLINE VecZQ* CopyAbsAngles(u8* self, VecZQ* out)
+extern "C" DECOMP_NOINLINE Vector* CopyAbsAngles(u8* self, Vector* out)
 {
-    VecZQ temp = *TransformVector(self, 0x45c);
+    Vector temp = *TransformVector(self, 0x45c);
     *out = temp;
     return out;
 }
 
 // @decomp va=0x140b72cd0 symbol=OwnerAbsOrigin status=cleaned name=sub_140b72cd0 subsys=particles
-extern "C" DECOMP_NOINLINE VecZQ* OwnerAbsOrigin(u8* self)
+extern "C" DECOMP_NOINLINE Vector* OwnerAbsOrigin(u8* self)
 {
     return TransformVector(*reinterpret_cast<u8**>(self + 8), 0x450);
 }
@@ -1583,24 +1584,24 @@ extern "C" DECOMP_NOINLINE VecZQ* OwnerAbsOrigin(u8* self)
 // @decomp va=0x140bf7f30 symbol=UpdateAbsVelocity status=cleaned name=sub_140bf7f30 subsys=particles
 extern "C" DECOMP_NOINLINE void UpdateAbsVelocity(u8* self)
 {
-    VecZQ velocity = *VelocityVector(self);
+    Vector velocity = *VelocityVector(self);
     AdjustVelocity_140bf7bf0(self, &velocity, true);
     SetVelocity_140d01d90(self, &velocity);
 }
 
 // @decomp va=0x140f7fe10 symbol=CopyOwnerVelocity status=cleaned name=sub_140f7fe10 subsys=particles
-extern "C" DECOMP_NOINLINE void CopyOwnerVelocity(u8* self, VecZQ* out)
+extern "C" DECOMP_NOINLINE void CopyOwnerVelocity(u8* self, Vector* out)
 {
     CopyVector(out, VelocityVector(*reinterpret_cast<u8**>(self + 0x1c0)));
 }
 
 // @decomp va=0x140b68cc0 symbol=ReadPhysicsVelocity status=cleaned name=sub_140b68cc0 subsys=particles
-extern "C" DECOMP_NOINLINE void ReadPhysicsVelocity(u8* self, VecZQ* linear, VecZQ* angular)
+extern "C" DECOMP_NOINLINE void ReadPhysicsVelocity(u8* self, Vector* linear, Vector* angular)
 {
     void* physics = *reinterpret_cast<void**>(self + 0x3b8);
     if (physics)
     {
-        typedef void (*ReadFn)(void*, VecZQ*, VecZQ*);
+        typedef void (*ReadFn)(void*, Vector*, Vector*);
         return (*reinterpret_cast<ReadFn**>(physics))[0x148 / 8](physics, linear, angular);
     }
     if (linear)
@@ -1610,7 +1611,7 @@ extern "C" DECOMP_NOINLINE void ReadPhysicsVelocity(u8* self, VecZQ* linear, Vec
 }
 
 // @decomp va=0x140be4d00 symbol=WithinEntityRange status=cleaned name=sub_140be4d00 subsys=particles
-extern "C" DECOMP_NOINLINE bool WithinEntityRange(u8* self, u8* other, float distance, const VecZQ* point)
+extern "C" DECOMP_NOINLINE bool WithinEntityRange(u8* self, u8* other, float distance, const Vector* point)
 {
     float limit = distance * distance;
     if (DistanceSquared_140b73a80(other + 0x328, point) > limit &&

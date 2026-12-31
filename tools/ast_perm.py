@@ -790,6 +790,59 @@ def load_edits(source, *, parse=None):
                 previous = current
 
 
+def conditional_return_edits(source, *, parse=None):
+    """Try both early exits for a scalar conditional returned directly from a block."""
+    directives = vm.parse_source_directives(source)[3]
+    if len(directives) != 1 or "?" not in source:
+        return
+    data = source.encode("utf-8")
+    for fn in (parse or parse_functions)(data):
+        if fn.spelling != directives[0].get("symbol") and fn.linkage.name != "INTERNAL":
+            continue
+        result = fn.result_type.get_canonical()
+        if not plain_integer(result) and result.kind.name not in {"POINTER", "FLOAT", "DOUBLE"}:
+            continue
+        for block in fn.walk_preorder():
+            if block.kind.name != "COMPOUND_STMT":
+                continue
+            for stmt in block.get_children():
+                if stmt.kind.name != "RETURN_STMT":
+                    continue
+                expr = next(stmt.get_children(), None)
+                if not expr or expr.kind.name != "CONDITIONAL_OPERATOR" or expr.type.get_canonical() != result:
+                    continue
+                test, yes, no = expr.get_children()
+                # A temporary in the test can live until after the selected value
+                # is computed. Splitting the expression would destroy it earlier.
+                if any(n.kind.name in {"CALL_EXPR", "CXX_NEW_EXPR", "LAMBDA_EXPR", "INIT_LIST_EXPR"}
+                       or (n.type.get_canonical().kind.name == "RECORD"
+                           and n.kind.name not in {"DECL_REF_EXPR", "MEMBER_REF_EXPR", "ARRAY_SUBSCRIPT_EXPR"})
+                       for n in test.walk_preorder()):
+                    continue
+                if any(arm.type.get_canonical() != result for arm in (yes, no)):
+                    continue
+                if any(unwrap(arm).type.get_canonical().kind.name == "RECORD" for arm in (yes, no)):
+                    continue
+                begin, end = stmt.extent.start.offset, stmt.extent.end.offset
+                a, b = test.extent.start.offset, test.extent.end.offset
+                c, d = yes.extent.start.offset, yes.extent.end.offset
+                e, f = no.extent.start.offset, no.extent.end.offset
+                if not (begin < a < b < c < d < e < f == end):
+                    continue
+                if (data[begin:a].strip() != b"return" or data[b:c].strip() != b"?"
+                        or data[d:e].strip() != b":" or data[end:end+1] != b";"):
+                    continue
+                if any(x in data[begin:end] for x in (b"#", b"//", b"/*", b"__LINE__", b"__COUNTER__")):
+                    continue
+                cond, left, right = data[a:b], data[c:d], data[e:f]
+                for mode, check, early, last in (
+                    ("then", cond, left, right),
+                    ("else", b"!static_cast<bool>(" + cond + b")", right, left),
+                ):
+                    code = b"if (" + check + b") return " + early + b"; return " + last
+                    yield f"ast_conditional_{mode}_{begin}", (data[:begin] + code + data[end:]).decode()
+
+
 def exit_edits(source, *, parse=None):
     """Exchange two direct returns while evaluating the condition just once."""
     directives = vm.parse_source_directives(source)[3]

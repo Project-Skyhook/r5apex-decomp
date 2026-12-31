@@ -26,6 +26,45 @@ class TypedEdits(unittest.TestCase):
                 raise
             raise unittest.SkipTest(str(error))
 
+    def test_direct_conditional_return_orders(self):
+        src = """// UTF-8 α
+struct Slot { int serial; int* value; };
+static int* choose(const Slot& slot, int id) {
+    return slot.serial == id ? slot.value : nullptr;
+}
+// @decomp va=0x140001000 symbol=Test
+int* Test(const Slot& slot) { return choose(slot, 3); }
+"""
+        rows = list(ast_perm.conditional_return_edits(src))
+        self.assertEqual(len(rows), 2)
+        self.assertIn("if (slot.serial == id) return slot.value; return nullptr;", rows[0][1])
+        self.assertIn("if (!static_cast<bool>(slot.serial == id)) return nullptr; return slot.value;", rows[1][1])
+        for _, variant in rows:
+            self.assertTrue(ast_perm.parse_functions(variant.encode()))
+
+    def test_conditional_does_not_split_lifetime_or_conversions(self):
+        prelude = """struct Guard { explicit operator bool(); ~Guard(); };
+int other(int x) { return x ? 1 : 2; }
+// @decomp va=0x140001000 symbol=Test
+"""
+        for body in ("int Test() { return Guard() ? 1 : 2; }",
+                     "int Test(int x) { if (x) return x > 2 ? 1 : 0; return -1; }",
+                     "int Test(int x) { return x ? 1.5 : 3; }",
+                     "int Test(int x) { return x ? /* a */ 1 : 2; }",
+                     "int Test(int x) { return x ? __LINE__ : 2; }"):
+            with self.subTest(body=body):
+                self.assertTrue(ast_perm.parse_functions((prelude + body).encode()))
+                self.assertEqual(list(ast_perm.conditional_return_edits(prelude + body)), [])
+
+    def test_conditional_does_not_repeat_side_effect(self):
+        src = """// @decomp va=0x140001000 symbol=Test
+int Test(int& n) { return ++n > 1 ? 42 : -1; }
+"""
+        rows = list(ast_perm.conditional_return_edits(src))
+        self.assertEqual(len(rows), 2)
+        for _, variant in rows:
+            self.assertEqual(variant.count("++n"), 1)
+
     def test_exit_order_with_one_condition_evaluation(self):
         src = """// UTF-8 α
 bool test();

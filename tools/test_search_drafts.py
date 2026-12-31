@@ -10,6 +10,44 @@ import body_batch as bb
 import search_drafts as queue
 
 
+class TransferTests(unittest.TestCase):
+    def variants(self, body):
+        return [code for _, code in ap.simplify_transfers("void f() {\n" + body + "\n}")]
+
+    def test_simplify_zero_carry_and_round_trip(self):
+        rows = self.variants("unsigned i; _addcarry_u32(0, 0, 0, &i);\n"
+                             "int n = _mm_cvtsi128_si32(_mm_cvtsi32_si128(i));")
+        self.assertEqual(len(rows), 3)
+        self.assertIn("i = static_cast<unsigned>(0);", rows[-1])
+        self.assertIn("int n = static_cast<int>(i);", rows[-1])
+
+    def test_keep_carry_consumers_and_nonzero_inputs(self):
+        for expr in ("return _addcarry_u32(0, x, 0, &n);", "b = _addcarry_u32(0, x, 0, &n);",
+                     "_addcarry_u32(1, x, 0, &n);", "_addcarry_u64(0, x, 5, &m);",
+                     "_mm_cvtsi128_si32(_mm_cvtsi64_si128(n));"):
+            with self.subTest(expr=expr):
+                self.assertEqual(self.variants(expr), [])
+
+    def test_helper_preserves_by_value_result(self):
+        rows = self.variants("use(PointerOps::ThroughCarry(table));")
+        self.assertEqual(len(rows), 1)
+        self.assertIn("static_cast<decltype(PointerOps::ThroughCarry(table))>(table)", rows[0])
+        self.assertEqual(self.variants("use(IndexOps::ThroughCarry(i++));"), [])
+
+    def test_skip_literals_comments_and_macros(self):
+        body = ('// PointerOps::ThroughCarry(p)\nconst char* text = "IndexOps::ThroughSimd(n)";\n'
+                '#if 0\n_addcarry_u64(0, x, 0, &n);\n#endif\n'
+                '/* _mm_cvtsi128_si32(_mm_cvtsi32_si128(n)) */')
+        self.assertEqual(self.variants(body), [])
+        self.assertEqual(self.variants("#define ThroughSimd(x) x\nuse(IndexOps::ThroughSimd(i));"), [])
+
+    def test_overlap_is_never_spliced_twice(self):
+        rows = self.variants("x = _mm_cvtsi128_si32(_mm_cvtsi32_si128(IndexOps::ThroughCarry(i)));")
+        self.assertEqual(len(rows), 2)
+        for text in rows:
+            self.assertEqual(text.count("("), text.count(")"))
+
+
 class GuardedLoopTests(unittest.TestCase):
     def variants(self, body, header="int i = 0; i < list->size; ++i"):
         src = ('// @decomp va=0x140001000 symbol=Visit status=wip\n'

@@ -337,6 +337,21 @@ Loading X first and the remaining components in reverse order, while
 keeping stores in field order, matched both. Whole-vector assignment
 instead produced 34 and 28 bytes.
 
+### Simplifying register transfers and preserving evaluation order
+
+With MSVC 19.13.26132.1 and the default flags plus `/d2SSAOptimizer-`,
+the view target setup in `src/game/client/c_view_render_targets.cpp`
+went from 98.62% to 581 exact bytes after removing three redundant
+register transfers. Try `search_drafts.py --mode simplify` on drafts
+containing pointer or index conversions. It tests individual changes
+and small groups, since several transfers can affect one register choice.
+
+With `/fp:precise` the initializer in `src/particles/sequence_initializer.cpp`
+matched all 501 bytes when it saved the destination attribute pointer before
+choosing a random value. Combining those operations in one assignment
+produced 500 bytes. Removing both local pointer aliases also produced
+500 bytes. Check the generated code before folding local variables.
+
 ## Adding a finding
 
 Record the compiler version, complete flag delta, smallest source change, comparison case, emitted size or instruction difference, and a reproducible command or verified source path. Include counterexamples when a change has no effect. Keep probe results separate from observations on a single function.

@@ -2,129 +2,6 @@
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
 
-// --- Merged from filesystem_ops_ltcg.cpp ---
-namespace ag_u0 {
-// Source Engine filesystem: LZHAM vector assignment helpers.
-
-static volatile u64 g_lzhamSink_nm4;
-
-extern "C" {
-__declspec(dllimport) void __stdcall OutputDebugStringA(const char* str);
-__declspec(dllimport) s32 __stdcall IsDebuggerPresent();
-__declspec(dllimport) void __stdcall DebugBreak();
-__declspec(dllimport) void __stdcall RaiseException(u32 code, u32 flags, u32 nArgs, const void* args);
-
-void __fastcall sub_14037cb90(void* vec, u32 unused);
-void __fastcall sub_140368ae0(void* vec, u32 unused);
-void __fastcall sub_140368c10(void* vec);
-void* __cdecl memcpy_crt(void* dst, const void* src, size_t n);
-s32 __cdecl sub_1402700d0(char* buf, u32 size, const char* fmt, const char* file, u32 line, const char* msg);
-void __cdecl sub_1401e0860(const char* fmt, const char* msg);
-__declspec(noreturn) void __cdecl sub_1411bf4c8(s32 code);
-extern u8 g_bLzhamRaiseOnFail;
-}
-
-static DECOMP_NOINLINE bool __fastcall sub_14037cd40(void* vec, u32 count, bool grow, u32 elemSize, void* /*unused*/, bool noThrow)
-{
-    g_lzhamSink_nm4 = reinterpret_cast<u64>(vec) + count + static_cast<u64>(grow) + elemSize + static_cast<u64>(noThrow);
-    return g_lzhamSink_nm4 != 0;
-}
-
-struct LzhamVec
-{
-    void* m_p;
-    u32 m_size;
-    u32 m_capacity;
-};
-
-// @decomp va=0x14037cc00 symbol=lzham_vec16_assign_nm4 status=cleaned name=sub_14037cc00 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE LzhamVec* lzham_vec16_assign_nm4(LzhamVec* self, const LzhamVec* rhs)
-{
-    if (self == rhs)
-        return self;
-
-    if (self->m_capacity >= rhs->m_size)
-    {
-        sub_14037cb90(self, 0);
-    }
-    else
-    {
-        sub_140368c10(self);
-        if (!sub_14037cd40(self, rhs->m_size, false, 2, nullptr, false))
-        {
-            char buf[512];
-            sub_1402700d0(
-                buf,
-                sizeof(buf),
-                "%s(%u): Failure: \"%s\"\n",
-                "c:\\depot\\r5launch\\src\\utils\\lzham\\lzhamdecomp\\lzham_vector.h",
-                0x60,
-                "\"lzham::vector operator=: Out of memory!\"");
-            OutputDebugStringA(buf);
-            sub_1401e0860("%s", buf);
-            if (IsDebuggerPresent())
-                DebugBreak();
-            if (g_bLzhamRaiseOnFail)
-            {
-                RaiseException(0x100, 0, 0, nullptr);
-                return self;
-            }
-            sub_1411bf4c8(1);
-        }
-    }
-
-    memcpy_crt(self->m_p, rhs->m_p, static_cast<size_t>(rhs->m_size) * 2);
-    self->m_size = rhs->m_size;
-    return self;
-}
-
-// @decomp va=0x14037ca90 symbol=lzham_vec8_assign_nm4 status=cleaned name=sub_14037ca90 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE LzhamVec* lzham_vec8_assign_nm4(LzhamVec* self, const LzhamVec* rhs)
-{
-    if (self == rhs)
-        return self;
-
-    if (self->m_capacity >= rhs->m_size)
-    {
-        sub_140368ae0(self, 0);
-    }
-    else
-    {
-        sub_140368c10(self);
-        if (!sub_14037cd40(self, rhs->m_size, false, 1, nullptr, false))
-        {
-            char buf[512];
-            sub_1402700d0(
-                buf,
-                sizeof(buf),
-                "%s(%u): Failure: \"%s\"\n",
-                "c:\\depot\\r5launch\\src\\utils\\lzham\\lzhamdecomp\\lzham_vector.h",
-                0x60,
-                "\"lzham::vector operator=: Out of memory!\"");
-            OutputDebugStringA(buf);
-            sub_1401e0860("%s", buf);
-            if (IsDebuggerPresent())
-                DebugBreak();
-            if (g_bLzhamRaiseOnFail)
-            {
-                RaiseException(0x100, 0, 0, nullptr);
-                return self;
-            }
-            sub_1411bf4c8(1);
-        }
-    }
-
-    memcpy_crt(self->m_p, rhs->m_p, static_cast<size_t>(rhs->m_size));
-    self->m_size = rhs->m_size;
-    return self;
-}
-
-extern "C" __declspec(dllexport) void __keep_ag_nm4_lzham(LzhamVec* v, u32 c, bool grow, bool noThrow)
-{
-    sub_14037cd40(v, c, grow, 1, nullptr, noThrow);
-}
-} // namespace ag_u0
-
 // --- Merged from filesystem_ops_ltcg_2.cpp ---
 namespace ag_u1 {
 // Source Engine filesystem and material system interface queries (LTCG).
@@ -132,7 +9,7 @@ namespace ag_u1 {
 
 extern "C" {
 void* __fastcall CreateInterfaceInternal(const char* name);
-extern u8 g_HwConfigObj[];
+extern u8 g_HwCfg_141f03730[];
 }
 
 static volatile u64 g_vstrSink;
@@ -172,7 +49,7 @@ extern "C" __declspec(dllexport) void __keep_ag_w4c_files_vstrcmp_stubs(const ch
 
 static FORCEINLINE void* TryHwConfig(const char* name)
 {
-    return (V_strcmp(name, "MaterialSystemHardwareConfig015") != 0) ? nullptr : g_HwConfigObj;
+    return (V_strcmp(name, "MaterialSystemHardwareConfig015") != 0) ? nullptr : g_HwCfg_141f03730;
 }
 
 // @decomp va=0x1403bbe50 symbol=CMaterialSystem_QueryInterface3 status=cleaned name=CMaterialSystem::vfunc_3 subsys=files_and_rpak
@@ -190,7 +67,7 @@ extern "C" DECOMP_NOINLINE void* MatSys_CreateHwConfigInterface(const char* name
     if (retCode)
         *retCode = 0;
     if (V_strcmp(name, "MaterialSystemHardwareConfig015") == 0)
-        return g_HwConfigObj;
+        return g_HwCfg_141f03730;
     if (retCode)
         *retCode = 1;
     return nullptr;
@@ -202,7 +79,7 @@ extern "C" DECOMP_NOINLINE void* CMaterialSystem_QueryInterface26(void* self, co
     if (retCode)
         *retCode = 0;
     if (V_strcmp(name, "MaterialSystemHardwareConfig015") == 0)
-        return g_HwConfigObj;
+        return g_HwCfg_141f03730;
     if (retCode)
         *retCode = 1;
     return nullptr;
@@ -277,85 +154,6 @@ extern "C" DECOMP_NOINLINE void* sub_1403ba790(const char* name, s32* pRet)
     return nullptr;
 }
 } // namespace ag_u2
-
-// --- Merged from filesystem_ops_ltcg_4.cpp ---
-namespace ag_u3 {
-// Source Engine filesystem: LZHAM uint8 and uint16 vector resize helpers.
-
-namespace
-{
-struct LzhamVec8
-{
-    u8* data;
-    u32 size;
-    u32 cap;
-};
-struct LzhamVec16
-{
-    u16* data;
-    u32  size;
-    u32  cap;
-};
-} // namespace
-
-static volatile u64 g_lzhamSink_w4k2;
-
-extern "C" {
-void __fastcall ZeroMem_14119ffd0(void* dst, s32 val, size_t bytes);
-}
-
-static DECOMP_NOINLINE bool __fastcall sub_14037cd40(void* vec, u32 count, bool grow, u32 elemSize, void* /*unused*/, bool noThrow)
-{
-    u64 v = reinterpret_cast<u64>(vec);
-    u64 t = (v ^ 0x9e3779b97f4a7c15ULL) + count;
-    *reinterpret_cast<u32*>(reinterpret_cast<u8*>(vec) + 0x0c) = static_cast<u32>(t);
-    g_lzhamSink_w4k2 = t + static_cast<u64>(grow) + elemSize + static_cast<u64>(noThrow);
-    return g_lzhamSink_w4k2 != 0;
-}
-
-// @decomp va=0x140368ae0 symbol=LzhamVec8_Resize status=cleaned name=sub_140368ae0 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE bool LzhamVec8_Resize(LzhamVec8* self, u32 newSize)
-{
-    u32 oldSize = self->size;
-    if (oldSize == newSize)
-        return true;
-    if (newSize >= oldSize)
-    {
-        if (newSize > self->cap)
-        {
-            if (!sub_14037cd40(self, newSize, newSize == oldSize + 1, 1, nullptr, true))
-                return false;
-        }
-        ZeroMem_14119ffd0(self->data + self->size, 0, newSize - self->size);
-    }
-    self->size = newSize;
-    return true;
-}
-
-// @decomp va=0x14037cb90 symbol=LzhamVec16_Resize status=cleaned name=sub_14037cb90 subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE bool LzhamVec16_Resize(LzhamVec16* self, u32 newSize)
-{
-    u32 oldSize = self->size;
-    if (oldSize == newSize)
-        return true;
-    if (newSize >= oldSize)
-    {
-        if (newSize > self->cap)
-        {
-            if (!sub_14037cd40(self, newSize, newSize == oldSize + 1, 2, nullptr, true))
-                return false;
-        }
-        ZeroMem_14119ffd0(self->data + self->size, 0, static_cast<size_t>(newSize - self->size) * 2);
-    }
-    self->size = newSize;
-    return true;
-}
-
-extern "C" __declspec(dllexport) void __keep_ag_w4k_lzham(LzhamVec8* v, u32 c, bool grow, u32 elemSize, bool noThrow)
-{
-    sub_14037cd40(v, c, grow, elemSize, nullptr, noThrow);
-}
-} // namespace ag_u3
 
 // --- Merged from filesystem_ops_ltcg_5.cpp ---
 namespace ag_u4 {

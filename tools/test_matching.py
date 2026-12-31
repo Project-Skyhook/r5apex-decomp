@@ -1212,6 +1212,29 @@ extern "C" void Example(
                 check_data_refs.job_thread_index_offset(image, base)
             data[rva] = saved
 
+    def test_current_job_requires_template_writer_and_table_lookup(self):
+        base = 0x140000000
+        tls = SimpleNamespace(StartAddressOfRawData=base + 0x1000, EndAddressOfRawData=base + 0x1010)
+        data = {
+            0x100C: bytes(4),
+            0x45B9A8: bytes.fromhex("65488b042558000000 0fb64b10 be0c000000 480330 8b2e 893e"),
+            0x45C013: bytes.fromhex(
+                "65488b042558000000 b90c000000 48896c2430 488b10 8b0411 488d0d057ea827 "
+                "25ff0f0000 48c1e006 8b2c08"),
+        }
+        image = SimpleNamespace(DIRECTORY_ENTRY_TLS=SimpleNamespace(struct=tls),
+                                get_data=lambda rva, size: data[rva][:size])
+        self.assertEqual(check_data_refs.current_job_handle_offset(image, base), 12)
+        for rva, off in ((0x100C, 0), (0x45B9A8, 14), (0x45B9A8, 24),
+                         (0x45C013, 10), (0x45C013, 28), (0x45C013, 33), (0x45C013, 40)):
+            changed = bytearray(data[rva])
+            changed[off] ^= 1
+            with patch.dict(data, {rva: bytes(changed)}), self.assertRaises(ValueError):
+                check_data_refs.current_job_handle_offset(image, base)
+        tls.EndAddressOfRawData -= 1
+        with self.assertRaises(ValueError):
+            check_data_refs.current_job_handle_offset(image, base)
+
     def test_material_mode_requires_template_and_both_readers(self):
         tls = SimpleNamespace(StartAddressOfRawData=0x1000, EndAddressOfRawData=0x1100)
         first = bytes(0x2B) + bytes.fromhex(

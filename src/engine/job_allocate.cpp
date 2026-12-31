@@ -1,9 +1,8 @@
 // @decomp-remove-flags /GT
 // @decomp-flags /GA
-#include "tier0/platform.h"
+#include "tier0/job_tls.h"
 #include <intrin.h>
 
-extern "C" __declspec(thread) u32 g_JobThreadIndex;
 extern "C" bool JT_HelpPredFreeJob_14045A6D0(void*);
 extern "C" void JT_HelpWithJobTypesOrSleep_14045A1D0(bool (*)(void*), void*, u64, void*, void*, bool);
 

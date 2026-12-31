@@ -127,6 +127,35 @@ def job_thread_index_offset(pe, base):
     return offset
 
 
+def current_job_handle_offset(pe, base):
+    """Check the scheduler's current handle against its writer and table lookup."""
+    offset = 12
+    tls = pe.DIRECTORY_ENTRY_TLS.struct
+    start = tls.StartAddressOfRawData
+    if (tls.EndAddressOfRawData - start < offset + 4 or
+            pe.get_data(start - base + offset, 4) != bytes(4)):
+        raise ValueError("Unexpected current job handle in the TLS template")
+
+    # The scheduler saves the previous handle and installs the next one.
+    block = bytes.fromhex("65 48 8b 04 25 58 00 00 00")
+    index = struct.pack("<I", offset)
+    writer = (block + bytes.fromhex("0f b6 4b 10 be") + index +
+              bytes.fromhex("48 03 30 8b 2e 89 3e"))
+    if pe.get_data(0x14045B9A8 - base, len(writer)) != writer:
+        raise ValueError("Unexpected current job handle store")
+
+    # The low 12 bits select a 64-byte job entry. Read its field at +0x28.
+    va = 0x14045C013
+    prefix = (block + b"\xb9" + index +
+              bytes.fromhex("48 89 6c 24 30 48 8b 10 8b 04 11 48 8d 0d"))
+    displacement = 0x167EE3E10 + 0x28 - (va + len(prefix) + 4)
+    reader = (prefix + struct.pack("<i", displacement) +
+              bytes.fromhex("25 ff 0f 00 00 48 c1 e0 06 8b 2c 08"))
+    if pe.get_data(va - base, len(reader)) != reader:
+        raise ValueError("Unexpected current job table lookup")
+    return offset
+
+
 def reference_address(target, base, va, off, kind):
     """Decode an image-relative jump table entry or a PC-relative displacement."""
     if kind == 3:  # IMAGE_REL_AMD64_ADDR32NB
@@ -241,6 +270,7 @@ def main():
     ])
     tls_symbols = {"_Init_thread_epoch": thread_epoch_offset,
                    "g_JobThreadIndex": job_thread_index_offset,
+                   "g_CurrentJobHandle": current_job_handle_offset,
                    "g_MaterialMode": material_mode_offset}
     tls_offsets = {}
     imports = {}

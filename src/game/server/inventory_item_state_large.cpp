@@ -1,6 +1,6 @@
 // Server inventory item enable and disable helpers.
 #include <intrin.h>
-#include "tier0/platform.h"
+#include "game/server/entity_handle_lookup.h"
 
 namespace
 {
@@ -17,14 +17,6 @@ struct Item
     bool active;
 };
 
-struct Entry
-{
-    Item* item;
-    u32 serial;
-    u8 reserved[36];
-};
-
-extern "C" Entry g_Entities_14241F1A8[];
 
 struct Inventory
 {
@@ -54,10 +46,10 @@ static FORCEINLINE void Update(u32 (&handles)[Count])
             continue;
         u64 offset;
         _addcarry_u64(0, u16(handle) * 6ull, 0, &offset);
-        Entry& entry = *reinterpret_cast<Entry*>(reinterpret_cast<u64*>(g_Entities_14241F1A8) + offset);
+        ServerHandles::Entry& entry = *reinterpret_cast<ServerHandles::Entry*>(reinterpret_cast<u64*>(ServerHandles::g_EntInfoList_14241F1A8) + offset);
         if (entry.serial != handle >> 16)
             continue;
-        Item* item = entry.item;
+        Item* item = reinterpret_cast<Item*>(entry.entity);
         if (item && item->active != Active)
         {
             u64 pointer;

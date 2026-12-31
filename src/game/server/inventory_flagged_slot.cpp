@@ -1,16 +1,7 @@
-#include "tier0/platform.h"
+#include "game/server/entity_handle_lookup.h"
 
 namespace
 {
-struct Entry
-{
-    byte* entity;
-    u32 serial;
-    byte reserved[36];
-};
-
-extern "C" Entry g_Entities_14241F1A8[];
-
 struct Inventory
 {
     byte reserved[0x1690];
@@ -23,7 +14,7 @@ struct Inventory
         const u32& handle = handles[index];
         if (handle == 0xffffffff)
             return nullptr;
-        const Entry& entry = g_Entities_14241F1A8[handle & 0xffff];
+        const ServerHandles::Entry& entry = ServerHandles::g_EntInfoList_14241F1A8[handle & 0xffff];
         return entry.serial == (handle >> 16) ? entry.entity : nullptr;
     }
 };

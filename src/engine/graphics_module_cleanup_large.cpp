@@ -1,5 +1,5 @@
 // Source Engine: Releases graphics module resources during teardown.
-#include "tier0/platform.h"
+#include "tier0/job_wait.h"
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
@@ -26,12 +26,11 @@ struct GraphicsModule
 };
 }
 extern "C" CRITICAL_SECTION g_lock_16069FBC8;
-extern "C" void Wait_14045BF20(unsigned, int, s64);
 
 // @decomp va=0x1402a4930 symbol=ReleaseGraphicsModule_1402A4930 status=cleaned name=ReleaseGraphicsModule subsys=engine_core
 extern "C" DECOMP_NOINLINE void ReleaseGraphicsModule_1402A4930(GraphicsModule* self)
 {
-    Wait_14045BF20(self->job, 0, -1);
+    WaitForJob_14045BF20(self->job, 0, ~0ull);
     EnterCriticalSection(&g_lock_16069FBC8);
     if (self->second)
         self->second->release();

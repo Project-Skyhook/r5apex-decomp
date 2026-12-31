@@ -1,5 +1,5 @@
 // Consolidated Source Engine decompilation unit.
-#include "tier0/platform.h"
+#include "tier0/job_wait.h"
 
 // --- Merged from rd1_typed_buffer_large.cpp ---
 namespace src_u0 {
@@ -81,7 +81,6 @@ struct RenderThreadState
 };
 extern "C" RenderThreadState* g_RenderThreadState_141985BE8;
 extern "C" u32 g_RenderJob_14171A9D8;
-extern "C" void WaitForJob_14045BF20(u32, u64, u64);
 struct RenderLock { void* state; };
 extern "C" RenderLock g_CS_16717fcc0;
 extern "C" __declspec(dllimport) void AcquireSRWLockExclusive(RenderLock*);

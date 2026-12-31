@@ -1,4 +1,4 @@
-#include "vscript/script_instance.h"
+#include "client_script_entity_tag.h"
 
 // ---------------------------------------------------------------------------
 // Source Engine client script bindings: native integer and float reader functions.
@@ -230,7 +230,6 @@ extern "C" DECOMP_NOINLINE int SQ_ClientReadInt_8FA730(VM* vm)
     return Push(vm, result);
 }
 
-extern "C" const SQTypeTag g_entityTag_141F30CF0;
 
 extern "C" int NativeQuery_14089D5D0(void*, int, bool);
 

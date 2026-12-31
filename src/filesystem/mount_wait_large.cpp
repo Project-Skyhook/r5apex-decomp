@@ -1,26 +1,15 @@
 // Source Engine filesystem: CBaseFileSystem::WaitForMounts implementation.
-#include "tier0/platform.h"
+#include "mount_wait.h"
 
 namespace MountWait {
-struct Mount {
-    int state;
-    bool pending;
-};
+using namespace FileSystemMounts;
+
 struct FileSystem {
     u8 pad[0x298];
     Mount** mounts;
     u64 storage[2];
     int count;
 };
-using Predicate = bool (*)(Mount*);
-extern "C" int g_MountJob_14171A9B0;
-extern "C" bool g_WaitingForMounts_1671061C7;
-extern "C" void WaitForMount_140399F00(Mount*);
-extern "C" bool IsMountDone_140399EC0(Mount*);
-extern "C" bool CompleteMount_140399E10();
-extern "C" void WaitForJob_14045BF20(int, u64, u64);
-extern "C" bool HelpWithJobs_14045BAC0(Predicate, Mount*, u64, u64);
-extern "C" void HelpWithJobsOrSleep_14045A1D0(Predicate, Mount*, u64, u64, void*, bool);
 }
 using namespace MountWait;
 

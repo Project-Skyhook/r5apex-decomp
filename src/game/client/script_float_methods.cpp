@@ -1,9 +1,8 @@
 #include "tier0/platform.h"
-#include "vscript/script_instance.h"
+#include "client_script_entity_tag.h"
 
 using namespace ScriptBinding;
 
-extern "C" const SQTypeTag g_entityTag_141F30CF0;
 extern "C" const SQTypeTag g_entityTag_1423A29D0;
 extern "C" void EntityMethod_140874570(void* entity, float value);
 extern "C" void EntityMethod_140C01AD0(void* entity, float value);

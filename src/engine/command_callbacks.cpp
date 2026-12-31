@@ -1,4 +1,4 @@
-#include "tier0/platform.h"
+#include "tier0/job_wait.h"
 #include <intrin.h>
 
 struct Command;
@@ -7,7 +7,6 @@ struct RefNode { byte data[64]; };
 extern "C" RefNode g_JobNodes_167EE3E00[];
 extern "C" void* g_JobContext_14B37B890;
 extern "C" void RefNode_Release(u32, RefNode*);
-extern "C" void WaitForJob_14045BF20(u32, u64, u64);
 extern "C" void ForwardCommand_14020F060(Command*);
 extern "C" void CIVDebugOverlay_IsClientPaused(void*);
 extern "C" void Engine_InitPerfFreq();

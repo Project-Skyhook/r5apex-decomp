@@ -1,5 +1,5 @@
 #include "game/shared/script_vector_getters.h"
-#include "vscript/script_instance.h"
+#include "client_script_entity_tag.h"
 
 // ---------------------------------------------------------------------------
 // Source Engine client script bindings: entity and weapon vector getter methods.
@@ -52,7 +52,6 @@ extern "C" Position* ReadVector_140A4D490(void*, Position*);
 extern "C" Position* ReadVector_140A50080(void*, Position*, void*);
 extern "C" Position* ReadVector_140A500F0(void*, Position*, void*);
 extern "C" Position* ReadVector_140A55790(void*, Position*, void*, int);
-extern "C" ScriptBinding::SQTypeTag g_type_141F30CF0;
 
 // @decomp va=0x14069da90 symbol=GetVector_14069DA90 status=cleaned name=GetVector_14069DA90 subsys=client_entities
 extern "C" DECOMP_NOINLINE int GetVector_14069DA90(VM* vm)
@@ -102,7 +101,7 @@ extern "C" DECOMP_NOINLINE int GetVector_1406A4D30(VM* vm)
     if (!SQ_GetReceiver_1410586E0(vm, &entity))
         return -1;
     Value arg = vm->args[1];
-    void* instance = ScriptBinding::CastType(arg.tagLane, &arg, &g_type_141F30CF0);
+    void* instance = ScriptBinding::CastType(arg.tagLane, &arg, &g_entityTag_141F30CF0);
     Position temp;
     Position* value = ReadVector_14085F210(entity, &temp, instance);
     return PushVectorResult(vm, value);
@@ -291,7 +290,7 @@ extern "C" DECOMP_NOINLINE int GetVector_1408F7380(VM* vm)
 {
     Value* args = vm->args;
     Value arg = args[1];
-    void* instance = ScriptBinding::CastType(vm, &arg, &g_type_141F30CF0);
+    void* instance = ScriptBinding::CastType(vm, &arg, &g_entityTag_141F30CF0);
     Position temp;
     Position* value = ReadVector_1408B1F30(&temp, instance, VectorArg(args[2]));
     return PushVectorResult(vm, value);
@@ -302,7 +301,7 @@ extern "C" DECOMP_NOINLINE int GetVector_1408F7460(VM* vm)
 {
     Value* args = vm->args;
     Value arg = args[1];
-    void* instance = ScriptBinding::CastType(vm, &arg, &g_type_141F30CF0);
+    void* instance = ScriptBinding::CastType(vm, &arg, &g_entityTag_141F30CF0);
     Position temp;
     Position* value = ReadVector_1408B1E20(&temp, instance, VectorArg(args[2]));
     return PushVectorResult(vm, value);
@@ -363,7 +362,7 @@ extern "C" DECOMP_NOINLINE int GetVector_140A639E0(VM* vm)
     if (!SQ_GetReceiver_1410586E0(vm, &entity))
         return -1;
     Value arg = vm->args[1];
-    void* instance = ScriptBinding::CastType(arg.tagLane, &arg, &g_type_141F30CF0);
+    void* instance = ScriptBinding::CastType(arg.tagLane, &arg, &g_entityTag_141F30CF0);
     Position temp;
     Position* value = ReadVector_140A500F0(entity, &temp, instance);
     return PushVectorResult(vm, value);
@@ -376,7 +375,7 @@ extern "C" DECOMP_NOINLINE int GetVector_140A63AD0(VM* vm)
     if (!SQ_GetReceiver_1410586E0(vm, &entity))
         return -1;
     Value arg = vm->args[1];
-    void* instance = ScriptBinding::CastType(arg.tagLane, &arg, &g_type_141F30CF0);
+    void* instance = ScriptBinding::CastType(arg.tagLane, &arg, &g_entityTag_141F30CF0);
     Position temp;
     Position* value = ReadVector_140A50080(entity, &temp, instance);
     return PushVectorResult(vm, value);
@@ -390,7 +389,7 @@ extern "C" DECOMP_NOINLINE int GetVector_140A65810(VM* vm)
         return -1;
     int index = IntegerArg(vm->args[2]);
     Value arg = vm->args[1];
-    void* instance = ScriptBinding::CastType(arg.tagLane, &arg, &g_type_141F30CF0);
+    void* instance = ScriptBinding::CastType(arg.tagLane, &arg, &g_entityTag_141F30CF0);
     Position temp;
     Position* value = ReadVector_140A55790(entity, &temp, instance, index);
     return PushVectorResult(vm, value);

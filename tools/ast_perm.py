@@ -457,6 +457,79 @@ def element_edits(source, *, parse=None):
                             kinds=_DEFAULT_KINDS + _SIZED_KINDS)
 
 
+def call_result_edits(source, *, parse=None):
+    """Move a single scalar or pointer call result without repeating the call."""
+    yield from _value_edits(source, parse, _call_results, "ret", limit=14,
+                            kinds=_DEFAULT_KINDS + _SIZED_KINDS)
+
+
+def _call_results(fn, data):
+    # Only consider direct calls that supply a value to another expression.
+    for node in fn.walk_preorder():
+        if node.kind.name != "CALL_EXPR" or not node.referenced:
+            continue
+        callee = node.referenced
+        if callee.kind.name not in ("FUNCTION_DECL", "CXX_METHOD"):
+            continue
+        if not callee.spelling or callee.spelling.startswith(("_", "operator", "Through")):
+            continue
+        if callee.result_type.get_canonical().kind.name not in _DEFAULT_KINDS + _SIZED_KINDS:
+            continue
+        a, b = node.extent.start.offset, node.extent.end.offset
+        text = data[a:b]
+        if not 0 < b - a <= 132 or not text.endswith(b")") or callee.spelling.encode() not in text:
+            continue
+        if re.search(rb"\+\+|--|[;#{}=]|\b(?:volatile|Through\w*)\b", text):
+            continue
+        prefix = data[max(0, a - 64):a].rstrip()
+        if re.search(rb"\bThrough(?:Simd|Carry)\s*\($", prefix):
+            continue
+        if data[b:].lstrip().startswith(b";") and not re.search(rb"(?:\breturn|[=+*/&|^-])$", prefix):
+            continue
+        if any(c.type.is_volatile_qualified() or (c != node and c.kind.name == "CALL_EXPR")
+               for c in node.walk_preorder()):
+            continue
+        yield node
+
+
+def result_edits(source, *, parse=None):
+    """Stage the result of a built-in operation or a scalar conversion."""
+    yield from _value_edits(source, parse, _results, "result", limit=24,
+                            kinds=_DEFAULT_KINDS + _SIZED_KINDS)
+
+
+def _results(fn, data):
+    for node in fn.walk_preorder():
+        kind = node.kind.name
+        a, b = node.extent.start.offset, node.extent.end.offset
+        if kind == "BINARY_OPERATOR":
+            args = list(node.get_children())
+            if len(args) != 2:
+                continue
+            left, right = args
+            if left.extent.start.offset != a or right.extent.end.offset != b:
+                continue
+            op = data[left.extent.end.offset:right.extent.start.offset].strip()
+            if op not in (b"+", b"-", b"*", b"/", b"%", b">>", b"<<", b"&", b"|", b"^"):
+                continue
+        elif kind in ("CSTYLE_CAST_EXPR", "CXX_STATIC_CAST_EXPR",
+                      "CXX_REINTERPRET_CAST_EXPR", "CXX_FUNCTIONAL_CAST_EXPR"):
+            # A cast to a reference may designate writable storage.
+            if b"&" in data[a:b]:
+                continue
+        else:
+            continue
+        if not 0 < b - a <= 128 or re.search(rb"\+\+|--|[=;#{}?,]|\b(?:volatile|Through\w*)\b", data[a:b]):
+            continue
+        if re.search(rb"\b(?:ThroughSimd|ThroughCarry)\s*\(\s*$", data[max(0, a - 48):a]):
+            continue
+        nodes = list(node.walk_preorder())
+        if any(child.type.is_volatile_qualified() for child in nodes):
+            continue
+        if any(child.kind.name == "DECL_REF_EXPR" for child in nodes):
+            yield node
+
+
 def _element_inputs(fn, data):
     for node in fn.walk_preorder():
         if node.kind.name != "UNEXPOSED_EXPR":
@@ -544,7 +617,7 @@ def _value_edits(source, parse, inputs, kind, *, limit=None, kinds=_DEFAULT_KIND
             text = data[a:b]
             if not text.strip() or (a, b) in seen:
                 continue
-            if value.kind.name not in ("ARRAY_SUBSCRIPT_EXPR", "UNARY_OPERATOR"):
+            if kind not in ("elem", "result", "ret"):
                 if value.kind.name not in ("DECL_REF_EXPR", "MEMBER_REF_EXPR") or not value.referenced:
                     continue
                 if value.referenced.kind.name not in ("VAR_DECL", "PARM_DECL", "FIELD_DECL"):
@@ -554,13 +627,11 @@ def _value_edits(source, parse, inputs, kind, *, limit=None, kinds=_DEFAULT_KIND
                 path = re.fullmatch(rb"(?:\w+(?:->|\.))*(\w+)", text)
                 if not path or path[1] != value.spelling.encode():
                     continue
-            elif kind != "elem":
-                continue
             if any(c.kind.name == "DECL_REF_EXPR" and
                    data[c.extent.start.offset:c.extent.end.offset] != c.spelling.encode()
                    for c in value.walk_preorder()):
                 continue
-            if any(c.kind.name == "CALL_EXPR" for c in value.walk_preorder()):
+            if kind != "ret" and any(c.kind.name == "CALL_EXPR" for c in value.walk_preorder()):
                 continue
             seen.add((a, b))
             ns = "Pointer" if t.kind.name == "POINTER" else "Index"

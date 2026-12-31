@@ -112,6 +112,48 @@ int Test(int* p, volatile int* v, int i) { p[i] = 0; return EXPR; }
             with self.subTest(expr):
                 self.assertFalse(list(ast_perm.element_edits(src.replace("EXPR", expr))))
 
+    def test_call_results_use_return_type_once(self):
+        src = """int* owner(int); void update(int*); unsigned long long value();
+// @decomp va=0x140001000 symbol=Test
+unsigned long long Test(int h) { update(owner(h)); return value(); }
+"""
+        variants = [s for _, s in ast_perm.call_result_edits(src)]
+        self.assertEqual(len(variants), 4)
+        self.assertTrue(any("PointerOps::ThroughCarry(owner(h))" in s for s in variants))
+        self.assertTrue(any("WideOps::ThroughSimd(value())" in s for s in variants))
+        for s in variants:
+            self.assertEqual(s.count("owner(h)"), 1)
+
+    def test_call_results_exclude_unused_intrinsic_and_reference(self):
+        src = """int read(int); int& slot(); int _intrinsic(int);
+// @decomp va=0x140001000 symbol=Test
+int Test(int x, volatile int y) {
+    read(x);
+    slot() = 3;
+    return read(y) + _intrinsic(x) + read(x++) + slot();
+}
+"""
+        self.assertFalse(list(ast_perm.call_result_edits(src)))
+
+    def test_results_after_shift_and_conversion(self):
+        src = """typedef unsigned short u16;
+// @decomp va=0x140001000 symbol=Test
+int Test(unsigned h, int* entries) { return entries[(u16)h] + (h >> 16); }
+"""
+        variants = list(ast_perm.result_edits(src))
+        for site in ("IndexOps::ThroughSimd((u16)h)", "IndexOps::ThroughCarry(h >> 16)"):
+            self.assertEqual(sum(site in s for _, s in variants), 1, site)
+        self.assertFalse(any("ThroughSimd(h)" in s for _, s in variants))
+
+    def test_results_reject_mutations_and_calls(self):
+        src = """int get();
+// @decomp va=0x140001000 symbol=Test
+int Test(int x, volatile int y) { return EXPR; }
+"""
+        for expr in ("x++ + 1", "x += 2", "x * get()", "y >> 2", "int(y)", "x && y", "2 + 7"):
+            with self.subTest(expr):
+                self.assertFalse(list(ast_perm.result_edits(src.replace("EXPR", expr))))
+
     def test_skip_writes_and_volatile_reads(self):
         src = """struct Node { volatile int state; int index; };
 // @decomp va=0x140001000 symbol=Test

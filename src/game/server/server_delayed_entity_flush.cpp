@@ -1,22 +1,12 @@
-#include "tier0/platform.h"
-#include <intrin.h>
+#include "game/server/entity_handle_lookup.h"
 
 namespace
 {
-struct EntitySlot
-{
-    u8* entity;
-    u32 serial;
-    byte pad[36];
-};
-
-extern "C" EntitySlot g_ServerEntityList_14241F1A8[];
-
 static FORCEINLINE u8* ResolveHandle(u32 handle)
 {
     if (handle == ~0u)
         return nullptr;
-    EntitySlot& slot = g_ServerEntityList_14241F1A8[static_cast<u16>(handle)];
+    ServerHandles::Entry& slot = ServerHandles::g_EntInfoList_14241F1A8[static_cast<u16>(handle)];
     return slot.serial == (handle >> 16) ? slot.entity : nullptr;
 }
 }

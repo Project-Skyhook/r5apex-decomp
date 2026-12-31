@@ -169,6 +169,20 @@ With MSVC 19.13.26132.1, a register transfer on a byte or a 64-bit integer can c
 
 Run `python tools/verify_match.py --check-only` with each modified file to reproduce the differences. These changes affect the whole function's register allocation, including earlier instructions.
 
+### Stage the result of an expression
+
+MSVC 19.13.26132.1 with the default flags can assign different registers depending on whether a transfer happens before or after an integer conversion or shift. Run `python tools/search_drafts.py --mode results --list build/drafts.txt` for conversions and arithmetic, or use `--mode returns` for call results. Use paths relative to `build/wip`.
+
+To reproduce, make one change in a scratch copy of each source and run `python tools/verify_match.py --check-only` on the copy.
+
+| Verified source | Simplification | Result |
+| --- | --- | --- |
+| `vgui/utf16_conversion.cpp` | Replace `IndexOps::ThroughSimd(cp >> 6)` with `(cp >> 6)` | 284 bytes, 97.54%, first difference at +0xa8 |
+| `game/client/c_effect_attachment.cpp` | Replace `IndexOps::ThroughSimd(static_cast<u16>(handle))` with `static_cast<u16>(handle)` | 317 bytes, 96.21%, first difference at +0x67 |
+| `game/client/c_weapon_add_mod.cpp` | Wrap the owner lookup result in `PointerOps::ThroughCarry` | Still exact at 264 bytes |
+
+Keep only the transfers needed by the final source. In the weapon function, passing the output index address through a SIMD register let us use the ordinary lookup declaration. After that change the owner and weapon pointer transfers were redundant.
+
 ## Adding a finding
 
 Record the compiler version, complete flag delta, smallest source change, comparison case, emitted size or instruction difference, and a reproducible command or verified source path. Include counterexamples when a change has no effect. Keep probe results separate from observations on a single function.

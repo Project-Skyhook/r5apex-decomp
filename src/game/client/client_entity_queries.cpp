@@ -1,4 +1,4 @@
-#include "vscript/script_instance.h"
+#include "client_script_entity_tag.h"
 
 // ---------------------------------------------------------------------------
 // Source Engine client script bindings: entity queries taking two or four vector arguments.
@@ -10,7 +10,6 @@ extern "C" bool EntityMethod_1408DE750(void*, void*, void*, const float*, const 
 extern "C" bool EntityMethod_1408DF180(void*, void*, void*, const float*, const float*, const float*, const float*);
 extern "C" bool EntityMethod_1408DF310(void*, void*, void*, const float*, const float*);
 extern "C" bool EntityMethod_1408DF680(void*, void*, void*, const float*, const float*);
-extern "C" const SQTypeTag g_entityTag_141F30CF0;
 
 // Vector components occupy the three words following the type tag.
 static FORCEINLINE const float* VectorData(const Value& value)

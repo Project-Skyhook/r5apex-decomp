@@ -29,6 +29,8 @@ TYPED_MODES = {
     "guards": ast_perm.guard_edits,
     "handles": ast_perm.handle_edits,
     "reads": ast_perm.read_edits,
+    "results": ast_perm.result_edits,
+    "returns": ast_perm.call_result_edits,
     "sizes": ast_perm.size_edits,
     "tables": ast_perm.table_edits,
     "wide": ast_perm.index_edits,

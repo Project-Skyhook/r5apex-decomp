@@ -1,5 +1,5 @@
 // Source Engine filesystem: CompleteMount implementation.
-#include "tier0/job_wait.h"
+#include "mount_wait.h"
 #include <intrin.h>
 
 namespace MountCompletion {
@@ -15,12 +15,12 @@ struct Allocator {
 };
 extern "C" Allocator* g_Allocator_14D40B538;
 extern "C" Allocator* CreateAllocator_140462930();
-extern "C" u32 g_MountJob_14171A9B0;
 extern "C" Request* g_MountRequest_1671710A8;
 extern "C" void* g_MountBuffer_1671710A0;
 extern "C" void* g_MountContext_167171090;
 }
 using namespace MountCompletion;
+using namespace FileSystemMounts;
 
 // @decomp va=0x140399e10 symbol=CompleteMount_140399E10 status=cleaned name=CompleteMount subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE bool CompleteMount_140399E10()

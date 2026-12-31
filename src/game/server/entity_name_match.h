@@ -4,33 +4,37 @@
 
 namespace EntityName
 {
-static FORCEINLINE byte Lower(byte value)
-{
-    return byte(value - 'A') <= 25 ? byte(value + 32) : value;
-}
-
 static DECOMP_NOINLINE bool Matches_140CE36B0(const char* pattern, const char* value)
 {
     while (*value && *pattern)
     {
-        if (*value != *pattern && Lower(*value) != Lower(*pattern))
-            break;
+        const byte a = byte(*value);
+        const byte b = byte(*pattern);
+        if (a != b)
+        {
+            const char xUp = byte(a + 32);
+            const char x = byte(a - 'A') <= 25 ? xUp : byte(a);
+            const char yUp = byte(b + 32);
+            const char y = byte(b - 'A') <= 25 ? yUp : byte(b);
+            if (byte(x) != byte(y))
+                break;
+        }
         ++value;
         ++pattern;
     }
-    if (!*pattern)
-        return !*value;
-    if (*pattern != '*')
-        return false;
-    while (*pattern == '*')
-        ++pattern;
-    if (!*pattern)
+    if (!*pattern && !*value)
         return true;
-    while (*value)
+    if (*pattern == '*')
     {
-        if (Matches_140CE36B0(pattern, value))
+        while (*++pattern == '*') {}
+        if (!*pattern)
             return true;
-        ++value;
+        while (*value)
+        {
+            if (Matches_140CE36B0(pattern, value))
+                return true;
+            ++value;
+        }
     }
     return false;
 }

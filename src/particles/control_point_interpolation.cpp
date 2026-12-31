@@ -1,49 +1,13 @@
 // @decomp-ltcg
+#include "particles/control_point_position.h"
 #include <intrin.h>
 // @decomp-flags /fp:precise
 #include "mathlib/vmatrix.h"
 
 namespace
 {
-struct ControlPoint
-{
-    Vector position;
-    Vector previous;
-    Vector forward;
-    Vector up;
-    Vector right;
-    byte remaining[0x70 - 60];
-};
+using ParticleStorage::ParticleCollection;
 
-struct ParticleCollection
-{
-    byte pad[0x4c];
-    int blocks;
-    float time;
-    byte gap[0x18];
-    float interval;
-    byte pad70[0x14c - 0x70];
-    int count;
-    ControlPoint* points;
-    byte pad158[0x10];
-    ParticleCollection* nextSibling;
-    byte pad170[0x30];
-    ParticleCollection* firstChild;
-    byte pad1a8[8];
-    u16 handle;
-    u64 changedPoints;
-    byte pad1c0[0x28];
-    int highestControlPoint;
-    byte pad1ec[0x228 - 0x1ec];
-    byte* attributes[25];
-    size_t strides[25];
-
-    FORCEINLINE int ClampPoint(int index) const
-    {
-        return 0 > (index < count - 1 ? index : count - 1)
-            ? 0 : (index < count - 1 ? index : count - 1);
-    }
-};
 
 static FORCEINLINE void LerpPoint(const Vector& previous, const Vector& current, float frac, Vector* out)
 {
@@ -167,8 +131,8 @@ static FORCEINLINE Vector Negate(const Vector& v)
 extern "C" DECOMP_NOINLINE void GetControlPointTransform_140B18020(ParticleCollection* self, int index, matrix3x4_t* out)
 {
     const auto& origin = self->points[self->ClampPoint(index)].position;
-    BuildTransform(out, self->points[self->ClampPoint(index)].forward, Negate(self->points[self->ClampPoint(index)].right),
-                   self->points[self->ClampPoint(index)].up, origin);
+    BuildTransform(out, self->points[self->ClampPoint(index)].forward, Negate(self->points[self->ClampPoint(index)].axis30),
+                   self->points[self->ClampPoint(index)].axis24, origin);
 }
 
 // @decomp va=0x140b18150 symbol=GetControlPointTransformAtTime_140B18150 status=cleaned subsys=particles
@@ -176,8 +140,8 @@ extern "C" DECOMP_NOINLINE void GetControlPointTransformAtTime_140B18150(Particl
 {
     Vector origin;
     GetControlPointAtTime_140B17CA0(self, index, time, &origin);
-    BuildTransform(out, self->points[self->ClampPoint(index)].forward, Negate(self->points[self->ClampPoint(index)].right),
-                   self->points[self->ClampPoint(index)].up, origin);
+    BuildTransform(out, self->points[self->ClampPoint(index)].forward, Negate(self->points[self->ClampPoint(index)].axis30),
+                   self->points[self->ClampPoint(index)].axis24, origin);
 }
 
 // @decomp va=0x140b17f50 symbol=GetControlPointSpeed_140B17F50 status=cleaned linkage=internal subsys=particles
@@ -204,7 +168,6 @@ struct RemapSpeed
     int output, component;
     float outMin, outMax;
 };
-extern "C" void SetControlPoint_1405A8B20(ParticleCollection*, int, const Vector*);
 }
 
 static FORCEINLINE float Remap(float speed, float minIn, float maxIn, float minOut, float maxOut)
@@ -233,7 +196,7 @@ extern "C" DECOMP_NOINLINE void RemapControlPointSpeed_140AD2330(const RemapSpee
     int point = output >= last ? last : output;
     Vector pos = self->points[Max(0, point)].position;
     (&pos.x)[op->component] = value;
-    SetControlPoint_1405A8B20(self, output, &pos);
+    SetControlPointPosition_1405A8B20(self, output, &pos);
 }
 
 namespace
@@ -277,11 +240,11 @@ extern "C" DECOMP_NOINLINE void RemapControlPointDirection_140AE1E80(RemapDirect
 extern "C" DECOMP_NOINLINE Vector* TransformControlPointVector_140AA8BC0(
     const ParticleCollection* self, Vector* __restrict out, const Vector* input, int index)
 {
-    const Vector& up = self->points[self->ClampPoint(index)].up;
+    const Vector& up = self->points[self->ClampPoint(index)].axis24;
     const Vector z = { input->z * up.x, input->z * up.y, input->z * up.z };
     const Vector& forward = self->points[self->ClampPoint(index)].forward;
     const Vector y = { input->y * forward.x, input->y * forward.y, input->y * forward.z };
-    const Vector& right = self->points[self->ClampPoint(index)].right;
+    const Vector& right = self->points[self->ClampPoint(index)].axis30;
     const Vector x = { input->x * right.x, input->x * right.y, input->x * right.z };
     out->x = x.x + y.x + z.x;
     out->y = x.y + y.y + z.y;

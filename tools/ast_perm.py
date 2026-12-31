@@ -212,22 +212,22 @@ def widened_indices(block, data):
         yield f"ast_index_{first}_{decl.spelling}", (text[:first] + line + text[first:]).decode("utf-8")
 
 
-def index_edits(source):
+def index_edits(source, *, parse=None):
     names = re.findall(r"\[(\w+)\]", source)
     if any(not n.isdigit() and names.count(n) > 1 for n in set(names)):
-        yield from edits(source, indices_only=True)
+        yield from edits(source, indices_only=True, parse=parse)
 
 
-def field_edits(source):
+def field_edits(source, *, parse=None):
     """Stage a pointer field immediately before a subscript or another member access."""
     if re.search(r"(?:->|\.)\s*\w+\s*(?:->|\[)", source):
-        yield from edits(source, fields_only=True)
+        yield from edits(source, fields_only=True, parse=parse)
 
 
-def table_edits(source):
+def table_edits(source, *, parse=None):
     """Try the base address of a global table at individual indexing sites."""
     if "[" in source:
-        yield from islice(edits(source, tables_only=True), 40)
+        yield from islice(edits(source, tables_only=True, parse=parse), 40)
 
 
 def _stage_fields(function, data, *, tables=False):
@@ -281,9 +281,9 @@ def _stage_fields(function, data, *, tables=False):
             return
 
 
-def call_edits(source):
+def call_edits(source, *, parse=None):
     """Try moving a pointer into a register at its call site, singly or in pairs."""
-    yield from edits(source, calls_only=True)
+    yield from edits(source, calls_only=True, parse=parse)
 
 
 def _stage_calls(function, data):
@@ -330,10 +330,10 @@ def _stage_calls(function, data):
                 return
 
 
-def handle_edits(source):
+def handle_edits(source, *, parse=None):
     """Stage handle reads in the target function and its local lookup helpers."""
     if re.search(r">>\s*(?:16|0x10)\b", source):
-        yield from islice(edits(source, handles_only=True), 40)
+        yield from islice(edits(source, handles_only=True, parse=parse), 40)
 
 
 def _stage_handles(function, data):
@@ -378,20 +378,14 @@ def _stage_handles(function, data):
                     yield f"handle_{offsets}_{method}", (include + variant).decode()
 
 
-def edits(source, *, indices_only=False, fields_only=False, calls_only=False, handles_only=False,
-          tables_only=False):
-    """Try typed edits within one compound statement at a time."""
-    directives = vm.parse_source_directives(source)[3]
-    if len(directives) != 1 or not directives[0].get("symbol"):
-        return
-    if not any((indices_only, fields_only, calls_only, handles_only, tables_only)) and source.count("->") < 2:
-        return
+def parse_functions(data):
+    """Keep only definitions in the draft. Each cursor owns its translation unit."""
     ci, index, args = parser()
-    data = source.encode("utf-8")
     name = "draft.cpp"
     unit = index.parse(name, args=args, unsaved_files=[(name, data)])
     if any(d.severity >= ci.Diagnostic.Error for d in unit.diagnostics):
-        return
+        return ()
+    functions = []
     pending = [unit.cursor]
     while pending:
         cursor = pending.pop()
@@ -404,35 +398,50 @@ def edits(source, *, indices_only=False, fields_only=False, calls_only=False, ha
                 continue
             if not child.is_definition():
                 continue
-            if handles_only or tables_only:
-                if child.spelling == directives[0]["symbol"] or child.linkage.name == "INTERNAL":
-                    if tables_only:
-                        yield from _stage_fields(child, data, tables=True)
-                    else:
-                        yield from _stage_handles(child, data)
+            functions.append(child)
+    return tuple(functions)
+
+
+def edits(source, *, indices_only=False, fields_only=False, calls_only=False, handles_only=False,
+          tables_only=False, parse=None):
+    """Try typed edits within one compound statement at a time."""
+    directives = vm.parse_source_directives(source)[3]
+    if len(directives) != 1 or not directives[0].get("symbol"):
+        return
+    if not any((indices_only, fields_only, calls_only, handles_only, tables_only)) and source.count("->") < 2:
+        return
+    data = source.encode("utf-8")
+    functions = parse if parse is not None else parse_functions
+    for child in functions(data):
+        if handles_only or tables_only:
+            if child.spelling == directives[0]["symbol"] or child.linkage.name == "INTERNAL":
+                if tables_only:
+                    yield from _stage_fields(child, data, tables=True)
+                else:
+                    yield from _stage_handles(child, data)
+            continue
+        if child.spelling != directives[0]["symbol"]:
+            continue
+        if calls_only:
+            yield from _stage_calls(child, data)
+            continue
+        if fields_only:
+            yield from _stage_fields(child, data)
+            continue
+        for block in child.walk_preorder():
+            if block.kind.name != "COMPOUND_STMT":
                 continue
-            if child.spelling != directives[0]["symbol"]:
+            if indices_only:
+                yield from widened_indices(block, data)
                 continue
-            if calls_only:
-                yield from _stage_calls(child, data)
-                continue
-            if fields_only:
-                yield from _stage_fields(child, data)
-                continue
-            for block in child.walk_preorder():
-                if block.kind.name != "COMPOUND_STMT":
-                    continue
-                if indices_only:
-                    yield from widened_indices(block, data)
-                    continue
-                yield from capture_fields(block, data)
-                previous = None
-                for statement in block.get_children():
-                    current = simple_store(statement, data)
-                    if previous and current:
-                        base, field, a, b = previous
-                        other, dest, c, d = current
-                        if base == other and field != dest and b <= c and not data[b:c].strip():
-                            swapped = data[:a] + data[c:d] + data[b:c] + data[a:b] + data[d:]
-                            yield f"ast_store_{a}", swapped.decode("utf-8")
-                    previous = current
+            yield from capture_fields(block, data)
+            previous = None
+            for statement in block.get_children():
+                current = simple_store(statement, data)
+                if previous and current:
+                    base, field, a, b = previous
+                    other, dest, c, d = current
+                    if base == other and field != dest and b <= c and not data[b:c].strip():
+                        swapped = data[:a] + data[c:d] + data[b:c] + data[a:b] + data[d:]
+                        yield f"ast_store_{a}", swapped.decode("utf-8")
+                previous = current

@@ -1,5 +1,6 @@
 // Client container, linked-list, CUtlMemory, CUtlVector, and destructor templates.
 #include "tier0/platform.h"
+#include "tier1/utlmemory64.h"
 #include "vscript/script_diagnostics.h"
 #include "tier0/sized_delete.h"
 #include "vscript/native_calls.h"
@@ -805,7 +806,7 @@ DECOMP_NOINLINE u16 LinkedList320_AllocNode(LinkedList16<320, 0x130, 0x132>* __r
 // ===========================================================================
 // Source client CUtlMemory / CUtlVector growth and insertion instantiations.
 
-namespace ClientUtlTemplates
+namespace UtlStorage
 {
 
 static FORCEINLINE IMemAlloc* GetMemAlloc()
@@ -816,63 +817,32 @@ static FORCEINLINE IMemAlloc* GetMemAlloc()
 }
 
 template <size_t ElemSize>
-struct UtlMem64
+FORCEINLINE void UtlMem64<ElemSize>::EnsureCapacity(s64 num)
 {
-    u8* m_pMemory;
-    s64 m_nAllocationCount;
-    s64 m_nGrowSize;
-
-    static FORCEINLINE s64 CalcNewAlloc(s64 nAllocationCount, s64 nGrowSize, s64 nNewSize, s64 nBytesItem)
+    if (m_nGrowSize < 0)
+        return;
+    s64 nNew = CalcNewAlloc(m_nAllocationCount, m_nGrowSize, num, static_cast<s64>(ElemSize));
+    if (nNew < num)
     {
-        if (nGrowSize)
-        {
-            nAllocationCount = (1 + ((nNewSize - 1) / nGrowSize)) * nGrowSize;
-        }
+        if (nNew == 0 && num < 0)
+            nNew = -1;
         else
         {
-            if (!nAllocationCount)
-                nAllocationCount = (31 + nBytesItem) / nBytesItem;
-            while (nAllocationCount < nNewSize)
-                nAllocationCount *= 2;
+            while (nNew < num)
+                nNew = (nNew + num) / 2;
         }
-        return nAllocationCount;
     }
-
-    FORCEINLINE void EnsureCapacity(s64 num)
+    m_nAllocationCount = nNew;
+    if (m_pMemory)
     {
-        if (m_nGrowSize < 0)
-            return;
-        s64 nNew = CalcNewAlloc(m_nAllocationCount, m_nGrowSize, num, static_cast<s64>(ElemSize));
-        if (nNew < num)
-        {
-            if (nNew == 0 && num < 0)
-                nNew = -1;
-            else
-            {
-                while (nNew < num)
-                    nNew = (nNew + num) / 2;
-            }
-        }
-        m_nAllocationCount = nNew;
-        if (m_pMemory)
-        {
-            m_pMemory = static_cast<u8*>(GetMemAlloc()->Realloc(m_pMemory, m_nAllocationCount * ElemSize));
-        }
-        else
-        {
-            size_t nBytes = m_nAllocationCount * ElemSize;
-            m_pMemory = static_cast<u8*>(GetMemAlloc()->Alloc(nBytes));
-        }
+        m_pMemory = static_cast<u8*>(GetMemAlloc()->Realloc(m_pMemory, m_nAllocationCount * ElemSize));
     }
-
-    FORCEINLINE void Grow(s64 num)
+    else
     {
-        if (m_nGrowSize < 0)
-            return;
-        s64 nNewSize = m_nAllocationCount + num;
-        EnsureCapacity(nNewSize);
+        size_t nBytes = m_nAllocationCount * ElemSize;
+        m_pMemory = static_cast<u8*>(GetMemAlloc()->Alloc(nBytes));
     }
-};
+}
 
 template <size_t ElemSize>
 struct UtlVec64
@@ -925,12 +895,12 @@ struct ScriptFuncBinding
     }
 };
 
-} // namespace ClientUtlTemplates
+} // namespace UtlStorage
 
 inline void* operator new(size_t, void* p) { return p; }
 inline void operator delete(void*, void*) {}
 
-namespace ClientUtlTemplates
+namespace UtlStorage
 {
 
 extern "C" {
@@ -956,7 +926,7 @@ DECOMP_NOINLINE s32 ScriptFuncVec_AddToTail(UtlVec64<0x68>* pVec)
 
 } // extern "C"
 
-} // namespace ClientUtlTemplates
+} // namespace UtlStorage
 
 // ===========================================================================
 // Global CUtlVector<Elem64>::AddToTail and vector accessor helper.

@@ -18,7 +18,6 @@ struct Topology
 
 extern "C" Topology* CreateTopology_140720B40(const float*, const float*, const float*);
 extern "C" bool CheckAngles_140720CB0(float, float, float);
-extern "C" void PushHandle_141061E00(VM*, int);
 
 static FORCEINLINE float Number(const Value& arg)
 {
@@ -55,7 +54,8 @@ static FORCEINLINE int Create(VM* vm)
     static_cast<volatile Topology*>(topo)->start = start / 360.f;
     static_cast<volatile Topology*>(topo)->end = end / 360.f;
     topo->angle = angle / 360.f;
-    PushHandle_141061E00(vm, static_cast<volatile Topology*>(topo)->handle);
+    const auto handle = static_cast<u32>(static_cast<volatile Topology*>(topo)->handle);
+    sq_pushuserpointer(vm, reinterpret_cast<void*>(static_cast<uintptr_t>(handle)));
     return 1;
 }
 

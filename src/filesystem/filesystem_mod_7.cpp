@@ -1,3 +1,5 @@
+#include "vscript/script_numeric.h"
+#include "vscript/script_diagnostics.h"
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
 #include "tier1/keyvalues_lookup.h"
@@ -2080,40 +2082,18 @@ namespace src_m20 {
 
 namespace
 {
-struct Ref
-{
-    virtual void Reserved() = 0;
-    virtual void Release() = 0;
-    u32 refs;
-};
-struct Value
-{
-    u32 type, padding;
-    union { Ref* ref; int integer; float number; };
+using namespace ScriptNumeric;
 
-    FORCEINLINE int Int() const
-    {
-        return type == 0x05000002 ? integer : static_cast<int>(number);
-    }
-
-    FORCEINLINE const char* Text() const
-    {
-        return reinterpret_cast<const char*>(ref) + 0x40;
-    }
-};
-struct VM
+static FORCEINLINE int Integer(const Value& arg)
 {
-    u8 pad[0x58];
-    Value* args;
-};
+    return arg.type == 0x05000002 ? arg.integer : static_cast<int>(arg.number);
+}
 
-extern "C" void SQVM_Throw_14109AED0(VM*, Value*, Value*);
+extern "C" void SQ_TypeName_14109AED0(VM*, Value*, Value*);
 extern "C" void SQVM_RaiseError(VM*, const char*, ...);
 extern "C" int* GetRuiTarget_140720DC0(VM*, int);
-extern "C" void ScriptError_1408DDB70(const char*, ...);
 extern "C" void* FindRuiAsset_140720EA0(const char*);
 extern "C" int CreateRui_140720FC0(void*, u8, short, int, int);
-extern "C" void sq_pushuserpointer(VM*, void*);
 
 static FORCEINLINE const char* AssetArgument(VM* vm)
 {
@@ -2122,16 +2102,15 @@ static FORCEINLINE const char* AssetArgument(VM* vm)
     if (u32(arg->type) != 0x08000400)
     {
         Value tmp;
-        tmp.type = 0x01000001;
-        tmp.padding = 0;
-        tmp.ref = nullptr;
-        SQVM_Throw_14109AED0(vm, arg, &tmp);
-        SQVM_RaiseError(vm, "wrong argument type, expected '%s' got '%.50s'", "asset", tmp.Text());
-        if ((tmp.type & 0x08000000) && --tmp.ref->refs == 0)
-            tmp.ref->Release();
+        tmp.tag = 0x01000001;
+        tmp.object = nullptr;
+        SQ_TypeName_14109AED0(vm, arg, &tmp);
+        SQVM_RaiseError(vm, "wrong argument type, expected '%s' got '%.50s'", "asset", tmp.stringObject + 0x40);
+        if ((tmp.type & 0x08000000) && --tmp.object->refs == 0)
+            tmp.object->Release();
     }
     else
-        result = arg->Text();
+        result = arg->stringObject + 0x40;
     return result;
 }
 }
@@ -2143,16 +2122,16 @@ extern "C" DECOMP_NOINLINE int ScriptCreateRui(VM* vm)
     int* target = GetRuiTarget_140720DC0(vm, 2);
     if (!target)
         return -1;
-    int group = vm->args[3].Int();
+    int group = Integer(vm->args[3]);
     if (unsigned(group) >= 8)
     {
-        ScriptError_1408DDB70("Draw group \"%i\" must be one of RUI_DRAW_WORLD, RUI_DRAW_VIEW_MODEL, RUI_DRAW_COCKPIT, RUI_DRAW_HUD, RUI_DRAW_POSTEFFECTS", group);
+        DevWarning_8ddb70("Draw group \"%i\" must be one of RUI_DRAW_WORLD, RUI_DRAW_VIEW_MODEL, RUI_DRAW_COCKPIT, RUI_DRAW_HUD, RUI_DRAW_POSTEFFECTS", group);
         return -1;
     }
-    int sortKey = vm->args[4].Int();
+    int sortKey = Integer(vm->args[4]);
     if (unsigned(sortKey) + 32768u > 65535u)
     {
-        ScriptError_1408DDB70("Sort key \"%i\" isn't in the range [%i, %i]", sortKey, -32768, 32767);
+        DevWarning_8ddb70("Sort key \"%i\" isn't in the range [%i, %i]", sortKey, -32768, 32767);
         return -1;
     }
     void* asset = FindRuiAsset_140720EA0(name);

@@ -99,6 +99,17 @@ In `game/server/entity_capabilities.cpp`, the model lookup in `ObjectCaps_140C94
 
 Under `/GL /LTCG /fp:precise`, `game/client/client_entity_offset.cpp` compiled to 343 bytes with an external quaternion multiply call. Keeping the recursive alias check in a local non-inlined function allowed the compiler to retain values in R10 and R11 across the call. The resulting caller matched all 346 bytes. Moving the recursive call into an inline helper taking a callback lost that register assignment. Share the distinct-output math in `mathlib/quaternion_multiply.h` and check the private multiply body against the 277-byte public version.
 
+### Initializing list storage
+
+With MSVC 19.13.26132.1 and the default flags, the spelling of the aggregate initializer in `src/game/server/sorted_entity_lists.cpp` changes the register allocation in both callers. The storage has three fields, a pointer and two 64-bit counts. Both initializers give them the same values.
+
+| List constructor | SortTouchingEntities | SortEntityClasses |
+| --- | ---: | ---: |
+| `storage{}` | 841 B | 524 B |
+| `storage{nullptr, 0, 0}` | 863 B exact | 557 B exact |
+
+To reproduce this comparison, change only the initializer in a scratch copy and run `python tools/verify_match.py --check-only` on each version. Keep the early exit for empty lists and the final pointer check inside `Purge` unchanged. The first differences in the shorter variants occur in the prologue.
+
 ## Adding a finding
 
 Record the compiler version, complete flag delta, smallest source change, comparison case, emitted size or instruction difference, and a reproducible command or verified source path. Include counterexamples when a change has no effect. Keep probe results separate from observations on a single function.

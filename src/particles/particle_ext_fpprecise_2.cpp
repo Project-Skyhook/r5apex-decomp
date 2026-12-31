@@ -1,3 +1,4 @@
+#include "particles/control_point_position.h"
 // @decomp-flags /fp:precise
 // @decomp-remove-flags /fp:fast
 // Consolidated Source Engine decompilation unit.
@@ -317,32 +318,20 @@ struct RemapAverageScalar
     int controlPoint;
     float outputMin, outputMax;
 };
-struct ParticleCollection
-{
-    byte reserved00[0x5c];
-    int count;
-    byte reserved60[0x1c8];
-    float* attributes[25];
-    size_t strides[25];
-};
-struct Vec3
-{
-    float x, y, z;
-};
-extern "C" void SetParticleControlPoint_1405A8B20(ParticleCollection*, int, const Vec3*);
+using ParticleStorage::ParticleCollection;
 
 FORCEINLINE float ReadScalar(const ParticleCollection* collection, int attribute, int index)
 {
     const size_t block = u32(index) >> 2;
     const size_t lane = index & 3;
-    return collection->attributes[attribute][block * collection->strides[attribute] + lane];
+    return reinterpret_cast<const float*>(collection->attributes[attribute])[block * collection->strides[attribute] + lane];
 }
 }
 
 // @decomp va=0x140ad26a0 symbol=RemapAverageScalarToControlPoint_140AD26A0 status=cleaned name=C_OP_RemapAverageScalarValuetoCP::vfunc_14 subsys=particles
 extern "C" DECOMP_NOINLINE void RemapAverageScalarToControlPoint_140AD26A0(const RemapAverageScalar* op, ParticleCollection* collection)
 {
-    const int count = collection->count;
+    const int count = collection->particleCount;
     int index = 0;
     float sum = 0.0f;
     for (; index < count; ++index)
@@ -366,8 +355,8 @@ extern "C" DECOMP_NOINLINE void RemapAverageScalarToControlPoint_140AD26A0(const
         result = _mm_cvtss_f32(_mm_mul_ss(delta, clamped)) + outputMin;
     }
 
-    const Vec3 position{result, 0.0f, 0.0f};
-    SetParticleControlPoint_1405A8B20(collection, op->controlPoint, &position);
+    const ::Vector position{result, 0.0f, 0.0f};
+    SetControlPointPosition_1405A8B20(collection, op->controlPoint, &position);
 }
 } // namespace src_u4
 

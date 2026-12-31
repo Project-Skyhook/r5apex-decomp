@@ -1,3 +1,4 @@
+#include "particles/control_point_position.h"
 #include "tier0/pointer_bits.h"
 // @decomp-ltcg
 // @decomp-flags /fp:precise
@@ -5,8 +6,7 @@
 #include <intrin.h>
 namespace
 {
-struct ParticleCollection;
-extern "C" void SetControlPoint_1405A8B20(ParticleCollection*, int, const Vector*);
+using ParticleStorage::ParticleCollection;
 }
 
 static FORCEINLINE float Remap(float speed, float minIn, float maxIn, float minOut, float maxOut)
@@ -83,5 +83,5 @@ extern "C" DECOMP_NOINLINE void RemapBoundsVolume_140AD2420(const RemapVolume* o
     float volume = (maxs.y - mins.y) * (maxs.x - mins.x) * (maxs.z - mins.z);
     float scale = Powf_1411C57C0(volume, 1.0f / 3.0f);
     Vector value = { Remap(scale, op->inMin, op->inMax, op->outMin, op->outMax), 0.0f, 0.0f };
-    SetControlPoint_1405A8B20(self, op->output, &value);
+    SetControlPointPosition_1405A8B20(self, op->output, &value);
 }

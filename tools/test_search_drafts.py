@@ -88,6 +88,22 @@ class QueueTests(unittest.TestCase):
         self.assertEqual(variants[0], ("baseline", code))
         self.assertEqual(len(variants), len({text for _, text in variants}))
 
+    def test_typed_modes_share_one_parse_per_draft(self):
+        source = self.groups[0][1][0][1].replace("x + 1", "table[x] + (x >> 16)")
+        modes = ["calls", "tables", "handles"]
+        with patch.object(queue.ast_perm, "parse_functions", return_value=()) as parse:
+            self.assertEqual(list(queue.variants(source, iter(modes))), [("baseline", source)])
+            parse.assert_called_once_with(source.encode())
+            # Even unchanged text must see a new parse when a header changes.
+            list(queue.variants(source, modes))
+            self.assertEqual(parse.call_count, 2)
+
+    def test_no_parse_when_prefilters_reject_every_site(self):
+        source = self.groups[0][1][0][1]
+        with patch.object(queue.ast_perm, "parse_functions") as parse:
+            list(queue.variants(source, ["ast", "tables", "wide", "fields", "handles"]))
+            parse.assert_not_called()
+
     def test_retry_only_best_unsolved_improvements_above_floor(self):
         def result(va, start, end, name):
             return dict(va=va, baseline=start, pct=end, exact=end == 100, candidate=name)

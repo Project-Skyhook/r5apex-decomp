@@ -351,7 +351,6 @@ struct MenuPanel
     SubPanel* sub;
 };
 
-extern "C" void SQ_PushBool_141061CD0(VM*, bool);
 }
 using namespace SqMenuBool;
 

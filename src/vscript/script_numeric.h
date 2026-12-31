@@ -222,6 +222,7 @@ static FORCEINLINE int ReadOptionalFloat(VM* vm, Getter read)
 // already in XMM0 for the unused first argument slot.
 extern "C" void* SQ_GetInstance_141056980(float, Value*, const void*);
 extern "C" void SQ_PushBool_141061CD0(VM*, int);
+extern "C" void sq_pushuserpointer(VM*, void*);
 
 template<class Method>
 static FORCEINLINE int ApplyInstance(VM* vm, const void* type, Method method)

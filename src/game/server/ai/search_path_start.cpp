@@ -2,41 +2,10 @@
 #include <intrin.h>
 #include "game/server/entity_handle_lookup.h"
 
-// @decomp va=0x140ce36b0 symbol=?Matches_140CE36B0@@YA_NPEBD0@Z status=cleaned name=EntityName::Matches subsys=server_and_world
-static DECOMP_NOINLINE bool Matches_140CE36B0(const char* pattern, const char* value)
-{
-    while (*value && *pattern)
-    {
-        const char a = byte(*value), b = byte(*pattern);
-        if (a != b)
-        {
-            const char xUp = byte(a + 32);
-            const char x = byte(a - 'A') <= 25 ? xUp : byte(a);
-            _ReadBarrier();
-            const char yUp = byte(b + 32);
-            const char y = byte(b - 'A') <= 25 ? yUp : byte(b);
-            if (byte(x) != byte(y))
-                break;
-        }
-        ++value;
-        ++pattern;
-    }
-    if (!*pattern && !*value)
-        return true;
-    if (*pattern == '*')
-    {
-        while (*++pattern == '*') {}
-        if (!*pattern)
-            return true;
-        while (*value)
-        {
-            if (Matches_140CE36B0(pattern, value))
-                return true;
-            ++value;
-        }
-    }
-    return false;
-}
+#include "game/server/entity_name_match.h"
+
+// @decomp va=0x140ce36b0 symbol=?Matches_140CE36B0@EntityName@@YA_NPEBD0@Z status=cleaned name=EntityName::Matches subsys=server_and_world
+using EntityName::Matches_140CE36B0;
 
 namespace
 {

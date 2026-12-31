@@ -6,6 +6,7 @@ Each input line names one .cpp draft relative to build/wip. Only single-function
 drafts are eligible. Results stay in a new scratch directory for review.
 """
 import argparse
+from functools import lru_cache
 from itertools import islice
 import json
 from pathlib import Path
@@ -18,13 +19,17 @@ import body_batch
 import verify_match as vm
 
 
-MODES = {
+TYPED_MODES = {
     "ast": ast_perm.edits,
     "calls": ast_perm.call_edits,
     "fields": ast_perm.field_edits,
     "handles": ast_perm.handle_edits,
     "tables": ast_perm.table_edits,
     "wide": ast_perm.index_edits,
+}
+
+MODES = {
+    **TYPED_MODES,
     "receivers": ap.receiver_combinations,
     "single": ap.pointer_receivers,
     "indices": ap.index_uses,
@@ -53,8 +58,12 @@ def queue_paths(root, lines):
 def variants(source, modes):
     yield "baseline", source
     seen = {source}
+    # Scope the parse to this draft. A later search can see different headers
+    # even when the source string has not changed.
+    parse = lru_cache(maxsize=1)(ast_perm.parse_functions)
     for mode in modes:
-        for name, code in MODES[mode](source):
+        kwargs = {"parse": parse} if mode in TYPED_MODES else {}
+        for name, code in MODES[mode](source, **kwargs):
             if code not in seen:
                 seen.add(code)
                 yield name, code
@@ -84,7 +93,7 @@ def improved_paths(records, folder, floor):
 
 
 def run(paths, out, args):
-    if {"ast", "wide", "fields", "calls", "handles", "tables"}.intersection(args.mode):
+    if not TYPED_MODES.keys().isdisjoint(args.mode):
         ast_perm.parser()
     ctx = ap.SearchContext()
     claimed = vm.collect_live_src_symbols(ap.ROOT / "src")

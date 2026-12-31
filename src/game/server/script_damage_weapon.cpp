@@ -5,17 +5,6 @@
 
 using namespace ScriptDamage;
 
-namespace
-{
-struct WeaponEntry
-{
-    byte reserved[16];
-    const char* data;
-};
-extern "C" WeaponEntry* g_Weapons_142391238;
-extern "C" u16 InvalidWeaponIndex_140C73030();
-}
-
 // @decomp va=0x140bb3230 symbol=ScriptDamageInfo_GetWeaponName_140BB3230 status=cleaned name=ScriptDamageInfo_GetWeaponName subsys=particles
 extern "C" DECOMP_NOINLINE const char** ScriptDamageInfo_GetWeaponName_140BB3230(const char** out, const void* arg)
 {
@@ -30,7 +19,7 @@ extern "C" DECOMP_NOINLINE const char** ScriptDamageInfo_GetWeaponName_140BB3230
     if (source)
     {
         const u16 index = source->weaponIndex;
-        if (index != InvalidWeaponIndex_140C73030())
+        if (index != Server_GetInvalidId_140C73030())
         {
             const char* data = g_Weapons_142391238[index].data;
             *out = data ? data + 6 : nullptr;

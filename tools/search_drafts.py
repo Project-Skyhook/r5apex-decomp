@@ -26,6 +26,7 @@ TYPED_MODES = {
     "addresses": ast_perm.address_edits,
     "arithmetic": ast_perm.arithmetic_edits,
     "ast": ast_perm.edits,
+    "branches": ast_perm.branch_edits,
     "calls": ast_perm.call_edits,
     "conditionals": ast_perm.conditional_return_edits,
     "elements": ast_perm.element_edits,

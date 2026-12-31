@@ -374,6 +374,28 @@ tries immediate lambdas with reference and value captures. The `inline`
 mode tests a helper with the original and reversed parameter orders.
 Check the resulting source for alias and lifetime assumptions before use.
 
+## Guard order and scalar copies
+
+Two comparisons with MSVC 14.13.26128 and the normal project flags
+illustrate why identical source-level results can produce different code.
+To reproduce either test, edit a scratch copy and run
+`python tools/verify_match.py --check-only <scratch.cpp>`.
+
+* In `src/game/server/combat_character_tether.cpp` with `/fp:precise`,
+  the valid slot is the first arm and the warning is the `else` arm.
+  Moving the warning into an initial `if (slot >= 2)` with an early return
+  and leaving the valid path after it grows the function from 129 to
+  132 bytes. The first difference is at +0x1d. The `branches` mode of
+  `tools/search_drafts.py` tries both orders, including a guard before
+  the final statements of a void function. Review any generated edits
+  for scope and lifetime changes.
+* In `src/game/client/c_panel_quad.cpp`, replace the two copies through
+  `uBits` and the intervening color store with `v.color = 0xffffffff;`
+  followed by `v.texCoord.u = coords[i].u;`. Both versions are 409 bytes.
+  The direct assignment changes the instruction order at +0x115 and
+  +0x119. The two small `std::memcpy` calls preserve the float bits and
+  allow a load before the color store without type punning.
+
 ## Adding a finding
 
 Record the compiler version, complete flag delta, smallest source change, comparison case, emitted size or instruction difference, and a reproducible command or verified source path. Include counterexamples when a change has no effect. Keep probe results separate from observations on a single function.

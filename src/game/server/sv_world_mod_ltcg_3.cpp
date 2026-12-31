@@ -1,6 +1,7 @@
 // @decomp-ltcg
 // Consolidated Source Engine decompilation unit.
 #include "vscript/script_instance.h"
+#include "script_damage_info.h"
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <new>
@@ -943,3 +944,47 @@ extern "C" DECOMP_NOINLINE void TriggerEndTouch_140E27840(Entity* self, Entity* 
     }
 }
 } // namespace src_m7
+
+namespace ScriptDamageBinding
+{
+using namespace ScriptBinding;
+using namespace ScriptDamage;
+
+extern "C" void SQ_PushString(VM*, const char*, int);
+
+namespace
+{
+static FORCEINLINE const char* WeaponName(const DamageSource* source)
+{
+    if (source)
+    {
+        const u16 index = source->weaponIndex;
+        if (index == Server_GetInvalidId_140C73030())
+            return nullptr;
+        const char* data = g_Weapons_142391238[index].data;
+        if (data)
+            return data + 6;
+    }
+    return nullptr;
+}
+}
+
+// @decomp va=0x140bc4d50 symbol=SQ_GetDamageWeaponName status=cleaned name=SQ_GetDamageWeaponName subsys=particles
+extern "C" DECOMP_NOINLINE s32 SQ_GetDamageWeaponName(VM* vm)
+{
+    Value arg = vm->args[1];
+    const auto* tag = reinterpret_cast<const SQTypeTag*>(&g_ScriptDamageInfoType_142348D70);
+    ScriptDamageInfo* info;
+    if (arg.type == 0x1000001u ||
+        !(info = static_cast<ScriptDamageInfo*>(CastType(vm, &arg, tag))))
+    {
+        DevWarning_1408DDB70("first parameter is not a ScriptDamageInfo object");
+        SQ_PushString(vm, nullptr, -1);
+    }
+    else
+    {
+        SQ_PushString(vm, WeaponName(info->source), -1);
+    }
+    return Finish(vm, 1);
+}
+}

@@ -155,11 +155,6 @@ static_assert(sizeof(VPKFileHandle) == 0x48, "VPKFileHandle size");
 // Matched Functions
 // ============================================================================
 
-// @decomp va=0x14038be20 symbol=CBaseFileSystem_Warning status=cleaned name=CBaseFileSystem__Warning subsys=files_and_rpak
-extern "C" DECOMP_NOINLINE void CBaseFileSystem_Warning(void* self, int level, const char* fmt, ...)
-{
-}
-
 // @decomp va=0x14038e470 symbol=CStdioFile_FS_fclose status=cleaned name=CStdioFile::FS_fclose subsys=files_and_rpak
 extern "C" DECOMP_NOINLINE int CStdioFile_FS_fclose(CStdioFile* self)
 {

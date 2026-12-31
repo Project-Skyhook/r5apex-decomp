@@ -26,6 +26,60 @@ class TypedEdits(unittest.TestCase):
                 raise
             raise unittest.SkipTest(str(error))
 
+    def test_branch_swaps_terminating_tail_in_helper(self):
+        src = """// UTF-8 α
+int next();
+static int choose(int x) { if (next()) return -1; int n = x + 1; return n; }
+// @decomp va=0x140001000 symbol=Test
+int Test(int x) { return choose(x); }
+"""
+        edits = list(ast_perm.branch_edits(src))
+        self.assertEqual(len(edits), 2)
+        for _, variant in edits:
+            self.assertIn("if (!static_cast<bool>(next()))", variant)
+            self.assertEqual(variant.count("next()"), 2)
+            self.assertLess(variant.index("return n;"), variant.index("return -1;"))
+            self.assertTrue(ast_perm.parse_functions(variant.encode()))
+
+    def test_branch_void_guard_at_function_scope_only(self):
+        src = """// @decomp va=0x140001000 symbol=Test
+void emit(int);
+void Test(int x) { if (!x) return; emit(x); }
+"""
+        edits = list(ast_perm.branch_edits(src))
+        self.assertEqual(len(edits), 2)
+        self.assertIn("else return;", edits[0][1])
+        self.assertNotIn("return;", edits[1][1])
+        for _, variant in edits:
+            self.assertTrue(ast_perm.parse_functions(variant.encode()))
+        nested = src.replace("if (!x) return; emit(x);", "{ if (!x) return; emit(x); } emit(42);")
+        self.assertEqual(list(ast_perm.branch_edits(nested)), [])
+        guarded = src.replace("return;", "{ emit(0); return; }")
+        edits = list(ast_perm.branch_edits(guarded))
+        self.assertEqual(len(edits), 1)
+        self.assertIn("else { emit(0); return; }", edits[0][1])
+
+    def test_branch_preserves_fallthrough_and_scope(self):
+        src = """// @decomp va=0x140001000 symbol=Test
+int Test(int x) { if (x) { int n = x; x += n; } else { x++; } return x; }
+"""
+        edits = list(ast_perm.branch_edits(src))
+        self.assertEqual(len(edits), 1)
+        self.assertIn("{ x++; } else { int n = x; x += n; }", edits[0][1])
+        self.assertTrue(ast_perm.parse_functions(edits[0][1].encode()))
+
+    def test_branch_skips_unsafe_or_duplicate_edits(self):
+        for body in ("if (x) return 1; return 0;",
+                     "if (x) { x++; } return x;",
+                     "if (int y = x) { return y; } else return 0;",
+                     "if (x) return 1; /* default */ x++; return x;",
+                     "if (x) { return 2; } else return __LINE__;",
+                     "if (x) { goto done; } else return 1; done: return 2;",
+                     "if (x) return 1; else x++; return x;"):
+            with self.subTest(body=body):
+                src = "// @decomp va=0x140001000 symbol=Test\nint Test(int x) { " + body + " }"
+                self.assertEqual(list(ast_perm.branch_edits(src)), [])
+
     def test_direct_conditional_return_orders(self):
         src = """// UTF-8 α
 struct Slot { int serial; int* value; };

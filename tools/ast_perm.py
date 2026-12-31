@@ -843,6 +843,104 @@ def conditional_return_edits(source, *, parse=None):
                     yield f"ast_conditional_{mode}_{begin}", (data[:begin] + code + data[end:]).decode()
 
 
+def _arm_span(node, data):
+    """Return complete block or return-statement bounds, including a final semicolon."""
+    start, end = node.extent.start.offset, node.extent.end.offset
+    if node.kind.name == "RETURN_STMT":
+        if data[start:end].startswith(b"return") and data[end:end + 1] == b";":
+            return start, end + 1
+    elif node.kind.name == "COMPOUND_STMT":
+        if data[start:start + 1] == b"{" and data[end - 1:end] == b"}":
+            return start, end
+    return None
+
+
+def _ends_in_return(node):
+    if node.kind.name == "RETURN_STMT":
+        return True
+    if node.kind.name != "COMPOUND_STMT":
+        return False
+    children = list(node.get_children())
+    return bool(children) and children[-1].kind.name == "RETURN_STMT"
+
+
+def branch_edits(source, *, parse=None):
+    """Swap full branch bodies or move a terminating block ahead of an early return."""
+    directives = vm.parse_source_directives(source)[3]
+    if len(directives) != 1 or "if" not in source:
+        return
+    data = source.encode("utf-8")
+    for fn in (parse or parse_functions)(data):
+        if fn.spelling != directives[0].get("symbol") and fn.linkage.name != "INTERNAL":
+            continue
+        void_body = None
+        if fn.result_type.get_canonical().kind.name == "VOID":
+            void_body = next((n for n in fn.get_children() if n.kind.name == "COMPOUND_STMT"), None)
+        for block in fn.walk_preorder():
+            if block.kind.name != "COMPOUND_STMT":
+                continue
+            statements = list(block.get_children())
+            for index, branch in enumerate(statements):
+                if branch.kind.name != "IF_STMT":
+                    continue
+                parts = list(branch.get_children())
+                if len(parts) not in (2, 3):
+                    continue
+                test, body = parts[:2]
+                span = _arm_span(body, data)
+                if not span or not test.kind.is_expression():
+                    continue
+                start = branch.extent.start.offset
+                a, b = test.extent.start.offset, test.extent.end.offset
+                c, d = span
+                if not (start < a < b < c < d and re.fullmatch(rb"if\s*\(\s*", data[start:a])
+                        and data[b:c].strip() == b")"):
+                    continue
+                if len(parts) == 3:
+                    span = _arm_span(parts[2], data)
+                    if not span or span[0] <= d or data[d:span[0]].strip() != b"else":
+                        continue
+                    e, end = span
+                    other = data[e:end]
+                    can_exit = _ends_in_return(parts[2])
+                else:
+                    tail = statements[index + 1:]
+                    if not tail or not _ends_in_return(body):
+                        continue
+                    if len(tail) == 1 and body.kind.name == tail[0].kind.name == "RETURN_STMT":
+                        continue  # Already covered by exit_edits.
+                    e = tail[0].extent.start.offset
+                    if e < d or data[d:e].strip():
+                        continue
+                    can_exit = _ends_in_return(tail[-1])
+                    if void_body is not None and block == void_body:
+                        # Only the outermost block of a void function can fall off the end.
+                        end = block.extent.end.offset - 1
+                        if end <= e or data[end:end + 1] != b"}":
+                            continue
+                    elif can_exit:
+                        span = _arm_span(tail[-1], data)
+                        if not span:
+                            continue
+                        end = span[1]
+                    else:
+                        continue
+                    other = b"{\n" + data[e:end] + b"\n}"
+                # Moving a label or a preprocessor boundary can change entry into a block.
+                if re.search(rb"#|//|/\*|\b(?:goto|case|default|__LINE__|__COUNTER__)\b", data[start:end]):
+                    continue
+                if any(node.kind.name == "LABEL_STMT" for node in block.walk_preorder()):
+                    continue
+                inverse = b"!static_cast<bool>(" + data[a:b] + b")"
+                prefix = data[:a] + inverse + data[b:c] + other
+                suffix = data[c:d] + data[end:]
+                yield f"ast_flip_{start}", (prefix + b" else " + suffix).decode()
+                if can_exit:
+                    yield f"ast_early_{start}", (prefix + b"\n" + suffix).decode()
+                elif len(parts) == 2 and re.fullmatch(rb"(?:return\s*;|\{\s*return\s*;\s*\})", data[c:d]):
+                    yield f"ast_void_{start}", (prefix + b"\n" + data[end:]).decode()
+
+
 def exit_edits(source, *, parse=None):
     """Exchange two direct returns while evaluating the condition just once."""
     directives = vm.parse_source_directives(source)[3]

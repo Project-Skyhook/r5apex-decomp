@@ -1,8 +1,7 @@
-#include "tier0/platform.h"
+#include "vgui/animation_color_command.h"
 
 namespace
 {
-struct Color { byte r, g, b, a; };
 struct Key
 {
     u16 type, symbol;
@@ -19,7 +18,7 @@ extern "C" void AnimAddKey_140488060(void*, void*, int, Key*);
 }
 
 // @decomp va=0x140487870 symbol=AnimController_StartColorCommand status=cleaned subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE void AnimController_StartColorCommand(void* self, void* panel, const char* command, Color color, float delay, float duration, int mode, float parameter)
+extern "C" DECOMP_NOINLINE void AnimController_StartColorCommand(void* self, void* panel, const char* command, Color32 color, float delay, float duration, int mode, float parameter)
 {
     u16 symbol;
     u16 index = *FindAnimSymbol_140480280(&g_AnimTable_141F0A400, &symbol, command);

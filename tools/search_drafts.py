@@ -30,6 +30,7 @@ TYPED_MODES = {
     "guards": ast_perm.guard_edits,
     "handles": ast_perm.handle_edits,
     "literals": ast_perm.literal_edits,
+    "loads": ast_perm.load_edits,
     "pointers": ast_perm.pointer_result_edits,
     "reads": ast_perm.read_edits,
     "results": ast_perm.result_edits,
@@ -50,6 +51,7 @@ MODES = {
     "late": ap.materialize_late_args,
     "locals": ap.materialize_locals,
     "zeros": ap.simd_zeros,
+    "direct": ap.direct_receivers,
 }
 
 

@@ -737,6 +737,59 @@ def _value_edits(source, parse, inputs, kind, *, limit=None, kinds=_DEFAULT_KIND
                 return
 
 
+def _scalar_load(statement, data):
+    """One scalar declaration initialized by ordinary reads and arithmetic."""
+    if statement.kind.name != "DECL_STMT":
+        return
+    declarations = list(statement.get_children())
+    if len(declarations) != 1 or declarations[0].kind.name != "VAR_DECL":
+        return
+    var = declarations[0]
+    value_type = var.type.get_canonical()
+    if (value_type.is_volatile_qualified() or
+            not (plain_integer(value_type) or value_type.kind.name in {"FLOAT", "DOUBLE"})):
+        return
+    a, b = statement.extent.start.offset, statement.extent.end.offset
+    text = data[a:b]
+    if not re.fullmatch(rb"(?:const\s+)?(?:unsigned\s+|signed\s+)?\w+\s+" +
+                        re.escape(var.spelling.encode()) + rb"\s*=\s*[\w\s.>+*-]+;", text):
+        return
+    allowed = {"VAR_DECL", "TYPE_REF", "UNEXPOSED_EXPR", "MEMBER_REF_EXPR", "DECL_REF_EXPR",
+               "BINARY_OPERATOR", "INTEGER_LITERAL", "FLOATING_LITERAL"}
+    for node in var.walk_preorder():
+        if node.kind.name not in allowed or node.type.get_canonical().is_volatile_qualified():
+            return
+    return var.spelling.encode(), a, b
+
+
+def load_edits(source, *, parse=None):
+    """Swap adjacent independent scalar initializers in the selected function."""
+    if "->" not in source and "." not in source:
+        return
+    directives = vm.parse_source_directives(source)[3]
+    if len(directives) != 1:
+        return
+    data = source.encode()
+    for function in (parse or parse_functions)(data):
+        if function.spelling != directives[0].get("symbol"):
+            continue
+        for block in function.walk_preorder():
+            if block.kind.name != "COMPOUND_STMT":
+                continue
+            previous = None
+            for statement in block.get_children():
+                current = _scalar_load(statement, data)
+                if previous and current:
+                    first, a, b = previous
+                    second, c, d = current
+                    if (b <= c and not data[b:c].strip()
+                            and first not in re.findall(rb"\w+", data[c:d])
+                            and second not in re.findall(rb"\w+", data[a:b])):
+                        swapped = data[:a] + data[c:d] + data[b:c] + data[a:b] + data[d:]
+                        yield f"ast_load_{a}", swapped.decode()
+                previous = current
+
+
 def parse_functions(data):
     """Keep only definitions in the draft. Each cursor owns its translation unit."""
     ci, index, args = parser()

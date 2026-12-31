@@ -1,7 +1,7 @@
 // @decomp-flags /fp:strict
 // @decomp-remove-flag /fp:fast
-// Source Engine: Entity surrounding bounds cache and origin shift helpers.
-#include "tier0/platform.h"
+// Source Engine: Entity surrounding bounds cache and transform shift helpers.
+#include "tier0/pointer_bits.h"
 
 namespace
 {
@@ -37,15 +37,21 @@ struct ShiftEntity
     struct Vtbl
     {
         void* pad0[42];
-        void (*ShiftOrigin)(ShiftEntity*, const BoundsVec* delta, s32 mode);
+        void (*Shift)(ShiftEntity*, const BoundsVec* originDelta, const BoundsVec* angleDelta);
         void* pad1[24];
         s32 (*GetChildren)(ShiftEntity*, ShiftEntity** out, s32 maxCount);
     }* vtbl;
-    u8 pad08[0x138];
+    u8 pad08[0x120];
+    BoundsVec angles;
+    u8 pad134[0xc];
     BoundsVec origin;
     u8 pad14c[0x306];
     u8 moveType;
 };
+
+static_assert(offsetof(ShiftEntity, angles) == 0x128, "Angle offset");
+static_assert(offsetof(ShiftEntity, origin) == 0x140, "Origin offset");
+static_assert(offsetof(ShiftEntity, moveType) == 0x452, "Move type offset");
 
 extern "C" void ComputeSurroundingBounds_1407F0EE0(CollisionBounds*, BoundsVec&, BoundsVec&);
 extern "C" BoundsVec g_vec3Origin_167215060;
@@ -95,7 +101,7 @@ extern "C" DECOMP_NOINLINE void Ent_ShiftOrigin_1407D88C0(ShiftEntity* self, con
     {
         s32 count = self->vtbl->GetChildren(self, children, 1024);
         for (s32 i = 0; i < count; ++i)
-            children[i]->vtbl->ShiftOrigin(children[i], delta, 0);
+            children[i]->vtbl->Shift(children[i], delta, nullptr);
         return;
     }
 
@@ -106,4 +112,31 @@ extern "C" DECOMP_NOINLINE void Ent_ShiftOrigin_1407D88C0(ShiftEntity* self, con
     next.z = self->origin.z + delta->z;
     next.y = self->origin.y + delta->y;
     Ent_SetAbsOrigin_14061EF30(self, &next);
+}
+
+// @decomp va=0x1407d89d0 symbol=Ent_ShiftAngles_1407D89D0 status=cleaned name=sub_1407d89d0 subsys=animation
+extern "C" DECOMP_NOINLINE void Ent_ShiftAngles_1407D89D0(ShiftEntity* self, const BoundsVec* delta)
+{
+    ShiftEntity* children[1024];
+    if (g_vec3Origin_167215060.x == delta->x
+        && g_vec3Origin_167215060.y == delta->y
+        && g_vec3Origin_167215060.z == delta->z)
+        return;
+    if (self->moveType == 7)
+    {
+        s32 count = self->vtbl->GetChildren(self, children, 1024);
+        for (s32 i = 0; i < count; ++i)
+            children[i]->vtbl->Shift(children[i], nullptr, delta);
+        return;
+    }
+    self = PointerOps::ThroughSimd(self);
+    f32 ny = PointerOps::ThroughSimd(self)->angles.y + delta->z;
+    f32 nx = self->angles.x + delta->y;
+    f32 nz = self->angles.z + delta->x;
+    if (nx != self->angles.x || ny != self->angles.y || nz != self->angles.z)
+    {
+        self->angles.x = nx;
+        self->angles.y = ny;
+        self->angles.z = nz;
+    }
 }

@@ -235,6 +235,20 @@ For single-function drafts, `python tools/search_drafts.py --mode zeros --list b
 tries up to twelve individual replacements and one simultaneous replacement
 within the selected function. Check shared inline helpers separately.
 
+## Ordering scalar loads and removing pointer staging
+
+For `Ent_ShiftAngles_1407D89D0`, computing Y, X, Z in that order retained
+the three component mappings and gave 282 exact bytes. The earlier Y, Z, X
+order reached 96.45% in the draft. Recheck the merged unit with
+`python tools/verify_match.py --check-only src/studiorender/anim_studio_ops_fpstrict.cpp`.
+The `loads` search mode uses Clang to swap adjacent independent scalar
+declarations. It skips calls, volatile reads, assignments and increments.
+
+For `DirtyList_Mark_1405C8D00`, retaining the handle transfer but reading
+the slot flags directly took a 65-byte draft from 73.85% to exact.
+The `direct` mode removes individual pointer transfers at member accesses.
+Try both with `python tools/search_drafts.py --list build/drafts.txt --mode loads direct --linked`.
+
 ## Adding a finding
 
 Record the compiler version, complete flag delta, smallest source change, comparison case, emitted size or instruction difference, and a reproducible command or verified source path. Include counterexamples when a change has no effect. Keep probe results separate from observations on a single function.

@@ -26,6 +26,25 @@ class TypedEdits(unittest.TestCase):
                 raise
             raise unittest.SkipTest(str(error))
 
+    def test_adjacent_scalar_reads(self):
+        src = """// UTF-8 α
+typedef float f32;
+struct Vec { float x, y; volatile float z; };
+float get();
+// @decomp va=0x140001000 symbol=Test
+void Test(Vec* p, Vec* q) {
+    f32 a = p->x + q->y;
+    f32 b = p->y + q->x;
+}
+"""
+        rows = list(ast_perm.load_edits(src))
+        self.assertEqual(len(rows), 1)
+        self.assertIn("f32 b = p->y + q->x;\n    f32 a = p->x + q->y;", rows[0][1])
+        self.assertIn("α", rows[0][1])
+        for expr in ("a + q->x", "p->z", "get()", "q->y++", "p->x = 1"):
+            self.assertFalse(list(ast_perm.load_edits(src.replace("p->y + q->x", expr))))
+        self.assertFalse(list(ast_perm.load_edits(src.replace("f32 b", "// comment\n    f32 b"))))
+
     def test_scalar_float_sites(self):
         src = """// UTF-8 α
 static float square(float x) { return x * x; }

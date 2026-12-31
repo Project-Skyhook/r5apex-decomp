@@ -105,6 +105,20 @@ class QueueTests(unittest.TestCase):
             src = self.groups[0][1][1][1].replace("x + 1", expr)
             self.assertEqual(list(queue.variants(src, ["zeros"])), [("baseline", src)])
 
+    def test_direct_receivers_keep_other_pointer_uses(self):
+        src = self.groups[0][1][1][1].replace("int x", "Node* p").replace(
+            "x + 1", "PointerOps::ThroughSimd(p)->a + PointerOps::ThroughCarry(p)->b")
+        suffix = "\nvoid other(Node* p) { PointerOps::ThroughCarry(p)->Update(); }\n"
+        rows = list(queue.variants(src + suffix, ["direct"]))
+        self.assertEqual(len(rows), 4)
+        self.assertIn("return p->a + p->b;", rows[-1][1])
+        self.assertTrue(all(code.endswith(suffix) for _, code in rows))
+        for expr in ("PointerOps::ThroughSimd(p)", "Other::PointerOps::ThroughCarry(p)->b",
+                     "PointerOps::ThroughCarry(*p)->b", "PointerOps::ThroughCarry(/*p*/p)->b",
+                     "/* PointerOps::ThroughCarry(p)->b */ 0", '"PointerOps::ThroughSimd(p)->a"'):
+            code = self.groups[0][1][1][1].replace("x + 1", expr)
+            self.assertEqual(list(queue.variants(code, ["direct"])), [("baseline", code)])
+
     def test_typed_modes_share_one_parse_per_draft(self):
         source = self.groups[0][1][0][1].replace("x + 1", "table[x] + (x >> 16)")
         modes = ["calls", "tables", "handles"]

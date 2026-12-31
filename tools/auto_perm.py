@@ -293,15 +293,40 @@ def simd_zeros(src: str, target_va: str | None = None):
             continue
         replacement = "_mm_set_ss(0.0f)" if m[0].startswith("_mm_setzero") else "_mm_setzero_ps()"
         sites.append((m.start(), m.end(), replacement))
+    yield from _individual_and_combined(src, sites, "zero")
+
+
+def _individual_and_combined(src, sites, label):
+    """Apply ordered, disjoint edits in the original source coordinates."""
     for pos, stop, text in sites[:12]:
-        yield f"zero_{pos}", src[:pos] + text + src[stop:]
+        yield f"{label}_{pos}", src[:pos] + text + src[stop:]
     if len(sites) > 1:
         parts = []
         last = 0
         for pos, stop, text in sites:
             parts.extend((src[last:pos], text))
             last = stop
-        yield "zero_all", "".join(parts) + src[last:]
+        yield f"{label}_all", "".join(parts) + src[last:]
+
+
+_STAGED_RECEIVER = re.compile(
+    r"(?<![\w.:>])PointerOps::Through(?:Simd|Carry)\(\s*([a-zA-Z_]\w*)\s*\)(?=\s*->)")
+
+
+def direct_receivers(src: str, target_va: str | None = None):
+    """Try direct member access for pointers staged by earlier searches."""
+    if "PointerOps::Through" not in src:
+        return
+    selected = _select_argument_definition(src, target_va, "--mode direct")
+    if not selected:
+        return
+    code, _, _, start, end = selected
+    macros = set(re.findall(r"(?m)^[ \t]*#[ \t]*define[ \t]+([A-Za-z_]\w*)", src))
+    if {"PointerOps", "ThroughCarry", "ThroughSimd"}.intersection(macros):
+        return
+    sites = [(m.start(), m.end(), m[1]) for m in _STAGED_RECEIVER.finditer(code, start, end)
+             if src[m.start():m.end()] == m[0] and m[1] not in macros]
+    yield from _individual_and_combined(src, sites, "direct")
 
 
 _INLINE_SCALAR = re.compile(

@@ -83,7 +83,7 @@ struct MessageReader
 
 
 extern "C" char g_PropertyText_16992B510[512];
-extern "C" bool ReadBits_14047A470(MessageReader*, void*, int);
+extern "C" void ReadBits_14047A470(MessageReader*, void*, int);
 }
 
 // @decomp va=0x140217800 symbol=DecodeStringProperty_140217800 status=cleaned name=DecodeStringProperty_140217800 subsys=engine_core

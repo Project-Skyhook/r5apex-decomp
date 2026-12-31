@@ -273,6 +273,62 @@ def _select_argument_definition(src, target_va, option, *, keep_pointer_bits=Fal
     return code, annotation_end, signature, body_start, body_end
 
 
+_INLINE_SCALAR = re.compile(
+    r"(?:const\s+)?(?:bool|char|byte|float|double|f32|f64|[su](?:8|16|32|64)|"
+    r"(?:(?:signed|unsigned)\s+)?(?:int|short|long|char)|unsigned|size_t|ptrdiff_t|uintptr_t)"
+)
+_INLINE_POINTER = re.compile(r"(?:const\s+)?[A-Za-z_]\w*(?:::\w+)*(?:\s+const)?\s*\*+")
+
+
+def inline_body(src: str, target_va: str | None = None) -> list[tuple[str, str]]:
+    """Try a forced-inline helper while keeping the annotated entry point intact."""
+    selected = _select_argument_definition(src, target_va, "--inline-body")
+    if selected is None:
+        return []
+    code, end, signature, start, stop = selected
+    line = src.rfind("\n", 0, end) + 1
+    # Only move free functions at file scope. Avoid methods and templates.
+    if code[:line].count("{") != code[:line].count("}"):
+        return []
+    header = re.fullmatch(
+        r'\s*(?:extern\s+"C"\s+)?(?:DECOMP_NOINLINE\s+)?'
+        r'(?P<result>[\w:* ]+?)(?:\s+|(?<=\*))(?P<name>[A-Za-z_]\w*)\s*'
+        r'\([^()]*\)\s*(?P<suffix>noexcept\s*)?\{', src[end:start])
+    if not header:
+        return []
+    name, result = header["name"], header["result"].strip()
+    helper = name + "Impl"
+    if result != "void" and not (_INLINE_SCALAR.fullmatch(result) or _INLINE_POINTER.fullmatch(result)):
+        return []
+    body = code[start:stop]
+    if helper in src or re.search(
+            rf"\b(?:{name}|static|thread_local|__func__|__FUNCTION__|__FUNCSIG__|__LINE__|"
+            r"__COUNTER__|_ReturnAddress|_AddressOfReturnAddress|__asm|va_start)\b", body):
+        return []
+    params = [p.strip() for p in signature["params"].split(",")]
+    names = []
+    for param in params:
+        arg = re.fullmatch(r"(.+?)(?:\s+|(?<=\*))([A-Za-z_]\w*)", param)
+        if not arg or arg[2] in {"const", "int", "long", "short", "char"}:
+            return []
+        if not (_INLINE_SCALAR.fullmatch(arg[1]) or _INLINE_POINTER.fullmatch(arg[1])):
+            return []
+        names.append(arg[2])
+
+    suffix = " noexcept" if header["suffix"] else ""
+    prefix = "" if result == "void" else "return "
+    variants = []
+    for tag, step in (("inline_body", 1), ("inline_reverse", -1)):
+        decl = ", ".join(params[::step])
+        call = ", ".join(names[::step])
+        impl = f"static __forceinline {result} {helper}({decl}){suffix}\n{src[start-1:stop+1]}\n\n"
+        wrapper = f"\n    {prefix}{helper}({call});\n"
+        variants.append((tag, src[:line] + impl + src[line:start] + wrapper + src[stop:]))
+        if len(params) == 1:
+            break
+    return variants
+
+
 def _materialize_arg_candidates(src, target_va, option) -> tuple[int, str, list[_MaterializeArg]]:
     selected = _select_argument_definition(src, target_va, option)
     if selected is None:
@@ -882,6 +938,8 @@ def main() -> None:
     ap.add_argument("--va", help="Optional specific target VA hex to score")
     mode = ap.add_mutually_exclusive_group()
     mode.add_argument("--flags-only", action="store_true", help="Only test compiler flag presets")
+    mode.add_argument("--inline-body", action="store_true",
+                      help="Test a forced-inline helper in original and reversed parameter order")
     mode.add_argument("--materialize", action="store_true",
                       help="Test separate integer and pointer results for register allocation differences")
     mode.add_argument("--materialize-simd", action="store_true",
@@ -902,7 +960,9 @@ def main() -> None:
     ap.add_argument("--out", help="Optional path to write best winning variant")
     args = ap.parse_args()
     generator = None
-    if args.materialize_args:
+    if args.inline_body:
+        generator = inline_body
+    elif args.materialize_args:
         generator = materialize_args
     elif args.materialize_pairs:
         generator = materialize_pairs

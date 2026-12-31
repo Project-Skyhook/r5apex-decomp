@@ -1,29 +1,29 @@
 #include "tier0/platform.h"
 
-// Direct forwarding stubs preserve the incoming argument registers.
+struct PanelBase;
+struct Panel;
+struct RichText;
 
-extern "C" u64 DispatchTarget_1404C3930(void*, u64, u64, u64);
+extern "C" void W8_Panel_SetBounds(PanelBase*, int, int, int, int);
+extern "C" void Panel_PaintBackground_1404C4590(Panel*);
+extern "C" void RichText_LayoutActiveControl(RichText*, int, int);
 
-// @decomp va=0x1404a8030 symbol=Dispatch_1404A8030 status=cleaned name=VGui::DispatchForward4_A subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE u64 Dispatch_1404A8030(void* self, u64 arg2, u64 arg3, u64 arg4)
+// @decomp va=0x1404a8030 symbol=Dispatch_1404A8030 status=cleaned name=VGui::DispatchSetBounds subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void Dispatch_1404A8030(PanelBase* self, int x, int y, int width, int height)
 {
-    return DispatchTarget_1404C3930(self, arg2, arg3, arg4);
+    W8_Panel_SetBounds(self, x, y, width, height);
 }
 
-extern "C" u64 DispatchTarget_1404C4590(void*, u64, u64, u64);
-
-// @decomp va=0x1404b3770 symbol=Dispatch_1404B3770 status=cleaned name=VGui::DispatchForward4_B subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE u64 Dispatch_1404B3770(void* self, u64 arg2, u64 arg3, u64 arg4)
+// @decomp va=0x1404b3770 symbol=Dispatch_1404B3770 status=cleaned name=VGui::DispatchPaintBackground subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void Dispatch_1404B3770(Panel* self)
 {
-    return DispatchTarget_1404C4590(self, arg2, arg3, arg4);
+    Panel_PaintBackground_1404C4590(self);
 }
-
-extern "C" u64 DispatchTarget_1404DBB90(void*, u64, u64, u64);
 
 // @decomp va=0x1404dfc20 symbol=Dispatch_1404DFC20 status=cleaned name=vgui::RichText::vfunc_294 subsys=vgui_and_input
-extern "C" DECOMP_NOINLINE u64 Dispatch_1404DFC20(void* self, u64 arg2, u64 arg3, u64 arg4)
+extern "C" DECOMP_NOINLINE void Dispatch_1404DFC20(RichText* self, int width, int y)
 {
-    return DispatchTarget_1404DBB90(self, arg2, arg3, arg4);
+    RichText_LayoutActiveControl(self, width, y);
 }
 
 extern "C" u64 ForwardTo_14048ECF0(u64, u64, u64, u64);

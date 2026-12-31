@@ -46,14 +46,17 @@ struct MessageReader
             word = *next++;
     }
 
+    // Callers reading a partial byte can exclude a full-word shift.
+    template<int maxBits = 32>
     FORCEINLINE u32 Read(int bits)
     {
+        static_assert(maxBits > 0 && maxBits <= 32, "Invalid bit width");
         if (available >= bits)
         {
             u32 result = word & g_BitMasks_141314490[bits];
             available -= bits;
             if (available)
-                word = bits == 32 ? 0 : word >> bits;
+                word = maxBits == 32 && bits == 32 ? 0 : word >> bits;
             else
             {
                 available = 32;

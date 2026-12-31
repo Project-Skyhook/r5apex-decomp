@@ -356,3 +356,18 @@ select:
     }
     return result;
 }
+
+// @decomp va=0x1404a2000 symbol=FocusNavGroup_RedirectFocus_1404A2000 status=cleaned name=vgui::FocusNavGroup::RedirectFocus subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void* FocusNavGroup_RedirectFocus_1404A2000(Focus* group, void* panel, void* target)
+{
+    group->selected = panel ? vgui_14D40B3C0->methods->MakeHandle(vgui_14D40B3C0, panel) : -1;
+    if (!target)
+    {
+        if (IsDefault_1404A20C0(group, panel))
+            target = panel;
+        else if (group->Default())
+            target = group->Default();
+    }
+    group->methods->SetDefault(group, target, true);
+    return target;
+}

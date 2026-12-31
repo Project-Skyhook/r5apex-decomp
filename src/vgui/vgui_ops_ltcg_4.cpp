@@ -1332,7 +1332,7 @@ extern "C" {
     const char* SymTable_String_14033D690(void* tbl, const u16* sym);
     KeyValues* KeyValues_FindKey_1404744E0(void* kv, const char* name, bool bCreate);
     void KeyValues_Dtor_140473210(void* kv);
-    void RichText_Grow_1401E9C50(void* vec);
+    void RichText_Grow_1401E9C50(void* vec, s64 count);
     void* Panel_FindHandler_1404C5F10(u8* self, void* fn);
 }
 
@@ -1451,7 +1451,7 @@ extern "C" DECOMP_NOINLINE void RichTextCommon__vfunc_299_w5g(u8* self) {
     s32 sz = *reinterpret_cast<s32*>(vec + 0x18);
     s64 need = static_cast<s64>(sz + 1) - *reinterpret_cast<s64*>(vec + 8);
     if (need > 0) {
-        RichText_Grow_1401E9C50(vec);
+        RichText_Grow_1401E9C50(vec, need);
     }
     *reinterpret_cast<s32*>(vec + 0x18) += 1;
     s32* data = *reinterpret_cast<s32**>(vec);

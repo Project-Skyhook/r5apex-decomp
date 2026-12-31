@@ -517,8 +517,9 @@ struct RenderBatchItem_EC
 // ============================================================================
 
 extern "C" {
-extern void  Engine_Tail_1401e12a0();
-extern void  Engine_Tail_141158fcc();
+struct EngineString;
+extern void EngineString_Reset(EngineString* dest);
+extern void Engine_Tail_141158fcc(void* object);
 extern void  Engine_Tail_140249d40();
 extern void  Engine_Tail_140278f60();
 extern void  Engine_Tail_1402430f0();
@@ -533,8 +534,8 @@ extern void  Cmd_Exec_f_EC();
 extern void  Engine_Tail_140241f30();
 extern void  Engine_Tail_14027ac00();
 extern void  Engine_Tail_14027ae80();
-extern void  Engine_Tail_140287fd0();
-extern void  Engine_Tail_1402911d0();
+extern void Engine_Tail_140287fd0(void* panel);
+extern void Engine_Tail_1402911d0(void* scene);
 extern void  CRT_Memset_EC(void* dst, int val, size_t n);
 extern void  CRT_Strncpy_EC(char* dst, const char* src, size_t n);
 extern void  Brush_TraceRay_EC(void* pRay, void* pArg2, const BrushQueryCtx_EC* pCtx, TraceResult180_EC* pTr);
@@ -678,7 +679,7 @@ extern "C" DECOMP_NOINLINE void CHudElement_SetHiddenBits(HudElement_EC* self, s
 extern "C" DECOMP_NOINLINE float Engine_IdentityFloatArg1(void* /*a*/, float v) { return v; }
 
 // @decomp va=0x1401e11a0 symbol=Engine_TailJump_1e11a0 status=cleaned name=sub_1401e11a0 subsys=engine_core
-extern "C" DECOMP_NOINLINE void Engine_TailJump_1e11a0() { Engine_Tail_1401e12a0(); }
+extern "C" DECOMP_NOINLINE void Engine_TailJump_1e11a0(EngineString* dest) { EngineString_Reset(dest); }
 
 // @decomp va=0x1401e39a0 symbol=CMDLCache_vfunc_9 status=cleaned name=CMDLCache::vfunc_9 subsys=engine_core
 extern "C" DECOMP_NOINLINE void CMDLCache_vfunc_9(MDLCacheObj_EC* self) { self->m_bFlags68 |= 8; }
@@ -687,7 +688,7 @@ extern "C" DECOMP_NOINLINE void CMDLCache_vfunc_9(MDLCacheObj_EC* self) { self->
 extern "C" DECOMP_NOINLINE void* CMDLCache_vfunc_45(MDLCacheObj_EC* self) { return &self->m_Val60; }
 
 // @decomp va=0x1401efb70 symbol=Engine_TailJump_1efb70 status=cleaned name=sub_1401efb70 subsys=engine_core
-extern "C" DECOMP_NOINLINE void Engine_TailJump_1efb70() { Engine_Tail_141158fcc(); }
+extern "C" DECOMP_NOINLINE void Engine_TailJump_1efb70(void* object) { Engine_Tail_141158fcc(object); }
 
 // @decomp va=0x1401f5f40 symbol=CDataCacheSection_vfunc_2 status=cleaned name=CDataCacheSection::vfunc_2 subsys=engine_core
 extern "C" DECOMP_NOINLINE void* CDataCacheSection_vfunc_2(DataCacheSec_EC* self) { return &self->m_Val70; }
@@ -783,10 +784,10 @@ extern "C" DECOMP_NOINLINE void CVRenderView_vfunc_22() { Engine_Tail_14027ac00(
 extern "C" DECOMP_NOINLINE void CVRenderView_vfunc_23() { Engine_Tail_14027ae80(); }
 
 // @decomp va=0x140287fc0 symbol=CDrawTreeFrame_vfunc_307 status=cleaned name=CDrawTreeFrame::vfunc_307 subsys=engine_core
-extern "C" DECOMP_NOINLINE void CDrawTreeFrame_vfunc_307() { Engine_Tail_140287fd0(); }
+extern "C" DECOMP_NOINLINE void CDrawTreeFrame_vfunc_307(void* panel) { Engine_Tail_140287fd0(panel); }
 
 // @decomp va=0x140291370 symbol=CStaticPropMgr_vfunc_3 status=cleaned name=CStaticPropMgr::vfunc_3 subsys=engine_core
-extern "C" DECOMP_NOINLINE void CStaticPropMgr_vfunc_3() { Engine_Tail_1402911d0(); }
+extern "C" DECOMP_NOINLINE void CStaticPropMgr_vfunc_3(void* scene) { Engine_Tail_1402911d0(scene); }
 
 // @decomp va=0x1402abda0 symbol=CAvi_SetMainWindow status=cleaned name=CAvi::SetMainWindow subsys=engine_core
 extern "C" DECOMP_NOINLINE void CAvi_SetMainWindow(AviObj_EC* self, void* hWnd) { self->m_hMainWnd = hWnd; }

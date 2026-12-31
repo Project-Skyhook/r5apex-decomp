@@ -119,8 +119,26 @@ class QueueTests(unittest.TestCase):
             code = self.groups[0][1][1][1].replace("x + 1", expr)
             self.assertEqual(list(queue.variants(code, ["direct"])), [("baseline", code)])
 
+    def test_read_barriers_are_scoped_and_do_not_split_conditional_bodies(self):
+        src = """// @decomp va=0x140001000 symbol=Store
+extern "C" int Store(Node* p) {
+    if (p->mode)
+        p->x = 4;
+    p->field = 2;
+    p->items[0] |= 4;
+    return p->result;
+}
+"""
+        rows = list(queue.variants(src, ["store-reads"]))
+        self.assertEqual(len(rows), 4)
+        self.assertEqual(rows[-1][1].count("_ReadBarrier();"), 2)
+        self.assertTrue(all("p->x = 4;\n    p->field" in text for _, text in rows))
+        self.assertTrue(rows[-1][1].startswith("#include <intrin.h>\n"))
+        self.assertFalse(list(ap.ordered_reads(rows[-1][1])))
+        self.assertFalse(list(ap.ordered_reads("#define _ReadBarrier() foo()\n" + src)))
+
     def test_typed_modes_share_one_parse_per_draft(self):
-        source = self.groups[0][1][0][1].replace("x + 1", "table[x] + (x >> 16)")
+        source = self.groups[0][1][1][1].replace("x + 1", "table[x] + (x >> 16)")
         modes = ["calls", "tables", "handles"]
         with patch.object(queue.ast_perm, "parse_functions", return_value=()) as parse:
             self.assertEqual(list(queue.variants(source, iter(modes))), [("baseline", source)])
@@ -134,6 +152,43 @@ class QueueTests(unittest.TestCase):
         with patch.object(queue.ast_perm, "parse_functions") as parse:
             list(queue.variants(source, ["ast", "tables", "wide", "fields", "handles"]))
             parse.assert_not_called()
+
+    def test_preparation_keeps_input_order_and_rejects_ineligible_drafts_before_submit(self):
+        folder = self.root / "build/wip"
+        folder.mkdir(parents=True)
+        src = self.groups[0][1][1][1].replace("x + 1", "_mm_setzero_ps()")
+        other = self.groups[1][1][1][1]
+        paths = []
+        for i, text in enumerate([src, other, src + other, "// @decomp-ltcg\n" + src,
+                                  src.replace("_mm_setzero_ps()", "x")]):
+            path = folder / f"f{i}.cpp"
+            path.write_text(text)
+            paths.append(path)
+        ctx = SimpleNamespace(sizes={0x140001000: 32, 0x500004000: 32})
+        args = SimpleNamespace(mode=["zeros"], max_size=64, linked=False)
+        def prepare(pool):
+            return list(queue._prepare(paths, {0x500004000}, ctx, args, pool))
+        with patch.object(ap, "ROOT", self.root):
+            serial = prepare(None)
+            with queue.ProcessPoolExecutor(max_workers=2) as pool:
+                with patch.object(pool, "submit", wraps=pool.submit) as submit:
+                    self.assertEqual(prepare(pool), serial)
+                    self.assertEqual(submit.call_count, 2)
+        self.assertEqual([row[0] for row in serial], paths)
+        self.assertEqual([row[1].get("skipped") for row in serial],
+                         [None, "Already claimed, unknown, or out of size range",
+                          "Expected a single function", "LTCG requires --linked", "No eligible edits"])
+        self.assertEqual([key for key, _ in serial[0][2]][0], "baseline")
+
+    def test_address_counts_are_unique_across_alternates_and_rounds(self):
+        def attempt(va, start, end, number=1):
+            return dict(va=va, baseline=start, pct=end, candidate="x", exact=end == 100, round=number)
+        rows = [attempt(1, 80, 88), attempt(1, 90, 90), attempt(2, 50, 78), attempt(2, 78, 89, 2),
+                attempt(3, 90, 100), attempt(3, 95, 100), attempt(4, 80, 94), attempt(4, 94, 100, 2),
+                dict(va=5, skipped="Baseline failed"), attempt(6, 80, 85)]
+        self.assertEqual(queue.address_totals(rows, {6: 95}),
+                         dict(scored_addresses=5, improved_nonexact_addresses=1, exact_candidate_addresses=2))
+        self.assertEqual(queue.address_totals(rows, {})["improved_nonexact_addresses"], 2)
 
     def test_retry_only_best_unsolved_improvements_above_floor(self):
         def result(va, start, end, name):

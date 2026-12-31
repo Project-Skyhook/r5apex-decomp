@@ -296,9 +296,9 @@ def simd_zeros(src: str, target_va: str | None = None):
     yield from _individual_and_combined(src, sites, "zero")
 
 
-def _individual_and_combined(src, sites, label):
+def _individual_and_combined(src, sites, label, limit=12):
     """Apply ordered, disjoint edits in the original source coordinates."""
-    for pos, stop, text in sites[:12]:
+    for pos, stop, text in sites[:limit]:
         yield f"{label}_{pos}", src[:pos] + text + src[stop:]
     if len(sites) > 1:
         parts = []
@@ -327,6 +327,38 @@ def direct_receivers(src: str, target_va: str | None = None):
     sites = [(m.start(), m.end(), m[1]) for m in _STAGED_RECEIVER.finditer(code, start, end)
              if src[m.start():m.end()] == m[0] and m[1] not in macros]
     yield from _individual_and_combined(src, sites, "direct")
+
+
+_FIELD_WRITE = re.compile(
+    r"(?m)^([ \t]+)(?:[A-Za-z_]\w*(?:->|\.)\w+(?:\[\w+\])?|\w+\[\d+\]|\*\w+)"
+    r"[ \t]*(?:[|&+-]?=)(?!=)[ \t]*[^;{}\n]+;[ \t]*\r?\n")
+
+
+def ordered_reads(src: str, target_va: str | None = None):
+    """Try a compiler read barrier after a field store with a following statement."""
+    if not _FIELD_WRITE.search(src) or re.search(r"(?m)^\s*#\s*define\s+_ReadBarrier\b", src):
+        return
+    selected = _select_argument_definition(src, target_va, "--mode store-reads", keep_pointer_bits=True)
+    if not selected:
+        return
+    code, _, _, start, end = selected
+    if re.search(r"\\\r?\n|<%|%>", src[start:end]):
+        return
+    sites = []
+    for match in _FIELD_WRITE.finditer(code, start, end):
+        if src[match.start():match.end()] != match[0]:
+            continue
+        before = code[start:match.start()].rstrip()
+        after = code[match.end():end].lstrip()
+        if before and not before.endswith((';', '{', '}')):
+            continue
+        if not after or after.startswith(('}', 'else', '_Read', '_Write', 'return;', 'break;', 'continue;')):
+            continue
+        newline = '\r\n' if match[0].endswith('\r\n') else '\n'
+        sites.append((match.end(), match.end(), match[1] + '_ReadBarrier();' + newline))
+    include = '' if re.search(r'(?m)^[ \t]*#[ \t]*include[ \t]*[<"]intrin\.h[>"]', code[:start]) else '#include <intrin.h>\n'
+    for name, candidate in _individual_and_combined(src, sites, "read_after_store", limit=18):
+        yield name, include + candidate
 
 
 _INLINE_SCALAR = re.compile(

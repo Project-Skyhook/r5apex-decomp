@@ -249,6 +249,28 @@ the slot flags directly took a 65-byte draft from 73.85% to exact.
 The `direct` mode removes individual pointer transfers at member accesses.
 Try both with `python tools/search_drafts.py --list build/drafts.txt --mode loads direct --linked`.
 
+## Ordering reads after field stores
+
+In `src/materialsystem/render_set_lights.cpp`, placing `_ReadBarrier()`
+after the inverse radius store kept that store ahead of the squared radius
+calculation and brought the 348-byte function from 89.66% to exact.
+In `src/game/server/prop_constructor.cpp`, the second field write also
+needed a barrier before the next dirty notification. These are compiler
+ordering controls. They do not provide inter-thread synchronization.
+
+Run `python tools/search_drafts.py --mode store-reads --list build/drafts.txt --linked`
+to try individual sites and the combined set. Check the smallest working
+subset before promotion. The 379-byte entity factory retained its match
+with three of the four candidate barriers.
+
+For typed searches, `--parse-jobs 1` restores serial parsing. With four
+parser processes the 120-draft sample took 4.17 seconds versus 10.74
+seconds serially, with identical scores and candidates. Both runs used
+six compiler jobs and the `loads zeros direct` modes. For historical
+comparisons, add `--history build/phase2/history.sqlite3` before archiving
+the new results. The final totals count each address once across all
+rounds and list exact candidates separately from improved drafts.
+
 ## Adding a finding
 
 Record the compiler version, complete flag delta, smallest source change, comparison case, emitted size or instruction difference, and a reproducible command or verified source path. Include counterexamples when a change has no effect. Keep probe results separate from observations on a single function.

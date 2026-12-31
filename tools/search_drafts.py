@@ -6,10 +6,13 @@ Each input line names one .cpp draft relative to build/wip. Only single-function
 drafts are eligible. Results stay in a new scratch directory for review.
 """
 import argparse
+from concurrent.futures import ProcessPoolExecutor
+from contextlib import nullcontext
 from functools import lru_cache
 from itertools import islice
 import json
 from pathlib import Path
+import sqlite3
 import tempfile
 import time
 
@@ -52,6 +55,7 @@ MODES = {
     "locals": ap.materialize_locals,
     "zeros": ap.simd_zeros,
     "direct": ap.direct_receivers,
+    "store-reads": ap.ordered_reads,
 }
 
 
@@ -90,6 +94,43 @@ def screen(groups, directory, args):
     return body_batch.evaluate_many(groups, indices, directory, jobs=args.jobs, units_per_job=args.units)
 
 
+def _generate(source, modes):
+    # Keep Clang cursors, including their translation units, in the worker.
+    return list(variants(source, modes))
+
+
+def _prepare(window, claimed, ctx, args, pool):
+    """Submit eligible sources together, then consume them in input order."""
+    pending = []
+    for path in window:
+        record = {"file": path.relative_to(ap.ROOT / "build/wip").as_posix()}
+        source = path.read_text(encoding="utf-8-sig")
+        _, _, linked, directives = vm.parse_source_directives(source)
+        if len(directives) != 1:
+            record["skipped"] = "Expected a single function"
+        else:
+            va = int(directives[0]["va"], 16)
+            record["va"] = hex(va)
+            if va in claimed or va not in ctx.sizes or not 0 < ctx.sizes[va] <= args.max_size:
+                record["skipped"] = "Already claimed, unknown, or out of size range"
+            elif linked and not args.linked:
+                record["skipped"] = "LTCG requires --linked"
+        future = None
+        if pool is not None and "skipped" not in record:
+            future = pool.submit(_generate, source, args.mode)
+        pending.append((path, record, source, future))
+    for path, record, source, future in pending:
+        rows = []
+        if "skipped" not in record:
+            try:
+                rows = future.result() if future is not None else _generate(source, args.mode)
+                if len(rows) == 1:
+                    record["skipped"] = "No eligible edits"
+            except ValueError as error:
+                record["skipped"] = str(error)
+        yield path, record, rows
+
+
 def improved_paths(records, folder, floor):
     """Discard solved addresses and require progress over the best input per address."""
     best, previous, solved = {}, {}, set()
@@ -106,14 +147,50 @@ def improved_paths(records, folder, floor):
             if va not in solved and pct >= floor and pct > previous[va]]
 
 
+def previous_scores(path):
+    """Use archived draft scores for reporting only, never to accept a match."""
+    if not path:
+        return {}
+    db = sqlite3.connect(path.resolve().as_uri() + "?mode=ro", uri=True)
+    try:
+        return dict(db.execute("SELECT va, MAX(pct) FROM events WHERE won=0 GROUP BY va"))
+    finally:
+        db.close()
+
+
+def address_totals(rows, history):
+    """Compare the best result across all rounds with the original inputs."""
+    baseline, best, exact = {}, {}, set()
+    for row in rows:
+        if "baseline" not in row:
+            continue
+        va = row["va"]
+        if row.get("round", 1) == 1:
+            baseline[va] = max(row["baseline"], baseline.get(va, 0), history.get(va, 0))
+        if row["exact"]:
+            exact.add(va)
+        elif "candidate" in row:
+            best[va] = max(row["pct"], best.get(va, 0))
+    improved = sum(va not in exact and va in baseline and pct > baseline[va]
+                   for va, pct in best.items())
+    return dict(scored_addresses=len(baseline), improved_nonexact_addresses=improved,
+                exact_candidate_addresses=len(exact))
+
+
 def run(paths, out, args):
+    history = previous_scores(args.history)
+    workers = 1
     if not TYPED_MODES.keys().isdisjoint(args.mode):
         ast_perm.parser()
+        if len(paths) >= 16:
+            workers = min(args.jobs, args.window, args.parse_jobs)
     ctx = ap.SearchContext()
     claimed = vm.collect_live_src_symbols(ap.ROOT / "src")
     total = dict(drafts=0, skipped=0, generated=0, retained=0, improved=0, exact=0)
     started = time.perf_counter()
-    with (out / "results.jsonl").open("x", encoding="utf-8") as report:
+    # Parsing and compilation are separate phases. Neither exceeds --jobs.
+    executor = ProcessPoolExecutor(max_workers=workers) if workers > 1 else nullcontext()
+    with executor as pool, (out / "results.jsonl").open("x", encoding="utf-8") as report:
         def log(row):
             row["round"] = number
             records_in_round.append(row)
@@ -138,22 +215,13 @@ def run(paths, out, args):
             begin = time.perf_counter()
             with tempfile.TemporaryDirectory(dir=out) as scratch:
                 groups, records = [], []
-                for path in window:
-                    record = {"file": path.relative_to(ap.ROOT / "build/wip").as_posix()}
-                    source = path.read_text(encoding="utf-8-sig")
-                    _, _, linked, directives = vm.parse_source_directives(source)
+                for path, record, edits in _prepare(window, claimed, ctx, args, pool):
+                    if "skipped" in record:
+                        total["skipped"] += 1
+                        log(record)
+                        continue
                     try:
-                        if len(directives) != 1:
-                            raise ValueError("Expected a single function")
-                        va = int(directives[0]["va"], 16)
-                        record["va"] = hex(va)
-                        if va in claimed or va not in ctx.sizes or not 0 < ctx.sizes[va] <= args.max_size:
-                            raise ValueError("Already claimed, unknown, or out of size range")
-                        if linked and not args.linked:
-                            raise ValueError("LTCG requires --linked")
-                        tasks = [(name, text, Path(scratch)) for name, text in variants(source, args.mode)]
-                        if len(tasks) == 1:
-                            raise ValueError("No eligible edits")
+                        tasks = [(name, text, Path(scratch)) for name, text in edits]
                         search = ap.Search(path, None, context=ctx)
                     except ValueError as error:
                         total["skipped"] += 1
@@ -192,6 +260,8 @@ def run(paths, out, args):
                         break
                     log(record)
             print(total, flush=True)
+    with (out / "results.jsonl").open(encoding="utf-8") as report:
+        total.update(address_totals(map(json.loads, report), history))
     print(f"Final totals {total}", flush=True)
     print(f"Elapsed {time.perf_counter() - started:.2f}s. Check references before promotion.")
 
@@ -199,12 +269,16 @@ def run(paths, out, args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--list", type=Path, required=True)
+    parser.add_argument("--history", type=Path,
+                        help="Also compare final address totals with a deferred_work database")
     parser.add_argument("--mode", nargs="+", choices=MODES, default=["receivers"])
     parser.add_argument("--rounds", type=int, default=1, help="Stop after this many passes or on a plateau")
     parser.add_argument("--retry-floor", type=float, default=0, help="Minimum improved score to retry")
     parser.add_argument("--max-size", type=int, default=1023)
     parser.add_argument("--window", type=int, default=96)
     parser.add_argument("--jobs", type=int, default=12)
+    parser.add_argument("--parse-jobs", type=int, default=4,
+                        help="Clang processes for typed queues of at least 16 files (1 for serial)")
     parser.add_argument("--units", type=int, default=8)
     parser.add_argument("--batch-bodies", type=int, default=32)
     parser.add_argument("--keep", type=int, default=2)
@@ -212,7 +286,7 @@ def main():
     args = parser.parse_args()
     if args.rounds < 1 or not 0 <= args.retry_floor <= 100:
         parser.error("Expected positive --rounds and --retry-floor between 0 and 100")
-    if min(args.jobs, args.max_size, args.window, args.keep) < 1 or args.batch_bodies < 3 or not 1 <= args.units <= 32:
+    if min(args.jobs, args.parse_jobs, args.max_size, args.window, args.keep) < 1 or args.batch_bodies < 3 or not 1 <= args.units <= 32:
         parser.error("Expected positive sizes, at least 3 bodies, and 1-32 units")
     root = ap.ROOT / "build/wip"
     paths = list(queue_paths(root, args.list.read_text(encoding="utf-8-sig").splitlines()))

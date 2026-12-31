@@ -206,6 +206,14 @@ With MSVC 19.13.26132.1 and `/fp:precise`, `SQ_IndexedAsset_140C8A8C0` in `game/
 
 For single-function drafts, `python tools/search_drafts.py --mode literals --list build/drafts.txt` tries transfers on nonzero 32-bit integer arguments, including variadic arguments. The pass skips zero because a pointer argument can depend on its null pointer constant semantics.
 
+## A one-byte difference can change which cleanup runs
+
+MSVC 19.13.26132.1 with the default flags produced two 991-byte versions of `ParticleManager_Shutdown_14072EE70`. With the pointer clear inside the release guard, the jump at offset `0x3c5` targeted `0x3d7`. Moving just the clear after the guard made the jump target `0x3d0` and preserved all other instructions. The compiled code writes the slot even when the pointer starts out null.
+
+The same compiler with the default flags gave two 338-byte versions of `IsEntityVisible_14061D0E0`. An explicit break on the invalid parent handle after the virtual query sends the branch at `0x119` directly to `0x138`. Relying solely on the inlined lookup sends it to `0x131` to clear and retest the owner. Inspect both branch destinations before changing the loop or introducing a register transfer.
+
+Reproduce both accepted forms with `python tools/verify_match.py --check-only src/game/client/c_particle_manager_shutdown.cpp src/game/client/c_entity_visibility.cpp`.
+
 ## Adding a finding
 
 Record the compiler version, complete flag delta, smallest source change, comparison case, emitted size or instruction difference, and a reproducible command or verified source path. Include counterexamples when a change has no effect. Keep probe results separate from observations on a single function.

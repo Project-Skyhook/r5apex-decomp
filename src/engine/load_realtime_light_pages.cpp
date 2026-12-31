@@ -1,19 +1,10 @@
 // @decomp-ltcg
-#include "tier0/memalloc.h"
+#include "map_load_helper.h"
+
+using namespace MapLoading;
 
 namespace
 {
-struct MapLoadHelper
-{
-    u32 size;
-    int offset;
-    int version;
-    void* ownedBuffer;
-    const void* data;
-    byte reserved[0x120];
-    ~MapLoadHelper();
-};
-
 struct MapRenderData
 {
     byte reserved[0xe8];
@@ -21,28 +12,8 @@ struct MapRenderData
     u32 lightPageCount;
 };
 
-struct LumpAllocation
-{
-    void* data;
-    size_t size;
-    size_t alignment;
-};
-
 extern "C" MapRenderData* g_LoadMapRenderData_14B37CA50;
 extern "C" int g_MapVersion_1666EC6C4;
-extern "C" u32 g_AllocationCount_16705B9E8;
-extern "C" LumpAllocation g_Allocations_167043860[];
-extern "C" void Error_140464C60(const char*, ...);
-extern "C" MapLoadHelper* InitMapLoadHelper_14024C4A0(MapLoadHelper*, int);
-
-inline MapLoadHelper::~MapLoadHelper()
-{
-    if (void* data = ownedBuffer)
-    {
-        auto* allocator = MemAlloc_Get();
-        allocator->FreeImpl(data);
-    }
-}
 }
 
 // @decomp va=0x14024d750 symbol=LoadRealtimeLightPages_14024D750 status=cleaned name=LoadRealtimeLightPages subsys=engine_core

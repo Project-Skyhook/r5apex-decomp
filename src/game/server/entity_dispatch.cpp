@@ -52,7 +52,6 @@ extern "C" bool CheckLink_140D64EA0(Entity*, Entity*);
 extern "C" void SetFlag_140B59DB0(Entity*, int);
 extern "C" void NetVar_SetFlagBit48_140D12080(u32*, bool, int);
 extern "C" void ApplyMode_140D44BC0(Entity*, int);
-extern "C" void ApplyRange_140BE7E40(Player*, Entity*, int, int);
 extern "C" void SetObjectFlag_140E460D0(Object*, bool, u32);
 extern "C" void RecordCounter_140234980(const char*, ...);
 extern "C" int ParseInt_1411ADD80(const char*);
@@ -189,13 +188,6 @@ extern "C" DECOMP_NOINLINE void SendLowTenBits_140DC9050(void*, void*, const u32
 extern "C" DECOMP_NOINLINE void* SelectPlayerData_140DCFB80(void*, const Player* player, void* data)
 {
     return player->enabled ? data : nullptr;
-}
-
-// @decomp va=0x140dd4ba0 size=14 symbol=ApplyPlayerValue_140DD4BA0 status=cleaned subsys=server_and_world
-extern "C" DECOMP_NOINLINE void ApplyPlayerValue_140DD4BA0(Player* player, Entity* entity, int value)
-{
-    if (entity)
-        ApplyRange_140BE7E40(player, entity, value, value);
 }
 
 // @decomp va=0x140e05ee0 size=9 symbol=SendOneBasedIndex_140E05EE0 status=cleaned subsys=server_and_world

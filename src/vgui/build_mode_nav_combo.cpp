@@ -1,6 +1,6 @@
 // @decomp-ltcg
 #include "tier0/platform.h"
-#include <intrin.h>
+#include "tier0/pointer_bits.h"
 #include <string.h>
 
 namespace
@@ -44,6 +44,21 @@ struct VGuiPanel
         typedef void (*Fn)(VGuiPanel*);
         (*(Fn*)((u8*)vtable + 0x28))(this);
     }
+    void GetText(u16* buf, s32 bufLen)
+    {
+        typedef void (*Fn)(VGuiPanel*, u16*, s32);
+        (*(Fn*)((u8*)vtable + 0x778))(this, buf, bufLen);
+    }
+    s32 GetSelectedIndex()
+    {
+        typedef s32 (*Fn)(VGuiPanel*);
+        return (*(Fn*)((u8*)vtable + 0x8C8))(this);
+    }
+    void OnNavTextChanged(const u16* text)
+    {
+        typedef void (*Fn)(VGuiPanel*, const u16*);
+        (*(Fn*)((u8*)vtable + 0xA08))(this, text);
+    }
     void PostMessage1C0(KeyValues* kv)
     {
         typedef void (*Fn)(VGuiPanel*, KeyValues*);
@@ -65,6 +80,31 @@ struct VGuiPanel
         (*(Fn*)((u8*)vtable + 0xAE0))(this);
     }
 };
+
+struct ListMapNode
+{
+    VGuiPanel* m_pElem; // +0x00
+    s32        m_nPrev; // +0x08
+    s32        m_nNext; // +0x0C
+}; // size 0x10
+
+struct NavListPanel : public VGuiPanel
+{
+    u8           pad_008[0x290];
+    ListMapNode* m_pNodes;    // +0x298
+    u32          m_nCapacity; // +0x2A0
+    u8           pad_2A4[0x20];
+    s32          m_nMaxUsed;  // +0x2C4
+};
+
+struct BuildModeNavCombo : public VGuiPanel
+{
+    u8            pad_008[0x768];
+    NavListPanel* m_pList;  // +0x770
+    u8            pad_778[0x08];
+    u8            m_bDirty; // +0x780
+};
+
 extern "C" IKeyValuesSystem g_KVAlloc_141f105c0;
 extern "C" ILocalize* g_pLocalize_14d40b388;
 extern "C" void* KV_CtorWStr_140472e70(void*, const char*, const char*, const wchar_t*);
@@ -97,4 +137,34 @@ extern "C" DECOMP_NOINLINE void CBuildModeNavCombo_vfunc_321(VGuiPanel* self, co
         self->Invalidate28();
     }
     self->OnTextChangedAE0();
+}
+
+// @decomp va=0x14049c5c0 symbol=BuildModeNavCombo_SelectionChanged_14049C5C0 status=cleaned name=CBuildModeNavCombo::SelectionChanged subsys=vgui_and_input
+extern "C" DECOMP_NOINLINE void BuildModeNavCombo_SelectionChanged_14049C5C0(BuildModeNavCombo* self)
+{
+    self->m_bDirty = 1;
+    s32 idx = self->m_pList->GetSelectedIndex();
+    if (idx >= 0)
+    {
+        u16 buf[0x100];
+        NavListPanel* list = self->m_pList;
+        if (static_cast<u32>(idx) < list->m_nCapacity && idx <= list->m_nMaxUsed)
+        {
+            ListMapNode* node = &PointerOps::ThroughCarry(list->m_pNodes)[idx];
+            if (!(node->m_nPrev == idx && node->m_nNext != idx) && node->m_pElem)
+            {
+                node->m_pElem->GetText(buf, sizeof(buf));
+            }
+            else
+            {
+                buf[0] = 0;
+            }
+        }
+        else
+        {
+            buf[0] = 0;
+        }
+        self->OnNavTextChanged(buf);
+    }
+    self->Invalidate28();
 }

@@ -4,7 +4,7 @@
 #include "tier0/platform.h"
 #include "vscript/native_calls.h"
 #include "vscript/script_diagnostics.h"
-#include "weapon_recoil_decay.h"
+#include "game/shared/weapon_recoil_decay.h"
 #include "mathlib/vector.h"
 #include <string.h>
 #include <math.h>
@@ -1041,12 +1041,6 @@ static DECOMP_FORCEINLINE bool Weapon_IsInGraceWindow_W2(u8* self, GlobalVars_W2
             return true;
     }
     return false;
-}
-
-// @decomp va=0x140a25f50 symbol=Weapon_IsInGraceWindow_Cl_140a25f50 status=cleaned name=sub_140a25f50 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE bool Weapon_IsInGraceWindow_Cl_140a25f50(u8* self)
-{
-    return Weapon_IsInGraceWindow_W2<0x164c, 0x1650, 0x1d5c, 0x1d34>(self, g_pGlobals_Cl_W2);
 }
 
 // @decomp va=0x140feab90 symbol=Weapon_IsInGraceWindow_Sv_140feab90 status=cleaned name=sub_140feab90 subsys=weapons_and_combat
@@ -2778,4 +2772,3 @@ extern "C" DECOMP_NOINLINE f32 Ent_GetMaxSpeed_Cl_140a14a30(IEntSpeedCl_B9P* sel
         return _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(0.01f), _mm_set_ss(*(f32*)((u8*)self + 0xa00))));
     return 350.0f;
 }
-

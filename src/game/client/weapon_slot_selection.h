@@ -65,7 +65,7 @@ struct Inventory
 {
     byte reserved[8];
     WeaponHandle slots[9];
-    byte pad2c[0x18];
+    WeaponHandle secondarySlots[6];
     WeaponHandle active[2];
 
     FORCEINLINE Weapon* GetWeapon(int index) const

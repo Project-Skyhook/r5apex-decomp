@@ -138,7 +138,6 @@ extern "C" DECOMP_NOINLINE bool ClientWep_CanSwitchTo_w3l(CBaseEntity* self, CBa
 namespace ag_u2 {
 // Source Engine: Compact weapons_and_combat helpers compiled with interprocedural register preservation.
 
-struct ClientWep_w6cwl { u8 pad0[0x1344]; s32 state; u8 pad1[0x319]; u8 flag_1661; };
 struct ServerWep_w6cwl { u8 pad0[0x1234]; s32 state; u8 pad1[0x319]; u8 flag_1551; };
 struct PhysWorld_w6cwl { u8 pad0[0x40]; s32 tickLimit; u8 pad1[0x4]; s32 lockDepth; };
 struct PhysBody_w6cwl { PhysWorld_w6cwl* world; u8 pad0[0x38]; u32 flags; u8 pad1[0xA8]; float field_ec; };
@@ -152,7 +151,6 @@ extern "C" {
     extern u8* g_psink_w6cwl;
 }
 
-static DECOMP_NOINLINE bool ClientWep_Check_a25f50(ClientWep_w6cwl* self) { g_sink_w6cwl = self->state; return g_bsink_w6cwl; }
 static DECOMP_NOINLINE bool ServerWep_Check_feab90(ServerWep_w6cwl* self) { g_sink_w6cwl = self->state; return g_bsink_w6cwl; }
 static DECOMP_NOINLINE void PhysBody_GetVec_a88530(Vec3_w6cwl* out, PhysBody_w6cwl* body)
 {
@@ -170,17 +168,10 @@ static DECOMP_NOINLINE void Sub_898f30(void* p)
 
 extern "C" __declspec(dllexport) void _keep_w6cwl()
 {
-    ClientWep_Check_a25f50(nullptr);
     ServerWep_Check_feab90(nullptr);
     PhysBody_GetVec_a88530(nullptr, nullptr);
     PhysBody_Wake_aa66a0(nullptr);
     Sub_898f30(nullptr);
-}
-
-// @decomp va=0x140a50760 symbol=ClientWep_IsBusy_a50760 status=cleaned name=sub_140a50760 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE bool ClientWep_IsBusy_a50760(ClientWep_w6cwl* self)
-{
-    return self->state == 5 || self->state == 6 || ClientWep_Check_a25f50(self) || self->flag_1661 != 0;
 }
 
 // @decomp va=0x141013440 symbol=ServerWep_IsBusy_1013440 status=cleaned name=sub_141013440 subsys=weapons_and_combat

@@ -51,3 +51,35 @@ extern "C" DECOMP_NOINLINE bool Anim_IsWindowOverlap_1407D2430(const AnimationWi
     }
     return false;
 }
+
+// @decomp va=0x140682530 symbol=Client_CheckTimeWindow_140682530 status=cleaned name=Client_CheckTimeWindow subsys=client_entities
+extern "C" DECOMP_NOINLINE bool Client_CheckTimeWindow_140682530(const AnimationWindow* self, const AnimationWindow* other)
+{
+    float start, time;
+    if (self->flags & 1)
+        goto success;
+    if (other->disabled)
+        goto same;
+    time = g_pGlobals_14171F448->time;
+    start = other->start;
+    if (time < start)
+        goto same;
+    if (other->end >= time && !self->disabled && time >= self->start)
+    {
+        float end = self->end;
+        _ReadBarrier();
+        if (end >= time)
+            goto success;
+    }
+    if (time >= start && other->end >= time)
+    {
+        u32 flags = other->flags >> 1;
+        _ReadBarrier();
+        if (flags & 1)
+            goto success;
+    }
+same:
+    return other == self;
+success:
+    return true;
+}

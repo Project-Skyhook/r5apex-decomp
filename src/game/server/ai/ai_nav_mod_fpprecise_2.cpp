@@ -540,6 +540,8 @@ struct Obstacle
     float height;
     float radius;
 };
+static_assert(sizeof(Obstacle) == 0x24, "Obstacle list stride");
+
 struct ObstacleList
 {
     Obstacle* elements;
@@ -557,7 +559,7 @@ struct Globals
     float curtime;
 };
 extern "C" Globals* gpGlobals_14D4EC368;
-extern "C" void Grow_140F3E6D0(ObstacleList*, int);
+extern "C" void AppendVector_140F3E6D0(ObstacleList*, int);
 }
 
 extern "C" void* Move_14119E100(void*, const void*, size_t);
@@ -586,7 +588,7 @@ extern "C" DECOMP_NOINLINE void AddStaticObstacle_140EFF600(ObstacleList* list, 
         }
     }
     int index = list->count;
-    Grow_140F3E6D0(list, 1);
+    AppendVector_140F3E6D0(list, 1);
     Globals* globals = gpGlobals_14D4EC368;
     list->elements[index].handle = -1;
     Obstacle* elements = list->elements;
@@ -599,6 +601,36 @@ extern "C" DECOMP_NOINLINE void AddStaticObstacle_140EFF600(ObstacleList* list, 
     const_cast<volatile float&>(item.radius) = radius;
     item.start = globals->curtime;
     item.expiration = reinterpret_cast<Globals*>(_mm_cvtsi128_si64(_mm_cvtsi64_si128(u64(globals))))->curtime + duration;
+    item.height = height;
+}
+
+// @decomp va=0x140eff920 symbol=AddObstacle_140EFF920 status=cleaned name=AddObstacle subsys=ai_and_nav
+extern "C" DECOMP_NOINLINE void AddObstacle_140EFF920(ObstacleList* list, int type, Entity* entity,
+    const Vector& position, volatile float radius, float duration, float height)
+{
+    const s64 index = list->count;
+    AppendVector_140F3E6D0(list, 1);
+    list->elements[index].handle = -1;
+    auto& item = list->elements[index];
+    item.type = type;
+    if (entity)
+        item.handle = entity->handle;
+    else
+        item.handle = -1;
+
+    auto& origin = item.position;
+    const float obstacleRadius = radius;
+    u32 xBits;
+    memcpy(&xBits, &position.x, sizeof(xBits));
+    // Capture the X component before sampling the current frame time.
+    _ReadBarrier();
+    const auto* globals = gpGlobals_14D4EC368;
+    memcpy(&origin.x, &xBits, sizeof(xBits));
+    origin.y = position.y;
+    origin.z = position.z;
+    item.radius = obstacleRadius;
+    item.start = globals->curtime;
+    item.expiration = duration + globals->curtime;
     item.height = height;
 }
 } // namespace src_m4

@@ -290,6 +290,32 @@ in `CheckNavigationConnection_140F1D4C0` use short-circuit evaluation after
 the actor checks. With `/fp:precise` the existing connectivity routine and
 the 162-byte caller both match in the same translation unit.
 
+## Shared render pool and scoped release
+
+In `src/engine/render_jobs.cpp`, MSVC 19.13.26132.1 with the default
+flags and `/GL /LTCG` specializes the private pool factory to 121 bytes
+when its only caller passes a literal false. Keeping the target-presence
+test in a local and passing that value on the missing-target branch
+preserves both allocator paths. The factory then matches all 207 bytes.
+The call still passes false on that branch.
+
+With the draw job's explicit final context release, the 238-byte body
+used RBX for the target and RSI for the context. Binding the context
+to a scoped object and releasing it in its destructor gives the opposite
+assignment and matches the restore order. Its lifetime must cover the
+temporary pool release. Check both jobs and their private factory together
+with `python tools/verify_match.py --check-only src/engine/render_jobs.cpp`.
+
+## Capturing the AI obstacle radius
+
+With the same compiler and `/fp:precise`, a 199-byte obstacle insertion
+loaded the frame pointer before the first coordinate. Capturing the
+radius from its volatile by-value parameter before the X bit copy and
+placing a read barrier before the frame pointer load preserved the
+radius load at `0x52` and put the coordinate at `0x5d`. A barrier alone
+delayed the radius load to `0x61`. See `AddObstacle_140EFF920` in
+`src/game/server/ai/ai_nav_mod_fpprecise_2.cpp`.
+
 ## Adding a finding
 
 Record the compiler version, complete flag delta, smallest source change, comparison case, emitted size or instruction difference, and a reproducible command or verified source path. Include counterexamples when a change has no effect. Keep probe results separate from observations on a single function.

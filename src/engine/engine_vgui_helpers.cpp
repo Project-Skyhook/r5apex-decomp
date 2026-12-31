@@ -67,15 +67,7 @@ struct PlayerChatRecord_t
     u8 m_data[0xD8]; // 216 bytes
 };
 
-struct RenderPoolObj_t
-{
-    u8    m_pad00[0x18004];
-    u8    m_bFlag;          // +0x18004
-    u8    m_pad18005[3];
-    void* m_pBufA;          // +0x18008
-    void* m_pBufB;          // +0x18010
-    u32   m_nCapacity;      // +0x18018
-};
+struct RenderPoolObj_t;
 
 struct Vec4Copy_t
 {
@@ -382,26 +374,24 @@ struct VoiceResetObj_t
 // ============================================================================
 
 extern "C" {
-extern u32                g_nHostConVarFlags;
-extern ConVarRef_t*       g_pHostConVarRef;
-extern u8                 g_NetAddrA[32];
-extern u8                 g_NetAddrB[32];
-extern bool               g_bNetIsLocal;
-extern s32                g_nDisconnectState;
-extern s32                g_bNetLockActive;
-extern u8                 g_NetCriticalSection[0x28];
-extern void*              g_IMixerControlsVtable;
-extern void*              g_IVoiceRecordVtable;
-extern u8                 g_CbufLock[0x28];
-extern u8                 g_CbufQueue[64];
-extern u8                 g_PlayerChatLock[8];
-extern PlayerChatRecord_t g_PlayerChatRecords[0x800];
-extern char               g_szChatChannelName[0x200];
-extern s32                g_nChatChannelCount;
-extern u8                 g_bLevelVpkActive;
-extern s32                g_nLevelVpkHandle;
-extern void*            (*g_pfnAllocRenderPool)(u32 nSize, u8 nTag);
-extern void*            (*g_pfnAllocStdPool)(void* pSelf, u32 nSize, u32 nAlign);
+extern u32                g_nHostConVarFlags_141734EA8;
+extern ConVarRef_t*       g_pHostConVarRef_141734EB8;
+extern u8                 g_NetAddrA_160697B98[32];
+extern u8                 g_NetAddrB_14B37CF50[32];
+extern bool               g_bNetIsLocal_14B37CA21;
+extern s32                g_nDisconnectState_14182E670;
+extern s32                g_bNetLockActive_160697C58;
+extern u8                 g_NetCriticalSection_160697C60[0x28];
+extern void*              g_IMixerControlsVtable_14133C1C8;
+extern void*              g_IVoiceRecordVtable_14133C258;
+extern u8                 g_CbufLock_15FA75EB8[0x28];
+extern u8                 g_CbufQueue_15FA82B10[64];
+extern u8                 g_PlayerChatLock_14C063640[8];
+extern PlayerChatRecord_t g_PlayerChatRecords_14C11DF60[0x800];
+extern char               g_szChatChannelName_1418463C1[0x200];
+extern s32                g_nChatChannelCount_1418465C4;
+extern u8                 g_bLevelVpkActive_1666ECF20;
+extern s32                g_nLevelVpkHandle_141717BB8;
 extern const char*        g_pszGameDir;
 extern s32                g_ClientSlotTable[65536];
 extern s32                g_nModEntryCount;
@@ -410,7 +400,7 @@ extern const char*        g_KeyBindingTable[310][5];
 extern u8                 g_bVoiceActive;
 extern u8                 g_bVoiceMuted;
 extern s32                g_nVoiceLevel;
-extern ClientChanSlotEG_t* g_pClientChanSlotsEG;
+extern ClientChanSlotEG_t* g_pClientChanSlotsEG_14180A0F0;
 extern u32                g_hMainHostJob;
 extern s32                g_bEfxAsyncEnabled;
 extern u8                 g_nEfxJobType;
@@ -418,9 +408,9 @@ extern EfxJobSlot_t       g_EfxJobSlots[4096];
 extern u32                g_hEfxLastJob;
 extern u8                 g_EfxJobFn[1];
 extern RenderPoolObj_t*   g_pDefaultRenderPool;
-extern void*              g_pGlobalPtrTarget;
-extern s32                g_nGlobalPtrInitCount;
-extern u8                 g_DefaultGlobalObj[1];
+extern void*              g_pGlobalPtrTarget_14D40B300;
+extern s32                g_nGlobalPtrInitCount_14D40B2D4;
+extern u8                 g_DefaultGlobalObj_141F0EC60[1];
 extern u8                 g_RenderQueueCtx[1];
 extern RenderCmdBuf_t*  (*g_pfnRenderCmdAlloc)(void* pCtx, u32 nSize, u32 nAlign);
 extern void             (*g_pfnRenderCmdCommit)(u32 nSize);
@@ -435,71 +425,70 @@ extern NetStatsInfo_t     g_NetStatsInfo;
 extern s32                g_nNetStatsVal;
 extern const char*        g_pszNetStatsLabel;
 extern u8                 g_NetStatsObj[16];
-extern u8                 g_bBenchmarkActive;
-extern s32                g_nBenchmarkIdx;
-extern s32                g_nBenchmarkCount;
-extern BenchmarkEntry_t*  g_pBenchmarkEntries;
-extern VMatrix4x4_t       g_matWorldToScreen;
+extern u8                 g_bBenchmarkActive_16066FAC0;
+extern s32                g_nBenchmarkIdx_16066FAC4;
+extern s32                g_nBenchmarkCount_16066FAE8;
+extern BenchmarkEntry_t*  g_pBenchmarkEntries_16066FAD0;
+extern VMatrix4x4_t       g_matWorldToScreen_160697BB0;
 extern ConVarIntEG_t*     g_pRuiOverlayConVar;
 extern s32                g_nRuiOverlayFrame;
 extern u32                g_nNetRecvLogIdx;
 extern NetPacketLogEntry_t g_NetRecvLog[4];
 extern u32                g_nNetSendLogIdx;
 extern NetPacketLogEntry_t g_NetSendLog[4];
-extern u32                g_nServerIdFlagsA;
-extern ConVarRef_t*       g_pServerIdRefA;
-extern u32                g_nServerIdFlagsB;
-extern ConVarRef_t*       g_pServerIdRefB;
-extern char               g_szServerIdBuf[0x80];
-extern ConVarIntEG_t*     g_pToggleCmdConVar;
+extern u32                g_nServerIdFlagsA_141734E08;
+extern ConVarRef_t*       g_pServerIdRefA_141734E18;
+extern u32                g_nServerIdFlagsB_141738478;
+extern ConVarRef_t*       g_pServerIdRefB_141738488;
+extern char               g_szServerIdBuf_16073AF30[0x80];
+extern ConVarIntEG_t*     g_pToggleCmdConVar_1417463D8;
 
-extern u8 g_RuiFn00[1]; extern u8 g_RuiFn01[1]; extern u8 g_RuiFn02[1]; extern u8 g_RuiFn03[1];
-extern u8 g_RuiFn04[1]; extern u8 g_RuiFn05[1]; extern u8 g_RuiFn06[1]; extern u8 g_RuiFn07[1];
-extern u8 g_RuiFn08[1]; extern u8 g_RuiFn09[1]; extern u8 g_RuiFn10[1]; extern u8 g_RuiFn11[1];
-extern u8 g_RuiFn12[1]; extern u8 g_RuiFn13[1]; extern u8 g_RuiFn14[1]; extern u8 g_RuiFn15[1];
-extern u8 g_RuiFn16[1]; extern u8 g_RuiFn17[1]; extern u8 g_RuiFn18[1]; extern u8 g_RuiFn19[1];
-extern u8 g_RuiFn20[1]; extern u8 g_RuiFn21[1]; extern u8 g_RuiFn22[1]; extern u8 g_RuiFn23[1];
-extern u8 g_RuiFn24[1]; extern u8 g_RuiFn25[1]; extern u8 g_RuiFn26[1];
+extern u8 g_RuiFn00_140301840[1]; extern u8 g_RuiFn01_140301960[1]; extern u8 g_RuiFn02_1402FC550[1]; extern u8 g_RuiFn03_1402FD180[1];
+extern u8 g_RuiFn04_1402FD710[1]; extern u8 g_RuiFn05_1402FD5D0[1]; extern u8 g_RuiFn06_1402FD950[1]; extern u8 g_RuiFn07_1402FD970[1];
+extern u8 g_RuiFn08_1402FD2C0[1]; extern u8 g_RuiFn09_1402FE1C0[1]; extern u8 g_RuiFn10_1402FE280[1]; extern u8 g_RuiFn11_1402FE300[1];
+extern u8 g_RuiFn12_1402FE310[1]; extern u8 g_RuiFn13_1402FE5F0[1]; extern u8 g_RuiFn14_1402FE3F0[1]; extern u8 g_RuiFn15_1402FE3A0[1];
+extern u8 g_RuiFn16_1402FE3D0[1]; extern u8 g_RuiFn17_1402FD990[1]; extern u8 g_RuiFn18_1402FBE80[1]; extern u8 g_RuiFn19_1402FBF00[1];
+extern u8 g_RuiFn20_14C05F400[1]; extern u8 g_RuiFn21_14027AF70[1]; extern u8 g_RuiFn22_14027B2B0[1]; extern u8 g_RuiFn23_1402F5060[1];
+extern u8 g_RuiFn24_140720570[1]; extern u8 g_RuiFn25_1402F5100[1]; extern u8 g_RuiFn26_1402F50E0[1];
 
-extern void               Host_SetReasonString(const char* psz);
-extern bool               NetAdr_Compare(void* pA, void* pB, bool bCheckPort);
-extern void               COM_ExplainDisconnection(s32 bPrint, const char* pszFmt, ...);
-extern void               Host_Disconnect(bool bShowMainMenu);
-extern s32                NET_SendDatagram(void* pChan, void* pData, s32 nLen, void* pAdr, u8 bFlag);
-extern TextSizePair_t     Rui_MeasureText(void* pFont, const char* pszText, bool bFlag);
-extern void               CUtlBuffer_Put(void* pBuf, const void* pSrc, s64 nSize);
-extern void               Sys_Error_Internal(const char* pszFmt, va_list ap);
-extern void               Cbuf_InsertCmd(void* pQueue, const char* pszCmd, s32 nTick, s32 nSource);
-extern void               Cbuf_Execute();
+extern void               Host_SetReasonString_14023D010(const char* psz);
+extern bool               NetAdr_Compare_140479BF0(void* pA, void* pB, bool bCheckPort);
+extern void               COM_ExplainDisconnection_140210590(s32 bPrint, const char* pszFmt, ...);
+extern void               Host_Disconnect_14023CCA0(bool bShowMainMenu);
+extern s32                NET_SendDatagram_1402662D0(void* pChan, void* pData, s32 nLen, void* pAdr, u8 bFlag);
+extern TextSizePair_t     Rui_MeasureText_1402F5190(void* pFont, const char* pszText, bool bFlag);
+extern void               CUtlBuffer_Put_14047EC90(void* pBuf, const void* pSrc, s64 nSize);
+extern void               Sys_Error_Internal_140295600(const char* pszFmt, va_list ap);
+extern void               Cbuf_InsertCmd_14046EDF0(void* pQueue, const char* pszCmd, s32 nTick, s32 nSource);
+extern void               Cbuf_Execute_14020D5C0();
 extern s32                CRT_strtol(const char* s, char** endptr, s32 base);
 extern void               Community_JoinChannel(void* pArg0, bool bFlag, const char* pszEmpty, s32 nId);
 extern void               Client_GetLightForPoint(void* pPoint, void* pArg1, u8 bClamp, float flScale, void* pArg4, void* pArg5, void* pArg6, void* pOut);
 extern s32                Key_CodeForBinding(const char* pBinding, s32 nSlot, void* pArg2, s32 nArg3, s32 nArg4, s32 nArg5);
-extern void               LevelVpk_ReleaseInternal();
-extern void               Rui_SetBoolProp(s32 nPropId, u8 bVal);
-extern void               Rui_SetIntProp(void* pRui, s32 nVal);
-extern void*              VGui_GetPanelScheme(void* self);
-extern void*              VGui_LookupControlClass(void* pScheme, const char* pszClass);
+extern void               LevelVpk_ReleaseInternal_14023BDD0();
+extern void               Rui_SetBoolProp_1402FE280(s32 nPropId, u8 bVal);
+extern void               Rui_SetIntProp_1402FE310(void* pRui, s32 nVal);
+extern void*              VGui_GetPanelScheme_140489E10(void* self);
+extern void*              VGui_LookupControlClass_140489AF0(void* pScheme, const char* pszClass);
 extern double             Plat_FloatTime();
-extern void               AssetType_Register(u32 nFourCC, u32 nStructSize, u32 nAlign, void* pArg3, void* pArg4, void* pArg5, void* pArg6);
-extern void               Client_SetDisconnectMode(s32 nMode);
-extern void               Host_DisconnectEx(bool bFlag);
+extern void               AssetType_Register_140297BE0(u32 nFourCC, u32 nStructSize, u32 nAlign, void* pArg3, void* pArg4, void* pArg5, void* pArg6);
+extern void               Client_SetDisconnectMode_140210590(s32 nMode);
 extern void               JT_WaitForJobAndHelp(u32 hJob, s32 nFlags, u64 nMask);
-extern void               Host_SubmitJobParam(HostJobParam_t* pParam);
-extern void               Host_FlushQueuePass(s32 nPass);
+extern void               Host_SubmitJobParam_140465E50(HostJobParam_t* pParam);
+extern void               Host_FlushQueuePass_14022FEA0(s32 nPass);
 extern u32                JT_AllocJobSlot();
 extern void               JT_EnqueueJob(u8 nType, u32 nIdx);
 extern void               JT_WakeWorkers(u8 nType, s32 nCount);
 extern void               EngineVGui_SetStatusText(void* a, void* b, const char* psz);
-extern void               RenderView_DrawInternal(void* a, void* b, s32 c, s32 d);
+extern void               RenderView_DrawInternal_14022D620(void* a, void* b, s32 c, s32 d);
 extern void               CEngine_UnloadInternal(EngineObj_t* self);
 extern bool               BikMaterial_Update(BikMaterial_t* pMat);
-extern void               EG_LoadMapInternal(const char* pszPath, const char* pszName, u8 bFlag);
+extern void               EG_LoadMapInternal_140341700(const char* pszPath, const char* pszName, u8 bFlag);
 extern void*              EG_ResolvePlayerName(void* pArg);
 extern char*              CRT_strncpy_EG(char* dst, const char* src, size_t n);
 extern s32                EG_QueryNetStats();
-extern void               EG_FormatBenchmarkMsg(void* pBuf, const char* fmt, ...);
-extern void               EG_ExecBenchCmd(s32 a, const char* pszCmd, s32 c);
+extern void               EG_FormatBenchmarkMsg_140222110(void* pBuf, const char* fmt, ...);
+extern void               EG_ExecBenchCmd_14020D370(s32 a, const char* pszCmd, s32 c);
 extern double             EG_PlatFloatTime();
 extern s32                CEngine_LoadInternal(EngineLoadObj_t* self, void* pArg, u8 bFlag);
 extern void               EG_PostEngineLoad();
@@ -513,7 +502,7 @@ extern void               Engine_FinalizeLightSample(void* pPoint, void* pOut);
 extern void               DebugOverlay_AddBoxMatrix(const Matrix3x4EG_t* pMat, void* b, void* c, s32 d, s32 e, s32 f, s32 g, u8 h, float flDur);
 extern void               Rui_DrawOverlayPass(void* a, s32 b, s32 nPass, void* pArg3, s32 nFrame, float flScale);
 extern u32                EG_PlatGetMSTime();
-extern s64                CRT_time64_EG(s64* pOut);
+extern s64                CRT_time64_EG_1411BBD44(s64* pOut);
 extern void               VoiceQueue_Reset(void* pQueue);
 
 extern __declspec(dllimport) void __stdcall EnterCriticalSection(void* lpCS);
@@ -534,136 +523,136 @@ extern "C" DECOMP_NOINLINE bool CEngineClient_GetPlayerChatRecord(void* /*self*/
         pOut->m_data[0] = 0;
         return false;
     }
-    AcquireSRWLockExclusive(g_PlayerChatLock);
-    *pOut = g_PlayerChatRecords[nIdx];
-    ReleaseSRWLockExclusive(g_PlayerChatLock);
+    AcquireSRWLockExclusive(g_PlayerChatLock_14C063640);
+    *pOut = g_PlayerChatRecords_14C11DF60[nIdx];
+    ReleaseSRWLockExclusive(g_PlayerChatLock_14C063640);
     return pOut->m_data[0] != 0;
 }
 
 // @decomp va=0x140200b10 symbol=CEngineClient_GetChatChannelInfo status=cleaned name=CEngineClient::vfunc_399 subsys=engine_core
 extern "C" DECOMP_NOINLINE s32 CEngineClient_GetChatChannelInfo(void* /*self*/, const char** ppOutName)
 {
-    AcquireSRWLockExclusive(g_PlayerChatLock);
-    *ppOutName = g_szChatChannelName;
-    s32 nCount = g_nChatChannelCount;
-    ReleaseSRWLockExclusive(g_PlayerChatLock);
+    AcquireSRWLockExclusive(g_PlayerChatLock_14C063640);
+    *ppOutName = g_szChatChannelName_1418463C1;
+    s32 nCount = g_nChatChannelCount_1418465C4;
+    ReleaseSRWLockExclusive(g_PlayerChatLock_14C063640);
     return nCount;
 }
 
 // @decomp va=0x140202010 symbol=CEngineClient_ExecuteClientCmd status=cleaned name=CEngineClient::vfunc_270 subsys=engine_core
 extern "C" DECOMP_NOINLINE void CEngineClient_ExecuteClientCmd(void* /*self*/, const char* pszCmd)
 {
-    EnterCriticalSection(g_CbufLock);
-    Cbuf_InsertCmd(g_CbufQueue, pszCmd, 0, -1);
-    LeaveCriticalSection(g_CbufLock);
-    EnterCriticalSection(g_CbufLock);
-    Cbuf_InsertCmd(g_CbufQueue, "\n", 0, -1);
-    LeaveCriticalSection(g_CbufLock);
-    Cbuf_Execute();
+    EnterCriticalSection(g_CbufLock_15FA75EB8);
+    Cbuf_InsertCmd_14046EDF0(g_CbufQueue_15FA82B10, pszCmd, 0, -1);
+    LeaveCriticalSection(g_CbufLock_15FA75EB8);
+    EnterCriticalSection(g_CbufLock_15FA75EB8);
+    Cbuf_InsertCmd_14046EDF0(g_CbufQueue_15FA82B10, "\n", 0, -1);
+    LeaveCriticalSection(g_CbufLock_15FA75EB8);
+    Cbuf_Execute_14020D5C0();
 }
 
 // @decomp va=0x140204ff0 symbol=CEngineClient_GetRuiInterfaceTable status=cleaned name=CEngineClient::vfunc_261 subsys=engine_core
 extern "C" DECOMP_NOINLINE void CEngineClient_GetRuiInterfaceTable(void* /*self*/, RuiInterfaceTable_t* pOut)
 {
-    pOut->m_pfn[20] = g_RuiFn20;
-    pOut->m_pfn[0]  = g_RuiFn00;
-    pOut->m_pfn[1]  = g_RuiFn01;
-    pOut->m_pfn[2]  = g_RuiFn02;
-    pOut->m_pfn[3]  = g_RuiFn03;
-    pOut->m_pfn[4]  = g_RuiFn04;
-    pOut->m_pfn[5]  = g_RuiFn05;
-    pOut->m_pfn[6]  = g_RuiFn06;
-    pOut->m_pfn[7]  = g_RuiFn07;
-    pOut->m_pfn[8]  = g_RuiFn08;
-    pOut->m_pfn[9]  = g_RuiFn09;
-    pOut->m_pfn[10] = g_RuiFn10;
-    pOut->m_pfn[11] = g_RuiFn11;
-    pOut->m_pfn[12] = g_RuiFn12;
-    pOut->m_pfn[13] = g_RuiFn13;
-    pOut->m_pfn[14] = g_RuiFn14;
-    pOut->m_pfn[15] = g_RuiFn15;
-    pOut->m_pfn[16] = g_RuiFn16;
-    pOut->m_pfn[17] = g_RuiFn17;
-    pOut->m_pfn[18] = g_RuiFn18;
-    pOut->m_pfn[19] = g_RuiFn19;
-    pOut->m_pfn[21] = g_RuiFn21;
-    pOut->m_pfn[22] = g_RuiFn22;
-    pOut->m_pfn[23] = g_RuiFn23;
-    pOut->m_pfn[24] = g_RuiFn24;
-    pOut->m_pfn[25] = g_RuiFn25;
-    pOut->m_pfn[26] = g_RuiFn26;
+    pOut->m_pfn[20] = g_RuiFn20_14C05F400;
+    pOut->m_pfn[0]  = g_RuiFn00_140301840;
+    pOut->m_pfn[1]  = g_RuiFn01_140301960;
+    pOut->m_pfn[2]  = g_RuiFn02_1402FC550;
+    pOut->m_pfn[3]  = g_RuiFn03_1402FD180;
+    pOut->m_pfn[4]  = g_RuiFn04_1402FD710;
+    pOut->m_pfn[5]  = g_RuiFn05_1402FD5D0;
+    pOut->m_pfn[6]  = g_RuiFn06_1402FD950;
+    pOut->m_pfn[7]  = g_RuiFn07_1402FD970;
+    pOut->m_pfn[8]  = g_RuiFn08_1402FD2C0;
+    pOut->m_pfn[9]  = g_RuiFn09_1402FE1C0;
+    pOut->m_pfn[10] = g_RuiFn10_1402FE280;
+    pOut->m_pfn[11] = g_RuiFn11_1402FE300;
+    pOut->m_pfn[12] = g_RuiFn12_1402FE310;
+    pOut->m_pfn[13] = g_RuiFn13_1402FE5F0;
+    pOut->m_pfn[14] = g_RuiFn14_1402FE3F0;
+    pOut->m_pfn[15] = g_RuiFn15_1402FE3A0;
+    pOut->m_pfn[16] = g_RuiFn16_1402FE3D0;
+    pOut->m_pfn[17] = g_RuiFn17_1402FD990;
+    pOut->m_pfn[18] = g_RuiFn18_1402FBE80;
+    pOut->m_pfn[19] = g_RuiFn19_1402FBF00;
+    pOut->m_pfn[21] = g_RuiFn21_14027AF70;
+    pOut->m_pfn[22] = g_RuiFn22_14027B2B0;
+    pOut->m_pfn[23] = g_RuiFn23_1402F5060;
+    pOut->m_pfn[24] = g_RuiFn24_140720570;
+    pOut->m_pfn[25] = g_RuiFn25_1402F5100;
+    pOut->m_pfn[26] = g_RuiFn26_1402F50E0;
 }
 
 // @decomp va=0x14022f6b0 symbol=Host_DispatchConVarString status=cleaned name=Host_DispatchConVarString subsys=engine_core
 extern "C" DECOMP_NOINLINE void Host_DispatchConVarString()
 {
     const char* psz;
-    if (g_nHostConVarFlags & 0x1000)
+    if (g_nHostConVarFlags_141734EA8 & 0x1000)
     {
         psz = "FCVAR_NEVER_AS_STRING";
     }
     else
     {
-        psz = g_pHostConVarRef->m_pszString;
+        psz = g_pHostConVarRef_141734EB8->m_pszString;
         if (!psz)
             psz = "";
     }
-    Host_SetReasonString(psz);
+    Host_SetReasonString_14023D010(psz);
 }
 
 // @decomp va=0x1402345c0 symbol=Host_CheckLocalAddress status=cleaned name=Host_CheckLocalAddress subsys=engine_core
 extern "C" DECOMP_NOINLINE void Host_CheckLocalAddress()
 {
-    g_bNetIsLocal = NetAdr_Compare(g_NetAddrA, g_NetAddrB, true);
+    g_bNetIsLocal_14B37CA21 = NetAdr_Compare_140479BF0(g_NetAddrA_160697B98, g_NetAddrB_14B37CF50, true);
 }
 
 // @decomp va=0x14023bf20 symbol=LevelVpk_Shutdown status=cleaned name=LevelVpk_Shutdown subsys=engine_core
 extern "C" DECOMP_NOINLINE void LevelVpk_Shutdown()
 {
-    g_bLevelVpkActive = 0;
-    LevelVpk_ReleaseInternal();
-    g_nLevelVpkHandle = -1;
+    g_bLevelVpkActive_1666ECF20 = 0;
+    LevelVpk_ReleaseInternal_14023BDD0();
+    g_nLevelVpkHandle_141717BB8 = -1;
 }
 
 // @decomp va=0x14023ce60 symbol=Host_DisconnectCmd status=cleaned name=Host_DisconnectCmd subsys=engine_core
 extern "C" DECOMP_NOINLINE void Host_DisconnectCmd(const DisconnectCmd_t* pCmd)
 {
-    g_nDisconnectState = -1;
+    g_nDisconnectState_14182E670 = -1;
     if (pCmd->m_nArgc > 1)
     {
-        COM_ExplainDisconnection(1, pCmd->m_pszReason);
+        COM_ExplainDisconnection_140210590(1, pCmd->m_pszReason);
     }
-    Host_Disconnect(true);
+    Host_Disconnect_14023CCA0(true);
 }
 
 // @decomp va=0x140266480 symbol=NET_SendPacketJob status=cleaned name=NET_SendPacketJob subsys=engine_core
 extern "C" DECOMP_NOINLINE s32 NET_SendPacketJob(NetPacketJob_t* pJob)
 {
-    return NET_SendDatagram(pJob->m_pChan, pJob, pJob->m_nLength, pJob->m_Adr, pJob->m_bFlag);
+    return NET_SendDatagram_1402662D0(pJob->m_pChan, pJob, pJob->m_nLength, pJob->m_Adr, pJob->m_bFlag);
 }
 
 // @decomp va=0x1402681a0 symbol=NET_SyncLockIfActive status=cleaned name=NET_SyncLockIfActive subsys=engine_core
 extern "C" DECOMP_NOINLINE void NET_SyncLockIfActive()
 {
-    if (g_bNetLockActive != 0)
+    if (g_bNetLockActive_160697C58 != 0)
     {
-        EnterCriticalSection(g_NetCriticalSection);
-        LeaveCriticalSection(g_NetCriticalSection);
+        EnterCriticalSection(g_NetCriticalSection_160697C60);
+        LeaveCriticalSection(g_NetCriticalSection_160697C60);
     }
 }
 
 // @decomp va=0x1402681f0 symbol=NET_SyncLock status=cleaned name=NET_SyncLock subsys=engine_core
 extern "C" DECOMP_NOINLINE void NET_SyncLock()
 {
-    EnterCriticalSection(g_NetCriticalSection);
-    LeaveCriticalSection(g_NetCriticalSection);
+    EnterCriticalSection(g_NetCriticalSection_160697C60);
+    LeaveCriticalSection(g_NetCriticalSection_160697C60);
 }
 
 // @decomp va=0x14027af30 symbol=RuiUtil_UpdatePropPair status=cleaned name=RuiUtil_UpdatePropPair subsys=engine_core
 extern "C" DECOMP_NOINLINE void RuiUtil_UpdatePropPair(u8 bVal, void* pRui, s32 nVal)
 {
-    Rui_SetBoolProp(12, bVal);
-    Rui_SetIntProp(pRui, nVal);
+    Rui_SetBoolProp_1402FE280(12, bVal);
+    Rui_SetIntProp_1402FE310(pRui, nVal);
 }
 
 // @decomp va=0x14027b2b0 symbol=RuiUtil_GetTextSize status=cleaned name=RuiUtil_GetTextSize subsys=engine_core
@@ -675,7 +664,7 @@ extern "C" DECOMP_NOINLINE void RuiUtil_GetTextSize(
     float* pOutW,
     float* pOutH)
 {
-    TextSizePair_t sz = Rui_MeasureText(pFont, pszText, bFlag);
+    TextSizePair_t sz = Rui_MeasureText_1402F5190(pFont, pszText, bFlag);
     *pOutW = sz.w * flScale;
     *pOutH = sz.h * flScale;
 }
@@ -684,7 +673,7 @@ extern "C" DECOMP_NOINLINE void RuiUtil_GetTextSize(
 extern "C" DECOMP_NOINLINE bool DevNetJPEG_EmptyOutputBuffer(JpegCompress_t* pCinfo)
 {
     JpegDestMgr_t* pDest = pCinfo->m_pDest;
-    CUtlBuffer_Put(pDest->m_pUtlBuffer, pDest->m_pWorkBuffer, 0x1000);
+    CUtlBuffer_Put_14047EC90(pDest->m_pUtlBuffer, pDest->m_pWorkBuffer, 0x1000);
     pDest->m_pNextOutputByte = pDest->m_pWorkBuffer;
     pDest->m_nFreeInBuffer = 0x1000;
     return true;
@@ -693,51 +682,31 @@ extern "C" DECOMP_NOINLINE bool DevNetJPEG_EmptyOutputBuffer(JpegCompress_t* pCi
 // @decomp va=0x140281960 symbol=VGui_GetPanelControlClass status=cleaned name=shared_vfunc_281960 subsys=engine_core
 extern "C" DECOMP_NOINLINE void* VGui_GetPanelControlClass(void* self)
 {
-    return VGui_LookupControlClass(VGui_GetPanelScheme(self), "Panel");
+    return VGui_LookupControlClass_140489AF0(VGui_GetPanelScheme_140489E10(self), "Panel");
 }
 
 // @decomp va=0x140281b10 symbol=VGui_GetCheckButtonClass status=cleaned name=CConVarCheckButton::vfunc_35 subsys=engine_core
 extern "C" DECOMP_NOINLINE void* VGui_GetCheckButtonClass(void* self)
 {
-    return VGui_LookupControlClass(VGui_GetPanelScheme(self), "CheckButton");
+    return VGui_LookupControlClass_140489AF0(VGui_GetPanelScheme_140489E10(self), "CheckButton");
 }
 
 // @decomp va=0x140281c30 symbol=VGui_GetEditablePanelClass status=cleaned name=shared_vfunc_281c30 subsys=engine_core
 extern "C" DECOMP_NOINLINE void* VGui_GetEditablePanelClass(void* self)
 {
-    return VGui_LookupControlClass(VGui_GetPanelScheme(self), "EditablePanel");
+    return VGui_LookupControlClass_140489AF0(VGui_GetPanelScheme_140489E10(self), "EditablePanel");
 }
 
 // @decomp va=0x140281d40 symbol=VGui_GetTreeViewClass status=cleaned name=CVGuiTree::vfunc_35 subsys=engine_core
 extern "C" DECOMP_NOINLINE void* VGui_GetTreeViewClass(void* self)
 {
-    return VGui_LookupControlClass(VGui_GetPanelScheme(self), "TreeView");
+    return VGui_LookupControlClass_140489AF0(VGui_GetPanelScheme_140489E10(self), "TreeView");
 }
 
 // @decomp va=0x140286c60 symbol=VGui_GetDrawTreeFrameClass status=cleaned name=CDrawTreeFrame::vfunc_35 subsys=engine_core
 extern "C" DECOMP_NOINLINE void* VGui_GetDrawTreeFrameClass(void* self)
 {
-    return VGui_LookupControlClass(VGui_GetPanelScheme(self), "CDrawTreeFrame");
-}
-
-// @decomp va=0x140292060 symbol=RenderPool_Create status=cleaned name=RenderPool_Create subsys=engine_core
-extern "C" DECOMP_NOINLINE RenderPoolObj_t* RenderPool_Create(void* /*pArg0*/, bool bUseGlobalAlloc)
-{
-    if (bUseGlobalAlloc)
-    {
-        RenderPoolObj_t* pObj = (RenderPoolObj_t*)g_pfnAllocRenderPool(0x18020, 0xA8);
-        pObj->m_bFlag = 1;
-        pObj->m_nCapacity = 0x2800;
-        pObj->m_pBufA = g_pfnAllocRenderPool(0x208000, 0xA8);
-        pObj->m_pBufB = g_pfnAllocRenderPool(0xA000, 0xA8);
-        return pObj;
-    }
-    RenderPoolObj_t* pObj = (RenderPoolObj_t*)g_pfnAllocStdPool(&g_pfnAllocStdPool, 0x18020, 8);
-    pObj->m_bFlag = 0;
-    pObj->m_nCapacity = 0x2800;
-    pObj->m_pBufA = g_pfnAllocStdPool(&g_pfnAllocStdPool, 0x208000, 0x10);
-    pObj->m_pBufB = g_pfnAllocStdPool(&g_pfnAllocStdPool, 0xA000, 4);
-    return pObj;
+    return VGui_LookupControlClass_140489AF0(VGui_GetPanelScheme_140489E10(self), "CDrawTreeFrame");
 }
 
 // @decomp va=0x140295820 symbol=Sys_Error status=cleaned name=Sys_Error subsys=engine_core
@@ -745,7 +714,7 @@ extern "C" DECOMP_NOINLINE void Sys_Error(const char* pszFmt, ...)
 {
     va_list ap;
     va_start(ap, pszFmt);
-    Sys_Error_Internal(pszFmt, ap);
+    Sys_Error_Internal_140295600(pszFmt, ap);
     va_end(ap);
 }
 
@@ -758,7 +727,7 @@ extern "C" DECOMP_NOINLINE bool Timer_HasElapsed(const double* pTargetTime)
 // @decomp va=0x14029f110 symbol=AssetType_RegisterANIR status=cleaned name=AssetType_RegisterANIR subsys=engine_core
 extern "C" DECOMP_NOINLINE void AssetType_RegisterANIR(void* a, void* b, void* c, void* d)
 {
-    AssetType_Register(0x616E6972u, 0x330, 0x1C, a, b, c, d);
+    AssetType_Register_140297BE0(0x616E6972u, 0x330, 0x1C, a, b, c, d);
 }
 
 // @decomp va=0x14029f1e0 symbol=RenderState_CopyAssign status=cleaned name=RenderState_CopyAssign subsys=engine_core
@@ -786,7 +755,7 @@ extern "C" DECOMP_NOINLINE RenderStateCopy_t* RenderState_CopyAssign(RenderState
 // @decomp va=0x1402a3770 symbol=IMixerControls_VectorDtor status=cleaned name=IMixerControls::`vector deleting destructor' subsys=engine_core
 extern "C" DECOMP_NOINLINE void* IMixerControls_VectorDtor(void** self, u32 flags)
 {
-    *self = &g_IMixerControlsVtable;
+    *self = &g_IMixerControlsVtable_14133C1C8;
     if (flags & 1)
     {
         operator_delete_sized(self, 8);
@@ -797,7 +766,7 @@ extern "C" DECOMP_NOINLINE void* IMixerControls_VectorDtor(void** self, u32 flag
 // @decomp va=0x1402a44a0 symbol=IVoiceRecord_VectorDtor status=cleaned name=IVoiceRecord::`vector deleting destructor' subsys=engine_core
 extern "C" DECOMP_NOINLINE void* IVoiceRecord_VectorDtor(void** self, u32 flags)
 {
-    *self = &g_IVoiceRecordVtable;
+    *self = &g_IVoiceRecordVtable_14133C258;
     if (flags & 1)
     {
         operator_delete_sized(self, 8);
@@ -808,14 +777,14 @@ extern "C" DECOMP_NOINLINE void* IVoiceRecord_VectorDtor(void** self, u32 flags)
 // @decomp va=0x140202940 symbol=CEngineClient_DisconnectMenu status=cleaned name=CEngineClient::vfunc_18 subsys=engine_core
 extern "C" DECOMP_NOINLINE void CEngineClient_DisconnectMenu()
 {
-    Client_SetDisconnectMode(1);
-    Host_DisconnectEx(true);
+    Client_SetDisconnectMode_140210590(1);
+    Host_Disconnect_14023CCA0(true);
 }
 
 // @decomp va=0x140204d10 symbol=CEngineClient_GetChanEntryByte status=cleaned name=CEngineClient::vfunc_234 subsys=engine_core
 extern "C" DECOMP_NOINLINE u8 CEngineClient_GetChanEntryByte(void* /*self*/, s32 nSlot, s32 nIdx)
 {
-    ClientChanSlotEG_t* pSlots = g_pClientChanSlotsEG;
+    ClientChanSlotEG_t* pSlots = g_pClientChanSlotsEG_14180A0F0;
     if (pSlots)
     {
         return pSlots[nSlot].m_Entries[nIdx & 0x7F].m_bFlag0E;
@@ -826,7 +795,7 @@ extern "C" DECOMP_NOINLINE u8 CEngineClient_GetChanEntryByte(void* /*self*/, s32
 // @decomp va=0x140204d70 symbol=CEngineClient_GetChanEntryInt status=cleaned name=CEngineClient::vfunc_236 subsys=engine_core
 extern "C" DECOMP_NOINLINE s32 CEngineClient_GetChanEntryInt(void* /*self*/, s32 nSlot, s32 nIdx)
 {
-    ClientChanSlotEG_t* pSlots = g_pClientChanSlotsEG;
+    ClientChanSlotEG_t* pSlots = g_pClientChanSlotsEG_14180A0F0;
     if (pSlots)
     {
         return pSlots[nSlot].m_Entries[nIdx & 0x7F].m_nVal08;
@@ -841,14 +810,14 @@ extern "C" DECOMP_NOINLINE void Host_ResetJobParam()
     param.m_nVal00 = 0;
     param.m_bVal08 = 1;
     param.m_bVal09 = 1;
-    Host_SubmitJobParam(&param);
+    Host_SubmitJobParam_140465E50(&param);
 }
 
 // @decomp va=0x14022ffc0 symbol=Host_FlushQueues status=cleaned name=Host_FlushQueues subsys=engine_core
 extern "C" DECOMP_NOINLINE void Host_FlushQueues()
 {
-    Host_FlushQueuePass(0);
-    Host_FlushQueuePass(1);
+    Host_FlushQueuePass_14022FEA0(0);
+    Host_FlushQueuePass_14022FEA0(1);
 }
 
 // @decomp va=0x14027fe80 symbol=DevNetJPEG_TermDestination status=cleaned name=DevNet::DevNetJPEGImageCompressor::_TermDestinationCallback subsys=engine_core
@@ -858,24 +827,24 @@ extern "C" DECOMP_NOINLINE void DevNetJPEG_TermDestination(JpegCompress_t* pCinf
     u64 nBytes = 0x1000 - pDest->m_nFreeInBuffer;
     if (nBytes != 0)
     {
-        CUtlBuffer_Put(pDest->m_pUtlBuffer, pDest->m_pWorkBuffer, (s64)nBytes);
+        CUtlBuffer_Put_14047EC90(pDest->m_pUtlBuffer, pDest->m_pWorkBuffer, (s64)nBytes);
     }
 }
 
 // @decomp va=0x1402863c0 symbol=CVRenderView_DrawForward status=cleaned name=CVRenderView::vfunc_11 subsys=engine_core
 extern "C" DECOMP_NOINLINE void CVRenderView_DrawForward(void* /*self*/, void* a, void* b, s32 c, s32 d)
 {
-    RenderView_DrawInternal(a, b, c, d);
+    RenderView_DrawInternal_14022D620(a, b, c, d);
 }
 
 // @decomp va=0x1402a19b0 symbol=Engine_InitGlobalPtr status=cleaned name=shared_vfunc_2a19b0 subsys=engine_core
 extern "C" DECOMP_NOINLINE bool Engine_InitGlobalPtr()
 {
-    void* p = g_pGlobalPtrTarget;
+    void* p = g_pGlobalPtrTarget_14D40B300;
     if (!p)
-        p = g_DefaultGlobalObj;
-    ++g_nGlobalPtrInitCount;
-    g_pGlobalPtrTarget = p;
+        p = g_DefaultGlobalObj_141F0EC60;
+    ++g_nGlobalPtrInitCount_14D40B2D4;
+    g_pGlobalPtrTarget_14D40B300 = p;
     return true;
 }
 
@@ -884,7 +853,7 @@ extern "C" DECOMP_NOINLINE void Engine_FormatAndLoadMap(const char* pszName, u8 
 {
     char szPath[260];
     Format_14047CBE0(szPath, sizeof(szPath), "vpk/client_%s.bsp", pszName);
-    EG_LoadMapInternal(szPath, pszName, bFlag);
+    EG_LoadMapInternal_140341700(szPath, pszName, bFlag);
 }
 
 // @decomp va=0x140201930 symbol=CEngineClient_SetWorldToScreenMatrix status=cleaned name=CEngineClient::vfunc_6 subsys=engine_core
@@ -892,7 +861,7 @@ extern "C" DECOMP_NOINLINE void CEngineClient_SetWorldToScreenMatrix(void* /*sel
 {
     if (pMat)
     {
-        g_matWorldToScreen = *pMat;
+        g_matWorldToScreen_160697BB0 = *pMat;
     }
     else
     {
@@ -904,71 +873,71 @@ extern "C" DECOMP_NOINLINE void CEngineClient_SetWorldToScreenMatrix(void* /*sel
                 { 0.0f, 0.0f, 0.0f, 1.0f },
             }
         };
-        g_matWorldToScreen = s_Identity;
+        g_matWorldToScreen_160697BB0 = s_Identity;
     }
 }
 
 // @decomp va=0x14020ab10 symbol=Host_StepBenchmark status=cleaned name=Host_StepBenchmark subsys=engine_core
 extern "C" DECOMP_NOINLINE void Host_StepBenchmark()
 {
-    if (!g_bBenchmarkActive)
+    if (!g_bBenchmarkActive_16066FAC0)
         return;
-    s32 nIdx = g_nBenchmarkIdx;
-    if (nIdx >= 0 && nIdx < g_nBenchmarkCount)
+    s32 nIdx = g_nBenchmarkIdx_16066FAC4;
+    if (nIdx >= 0 && nIdx < g_nBenchmarkCount_16066FAE8)
     {
         u8 msgBuf[0x120];
-        EG_FormatBenchmarkMsg(msgBuf, "map %s\n", &g_pBenchmarkEntries[nIdx]);
-        EG_ExecBenchCmd(0, (const char*)(msgBuf + 9), 0);
-        ++g_nBenchmarkIdx;
+        EG_FormatBenchmarkMsg_140222110(msgBuf, "map %s\n", &g_pBenchmarkEntries_16066FAD0[nIdx]);
+        EG_ExecBenchCmd_14020D370(0, (const char*)(msgBuf + 9), 0);
+        ++g_nBenchmarkIdx_16066FAC4;
         return;
     }
-    EnterCriticalSection(g_CbufLock);
-    Cbuf_InsertCmd(g_CbufQueue, "quit\n", 0, -1);
-    LeaveCriticalSection(g_CbufLock);
+    EnterCriticalSection(g_CbufLock_15FA75EB8);
+    Cbuf_InsertCmd_14046EDF0(g_CbufQueue_15FA82B10, "quit\n", 0, -1);
+    LeaveCriticalSection(g_CbufLock_15FA75EB8);
 }
 
 // @decomp va=0x140238340 symbol=Host_FormatServerId status=cleaned name=Host_FormatServerId subsys=engine_core
 extern "C" DECOMP_NOINLINE void Host_FormatServerId()
 {
     s64 nTime;
-    CRT_time64_EG(&nTime);
+    CRT_time64_EG_1411BBD44(&nTime);
     const char* pszA;
-    if (g_nServerIdFlagsA & 0x1000)
+    if (g_nServerIdFlagsA_141734E08 & 0x1000)
     {
         pszA = "FCVAR_NEVER_AS_STRING";
     }
     else
     {
-        pszA = g_pServerIdRefA->m_pszString;
+        pszA = g_pServerIdRefA_141734E18->m_pszString;
         if (!pszA)
             pszA = "";
     }
     const char* pszB;
-    if (g_nServerIdFlagsB & 0x1000)
+    if (g_nServerIdFlagsB_141738478 & 0x1000)
     {
         pszB = "FCVAR_NEVER_AS_STRING";
     }
     else
     {
-        pszB = g_pServerIdRefB->m_pszString;
+        pszB = g_pServerIdRefB_141738488->m_pszString;
         if (!pszB)
             pszB = "";
     }
-    Format_14047CBE0(g_szServerIdBuf, sizeof(g_szServerIdBuf), "%s:%s:%I64u", pszB, pszA, nTime);
+    Format_14047CBE0(g_szServerIdBuf_16073AF30, sizeof(g_szServerIdBuf_16073AF30), "%s:%s:%I64u", pszB, pszA, nTime);
 }
 
 // @decomp va=0x1402a1f90 symbol=Host_ToggleConVarCmd status=cleaned name=Host_ToggleConVarCmd subsys=engine_core
 extern "C" DECOMP_NOINLINE void Host_ToggleConVarCmd()
 {
-    if (g_pToggleCmdConVar->m_nValue != 0)
+    if (g_pToggleCmdConVar_1417463D8->m_nValue != 0)
     {
-        EnterCriticalSection(g_CbufLock);
-        Cbuf_InsertCmd(g_CbufQueue, "voicerecord_toggle on\n", 0, -1);
+        EnterCriticalSection(g_CbufLock_15FA75EB8);
+        Cbuf_InsertCmd_14046EDF0(g_CbufQueue_15FA82B10, "voicerecord_toggle on\n", 0, -1);
     }
     else
     {
-        EnterCriticalSection(g_CbufLock);
-        Cbuf_InsertCmd(g_CbufQueue, "voicerecord_toggle off\n", 0, -1);
+        EnterCriticalSection(g_CbufLock_15FA75EB8);
+        Cbuf_InsertCmd_14046EDF0(g_CbufQueue_15FA82B10, "voicerecord_toggle off\n", 0, -1);
     }
-    LeaveCriticalSection(g_CbufLock);
+    LeaveCriticalSection(g_CbufLock_15FA75EB8);
 }

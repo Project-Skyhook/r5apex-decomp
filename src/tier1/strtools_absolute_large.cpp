@@ -16,7 +16,6 @@ extern "C" void AppendSlash_14047D470(char*, ptrdiff_t);
 extern "C" bool V_RemoveDotSlashes_14047D2E0(char*, char);
 extern "C" void Error_140464C60(const char*, ...);
 extern "C" char* Cwd_1411BA754(char*, ptrdiff_t);
-extern "C" char* Append_1411C1A80(char*, const char*, size_t);
 
 static FORCEINLINE bool IsAbsolute(const char* path)
 {
@@ -31,7 +30,7 @@ static FORCEINLINE void AppendPath(char* out, ptrdiff_t size, const char* path)
     if (used + _mm_cvtsi128_si64(_mm_cvtsi64_si128(count)) >= size_t(size))
         count = size - used - 1;
     if (count)
-        Append_1411C1A80(out, path, count)[size - 1] = 0;
+        strncat(out, path, count)[size - 1] = 0;
 }
 
 // @decomp va=0x14047d4d0 symbol=V_MakeAbsolutePath_14047D4D0 status=cleaned name=V_MakeAbsolutePath subsys=engine_core

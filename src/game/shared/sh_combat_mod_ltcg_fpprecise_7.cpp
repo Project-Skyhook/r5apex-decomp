@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+#include <math.h>
 // @decomp-ltcg
 // @decomp-remove-flags /fp:fast
 // Consolidated Source Engine decompilation unit.
@@ -709,7 +710,6 @@ extern "C" float Fov_140861560(byte*);
 extern "C" Weapon* Active_1407D0870(byte*);
 extern "C" float ZoomFov_140A5B2C0(Weapon*);
 extern "C" float Factor_140860F40();
-extern "C" float Floor_141201848(float);
 
 static FORCEINLINE byte* Local()
 {
@@ -776,7 +776,7 @@ extern "C" DECOMP_NOINLINE void ScaleWeaponEffect_140A5E5E0(Weapon* self, Vector
     float fov = Fov_140861560(player);
     Weapon* weapon = Active_1407D0870(player);
     float zoom = weapon && Resolve(weapon->Field<unsigned>(0x1300)) ? ZoomFov_140A5B2C0(weapon) : 40.0f;
-    int rounded = int(Floor_141201848(Factor_140860F40()*zoom + 0.5f));
+    int rounded = int(floorf(Factor_140860F40()*zoom + 0.5f));
     float scale = float(fabs(double((fov - rounded) / self->Field<Weapon*>(0x16a8)->Field<float>(0x294))));
     v->Scale(_mm_cvtss_f32(_mm_min_ss(_mm_max_ss(_mm_set_ss(scale),_mm_setzero_ps()),_mm_set_ss(1.0f))));
 }

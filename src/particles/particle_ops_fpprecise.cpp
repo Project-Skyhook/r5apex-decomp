@@ -1,6 +1,7 @@
 // @decomp-flags /fp:precise
 // Particle, weapon, math, and physics helpers requiring strict IEEE float semantics.
 #include "tier0/platform.h"
+#include <math.h>
 #include <cmath>
 
 struct TreeNode28
@@ -25,7 +26,6 @@ struct PlayerCheckEnt
     void** vtbl;
 };
 
-extern "C" float floorf_141201848(float x);
 extern "C" void  Tri_GetCoords_140f4da20(void* a, void* b, void* c, void* d, void* e, float* out3);
 extern "C" float Float_CompareTol_1411b2860(float target, float val);
 extern "C" void  Warning_1408ddb70(const char* fmt, ...);
@@ -57,7 +57,7 @@ extern "C" DECOMP_NOINLINE float AngleNormalizeRad_140F79BE0(float x)
     if (static_cast<float>(fabs(static_cast<double>(x))) > kPi)
     {
         x += kPi;
-        float turns = floorf_141201848(x * (1.0f / 6.28318548f));
+        float turns = ::floorf(x * (1.0f / 6.28318548f));
         x = (x - turns * 6.28318548f) - kPi;
     }
     return x;

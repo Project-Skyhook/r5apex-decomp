@@ -1,10 +1,10 @@
 #include "tier0/platform.h"
+#include <string.h>
 
 extern "C" const char* g_Bindings_160676EE0[][5];
 extern "C" const char* FindChar_14119E744(const char*, int);
 extern "C" int Compare_140466D30(const char*, const char*);
 extern "C" char* CopyText_1411BD6D0(char*, const char*, size_t);
-extern "C" char* Token_1411BC25C(char*, const char*);
 
 // @decomp va=0x140241810 symbol=KeyHasCommand_140241810 status=cleaned name=KeyHasCommand subsys=engine_core
 extern "C" DECOMP_NOINLINE bool KeyHasCommand_140241810(int key, const char* command, int slot)
@@ -22,7 +22,7 @@ extern "C" DECOMP_NOINLINE bool KeyHasCommand_140241810(int key, const char* com
         char commands[256];
         CopyText_1411BD6D0(commands, binding, sizeof(commands));
         commands[sizeof(commands) - 1] = 0;
-        for (char* item = Token_1411BC25C(commands, ";"); item; item = Token_1411BC25C(nullptr, ";"))
+        for (char* item = strtok(commands, ";"); item; item = strtok(nullptr, ";"))
         {
             if (Compare_140466D30(*item == '+' ? item + 1 : item, command) == 0)
                 return true;

@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+#include <math.h>
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -11,7 +12,6 @@ struct QuantizedTimeGlobals
 };
 
 extern "C" QuantizedTimeGlobals* g_pGlobals_14d4ec368;
-extern "C" float floorf_141201848(float value);
 
 // @decomp va=0x140b4e700 symbol=Entity_UpdateQuantizedTime_140B4E700 status=cleaned subsys=particles
 extern "C" DECOMP_NOINLINE void Entity_UpdateQuantizedTime_140B4E700(u8* self)
@@ -33,7 +33,7 @@ extern "C" DECOMP_NOINLINE void Entity_UpdateQuantizedTime_140B4E700(u8* self)
         time = now;
     }
 
-    const float quantized = floorf_141201848(fine * 1023.0f + 0.5f) / 1023.0f;
+    const float quantized = floorf(fine * 1023.0f + 0.5f) / 1023.0f;
     auto& field = *reinterpret_cast<float*>(self + 0xff0);
     if (field != quantized)
     {

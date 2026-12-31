@@ -1,5 +1,6 @@
 // Source Engine codecs/miles script runtime: splits strings by delimiter tokens.
 #include <cstring>
+#include <string.h>
 #include "tier0/platform.h"
 
 
@@ -30,7 +31,6 @@ extern "C" int OtherSize_1410615D0(VM*, int);
 extern "C" int Error_1410651E0(VM*, const char*);
 extern "C" const char EmptyDelimiter_1415B5C68[];
 extern "C" char* Resize_14108D990(char*, int, int, int);
-extern "C" char* Token_1411BC25C(char*, const char*);
 extern "C" void NewArray_141062040(VM*, int);
 extern "C" void PushString_141061A50(VM*, const char*, int);
 extern "C" void Append_1410621F0(VM*, int);
@@ -67,13 +67,13 @@ extern "C" DECOMP_NOINLINE int Miles_SplitString_141060010(VM* vm)
     }
     char* buffer = shared->buffer;
     std::memcpy(buffer, text, length);
-    char* token = Token_1411BC25C(buffer, delimiters);
+    char* token = strtok(buffer, delimiters);
     NewArray_141062040(vm, 0);
     while (token)
     {
         PushString_141061A50(vm, token, -1);
         Append_1410621F0(vm, -2);
-        token = Token_1411BC25C(nullptr, delimiters);
+        token = strtok(nullptr, delimiters);
     }
     return 1;
 }

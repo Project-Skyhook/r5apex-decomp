@@ -1,13 +1,12 @@
 // Squirrel VM unary float math native bindings
 #include "vscript/script_numeric.h"
+#include <math.h>
 
 using namespace ScriptNumeric;
 
 extern "C" float MathFunction_1412007E4(float);
-extern "C" float MathFunction_1412009E0(float);
 extern "C" float MathFunction_141200FF0(float);
 extern "C" float MathFunction_1412014F0(float);
-extern "C" float MathFunction_141201848(float);
 extern "C" float MathFunction_141202510(float);
 extern "C" float MathFunction_1412029F0(float);
 extern "C" float MathFunction_141203360(float);
@@ -65,13 +64,13 @@ extern "C" DECOMP_NOINLINE int SQ_Math_14105D920(VM* vm)
 // @decomp va=0x14105db10 symbol=SQ_Math_14105DB10 status=cleaned name=SQ_Math_14105DB10 subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int SQ_Math_14105DB10(VM* vm)
 {
-    return ApplyMath(vm, MathFunction_141201848);
+    return ApplyMath(vm, ::floorf);
 }
 
 // @decomp va=0x14105dba0 symbol=SQ_Math_14105DBA0 status=cleaned name=SQ_Math_14105DBA0 subsys=audio_and_miles
 extern "C" DECOMP_NOINLINE int SQ_Math_14105DBA0(VM* vm)
 {
-    return ApplyMath(vm, MathFunction_1412009E0);
+    return ApplyMath(vm, ::ceilf);
 }
 
 // @decomp va=0x14105dc30 symbol=SQ_Math_14105DC30 status=cleaned name=SQ_Math_14105DC30 subsys=audio_and_miles

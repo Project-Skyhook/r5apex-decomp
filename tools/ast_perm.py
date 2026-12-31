@@ -457,6 +457,46 @@ def element_edits(source, *, parse=None):
                             kinds=_DEFAULT_KINDS + _SIZED_KINDS)
 
 
+def pointer_result_edits(source, *, parse=None):
+    """Stage array decay, pointer arithmetic or the address of an element."""
+    yield from _value_edits(source, parse, _pointer_results, "addr", limit=16)
+
+
+def _pointer_results(fn, data):
+    for node in fn.walk_preorder():
+        if node.type.get_canonical().kind.name != "POINTER":
+            continue
+        a, b = node.extent.start.offset, node.extent.end.offset
+        text = data[a:b]
+        if not 0 < b - a <= 125 or re.search(rb"\+\+|--|[=;#{}?,]|\b(?:volatile|Through\w*)\b", text):
+            continue
+        if node.kind.name == "UNARY_OPERATOR":
+            if not text.startswith(b"&") or b"[" not in text:
+                continue
+        elif node.kind.name == "BINARY_OPERATOR":
+            children = list(node.get_children())
+            if len(children) != 2:
+                continue
+            left, right = children
+            if data[left.extent.end.offset:right.extent.start.offset].strip() not in (b"+", b"-"):
+                continue
+        elif node.kind.name == "UNEXPOSED_EXPR":
+            # Only move array expressions that already decay to a pointer here.
+            ref = node.referenced
+            if not ref or ref.kind.name not in ("FIELD_DECL", "VAR_DECL"):
+                continue
+            if "ARRAY" not in ref.type.get_canonical().kind.name:
+                continue
+            if not re.fullmatch(rb"(?:\w+(?:\.|->))*\w+", text):
+                continue
+        else:
+            continue
+        if re.search(rb"\bThrough\w*\s*\(\s*$", data[max(0, a - 64):a]):
+            continue
+        if not any(c.type.is_volatile_qualified() for c in node.walk_preorder()):
+            yield node
+
+
 def address_edits(source, *, parse=None):
     """Stage a built-in address-of operation on a local or a field."""
     yield from _value_edits(source, parse, _addresses, "addr", limit=20)

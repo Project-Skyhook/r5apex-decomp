@@ -1,3 +1,4 @@
+#include <stdio.h>
 // @decomp-flags /d2SSAOptimizer-
 // @decomp-ltcg
 #include "tier0/platform.h"
@@ -141,7 +142,7 @@ namespace
 struct FileStream
 {
     void* vtbl;
-    void* fp;
+    FILE* fp;
     bool  writable;
 };
 
@@ -158,7 +159,6 @@ extern "C" {
 extern ConVar* g_UseReadOnlyFile_1418773E8;
 extern void*      g_FileStreamVtbl_141356a88;
 
-void* __fastcall OpenStream_1411B2A54(const char* path, const char* mode);
 char* __fastcall FindCharacter_14119E744(const char* s, s32 ch);
 s32   __fastcall Stat_1411BA30C(const char* path, StatBuf* st);
 }
@@ -171,7 +171,7 @@ extern "C" DECOMP_NOINLINE FileStream* CFileSystem_Stdio_vfunc_108(void*, const 
 
     FileStream* stream;
     {
-        void* fp = OpenStream_1411B2A54(path, mode);
+        FILE* fp = fopen(path, mode);
         if (!fp)
             goto failed;
 

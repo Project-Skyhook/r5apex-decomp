@@ -155,7 +155,6 @@ namespace src_u3 {
 // ---------------------------------------------------------------------------
 
 extern "C" char* CopyPath_1411BD6D0(char*, const char*, size_t);
-extern "C" char* AppendPath_1411C1A80(char*, const char*, size_t);
 extern "C" void* CopyPathBytes_14119E100(void*, const void*, size_t);
 
 namespace
@@ -179,7 +178,7 @@ static __forceinline void AppendPath(char* output, const char* source, size_t le
     if (prefix + length >= PathCapacity)
         length = PathCapacity - _mm_cvtsi128_si64(_mm_cvtsi64_si128(prefix)) - 1;
     if (length)
-        AppendPath_1411C1A80(output, source, length)[PathCapacity - 1] = '\0';
+        strncat(output, source, length)[PathCapacity - 1] = '\0';
 }
 }
 

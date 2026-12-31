@@ -1,3 +1,4 @@
+#include <math.h>
 #include <intrin.h>
 // @decomp-flags /fp:precise /d2SSAOptimizer-
 #include "tier0/platform.h"
@@ -15,7 +16,6 @@ struct Panel
 };
 struct Time { u8 pad[16]; float now; };
 extern "C" Time* g_Time_14171F448;
-extern "C" float Floor_141201848(float);
 extern "C" void Register_14097B5C0(void*, Panel*);
 }
 
@@ -27,7 +27,7 @@ extern "C" DECOMP_NOINLINE void SetPanelOscillation_1409809D0(Panel* self, float
     {
         const double period = 6.283185307179586;
         float phase = float((time - self->start) * self->speed / period);
-        phase -= Floor_141201848(phase);
+        phase -= floorf(phase);
         time -= float(phase * period) / speed;
     }
     self->start = time;

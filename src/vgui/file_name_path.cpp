@@ -1,3 +1,4 @@
+#include <string.h>
 #include "tier0/platform.h"
 #include <intrin.h>
 #include <cstring>
@@ -22,7 +23,6 @@ static FORCEINLINE bool TryRead(volatile long* lock)
 }
 extern "C" void ReadLock_1404631F0(volatile long*);
 extern "C" void Copy_1411BD6D0(char*, const char*, size_t);
-extern "C" char* Append_1411C1A80(char*, const char*, size_t);
 }
 
 // @decomp va=0x140480ae0 symbol=FileName_BuildPath status=cleaned subsys=vgui_and_input
@@ -46,6 +46,6 @@ extern "C" DECOMP_NOINLINE bool FileName_BuildPath(Table* table, char* out, ptrd
     if (total >= size_t(size))
         length = size - prefix - 1;
     if (length)
-        Append_1411C1A80(out, name, length)[size - 1] = 0;
+        strncat(out, name, length)[size - 1] = 0;
     return true;
 }

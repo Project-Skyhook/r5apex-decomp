@@ -2459,7 +2459,6 @@ struct Clock {
     float now;
 };
 extern "C" Clock* clock_14171F448;
-extern "C" __declspec(noalias) float Floor_141201848(float);
 struct String;
 extern "C" void Grow_1401C8320(String*, s64);
 struct String {
@@ -2501,7 +2500,7 @@ static FORCEINLINE float Remap(float t, float start, float end, float from, floa
 extern "C" void Hud_Timer_1409729A0(Hud* self)
 {
     float value = Remap(clock_14171F448->now, self->start, self->end, self->from, self->to);
-    value = Floor_141201848(value * 10 + 0.5f) / 10;
+    value = floorf(value * 10 + 0.5f) / 10;
     if (self->last == FLT_MAX || value != self->last)
     {
         auto token = self->token.Get();

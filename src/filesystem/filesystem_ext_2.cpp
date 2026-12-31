@@ -1,5 +1,6 @@
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include <string.h>
 #include <cstring>
 #include <intrin.h>
 
@@ -268,7 +269,6 @@ struct FileSystem
 }
 
 extern "C" char* CopyText_1411BD6D0(char*, const char*, size_t);
-extern "C" char* Append_1411C1A80(char*, const char*, size_t);
 extern "C" char* Cwd_1411BA754(char*, ptrdiff_t);
 extern "C" bool V_RemoveDotSlashes_14047D2E0(char*, char);
 extern "C" void Error_140464C60(const char*, ...);
@@ -317,7 +317,7 @@ FORCEINLINE void MakeAbsolutePath(char (&out)[N], const char* path)
         if (used + count >= N)
             count = N - used - 1;
         if (count)
-            Append_1411C1A80(out, path, count)[N - 1] = 0;
+            ::strncat(out, path, count)[N - 1] = 0;
     }
     if (!V_RemoveDotSlashes_14047D2E0(out, '\\'))
         Error_140464C60("V_MakeAbsolutePath: tried to \"..\" past the root.");

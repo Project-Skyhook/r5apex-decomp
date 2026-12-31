@@ -70,7 +70,6 @@ struct FileService
 };
 extern "C" FileService* g_Service_14D40B390;
 extern "C" char* Copy_1411BD6D0(char*, const char*, size_t);
-extern "C" char* Append_1411C1A80(char*, const char*, size_t);
 extern "C" const char* Environment_1411BB8F0(const char*);
 
 static FORCEINLINE bool Read(const char* name, byte* dest)
@@ -98,8 +97,8 @@ extern "C" DECOMP_NOINLINE int FontFile_Load(const char* name)
                 size_t length = strlen(root);
                 char path[260];
                 Copy_1411BD6D0(path, root, sizeof(path));
-                Append_1411C1A80(path, "\\", sizeof(path) - length);
-                Append_1411C1A80(path, name, sizeof(path) - length - 1);
+                strncat(path, "\\", sizeof(path) - length);
+                strncat(path, name, sizeof(path) - length - 1);
                 if (!Read(path, file.data))
                     return -1;
             }

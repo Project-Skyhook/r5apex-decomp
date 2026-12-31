@@ -2,7 +2,7 @@
 // @decomp-remove-flags /fp:fast
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
-#include <cmath>
+#include <math.h>
 #include <intrin.h>
 
 // --- Merged from wc3_titan_task_large.cpp ---
@@ -29,7 +29,6 @@ extern "C" ModelSystem* g_ModelSystem_14D4EC360;
 extern "C" void LoadModel_140B4F170(byte*);
 extern "C" void SetActivity_140E96BC0(byte*, int, byte*, byte*, byte*);
 extern "C" float GetYaw_140C40E80(byte*);
-extern "C" float Floor_141201848(float);
 extern "C" float AngleDiff_14042FF30(float, float);
 extern "C" void Complete_140E9A020(byte*);
 extern "C" void ContinueTurn_140ED5AE0(byte*);
@@ -60,7 +59,7 @@ extern "C" DECOMP_NOINLINE void TitanStartTask_14102E6A0(byte* self, int* task)
         byte* motor = Field<byte*>(self, 0x5c48);
         Angles angles = Field<Angles>(Field<byte*>(motor, 8), 0x560);
         float turns = angles.yaw / 360.f;
-        float yaw = (turns - Floor_141201848(turns)) * 360.f;
+        float yaw = (turns - floorf(turns)) * 360.f;
         float diff = AngleDiff_14042FF30(Field<float>(motor, 0x9c), yaw);
         if (float(fabs(double(diff))) <= 15.f)
             Complete_140E9A020(self);

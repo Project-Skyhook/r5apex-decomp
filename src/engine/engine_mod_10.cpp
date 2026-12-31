@@ -1126,7 +1126,6 @@ extern "C"
 extern Flag g_Flags_141716E60[16];
 extern FileSystem* g_Files_14171A598;
 int Format_14047CBE0(char*, size_t, const char*, ...);
-char* Cat_1411C1A80(char*, const char*, size_t);
 }
 template<size_t N> static FORCEINLINE void Append(char (&out)[N], const char* text)
 {
@@ -1135,7 +1134,7 @@ template<size_t N> static FORCEINLINE void Append(char (&out)[N], const char* te
     if (size + length >= N)
         length = N - 1 - size;
     if (length)
-        Cat_1411C1A80(out, text, length)[N - 1] = 0;
+        strncat(out, text, length)[N - 1] = 0;
 }
 }
 

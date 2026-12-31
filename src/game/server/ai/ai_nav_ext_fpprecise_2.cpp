@@ -234,7 +234,6 @@ struct NPC
     volatile float yaw, pitch;
 };
 
-extern "C" float Floor_141201848(float);
 extern "C" void AngleVectors_14042C3A0(const Vector&, Vector*, Vector*, Vector*);
 }
 
@@ -246,7 +245,7 @@ extern "C" DECOMP_NOINLINE Vector* GetAimUp_140E89CF0(NPC* self, Vector* result)
     float yaw = self->yaw;
     aim.angles.x = self->pitch;
     float turns = (yaw + facing->y) / 360.0f;
-    aim.angles.y = (turns - Floor_141201848(turns)) * 360.0f;
+    aim.angles.y = (turns - floorf(turns)) * 360.0f;
     aim.angles.z = 0;
     AngleVectors_14042C3A0(aim.angles, nullptr, nullptr, result);
     return result;
@@ -260,7 +259,7 @@ extern "C" DECOMP_NOINLINE Vector* GetAimRight_140E89D80(NPC* self, Vector* resu
     float yaw = self->yaw;
     aim.angles.x = self->pitch;
     float turns = (yaw + facing->y) / 360.0f;
-    aim.angles.y = (turns - Floor_141201848(turns)) * 360.0f;
+    aim.angles.y = (turns - floorf(turns)) * 360.0f;
     aim.angles.z = 0;
     AngleVectors_14042C3A0(aim.angles, nullptr, result, nullptr);
     return result;
@@ -1090,7 +1089,6 @@ struct Motor
     byte pad[0x9c - 16];
     float idealYaw;
 };
-extern "C" float Floor_141201848(float);
 extern "C" float AngleDiff_14042FF30(float, float);
 }
 
@@ -1101,7 +1099,7 @@ extern "C" DECOMP_NOINLINE bool FacingIdeal_140EA3D30(NPC* npc, float tolerance)
     Motor* motor = npc->motor;
     Vector angles = motor->owner->angles;
     float turns = angles.y / 360.0f;
-    float yaw = (turns - Floor_141201848(turns)) * 360.0f;
+    float yaw = (turns - floorf(turns)) * 360.0f;
     float diff = AngleDiff_14042FF30(motor->idealYaw, yaw);
     return tolerance >= float(fabs(double(diff)));
 }

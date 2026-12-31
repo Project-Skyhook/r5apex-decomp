@@ -198,6 +198,12 @@ class MatchingTools(unittest.TestCase):
             self.skipTest("Requires the target binary")
         # Pin the reviewed bodies, including their calls and data displacements.
         functions = {
+            "floorf": (130, "4f40802f564559eb12e8e2b60db228bc4f9c663344f706f4876b3576b86db402"),
+            "ceilf": (141, "0a447a64657f4df06c3a0f4ac68dadd64501529cadf1cf0867b48383e905e215"),
+            "fread": (29, "35d2eb429a6164ef1876aeed55ed10bda7f910bba21001a13522bf330b9c5dab"),
+            "strtok": (46, "067ba2b29ec6f9e8468d5a1bfea0a596d005bb52d8656ddde8c86cf6e59cd84b"),
+            "fopen": (11, "f8f23e0ae8514db537a042be6d41fc8f75f0fc551eac7e9595b49ecd09d23072"),
+            "strncat": (405, "c7faaa2d9695f21f1a86a2848bbeb979272e81fa82912dcdd7713415fcb8a14c"),
             "atoi": (42, "7339d1c8eb527dd3b5474b58a1ca3f65dd88ac8f002021e86a8960dda4350f01"),
             "atof": (7, "01d71782b27b3360784c8f4db9891f16e7efc8bf9b94bbad7b5496ebb502fb84"),
             "wcsncpy": (72, "bbf8f8fb957409fad4577f3a2ccf75a3ddba4d4925bfbbd5767f16d4280a9d2c"),

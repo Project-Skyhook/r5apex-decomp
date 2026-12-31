@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+#include <math.h>
 #include <intrin.h>
 #include "game/shared/entity_handle.h"
 
@@ -88,7 +89,6 @@ extern "C" DECOMP_NOINLINE void ClearAnimationWeights_1407E3280(u8* self)
 extern "C" float GetRate_1407C8930(u8*, int);
 extern "C" void LoadHeader_1407CA870(u8*);
 extern "C" int GetFlags_140B416E0(void*, int);
-extern "C" float Floor_141201848(float);
 
 // @decomp va=0x1407ca060 symbol=EvaluateAnimationCycle_1407CA060 status=cleaned name=EvaluateAnimationCycle subsys=animation
 extern "C" DECOMP_NOINLINE float EvaluateAnimationCycle_1407CA060(u8* self, float time, float cycle, float start, float scale, int sequence, bool paused)
@@ -101,6 +101,6 @@ extern "C" DECOMP_NOINLINE float EvaluateAnimationCycle_1407CA060(u8* self, floa
     if (!header && (*reinterpret_cast<Get**>(self + 0x10))[0x58 / 8](self + 0x10))
         LoadHeader_1407CA870(self);
     if (GetFlags_140B416E0(header, sequence) & 1)
-        return value - Floor_141201848(value);
+        return value - floorf(value);
     return _mm_cvtss_f32(_mm_min_ss(_mm_max_ss(_mm_set_ss(value), _mm_setzero_ps()), _mm_set_ss(1.0f)));
 }

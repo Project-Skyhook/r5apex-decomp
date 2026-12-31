@@ -1,4 +1,5 @@
 // @decomp-flags /fp:precise
+#include <string.h>
 // @decomp-ltcg
 // Wave 7 server_and_world (< 400 B) LTCG exact matches: script bindings and input handlers.
 
@@ -52,7 +53,6 @@ extern "C"
     void EntityFlagOp_140CB6F00(CBaseEntity* ent, s32 flags, bool clear, s32 a4);
     const char* GetVarStr_140C947A0(void* var);
     char* strncpy_1411BD6D0(char* dst, const char* src, size_t n);
-    char* strtok_1411BC25C(char* s, const char* delim);
     double atof_1411B2F0C(const char* s);
     void FadeThink_140DE99D0();
     void SetNextThink_140B5CEC0(void* ent, float t, const char* ctx);
@@ -108,10 +108,10 @@ extern "C" DECOMP_NOINLINE void Entity_InputFade_140DE98F0(u8* self, u8* input)
     const char* raw = GetVarStr_140C947A0(input + 0x10);
     strncpy_1411BD6D0(buf, raw, 0xff);
     buf[0xfe] = 0;
-    const char* tok1 = strtok_1411BC25C(buf, " ");
+    const char* tok1 = strtok(buf, " ");
     float target = tok1 ? static_cast<float>(atof_1411B2F0C(tok1)) : *reinterpret_cast<float*>(self + 0xb18);
     *reinterpret_cast<float*>(self + 0xb10) = target;
-    const char* tok2 = strtok_1411BC25C(nullptr, " ");
+    const char* tok2 = strtok(nullptr, " ");
     float dur = tok2 ? static_cast<float>(atof_1411B2F0C(tok2)) : g_flOne_1415BB7F4;
     float delta = *reinterpret_cast<float*>(self + 0xb10) - *reinterpret_cast<float*>(self + 0xb18);
     *reinterpret_cast<void (**)(void)>(self + 0x38) = FadeThink_140DE99D0;

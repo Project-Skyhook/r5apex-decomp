@@ -112,6 +112,26 @@ int Test(int* p, volatile int* v, int i) { p[i] = 0; return EXPR; }
             with self.subTest(expr):
                 self.assertFalse(list(ast_perm.element_edits(src.replace("EXPR", expr))))
 
+    def test_pointer_results_keep_array_extent(self):
+        src = """struct Buffer { char text[128]; };
+// @decomp va=0x140001000 symbol=Test
+void Test(Buffer* p) { p->text[sizeof(p->text) - 1] = 0; }
+"""
+        variants = [s for _, s in ast_perm.pointer_result_edits(src)]
+        self.assertEqual(len(variants), 2)
+        self.assertTrue(all("sizeof(p->text)" in s for s in variants))
+        self.assertTrue(any("PointerOps::ThroughSimd(p->text)[" in s for s in variants))
+
+    def test_pointer_results_reject_effects(self):
+        src = """int count();
+// @decomp va=0x140001000 symbol=Test
+int* Test(int* p, int i, volatile int v) { return EXPR; }
+"""
+        for expr in ("p + i", "&p[i]"):
+            self.assertEqual(len(list(ast_perm.pointer_result_edits(src.replace("EXPR", expr)))), 2)
+        for expr in ("p + i++", "&p[++i]", "p + v", "p + count()", "p += 3"):
+            self.assertFalse(list(ast_perm.pointer_result_edits(src.replace("EXPR", expr))))
+
     def test_address_of_field_and_local(self):
         src = """struct Record { int* list; };
 void fill(int**);

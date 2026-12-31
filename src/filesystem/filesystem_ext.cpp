@@ -1,5 +1,6 @@
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include <string.h>
 #include <cstdarg>
 #include <cstdio>
 #include <cstring>
@@ -355,7 +356,6 @@ struct SystemTime
 
 extern "C" char* TemporaryName_1411C0580(char*);
 extern "C" char* CopyText_1411BD6D0(char*, const char*, size_t);
-extern "C" char* Append_1411C1A80(char*, const char*, size_t);
 extern "C" const char g_EmptyPath_141324120[];
 extern "C" void Error_140464C60(const char*, ...);
 extern "C" ptrdiff_t Format_14047CBE0(char*, size_t, const char*, ...);
@@ -394,7 +394,7 @@ FORCEINLINE void AppendPath(char (&out)[N], const char* name)
     if (used + count >= N)
         count = N - used - 1;
     if (count)
-        Append_1411C1A80(out, name, count)[N - 1] = 0;
+        ::strncat(out, name, count)[N - 1] = 0;
 }
 }
 
@@ -1324,7 +1324,6 @@ struct SectorCacheEntry
 
 extern "C" SectorCacheEntry g_SectorCache_1699EE470[4];
 extern "C" char* CopyText_1411BD6D0(char*, const char*, size_t);
-extern "C" char* Append_1411C1A80(char*, const char*, size_t);
 extern "C" char* Cwd_1411BA754(char*, ptrdiff_t);
 extern "C" int ToLower_1411BC5AC(int);
 extern "C" bool V_RemoveDotSlashes_14047D2E0(char*, char);
@@ -1375,7 +1374,7 @@ FORCEINLINE void MakeAbsolutePath(char (&out)[N], const char* path)
         if (used + count >= N)
             count = N - used - 1;
         if (count)
-            Append_1411C1A80(out, path, count)[N - 1] = 0;
+            ::strncat(out, path, count)[N - 1] = 0;
     }
     if (!V_RemoveDotSlashes_14047D2E0(out, '\\'))
         Error_140464C60("V_MakeAbsolutePath: tried to \"..\" past the root.");

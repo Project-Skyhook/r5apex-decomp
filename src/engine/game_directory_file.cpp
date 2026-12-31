@@ -4,7 +4,6 @@
 
 extern "C" void Error_140464C60(const char*, ...);
 extern "C" char* Copy_1411BD6D0(char*, const char*, size_t);
-extern "C" char* Cat_1411C1A80(char*, const char*, size_t);
 extern "C" int Access_1411CB88C(const char*, int);
 extern "C" char g_GameSubDir_167EDD5A0[];
 
@@ -31,7 +30,7 @@ extern "C" DECOMP_NOINLINE bool File_ExistsInGameDir(const char* dir)
     size_t n = add + cur < sizeof(path) ? add : sizeof(path) - 1 - cur;
     if (n)
     {
-        Cat_1411C1A80(path, g_GameSubDir_167EDD5A0, n)[0x103] = '\0';
+        strncat(path, g_GameSubDir_167EDD5A0, n)[0x103] = '\0';
     }
     char* p = path;
     char ch = *p;

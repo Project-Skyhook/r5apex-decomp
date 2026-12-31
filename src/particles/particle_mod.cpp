@@ -1560,7 +1560,6 @@ extern "C" Allocator* CreateGlobalMemAlloc();
 extern "C" int Format_14047CBE0(char*, int, const char*, ...);
 extern "C" char* ReadToken_140BBFA30(const char*, char*);
 extern "C" char* CopyString_1411BD6D0(char*, const char*, size_t);
-extern "C" char* AppendString_1411C1A80(char*, const char*, size_t);
 
 FORCEINLINE Allocator* GetAllocator()
 {
@@ -1598,7 +1597,7 @@ FORCEINLINE void Append(char* dest, const char* source, const Buffer* buffer)
     if (count + used >= capacity)
         count = capacity - used - 1;
     if (count)
-        AppendString_1411C1A80(dest, source, count)[capacity - 1] = 0;
+        ::strncat(dest, source, count)[capacity - 1] = 0;
 }
 }
 

@@ -1,3 +1,4 @@
+#include <stdio.h>
 #include "tier1/keyvalues_node.h"
 #include "vscript/script_numeric.h"
 #include "vscript/script_diagnostics.h"
@@ -45,7 +46,6 @@ extern "C" bool g_HasCommandLine_167208B0D;
 extern "C" void InitializeFileState_1403993B0(void*);
 extern "C" const char* GetEnvironment_1411BB8F0(const char*);
 extern "C" int PrintStream_1401DBCB0(void*, const char*, ...);
-extern "C" void* OpenStream_1411B2A54(const char*, const char*);
 
 __forceinline void InitializePathSymbol(u16& result, const char* name)
 {
@@ -78,7 +78,7 @@ extern "C" DECOMP_NOINLINE int InitializeFileSystemLog(FileSystem* self)
         self->debug = true;
     if (const char* path = GetOption("-fs_log"))
     {
-        self->log = OpenStream_1411B2A54(path, "w");
+        self->log = fopen(path, "w");
         if (!self->log)
             return 0;
         PrintStream_1401DBCB0(self->log, "@echo off\n");
@@ -361,7 +361,6 @@ struct FileSystem
     bool debug;
 };
 extern "C" char* CopyText_1411BD6D0(char*, const char*, size_t);
-extern "C" char* Append_1411C1A80(char*, const char*, size_t);
 extern "C" char* Cwd_1411BA754(char*, ptrdiff_t);
 extern "C" int PrintStream_1401DBCB0(void*, const char*, ...);
 extern "C" int Format_14047CBE0(char*, size_t, const char*, ...);
@@ -401,7 +400,7 @@ extern "C" DECOMP_NOINLINE void LogFileCopy_140386180(FileSystem* self, const ch
     if (used + count >= sizeof(current))
         count = sizeof(current) - used - 1;
     if (count)
-        Append_1411C1A80(current, "\\", count)[511] = 0;
+        ::strncat(current, "\\", count)[511] = 0;
     size_t len = strlen(current);
     u64 n;
     _addcarry_u64(0, len, 0, &n);
@@ -2223,7 +2222,6 @@ struct Enumeration
 };
 extern "C" int Format_14047CBE0(char*, int, const char*, ...);
 extern "C" char* Copy_1411BD6D0(char*, const char*, u64);
-extern "C" char* Append_1411C1A80(char*, const char*, u64);
 extern "C" u64 strlen(const char*);
 
 __forceinline const char* FieldName(Iterator* self, const Frame& frame, const Field& field)
@@ -2257,7 +2255,7 @@ __forceinline void AppendPath(char* path, const char* name)
     if (used + count >= 256)
         count = 255 - used;
     if (count)
-        Append_1411C1A80(path, name, count)[255] = 0;
+        ::strncat(path, name, count)[255] = 0;
 }
 }
 

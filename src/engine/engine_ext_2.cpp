@@ -1,3 +1,4 @@
+#include <stdio.h>
 #include "materialsystem/image_format.h"
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
@@ -1031,7 +1032,6 @@ extern "C" FileSystem* g_FileSystem_14D40B368;
 extern "C" s64 Time_1411BBD44(s64*);
 extern "C" const char* ReportPath_140436340();
 extern "C" void Format_140362950(char*, const char*, ...);
-extern "C" void* Open_1411B2A54(const char*, const char*);
 extern "C" int Close_1411B2AE4(void*);
 extern "C" void Print_14045E9A0(Report*, const char*, ...);
 extern "C" void MemoryReport_14045EBD0(Report*);
@@ -1044,7 +1044,7 @@ static FORCEINLINE void BeginReport(Report* report, const char* map)
     {
         char name[260];
         Format_140362950(name, "%smem_%s_%08x.txt", ReportPath_140436340(), map, unsigned(Time_1411BBD44(nullptr)));
-        report->file = Open_1411B2A54(name, "w");
+        report->file = fopen(name, "w");
         Print_14045E9A0(report, !report->file ? "Sys_Mem_Report_Begin: Couldn't open \"%s\" for write!\n"
             : "Sys_Mem_Report_Begin: Also writing report to \"%s\"\n", name);
     }
@@ -1104,9 +1104,10 @@ extern "C" double g_Time_14B37C838;
 extern "C" ptrdiff_t Format_14047CBE0(char*, size_t, const char*, ...);
 extern "C" const char* Address_140479A80(const void*, bool);
 
+static char s_TimeText_16992CA30[64];
+
 static FORCEINLINE const char* FormatTime(int seconds)
 {
-    static char text_16992CA30[64];
     int minutes = seconds / 60;
     int hours = 0;
     if (minutes > 0)
@@ -1119,11 +1120,11 @@ static FORCEINLINE const char* FormatTime(int seconds)
         unsigned reduced;
         _addcarry_u32(0, minutes, hours * -60, &reduced);
         minutes = reduced;
-        Format_14047CBE0(text_16992CA30, sizeof(text_16992CA30), "%2i:%02i:%02i", hours, minutes, seconds);
+        Format_14047CBE0(s_TimeText_16992CA30, sizeof(s_TimeText_16992CA30), "%2i:%02i:%02i", hours, minutes, seconds);
     }
     else
-        Format_14047CBE0(text_16992CA30, sizeof(text_16992CA30), "%02i:%02i", minutes, seconds);
-    return text_16992CA30;
+        Format_14047CBE0(s_TimeText_16992CA30, sizeof(s_TimeText_16992CA30), "%02i:%02i", minutes, seconds);
+    return s_TimeText_16992CA30;
 }
 }
 

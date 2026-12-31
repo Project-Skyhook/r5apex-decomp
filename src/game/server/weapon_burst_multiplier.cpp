@@ -1,5 +1,6 @@
 // @decomp-ltcg
 // @decomp-flags /fp:precise
+#include <math.h>
 #include "game/server/entity_handle_cast.h"
 #include "game/shared/weapon_curve.h"
 
@@ -32,7 +33,6 @@ struct BurstMultiplierWeapon
 };
 } // namespace
 
-extern "C" float Floor_141201848(float);
 extern "C" Globals* g_pGlobals_14D4EC368;
 extern "C" u32 g_BurstMultiplierOffset_142386238;
 
@@ -52,7 +52,7 @@ extern "C" DECOMP_NOINLINE float GetServerWeaponBurstMult_14101EE10(BurstMultipl
         {
             Owner* player = reinterpret_cast<bool (*)(void*)>(owner->vtbl[0x2e8 / 8])(owner) ? owner : nullptr;
             float roundedInput = *reinterpret_cast<float*>(player->m_pData + g_BurstMultiplierOffset_142386238) + 0.5f;
-            return static_cast<float>(static_cast<int32_t>(Floor_141201848(roundedInput)));
+            return static_cast<float>(static_cast<int32_t>(floorf(roundedInput)));
         }
         return 40.0f;
     }
@@ -81,10 +81,10 @@ extern "C" DECOMP_NOINLINE s32 CalcBurstDamage_1410099D0(Owner* self)
         else
             multiplier = 40.0f;
         float damage = GetDamage_140BE8EA0(self) * multiplier + 0.5f;
-        return static_cast<s32>(static_cast<s64>(static_cast<float>(static_cast<int>(Floor_141201848(damage)))));
+        return static_cast<s32>(static_cast<s64>(static_cast<float>(static_cast<int>(floorf(damage)))));
     }
 
     float damage = GetDamage_140BE8EA0(self) *
         *reinterpret_cast<const float*>(self->m_pData + g_BurstMultiplierOffset_142386238) + 0.5f;
-    return static_cast<int>(static_cast<float>(static_cast<int>(Floor_141201848(damage))));
+    return static_cast<int>(static_cast<float>(static_cast<int>(floorf(damage))));
 }

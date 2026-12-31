@@ -1,5 +1,6 @@
 // @decomp-flags /fp:precise
 // @decomp-remove-flags /fp:fast
+#include <math.h>
 #include "tier0/platform.h"
 #include <intrin.h>
 
@@ -39,7 +40,6 @@ extern "C"
     extern JobSystem g_Jobs_167EDD940;
     extern unsigned g_Threads_167EDD948;
     void UpdateCollisionJob_1407EE270();
-    float Floor_141201848(float);
 }
 
 FORCEINLINE byte RegisterJob(Callback run, const char* label)
@@ -69,7 +69,7 @@ extern "C" DECOMP_NOINLINE bool InitSpatialPartitionJobs_1407EE370()
     unsigned threads = g_Threads_167EDD948;
     g_Jobs_167EDD940.limits[id].minimum = 1;
     float scale = 1.0f / ((float(threads) - 1.0f) * 2.25f + 1.0f);
-    float count = Floor_141201848(scale * 65536.0f);
+    float count = floorf(scale * 65536.0f);
     g_Jobs_167EDD940.limits[id].maximum = unsigned(_mm_cvtss_f32(_mm_max_ss(_mm_set_ss(1.0f), _mm_set_ss(count))));
     return true;
 }

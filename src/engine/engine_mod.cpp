@@ -1110,7 +1110,6 @@ struct CvarSystem
 };
 
 extern "C" CvarSystem* g_cvars_14D40B348;
-extern "C" char* Append_1411C1A80(char*, const char*, size_t);
 }
 
 // @decomp va=0x140213fc0 symbol=ApplyCommandText_140213FC0 status=cleaned name=ApplyCommandText subsys=engine_core
@@ -1135,7 +1134,7 @@ extern "C" DECOMP_NOINLINE void ApplyCommandText_140213FC0(const CommandArgs* ar
             if (length + append >= sizeof(text))
                 append = sizeof(text) - 1 - length;
             if (append)
-                Append_1411C1A80(text, " ", append)[sizeof(text) - 1] = '\0';
+                strncat(text, " ", append)[sizeof(text) - 1] = '\0';
         }
         const char* item = args->Items()[i];
         const size_t length = strlen(text);
@@ -1144,7 +1143,7 @@ extern "C" DECOMP_NOINLINE void ApplyCommandText_140213FC0(const CommandArgs* ar
         if (length + itemLength < sizeof(text))
             append = itemLength;
         if (append)
-            Append_1411C1A80(text, item, append)[sizeof(text) - 1] = '\0';
+            strncat(text, item, append)[sizeof(text) - 1] = '\0';
     }
     command->methods->setText(command, text[0] ? text : nullptr);
 }
@@ -2460,7 +2459,6 @@ extern "C"
 extern FS* g_Files_14D40B390;
 extern Materials* g_Materials_14D40B378;
 int Format_14047CBE0(char*, size_t, const char*, ...);
-char* Cat_1411C1A80(char*, const char*, size_t);
 extern int (*Open_1412960F8)(void**, const char*, unsigned, void*);
 extern int (*Info_1412960D0)(void*, Info*, int);
 extern int (*Length_1412960E8)(void*);
@@ -2482,7 +2480,7 @@ static FORCEINLINE void DefaultExtension(char *path)
     size_t count = length + 4 < 512 ? 4 : 511 - length;
     _ReadWriteBarrier();
     if (count)
-        Cat_1411C1A80(path, ".avi", count)[511] = 0;
+        strncat(path, ".avi", count)[511] = 0;
 }
 }
 

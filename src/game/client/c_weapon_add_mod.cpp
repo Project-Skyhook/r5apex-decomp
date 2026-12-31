@@ -27,10 +27,9 @@ extern "C" void DevWarning_8ddb70(const char*, ...);
 extern "C" bool FindEntityNameIndex_1408E7080(const char*, const byte*, u32*);
 extern "C" bool RefreshWeaponMods_140A58780(byte*);
 extern "C" void* ClientWeapon_GetOwnerViewModel_140A39320(byte*);
-}
 
-// @decomp va=0x140a58850 size=264 symbol=AddWeaponMod_140A58850 status=cleaned name=AddWeaponMod subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE void AddWeaponMod_140A58850(Weapon* weapon, const char* name)
+template<bool Add>
+static FORCEINLINE void ChangeWeaponMod(Weapon* weapon, const char* name)
 {
     if (!g_Predicting_1423312E8)
     {
@@ -52,7 +51,9 @@ extern "C" DECOMP_NOINLINE void AddWeaponMod_140A58850(Weapon* weapon, const cha
     if (FindEntityNameIndex_1408E7080(name, settings, PointerOps::ThroughSimd(&index)))
     {
         // Each configured mod occupies one bit in the 32-bit weapon mask.
-        unsigned mods = weapon->requestedMods | IndexOps::ThroughSimd(1u << index);
+        const u32 bit = 1u << index;
+        const u32 mods = Add ? weapon->requestedMods | IndexOps::ThroughSimd(bit)
+                             : weapon->requestedMods & IndexOps::ThroughSimd(~bit);
         weapon->requestedMods = weapon->baseMods | mods;
         if (!RefreshWeaponMods_140A58780(reinterpret_cast<byte*>(weapon)))
         {
@@ -65,4 +66,17 @@ extern "C" DECOMP_NOINLINE void AddWeaponMod_140A58850(Weapon* weapon, const cha
             reinterpret_cast<EntRemap_7e2d90*>(weapon), reinterpret_cast<const MapSrc_7e2d90*>(settings),
             reinterpret_cast<const MapDst_7e2d90*>(reinterpret_cast<byte*>(weapon) + sizeof(Weapon)));
     }
+}
+}
+
+// @decomp va=0x140a58850 size=264 symbol=AddWeaponMod_140A58850 status=cleaned name=AddWeaponMod subsys=weapons_and_combat
+extern "C" DECOMP_NOINLINE void AddWeaponMod_140A58850(Weapon* weapon, const char* name)
+{
+    ChangeWeaponMod<true>(weapon, name);
+}
+
+// @decomp va=0x140a58960 size=266 symbol=RemoveWeaponMod_140A58960 status=cleaned name=RemoveWeaponMod subsys=weapons_and_combat
+extern "C" DECOMP_NOINLINE void RemoveWeaponMod_140A58960(Weapon* weapon, const char* name)
+{
+    ChangeWeaponMod<false>(weapon, name);
 }

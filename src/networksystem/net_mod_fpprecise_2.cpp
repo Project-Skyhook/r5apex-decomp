@@ -37,7 +37,6 @@ extern "C" bool EncodeSpecialSnapshotFloat_140338B90(int, int, float, SnapshotWo
 
 
 extern "C" void EncodeSnapshotFloat_140338D70(const void*, float, void*);
-extern "C" __declspec(noalias) float Floor_141201848(float);
 
 static FORCEINLINE void EncodeFirst(int zero, const Encoding* encoding, float value, SnapshotWords* output)
 {
@@ -68,7 +67,7 @@ static FORCEINLINE void EncodeFirst(int zero, const Encoding* encoding, float va
 
 static FORCEINLINE u32 Quantize(float value)
 {
-    int code = int(Floor_141201848((value - (-0.7071068286895752f)) * 722.6630859375f + 0.5f));
+    int code = int(floorf((value - (-0.7071068286895752f)) * 722.6630859375f + 0.5f));
     if (code < 0)
         return 0;
     return code > 1023 ? 1023 : code;

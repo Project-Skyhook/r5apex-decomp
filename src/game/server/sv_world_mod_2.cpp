@@ -1704,7 +1704,6 @@ invalid:
 
 // --- Merged from zqnt_beamcache.cpp ---
 namespace src_m17 {
-extern "C" char* Append_1411C1A80(char*, const char*, size_t);
 
 extern "C" char* CopyText_1411BD6D0(char*, const char*, size_t);
 extern "C" void* Copy_14119E100(void*, const void*, size_t);
@@ -1776,7 +1775,7 @@ static FORCEINLINE void DefaultExtension(char* path, size_t size)
         count = 4;
     _addcarry_u64(0, count, 0, &count);
     if (count)
-        Append_1411C1A80(path, ".vmt", count)[size - 1] = 0;
+        strncat(path, ".vmt", count)[size - 1] = 0;
 }
 }
 

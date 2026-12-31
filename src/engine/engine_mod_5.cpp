@@ -1,5 +1,6 @@
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include <string.h>
 #include <cstring>
 #include <intrin.h>
 
@@ -27,7 +28,6 @@ extern bool g_Priority_14B37CA20;
 CPU* Info_140463890();
 State* State_1404669C0();
 void Copy_1411BD6D0(char*, const char*, size_t);
-char* Cat_1411C1A80(char*, const char*, size_t);
 int Format_14047CBE0(char*, size_t, const char*, ...);
 extern void* (*Process_1412968E0)();
 extern void* (*Thread_141296820)();
@@ -43,7 +43,7 @@ static FORCEINLINE void Append(char* out, const char* text)
         count = 255 - size;
         if (!count) return;
     }
-    Cat_1411C1A80(out, text, count)[255] = 0;
+    strncat(out, text, count)[255] = 0;
 }
 static FORCEINLINE void AppendFeature(char* out, const char* text)
 {
@@ -52,7 +52,7 @@ static FORCEINLINE void AppendFeature(char* out, const char* text)
     if (size + count >= 256)
         count = 255 - size;
     if (count)
-        Cat_1411C1A80(out, text, count)[255] = 0;
+        strncat(out, text, count)[255] = 0;
 }
 }
 

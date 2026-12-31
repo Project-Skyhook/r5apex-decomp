@@ -6,7 +6,6 @@
 
 extern "C" u64* PrintfOptions_1401B5A00();
 extern "C" int Format_1411ABF48(u64, char*, size_t, const char*, void*, va_list);
-extern "C" char* Append_1411C1A80(char*, const char*, size_t);
 
 static FORCEINLINE void FormatText(char* dest, const char* fmt, va_list args)
 {
@@ -27,5 +26,5 @@ extern "C" DECOMP_NOINLINE void AppendFormatted_1404707D0(char* dest, size_t cap
     if (used + _mm_cvtsi128_si64(_mm_cvtsi64_si128(count)) >= capacity)
         count = capacity - used - 1;
     if (count)
-        Append_1411C1A80(dest, text, count)[capacity - 1] = 0;
+        strncat(dest, text, count)[capacity - 1] = 0;
 }

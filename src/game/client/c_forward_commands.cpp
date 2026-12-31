@@ -22,7 +22,6 @@ struct Engine
 };
 extern "C" Engine* g_Engine_14D415040;
 extern "C" void Copy_1411BD6D0(char*, const char*, size_t);
-extern "C" char* Append_1411C1A80(char*, const char*, size_t);
 
 static FORCEINLINE void Append(char* out, const char* text)
 {
@@ -31,7 +30,7 @@ static FORCEINLINE void Append(char* out, const char* text)
     if (used + bytes >= 256)
         bytes = 255 - used;
     if (bytes)
-        Append_1411C1A80(out, text, bytes)[255] = 0;
+        strncat(out, text, bytes)[255] = 0;
 }
 
 static FORCEINLINE void Forward(const Command* args, const char* name)

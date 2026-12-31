@@ -1,16 +1,16 @@
 #include <intrin.h>
+#include <math.h>
 // @decomp-flags /fp:precise
-#include "entity_send_state.h"
+#include "game/server/entity_send_state.h"
 
 namespace ServerAngleProxy
 {
 using namespace ServerEntityProxy;
-extern "C" float Floor_141201848(float);
 
 static FORCEINLINE float Wrap(float degrees)
 {
     float turns = degrees / 360.0f;
-    return (turns - Floor_141201848(turns)) * 360.0f;
+    return (turns - floorf(turns)) * 360.0f;
 }
 
 static FORCEINLINE void Send(Entity* entity, float* out)

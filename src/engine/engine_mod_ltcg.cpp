@@ -1,3 +1,4 @@
+#include <stdio.h>
 // @decomp-flags /Oi-
 // @decomp-ltcg
 #include "tier0/platform.h"
@@ -133,10 +134,8 @@ extern "C"
 {
     bool KeyValues_LoadText(void*, const char*, const char*, void*, const char*, void*, int);
     void Release_140473210(KeyValues*);
-    void* Open_1411B2A54(const char*, const char*);
     int Seek_1411BD364(void*, long, int);
     long Tell_1411BD0E0(void*);
-    size_t Read_1411BD5EC(void*, size_t, size_t, void*);
     int Close_1411B2AE4(void*);
 }
 struct Bytes
@@ -213,7 +212,7 @@ extern "C" DECOMP_NOINLINE KeyValues* ReadKeyValuesFile_140448830(FileSystem* fs
     }
     else
     {
-        void* file = Open_1411B2A54(name, "rb");
+        FILE* file = fopen(name, "rb");
         if (!file)
             return nullptr;
         Seek_1411BD364(file, 0, 2);
@@ -230,7 +229,7 @@ extern "C" DECOMP_NOINLINE KeyValues* ReadKeyValuesFile_140448830(FileSystem* fs
         }
         Seek_1411BD364(file, 0, 0);
         ptrdiff_t length = chars.count - 1;
-        Read_1411BD5EC(chars.data, 1, length, file);
+        fread(chars.data, 1, length, file);
         Close_1411B2AE4(file);
         chars.data[length] = 0;
         text = chars.data;

@@ -189,6 +189,17 @@ With MSVC 19.13.26132.1 and default flags, `vphysics/object_pair_hash.cpp` uses 
 
 Run `python tools/search_drafts.py --mode addresses --list build/drafts.txt` to try these transfers on locals and fields. Use include paths relative to the source root for project headers so the parser can resolve them in scratch copies.
 
+### Array parameters and text truncation
+
+In `engine/debug_overlay_text.cpp`, MSVC 19.13.26132.1 with the default flags generates different instructions for two equivalent truncation checks. With unsigned `written`, the shared helper checks `written > sizeof(overlay->text) - 1` and stages the array address only on the final terminator store. A negative formatting result reaches this path through the unsigned conversion.
+
+| Change in a scratch copy | Entity text | Overlay slot 9 | AddText |
+| --- | --- | --- | --- |
+| Use `written >= sizeof(overlay->text)` with the same unsigned cast | 98.00% | 98.05% | 97.92% |
+| Remove only the pointer transfer on the terminator store | 97.33% | 96.10% | 97.22% |
+
+Run `python tools/verify_match.py --check-only` on the scratch copy. Both changes preserve the 9-byte forwarding thunk. For single-function drafts, `python tools/search_drafts.py --mode pointers --list build/drafts.txt` tests array-to-pointer conversions, pointer arithmetic and indexed addresses. Preserve the array type inside `sizeof`.
+
 ## Adding a finding
 
 Record the compiler version, complete flag delta, smallest source change, comparison case, emitted size or instruction difference, and a reproducible command or verified source path. Include counterexamples when a change has no effect. Keep probe results separate from observations on a single function.

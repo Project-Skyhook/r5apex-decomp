@@ -153,6 +153,10 @@ With MSVC 19.13.26132.1 and default flags, changing only the first loop initiali
 
 With the same compiler and `/d2SSAOptimizerCFG-`, the 337-byte body in `src/game/client/utl_tree_clear_vectors.cpp` needs a common byte offset for both vector accesses. Using ordinary typed indexing throughout swapped base and index registers at eleven sites starting at +0x6d. Swapping the order of the pointer and offset in `NodeAt` had no effect. Compare scratch copies with `python tools/verify_match.py --check-only` one at a time.
 
+### Cell origin clamping
+
+With MSVC 19.13.26132.1, removing `/fp:fast` and adding `/fp:precise`, the XY send proxy in `src/game/server/send_cell_origin.cpp` uses one floating-point width for both axes. In `send_cell_offset.h`, computing it after the first delta and returning immediately after a negative Y store gives the 317-byte target. Moving the conversion ahead of both deltas changes XMM allocation. Combining both Y stores into one conditional assignment changes the final branch at +0x121. The three-component proxy has its own clamping order and reuses the same cell and history layout.
+
 ## Adding a finding
 
 Record the compiler version, complete flag delta, smallest source change, comparison case, emitted size or instruction difference, and a reproducible command or verified source path. Include counterexamples when a change has no effect. Keep probe results separate from observations on a single function.

@@ -24,7 +24,9 @@ struct Entity
     byte mode;
     byte pad[0x540 - 0x309];
     int width;
-    byte reserved[0x560 - 0x544];
+    byte reserved[4];
+    Cells localCell;
+    Vector localOrigin;
     float angles[3];
     byte tail[0x15e4 - 0x56c];
     Cells cell;
@@ -32,6 +34,7 @@ struct Entity
 };
 
 static_assert(offsetof(State, origin) == 0xc4 && offsetof(State, angles) == 0xdc, "Recorded transforms");
+static_assert(offsetof(Entity, localCell) == 0x548 && offsetof(Entity, localOrigin) == 0x554, "Local transforms");
 static_assert(offsetof(Entity, width) == 0x540 && offsetof(Entity, origin) == 0x15f0, "Entity transforms");
 
 struct Provider

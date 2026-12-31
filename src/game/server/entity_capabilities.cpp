@@ -1,3 +1,5 @@
+#include "tier0/pointer_bits.h"
+#include "tier0/index_bits.h"
 #include <intrin.h>
 // Server entity ObjectCaps overrides and parent capability inheritance.
 #include "tier0/platform.h"
@@ -70,7 +72,7 @@ FORCEINLINE Entity* Resolve<const u32&>(const u32& handle)
     return entry.serial == handle >> 16 ? entry.entity : nullptr;
 }
 
-template<bool materialize = false, class Handle = u32>
+template<bool materialize = false, class Handle = u32, bool stageModel = false>
 static FORCEINLINE u32 ObjectCaps(Entity* self)
 {
     using GetModel = void* (*)(Models*, int);
@@ -79,10 +81,16 @@ static FORCEINLINE u32 ObjectCaps(Entity* self)
     using GetCaps = u32 (*)(Entity*);
 
     int modelIndex = ModelIndex<Handle>(self);
+    if (stageModel)
+        modelIndex = IndexOps::ThroughCarry(modelIndex);
     u32 caps = 0;
     if (self->toggle)
         caps |= 1;
-    void* model = reinterpret_cast<GetModel>(g_models_14D4EC360->methods[1])(g_models_14D4EC360, modelIndex);
+
+    auto* models = g_models_14D4EC360;
+    if (stageModel)
+        models = PointerOps::ThroughCarry(models);
+    void* model = reinterpret_cast<GetModel>(models->methods[1])(models, modelIndex);
     bool brush = model && reinterpret_cast<ModelType>(g_models_14D4EC360->methods[12])(g_models_14D4EC360, model) == 1;
     if (!brush)
         caps |= 0x80;
@@ -245,4 +253,12 @@ extern "C" DECOMP_NOINLINE u32 ObjectCaps_140D34260(Entity* self)
     if (u8(self->flags >> 1) & 1)
         return ObjectCaps<false, const u32&>(self);
     return ObjectCaps<false, const u32&>(self) | 1u;
+}
+
+// @decomp va=0x140c943f0 size=487 symbol=ObjectCaps_140C943F0 status=cleaned subsys=server_and_world
+extern "C" DECOMP_NOINLINE u32 ObjectCaps_140C943F0(Entity* self)
+{
+    if (self->toggle & 0xe0)
+        return ObjectCaps<false, const u32&, true>(self) | 0x40000001u;
+    return (ObjectCaps<false, const u32&, true>(self) & ~0x3fu) | 0x40000000u;
 }

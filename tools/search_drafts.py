@@ -23,6 +23,7 @@ MODES = {
     "calls": ast_perm.call_edits,
     "fields": ast_perm.field_edits,
     "handles": ast_perm.handle_edits,
+    "tables": ast_perm.table_edits,
     "wide": ast_perm.index_edits,
     "receivers": ap.receiver_combinations,
     "single": ap.pointer_receivers,
@@ -83,7 +84,7 @@ def improved_paths(records, folder, floor):
 
 
 def run(paths, out, args):
-    if {"ast", "wide", "fields", "calls", "handles"}.intersection(args.mode):
+    if {"ast", "wide", "fields", "calls", "handles", "tables"}.intersection(args.mode):
         ast_perm.parser()
     ctx = ap.SearchContext()
     claimed = vm.collect_live_src_symbols(ap.ROOT / "src")

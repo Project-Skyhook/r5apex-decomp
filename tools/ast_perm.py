@@ -224,7 +224,13 @@ def field_edits(source):
         yield from edits(source, fields_only=True)
 
 
-def _stage_fields(function, data):
+def table_edits(source):
+    """Try the base address of a global table at individual indexing sites."""
+    if "[" in source:
+        yield from islice(edits(source, tables_only=True), 40)
+
+
+def _stage_fields(function, data, *, tables=False):
     include = b'#include "tier0/pointer_bits.h"\n'
     if include in data:
         include = b""
@@ -239,18 +245,27 @@ def _stage_fields(function, data):
         if not operand:
             continue
         field = unwrap(operand)
-        if field.kind.name != "MEMBER_REF_EXPR" or not field.referenced:
-            continue
-        if field.referenced.kind.name != "FIELD_DECL":
-            continue
-        # Use the pointer value only where it already decays or is read.
-        # Restrict the edit to simple paths rooted in a variable, never calls.
-        t = field.type.get_canonical()
-        if t.kind.name not in ("POINTER", "CONSTANTARRAY"):
+        if not field.referenced:
             continue
         start, end = field.extent.start.offset, field.extent.end.offset
         text = data[start:end]
-        path = re.fullmatch(rb"\w+(?:(?:->|\.)\w+)*(?:->|\.)(\w+)", text)
+        t = field.type.get_canonical()
+        if tables:
+            if kind != "ARRAY_SUBSCRIPT_EXPR" or field.kind.name != "DECL_REF_EXPR":
+                continue
+            decl = field.referenced
+            if (decl.kind.name != "VAR_DECL" or decl.linkage.name not in ("EXTERNAL", "INTERNAL")
+                    or t.kind.name not in ("CONSTANTARRAY", "INCOMPLETEARRAY", "POINTER")
+                    or t.is_volatile_qualified()):
+                continue
+            path = re.fullmatch(rb"(?:::)?(?:\w+::)*(\w+)", text)
+        else:
+            # Restrict edits to simple paths rooted in a variable, never calls.
+            if field.kind.name != "MEMBER_REF_EXPR" or field.referenced.kind.name != "FIELD_DECL":
+                continue
+            if t.kind.name not in ("POINTER", "CONSTANTARRAY"):
+                continue
+            path = re.fullmatch(rb"\w+(?:(?:->|\.)\w+)*(?:->|\.)(\w+)", text)
         suffix = b"[" if kind == "ARRAY_SUBSCRIPT_EXPR" else b"->"
         if (not path or path[1] != field.spelling.encode()
                 or not data[end:].lstrip().startswith(suffix) or (start, end) in seen):
@@ -260,7 +275,8 @@ def _stage_fields(function, data):
         seen.add((start, end))
         for method in ("ThroughCarry", "ThroughSimd"):
             replacement = b"PointerOps::" + method.encode() + b"(" + text + b")"
-            yield f"field_{start}_{method}", (include + data[:start] + replacement + data[end:]).decode()
+            prefix = "table" if tables else "field"
+            yield f"{prefix}_{start}_{method}", (include + data[:start] + replacement + data[end:]).decode()
         if len(seen) >= 20:
             return
 
@@ -362,12 +378,13 @@ def _stage_handles(function, data):
                     yield f"handle_{offsets}_{method}", (include + variant).decode()
 
 
-def edits(source, *, indices_only=False, fields_only=False, calls_only=False, handles_only=False):
+def edits(source, *, indices_only=False, fields_only=False, calls_only=False, handles_only=False,
+          tables_only=False):
     """Try typed edits within one compound statement at a time."""
     directives = vm.parse_source_directives(source)[3]
     if len(directives) != 1 or not directives[0].get("symbol"):
         return
-    if not any((indices_only, fields_only, calls_only, handles_only)) and source.count("->") < 2:
+    if not any((indices_only, fields_only, calls_only, handles_only, tables_only)) and source.count("->") < 2:
         return
     ci, index, args = parser()
     data = source.encode("utf-8")
@@ -387,9 +404,12 @@ def edits(source, *, indices_only=False, fields_only=False, calls_only=False, ha
                 continue
             if not child.is_definition():
                 continue
-            if handles_only:
+            if handles_only or tables_only:
                 if child.spelling == directives[0]["symbol"] or child.linkage.name == "INTERNAL":
-                    yield from _stage_handles(child, data)
+                    if tables_only:
+                        yield from _stage_fields(child, data, tables=True)
+                    else:
+                        yield from _stage_handles(child, data)
                 continue
             if child.spelling != directives[0]["symbol"]:
                 continue

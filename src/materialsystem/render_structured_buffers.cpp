@@ -1,7 +1,7 @@
 // D3D11 structured buffer lifecycle, async IO init, render target capture, and register dump.
 // @decomp-flags /GA
 
-#include "tier0/platform.h"
+#include "materialsystem/image_format.h"
 #include <intrin.h>
 #include <stdarg.h>
 
@@ -1374,11 +1374,6 @@ struct RectBox
     s32 x, y, w, h;
 };
 
-struct FmtEntry
-{
-    u8 pad00[0x10];
-};
-
 struct CtxVtbl
 {
     void* pad00[14];
@@ -1463,7 +1458,6 @@ extern "C" void VecEnsure_140226BF0(UtlVec* vec, s32 delta);
 extern "C" void* MemCpy_14119E100(void* dst, const void* src, size_t n);
 
 // 0x140405070 globals
-extern "C" FmtEntry g_FmtTable_141716900[];
 extern "C" void ReadbackCap_140404640(s32 x, s32 y, s32 w, s32 h, void* dst, s32 fmt, u32 pitch, u8 flag);
 static FORCEINLINE ResObj* CaptureRT_140404470(s32 x, s32 y, s32 w, s32 h, u8 flag)
 {
@@ -1541,8 +1535,8 @@ extern "C" DECOMP_NOINLINE void CopyConvertRT_140405070(const RectBox* src, cons
 {
     if (src->w == dst->w && src->h == dst->h)
     {
-        const u8* fe = (const u8*)&g_FmtTable_141716900[fmt];
-        u32 bpp = (fe[0x1f] & 1) ? 0 : fe[0x18];
+        const auto& descriptor = ImageFormat::g_Formats_141716900[static_cast<s64>(fmt) + 1];
+        u32 bpp = (descriptor.flags & 1) ? 0 : descriptor.bytes;
         u32 pitch = dstPitch;
         if (!pitch)
             pitch = (u32)src->w * bpp;

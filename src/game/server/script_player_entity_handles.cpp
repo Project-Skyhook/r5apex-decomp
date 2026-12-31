@@ -61,3 +61,9 @@ extern "C" DECOMP_NOINLINE int Method_140E79E40(VM* vm)
 {
     return SetEntity<0x6c38>(vm);
 }
+
+// @decomp va=0x141022090 size=240 symbol=SetEntityHandle_141022090 status=cleaned subsys=weapons_and_combat
+extern "C" DECOMP_NOINLINE int SetEntityHandle_141022090(VM* vm)
+{
+    return SetEntity<0x1588>(vm);
+}

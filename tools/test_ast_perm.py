@@ -115,6 +115,39 @@ extern "C" void Test(int* p)
         self.assertFalse(list(ast_perm.call_edits(source)))
         self.assertFalse(list(ast_perm.call_edits(source.replace("get(),", "missing(),"))))
 
+    def test_table_base_in_helpers_and_target(self):
+        source = """// UTF-8 α
+namespace Client { extern const int slot[]; }
+extern int table[128];
+static int lookup(unsigned i) { return Client::slot[i]; }
+int unrelated(unsigned i) { return table[i]; }
+// @decomp va=0x140001000 symbol=Test
+extern "C" int Test(unsigned i) { return lookup(i) + table[i]; }
+"""
+        codes = [s for _, s in ast_perm.table_edits(source)]
+        self.assertEqual(len(codes), 4)
+        for method in ("ThroughCarry", "ThroughSimd"):
+            for table in ("Client::slot", "table"):
+                expr = f"PointerOps::{method}({table})[i]"
+                code, = [s for s in codes if expr in s]
+                self.assertIn("int unrelated(unsigned i) { return table[i]; }", code)
+                start = source.rindex(table + "[i]")
+                expected = source[:start] + expr + source[start + len(table) + 3:]
+                self.assertEqual(code, '#include "tier0/pointer_bits.h"\n' + expected)
+
+    def test_skip_locals_macros_and_table_members(self):
+        source = """struct S { int slot[4]; };
+extern int table[4];
+#define ALIAS table
+// @decomp va=0x140001000 symbol=Test
+extern "C" int Test(S* s, int* data, int i)
+{
+    int local[4] = {};
+    return local[i] + data[i] + s->slot[i] + ALIAS[i];
+}
+"""
+        self.assertFalse(list(ast_perm.table_edits(source)))
+
     def test_pointer_field_uses(self):
         source = """// UTF-8 α
 struct Item { int value; };

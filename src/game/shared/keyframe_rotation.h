@@ -1,19 +1,11 @@
 #pragma once
 #include <intrin.h>
 #include <stddef.h>
-#include "mathlib/vector.h"
-#include "mathlib/quaternion_align.h"
-
-static DECOMP_NOINLINE void Align_14042D7F0(const Quaternion* p, const Quaternion* q, Quaternion* result)
-{
-    QuaternionMath::Align(&p->x, &q->x, &result->x);
-}
+#include "mathlib/quaternion_multiply.h"
 
 static DECOMP_NOINLINE void MultiplyDistinct_14042E2F0(const Quaternion& p, const Quaternion& q, Quaternion& qt)
 {
-    Quaternion qc;
-    Align_14042D7F0(&p, &q, &qc);
-    QuaternionMath::MultiplyAligned(p, qc, qt);
+    QuaternionMath::MultiplyDistinct(p, q, qt);
 }
 
 namespace

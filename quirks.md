@@ -84,6 +84,21 @@ For broader searches use `--mode locals pairs late arguments indices scalars sin
 
 Inspect aliasing, volatile access, side effects, object lifetimes and branch conditions. Run the normal exact byte, strict relocation and data-reference checks on the final source. A similar draft stays in scratch space.
 
+### Indexed table addresses
+
+With MSVC 19.13.26132.1, try `python tools/search_drafts.py --list build/shorts.txt --mode tables` when a lookup computes the right index but uses a different register for the base address. This tries one global table access at a time. It also checks internal helpers in the same translation unit.
+
+| Source | Flag changes | Change | Before | After |
+| --- | --- | --- | ---: | ---: |
+| `game/client/script_deferred_trace.cpp` | Default | Pass the entity table base through `PointerOps::ThroughCarry` on the entity read | 96.05% | 481 B exact |
+| `game/server/titan_collision.cpp` | `/d2SSAOptimizer-`, replace `/fp:fast` with `/fp:precise` | Apply the same operation to the driver lookup | 94.40% | 232 B exact |
+
+In `game/server/entity_capabilities.cpp`, the model lookup in `ObjectCaps_140C943F0` needed both the model index and the model interface pointer passed through their respective carry helpers. At the default flags this moved the word load at +0x23 from EDX to ECX and put the sign extension before the interface load. The 487-byte function went from 98.15% to exact. The other 19 callers retain their existing model lookup.
+
+### Quaternion multiplication and aliasing
+
+Under `/GL /LTCG /fp:precise`, `game/client/client_entity_offset.cpp` compiled to 343 bytes with an external quaternion multiply call. Keeping the recursive alias check in a local non-inlined function allowed the compiler to retain values in R10 and R11 across the call. The resulting caller matched all 346 bytes. Moving the recursive call into an inline helper taking a callback lost that register assignment. Share the distinct-output math in `mathlib/quaternion_multiply.h` and check the private multiply body against the 277-byte public version.
+
 ## Adding a finding
 
 Record the compiler version, complete flag delta, smallest source change, comparison case, emitted size or instruction difference, and a reproducible command or verified source path. Include counterexamples when a change has no effect. Keep probe results separate from observations on a single function.

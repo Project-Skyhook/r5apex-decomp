@@ -157,12 +157,70 @@ def capture_fields(block, data):
             yield f"ast_capture_{a}", (edited[:first] + line + edited[first:]).decode("utf-8")
 
 
-def edits(source):
+def widened_indices(block, data):
+    """Capture a repeated, immutable integer subscript before its first statement."""
+    hits = {}
+    for statement in block.get_children():
+        first = statement.extent.start.offset
+        for subscript in statement.walk_preorder():
+            if subscript.kind.name != "ARRAY_SUBSCRIPT_EXPR":
+                continue
+            operands = list(subscript.get_children())
+            if len(operands) != 2:
+                continue
+            ref = unwrap(operands[1])
+            if ref.kind.name != "DECL_REF_EXPR" or not ref.referenced:
+                continue
+            decl = ref.referenced
+            if decl.kind.name not in ("VAR_DECL", "PARM_DECL"):
+                continue
+            t = decl.type.get_canonical()
+            if not plain_integer(t) or not t.is_const_qualified() or not 0 < t.get_size() <= 4:
+                continue
+            if not decl.location.file or decl.location.file.name != "draft.cpp" or decl.extent.end.offset >= first:
+                continue
+            if decl.kind.name == "VAR_DECL" and decl.storage_class.name != "NONE":
+                continue
+            start, end = ref.extent.start.offset, ref.extent.end.offset
+            if data[start:end] != decl.spelling.encode() or data[start-1:end+1] != b"[" + data[start:end] + b"]":
+                continue
+            hits.setdefault(decl.location.offset, (first, decl, set()))[2].add((start, end))
+    for first, decl, spans in hits.values():
+        if len(spans) < 2:
+            continue
+        name = decl.spelling.encode()
+        local = name + b"Wide"
+        indent = data[data.rfind(b"\n", 0, first)+1:first]
+        # Never cross a label or a nested function boundary. Require a direct
+        # declaration in this block for locals to keep the scope unambiguous.
+        if (local in data or indent.strip() or re.search(rb"\b(?:goto|case|default)\b|#|\]\s*\(",
+                data[block.extent.start.offset:block.extent.end.offset])):
+            continue
+        if decl.kind.name == "VAR_DECL" and not any(
+                s.kind.name == "DECL_STMT" and any(c == decl for c in s.get_children())
+                for s in block.get_children()):
+            continue
+        kind = decl.type.get_canonical().kind.name
+        width = b"size_t" if kind in {"UINT", "ULONG", "USHORT", "UCHAR", "CHAR_U"} else b"ptrdiff_t"
+        text = data
+        for start, end in sorted(spans, reverse=True):
+            text = text[:start] + local + text[end:]
+        line = b"const " + width + b" " + local + b" = static_cast<" + width + b">(" + name + b");\n" + indent
+        yield f"ast_index_{first}_{decl.spelling}", (text[:first] + line + text[first:]).decode("utf-8")
+
+
+def index_edits(source):
+    names = re.findall(r"\[(\w+)\]", source)
+    if any(not n.isdigit() and names.count(n) > 1 for n in set(names)):
+        yield from edits(source, indices_only=True)
+
+
+def edits(source, *, indices_only=False):
     """Try typed edits within one compound statement at a time."""
     directives = vm.parse_source_directives(source)[3]
     if len(directives) != 1 or not directives[0].get("symbol"):
         return
-    if source.count("->") < 2:
+    if not indices_only and source.count("->") < 2:
         return
     ci, index, args = parser()
     data = source.encode("utf-8")
@@ -184,6 +242,9 @@ def edits(source):
                 continue
             for block in child.walk_preorder():
                 if block.kind.name != "COMPOUND_STMT":
+                    continue
+                if indices_only:
+                    yield from widened_indices(block, data)
                     continue
                 yield from capture_fields(block, data)
                 previous = None

@@ -87,3 +87,12 @@ class QueueTests(unittest.TestCase):
         variants = list(queue.variants(code, queue.MODES))
         self.assertEqual(variants[0], ("baseline", code))
         self.assertEqual(len(variants), len({text for _, text in variants}))
+
+    def test_retry_only_best_unsolved_improvements_above_floor(self):
+        def result(va, start, end, name):
+            return dict(va=va, baseline=start, pct=end, exact=end == 100, candidate=name)
+        rows = [result(1, 65, 78, "a"), result(1, 68, 92, "b"), result(2, 67, 99, "c"),
+                result(2, 68, 100, "d"), result(3, 20, 62, "e"), result(4, 78, 89, "f"),
+                dict(va=4, baseline=90, pct=90, exact=False), dict(skipped="No eligible edits")]
+        self.assertEqual(queue.improved_paths(rows, self.root, 72), [self.root / "b"])
+        self.assertEqual(queue.improved_paths(rows, self.root, 93), [])

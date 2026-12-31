@@ -43,14 +43,15 @@ struct Space { void (**table)(Space*, Geometry*); };
 
 extern "C" void* g_GeometryTable_1414BE238[];
 extern "C" void InitColliders_140A809D0();
-}
+extern "C" void* g_GeometryTable_14159C5D0[];
+extern "C" void InitDispatchTable_140F5B780();
 
-// @decomp va=0x140a81060 size=363 symbol=CombatGeometry_Ctor_140A81060 status=cleaned subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE Geometry* CombatGeometry_Ctor_140A81060(Geometry* self, Space* parent, int placeable)
+template<void** Table, void (*Init)()>
+static FORCEINLINE Geometry* InitGeometry(Geometry* self, Space* parent, int placeable)
 {
-    self->table = g_GeometryTable_1414BE238;
+    self->table = Table;
     self->owner = -1;
-    InitColliders_140A809D0();
+    Init();
     self->type = -1;
     self->flags = 0x4B;
     if (placeable)
@@ -98,4 +99,17 @@ extern "C" DECOMP_NOINLINE Geometry* CombatGeometry_Ctor_140A81060(Geometry* sel
     if (parent)
         parent->table[4](parent, self);
     return self;
+}
+}
+
+// @decomp va=0x140a81060 size=363 symbol=CombatGeometry_Ctor_140A81060 status=cleaned subsys=weapons_and_combat
+extern "C" DECOMP_NOINLINE Geometry* CombatGeometry_Ctor_140A81060(Geometry* self, Space* parent, int placeable)
+{
+    return InitGeometry<g_GeometryTable_1414BE238, InitColliders_140A809D0>(self, parent, placeable);
+}
+
+// @decomp va=0x140f5be10 size=363 symbol=ServerGeometry_Ctor_140F5BE10 status=cleaned subsys=particles
+extern "C" DECOMP_NOINLINE Geometry* ServerGeometry_Ctor_140F5BE10(Geometry* self, Space* parent, int placeable)
+{
+    return InitGeometry<g_GeometryTable_14159C5D0, InitDispatchTable_140F5B780>(self, parent, placeable);
 }

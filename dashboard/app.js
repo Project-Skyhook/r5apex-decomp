@@ -1,40 +1,72 @@
-/* r5apex.exe Decomp — Interactive 60fps Canvas2D Squarified Treemap Dashboard */
+/* r5apex.exe Decomp — Block Map 2.0 (60fps Flat Modern Canvas2D Dashboard) */
 
 (() => {
   "use strict";
 
+  const SUBSYS_DISPLAY = {
+    engine_core:        "Engine",
+    network:            "Networking",
+    files_and_rpak:     "Filesystem & RPak",
+    rendering:          "Renderer",
+    vgui_and_input:     "UI & Input (VGUI)",
+    physics:            "Physics",
+    client_entities:    "Client",
+    animation:          "Animation",
+    hud_and_rui:        "HUD & RUI",
+    weapons_and_combat: "Weapons & Combat",
+    particles:          "Particles & FX",
+    server_and_world:   "Server",
+    ai_and_nav:         "AI & NavMesh",
+    audio_and_miles:    "Audio (Miles)",
+    squirrel_vm:        "Squirrel VM",
+    origin_sdk:         "Origin SDK",
+    thirdparty_libs:    "Third-Party Libs",
+    crt_and_runtime:    "MSVC CRT",
+    startup_and_filler: "Startup & Stubs",
+  };
+
+  const SIZE_TIERS = [
+    { id: "tier_20k", name: "20 KB+ (Giants)", min: 20000, max: Infinity },
+    { id: "tier_6k",  name: "6 KB – 20 KB",    min: 6000,  max: 20000 },
+    { id: "tier_3k",  name: "3 KB – 6 KB",     min: 3000,  max: 6000 },
+    { id: "tier_1k",  name: "1 KB – 3 KB",     min: 1000,  max: 3000 },
+    { id: "tier_400", name: "400 B – 1 KB",    min: 400,   max: 1000 },
+    { id: "tier_sm",  name: "< 400 B",         min: 0,     max: 400 },
+  ];
+
   const STATUS_META = [
-    { code: 2, key: "cleaned",   label: "Cleaned up",        sub: "readable code",         color: "#49c964", counted: true },
-    { code: 1, key: "matched",   label: "Still to clean up", sub: "matched, but raw code", color: "#4fa3ff", counted: true },
-    { code: 3, key: "library",   label: "Library and filler",sub: "nothing to clean up",   color: "#9b5de5", counted: false },
-    { code: 4, key: "sdk",       label: "SDK or linker",     sub: "no C++ to write",       color: "#e69524", counted: false },
-    { code: 0, key: "unmatched", label: "Not matched yet",   sub: "",                      color: "#3b4758", counted: true },
+    { code: 2, key: "cleaned",   label: "Cleaned up",      sub: "readable byte-matched", color: "#22c55e", counted: true },
+    { code: 1, key: "matched",   label: "Raw matched",     sub: "needs cleanup",         color: "#38bdf8", counted: true },
+    { code: 0, key: "unmatched", label: "Not matched yet", sub: "remaining game code",   color: "#2e394a", counted: true },
+    { code: 3, key: "library",   label: "Library & stubs", sub: "excluded by default",   color: "#a855f7", counted: false },
+    { code: 4, key: "sdk",       label: "CRT & SDK",       sub: "excluded by default",   color: "#fb923c", counted: false },
   ];
 
   const STATUS_COLOR = {
-    0: "#3b4758",
-    1: "#4fa3ff",
-    2: "#49c964",
-    3: "#9b5de5",
-    4: "#e69524",
+    0: "#2b3646",
+    1: "#38bdf8",
+    2: "#22c55e",
+    3: "#a855f7",
+    4: "#fb923c",
   };
 
   const STATUS_NAME = {
     0: "Not matched yet",
-    1: "Still to clean up (matched)",
-    2: "Cleaned up",
-    3: "Library and filler",
-    4: "SDK or linker",
+    1: "Matched (raw C++)",
+    2: "Cleaned up (100%)",
+    3: "Library & stubs",
+    4: "CRT & SDK",
   };
 
   const SYM_COLOR = {
-    sdk_export: "#22d3ee", // skyhook-sdk or PE export
-    rtti:       "#60a5fa", // RTTI vtable method
-    crt:        "#9b5de5", // dynamic initializer / atexit
-    iat:        "#e69524", // IAT import thunk
-    auto:       "#2d3748", // unnamed sub_...
+    sdk_export: "#22d3ee",
+    rtti:       "#60a5fa",
+    crt:        "#a855f7",
+    iat:        "#fb923c",
+    auto:       "#263040",
   };
 
+  const WIP_COLOR = "#f59e0b";
   const REPO_URL = "https://github.com/Project-Skyhook/r5apex-decomp";
   const IS_LOCAL_SERVER =
     location.hostname === "127.0.0.1" ||
@@ -43,10 +75,15 @@
 
   const state = {
     data: null,
+    report: null,
     imgBase: 0x140000000n,
     mode: "matched",
+    layout: "subsystem",     // "subsystem" | "sizetier" | "memory"
     filter: "all",
-    focusSubsys: null,     // null or subsystem index
+    focusGroupKey: null,     // null or group key string (e.g. "sub:6" or "tier_20k")
+    focusRemaining: false,
+    glowWip: true,
+    showNonGame: false,
     zoom: 1.0,
     panX: 0,
     panY: 0,
@@ -57,10 +94,9 @@
     dragOriginPanY: 0,
     movedDuringDrag: false,
 
-    // Layout cache (in logical map coordinates before zoom/pan)
     mapWidth: 0,
     mapHeight: 0,
-    groupBoxes: [],        // [{ subIdx, x, y, w, h, headerH, funcs: [...] }]
+    groupBoxes: [],
     hoveredFunc: null,
     hoveredGroup: null,
     selectedFunc: null,
@@ -68,12 +104,19 @@
     highlightUntil: 0,
   };
 
-  // DOM refs
   const el = {
     canvas: document.getElementById("treemap-canvas"),
     viewport: document.getElementById("canvas-viewport"),
     loading: document.getElementById("loading-overlay"),
     tooltip: document.getElementById("tooltip"),
+    sidebar: document.getElementById("sidebar"),
+    sidebarToggle: document.getElementById("sidebar-toggle"),
+    hudCodePct: document.getElementById("hud-code-pct"),
+    hudFuncPct: document.getElementById("hud-func-pct"),
+    topProgress: document.getElementById("top-progress"),
+    chkFocus: document.getElementById("chk-focus"),
+    chkWip: document.getElementById("chk-wip"),
+    chkNonGame: document.getElementById("chk-nongame"),
     filterSelect: document.getElementById("filter-select"),
     zoomSlider: document.getElementById("zoom-slider"),
     fitBtn: document.getElementById("fit-btn"),
@@ -137,9 +180,37 @@
     return "0x" + (state.imgBase + BigInt(rva)).toString(16);
   }
 
+  function subName(sub) {
+    return SUBSYS_DISPLAY[sub.id] || sub.name;
+  }
+
   function funcName(row) {
     if (row[4]) return row[4];
     return "sub_" + (state.imgBase + BigInt(row[0])).toString(16);
+  }
+
+  function shortTileLabel(row) {
+    const raw = row[4];
+    if (raw) {
+      if (raw.includes("::")) {
+        const parts = raw.split("::");
+        return { top: parts[0], bottom: parts.slice(1).join("::") };
+      }
+      if (raw.includes("__")) {
+        const idx = raw.indexOf("__");
+        return { top: raw.slice(0, idx), bottom: raw.slice(idx + 2) };
+      }
+      const us = raw.indexOf("_");
+      if (us > 1 && us < 14 && !raw.startsWith("sub_")) {
+        return { top: raw.slice(0, us), bottom: raw.slice(us + 1) };
+      }
+      return { top: raw, bottom: "" };
+    }
+    if (row[5]) {
+      const base = row[5].split("/").pop().replace(/\.(cpp|c|h)$/i, "");
+      return { top: base, bottom: vaHex(row[0]) };
+    }
+    return { top: vaHex(row[0]), bottom: "" };
   }
 
   function classifySymbolKind(row) {
@@ -151,30 +222,117 @@
     return "sdk_export";
   }
 
-  function tileColor(row) {
+  const bands = [
+    ["Cleaned exact", STATUS_COLOR[2]], ["Raw exact", STATUS_COLOR[1]],
+    ["Draft ≥99%", "#facc45"], ["Draft 95–<99%", "#fb923c"],
+    ["Draft 80–<95%", "#b47348"], ["Draft <80%", "#e05c63"],
+    ["No compiled draft", "#303c4d"], ["Lib / SDK", STATUS_COLOR[3]],
+  ];
+
+  const draftMode = () => ["coverage", "remaining", "activity"].includes(state.mode);
+
+  function draft(row) {
+    const entry = row[3] === 0 && state.report && state.report.drafts[row[0]];
+    return entry && entry.target === row[1] ? entry : null;
+  }
+
+  function band(row) {
+    if (row[3]) return row[3] > 2 ? 7 : 2 - row[3];
+    const d = draft(row);
+    return !d ? 6 : d.pct >= 99 ? 2 : d.pct >= 95 ? 3 : d.pct >= 80 ? 4 : 5;
+  }
+
+  function isNearWip(row) {
+    if (row[3] !== 0) return false;
+    const d = draft(row);
+    return Boolean(d && d.pct >= 95);
+  }
+
+  function tileStyle(row) {
     if (state.mode === "symbols") {
-      return SYM_COLOR[classifySymbolKind(row)];
+      const k = classifySymbolKind(row);
+      const isUnnamed = k === "auto";
+      return {
+        color: SYM_COLOR[k],
+        alpha: state.focusRemaining ? (isUnnamed ? 0.95 : 0.16) : (isUnnamed ? 0.85 : 0.84),
+        accent: !isUnnamed && !state.focusRemaining ? SYM_COLOR[k] : null,
+        wipPct: 0,
+      };
     }
-    if (draftMode()) return bands[band(row)][1];
+    if (draftMode()) {
+      const b = band(row);
+      const d = draft(row);
+      const dimmed = state.focusRemaining && b < 2;
+      return {
+        color: bands[b][1],
+        alpha: dimmed ? 0.16 : (b === 6 ? 0.72 : 0.88),
+        accent: b === 2 || b === 3 ? bands[b][1] : null,
+        wipPct: d ? d.pct : 0,
+      };
+    }
+
     const st = row[3];
-    if (st === 0) {
-      // Subtle shade variation for unmatched tiles so dense regions stay visually crisp
-      const sz = row[1];
-      if (sz >= 4096) return "#45546a";
-      if (sz >= 1024) return "#3d4b5f";
-      if (sz >= 256)  return "#374355";
-      return "#313c4c";
+    if (st === 2) {
+      return {
+        color: STATUS_COLOR[2],
+        alpha: state.focusRemaining ? 0.14 : 0.80,
+        accent: state.focusRemaining ? null : "#4ade80",
+        wipPct: 0,
+      };
     }
-    return STATUS_COLOR[st] || "#3b4758";
+    if (st === 1) {
+      return {
+        color: STATUS_COLOR[1],
+        alpha: state.focusRemaining ? 0.18 : 0.84,
+        accent: state.focusRemaining ? null : "#7dd3fc",
+        wipPct: 0,
+      };
+    }
+    if (st === 3 || st === 4) {
+      return {
+        color: STATUS_COLOR[st],
+        alpha: state.focusRemaining ? 0.14 : 0.56,
+        accent: null,
+        wipPct: 0,
+      };
+    }
+    // Unmatched game code
+    const d = draft(row);
+    if (state.glowWip && d && d.pct >= 95) {
+      return {
+        color: WIP_COLOR,
+        alpha: 0.86,
+        accent: "#fbbf24",
+        wipPct: d.pct,
+      };
+    }
+    const sz = row[1];
+    const base = sz >= 4096 ? "#364459" : sz >= 1024 ? "#2e3a4c" : sz >= 256 ? "#273142" : "#212a38";
+    return {
+      color: base,
+      alpha: state.focusRemaining ? 1.0 : 0.92,
+      accent: null,
+      wipPct: 0,
+    };
+  }
+
+  function tileColor(row) {
+    return tileStyle(row).color;
   }
 
   function matchesFilter(row) {
     const f = state.filter;
-    if (state.mode === "remaining" && row[3] !== 0) return false;
+    const st = row[3];
+    if (state.mode === "remaining" && st !== 0) return false;
     if (state.mode === "activity" && !draft(row)) return false;
+
+    // Hide non-game (library/SDK) unless explicitly toggled on or filtered to them
+    const wantsNonGame = state.showNonGame || f === "library" || f === "sdk" || f === "band7" || f === "sym:crt" || f === "sym:iat";
+    if (!wantsNonGame && (st === 3 || st === 4)) return false;
+
+    if (f.startsWith("sym:")) return classifySymbolKind(row) === f.slice(4);
     if (f.startsWith("band")) return band(row) === Number(f.slice(4));
     if (f === "all") return true;
-    const st = row[3];
     if (f === "game") return st === 0 || st === 1 || st === 2;
     if (f === "unmatched") return st === 0;
     if (f === "matched") return st === 1;
@@ -192,7 +350,23 @@
     showToast._t = setTimeout(() => el.toast.classList.add("hidden"), ms);
   }
 
-  // ---- Squarified Treemap (Bruls, Huizing, van Wijk) ----
+  function roundRectPath(x, y, w, h, r) {
+    const rad = Math.min(r, w * 0.5, h * 0.5);
+    if (rad <= 0.4) {
+      ctx.beginPath();
+      ctx.rect(x, y, w, h);
+      return;
+    }
+    ctx.beginPath();
+    ctx.moveTo(x + rad, y);
+    ctx.arcTo(x + w, y, x + w, y + h, rad);
+    ctx.arcTo(x + w, y + h, x, y + h, rad);
+    ctx.arcTo(x, y + h, x, y, rad);
+    ctx.arcTo(x, y, x + w, y, rad);
+    ctx.closePath();
+  }
+
+  // ---- Squarified Treemap ----
   function squarify(items, x, y, w, h, getWeight) {
     const out = [];
     if (!items.length || w <= 0.5 || h <= 0.5) return out;
@@ -210,7 +384,7 @@
     const n = items.length;
 
     while (idx < n) {
-      const horiz = rw >= rh; // lay out vertical strip along left edge when wider
+      const horiz = rw >= rh;
       const side = horiz ? rh : rw;
       if (side <= 0.01) break;
       const side2 = side * side;
@@ -263,6 +437,26 @@
     return out;
   }
 
+  function computeGroupStats(list, sub) {
+    let bytes = 0, matchedBytes = 0, gameBytes = 0, namedCount = 0;
+    for (let i = 0; i < list.length; i++) {
+      const r = list[i];
+      bytes += r[1];
+      if (r[4]) namedCount++;
+      if (r[3] === 0 || r[3] === 1 || r[3] === 2) {
+        gameBytes += r[1];
+        if (r[3] === 1 || r[3] === 2) matchedBytes += r[1];
+      }
+    }
+    const isNonGame = sub && sub.priority === "low";
+    const pct = state.mode === "symbols"
+      ? (namedCount / Math.max(1, list.length)) * 100
+      : isNonGame
+        ? 100
+        : (matchedBytes / Math.max(1, gameBytes || bytes)) * 100;
+    return { bytes, matchedBytes, gameBytes, pct, isNonGame };
+  }
+
   // ---- Build Layout ----
   function computeLayout() {
     if (!state.data) return;
@@ -279,39 +473,104 @@
 
     const subs = state.data.subsystems;
     const allFuncs = state.data.functions;
-
-    // Group filtered functions by subsystem
-    const buckets = Array.from({ length: subs.length }, () => []);
-    for (let i = 0; i < allFuncs.length; i++) {
-      const row = allFuncs[i];
-      if (state.focusSubsys !== null && row[2] !== state.focusSubsys) continue;
-      if (!matchesFilter(row)) continue;
-      buckets[row[2]].push(row);
-    }
-
     const activeGroups = [];
-    for (let sIdx = 0; sIdx < subs.length; sIdx++) {
-      const list = buckets[sIdx];
-      if (!list.length) continue;
-      list.sort((a, b) => b[1] - a[1]); // largest functions first for clean squarification
-      let bytes = 0;
-      for (let i = 0; i < list.length; i++) bytes += list[i][1];
-      activeGroups.push({ subIdx: sIdx, sub: subs[sIdx], list, bytes });
+
+    if (state.layout === "sizetier") {
+      const buckets = SIZE_TIERS.map(() => []);
+      for (let i = 0; i < allFuncs.length; i++) {
+        const row = allFuncs[i];
+        if (!matchesFilter(row)) continue;
+        const sz = row[1];
+        for (let t = 0; t < SIZE_TIERS.length; t++) {
+          if (sz >= SIZE_TIERS[t].min && sz < SIZE_TIERS[t].max) {
+            if (state.focusGroupKey === null || state.focusGroupKey === SIZE_TIERS[t].id) {
+              buckets[t].push(row);
+            }
+            break;
+          }
+        }
+      }
+      for (let t = 0; t < SIZE_TIERS.length; t++) {
+        const list = buckets[t];
+        if (!list.length) continue;
+        list.sort((a, b) => b[1] - a[1]);
+        const st = computeGroupStats(list, null);
+        activeGroups.push({
+          key: SIZE_TIERS[t].id,
+          subIdx: null,
+          sub: null,
+          label: SIZE_TIERS[t].name,
+          description: `Functions sized ${SIZE_TIERS[t].name}`,
+          list,
+          bytes: st.bytes,
+          pct: st.pct,
+          isNonGame: false,
+          minRva: list[0][0],
+        });
+      }
+      // Keep largest tier first
+    } else {
+      const buckets = Array.from({ length: subs.length }, () => []);
+      for (let i = 0; i < allFuncs.length; i++) {
+        const row = allFuncs[i];
+        const key = "sub:" + row[2];
+        if (state.focusGroupKey !== null && state.focusGroupKey !== key) continue;
+        if (!matchesFilter(row)) continue;
+        buckets[row[2]].push(row);
+      }
+      for (let sIdx = 0; sIdx < subs.length; sIdx++) {
+        const list = buckets[sIdx];
+        if (!list.length) continue;
+        if (state.layout === "memory") {
+          list.sort((a, b) => a[0] - b[0]); // true .text VA order!
+        } else {
+          list.sort((a, b) => b[1] - a[1]); // largest first for clean squarification
+        }
+        const st = computeGroupStats(list, subs[sIdx]);
+        let minRva = Infinity;
+        for (let i = 0; i < list.length; i++) if (list[i][0] < minRva) minRva = list[i][0];
+        activeGroups.push({
+          key: "sub:" + sIdx,
+          subIdx: sIdx,
+          sub: subs[sIdx],
+          label: state.layout === "memory" ? `${vaHex(minRva)} · ${subName(subs[sIdx])}` : subName(subs[sIdx]),
+          description: subs[sIdx].description,
+          list,
+          bytes: st.bytes,
+          pct: st.pct,
+          isNonGame: st.isNonGame,
+          minRva,
+        });
+      }
+      if (state.layout === "memory") {
+        activeGroups.sort((a, b) => a.minRva - b.minRva);
+      } else {
+        activeGroups.sort((a, b) => b.bytes - a.bytes);
+      }
     }
-    activeGroups.sort((a, b) => b.bytes - a.bytes);
 
     const pad = 6;
-    const outer = squarify(
-      activeGroups,
-      pad,
-      pad,
-      W - pad * 2,
-      H - pad * 2,
-      (g) => g.bytes
-    );
+    let outer;
+    if (state.layout === "memory" && state.focusGroupKey === null && activeGroups.length > 1) {
+      // Horizontal address-ordered strips
+      const totalB = activeGroups.reduce((s, g) => s + g.bytes, 0) || 1;
+      const availH = H - pad * 2;
+      outer = [];
+      let cy = pad;
+      for (let i = 0; i < activeGroups.length; i++) {
+        const g = activeGroups[i];
+        const minH = Math.min(28, availH / activeGroups.length);
+        const gh = i === activeGroups.length - 1 ? Math.max(minH, pad + availH - cy) : Math.max(minH, (g.bytes / totalB) * availH);
+        if (cy >= pad + availH - 2) break;
+        outer.push({ item: g, x: pad, y: cy, w: W - pad * 2, h: Math.min(gh, pad + availH - cy) });
+        cy += gh;
+      }
+    } else {
+      outer = squarify(activeGroups, pad, pad, W - pad * 2, H - pad * 2, (g) => g.bytes);
+    }
 
-    const groupGap = 5;
-    const headerH = 22;
+    const groupGap = 6;
+    const headerH = 25;
     const built = [];
 
     for (const gRect of outer) {
@@ -319,24 +578,28 @@
       const gy = gRect.y + groupGap * 0.5;
       const gw = Math.max(1, gRect.w - groupGap);
       const gh = Math.max(1, gRect.h - groupGap);
-      const bodyY = gy + headerH;
-      const bodyH = Math.max(1, gh - headerH - 2);
-      const bodyX = gx + 1;
-      const bodyW = Math.max(1, gw - 2);
+      const showHeader = gh > 34 && gw > 60;
+      const effHeader = showHeader ? headerH : 0;
+      const bodyX = gx + 3;
+      const bodyY = gy + effHeader + 3;
+      const bodyW = Math.max(1, gw - 6);
+      const bodyH = Math.max(1, gh - effHeader - 6);
 
       const fnRects = squarify(gRect.item.list, bodyX, bodyY, bodyW, bodyH, (r) => r[1]);
       built.push({
+        key: gRect.item.key,
         subIdx: gRect.item.subIdx,
         sub: gRect.item.sub,
+        label: gRect.item.label,
+        description: gRect.item.description,
+        bytes: gRect.item.bytes,
+        pct: gRect.item.pct,
+        isNonGame: gRect.item.isNonGame,
         x: gx,
         y: gy,
         w: gw,
         h: gh,
-        headerH,
-        bodyX,
-        bodyY,
-        bodyW,
-        bodyH,
+        headerH: effHeader,
         funcs: fnRects,
       });
     }
@@ -345,14 +608,14 @@
     render();
   }
 
-  // ---- Canvas Render ----
+  // ---- Canvas Render (Crisp Flat Modern Blocks) ----
   function render() {
     const W = state.mapWidth;
     const H = state.mapHeight;
     if (!W || !H) return;
 
     ctx.save();
-    ctx.fillStyle = "#090d12";
+    ctx.fillStyle = "#080c12";
     ctx.fillRect(0, 0, W, H);
 
     ctx.translate(state.panX, state.panY);
@@ -366,96 +629,194 @@
 
     const now = performance.now();
     let highlightedRect = null;
+    const groupRadius = 7 * invZoom;
 
     for (let gi = 0; gi < state.groupBoxes.length; gi++) {
       const g = state.groupBoxes[gi];
       if (g.x + g.w < viewX0 || g.x > viewX1 || g.y + g.h < viewY0 || g.y > viewY1) continue;
 
-      // Group background & border
-      ctx.fillStyle = "#121821";
-      ctx.fillRect(g.x, g.y, g.w, g.h);
-
-      // Header bar
       const isHoverHeader = state.hoveredGroup === g;
-      ctx.fillStyle = isHoverHeader ? "#1c2635" : "#151c27";
-      ctx.fillRect(g.x, g.y, g.w, g.headerH);
 
-      // Draw function tiles inside group
+      // Rounded elevated group container
+      roundRectPath(g.x, g.y, g.w, g.h, groupRadius);
+      ctx.fillStyle = "#111722";
+      ctx.fill();
+      ctx.strokeStyle = isHoverHeader ? "#3b82f6" : "#1f2a3a";
+      ctx.lineWidth = (isHoverHeader ? 1.4 : 1) * invZoom;
+      ctx.stroke();
+
+      // Group header bar
+      if (g.headerH > 0) {
+        const sw = g.w * state.zoom;
+        if (sw > 46) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(g.x + 1 * invZoom, g.y + 1 * invZoom, g.w - 2 * invZoom, g.headerH);
+          ctx.clip();
+
+          if (isHoverHeader) {
+            ctx.fillStyle = "#182233";
+            ctx.fillRect(g.x + 1 * invZoom, g.y + 1 * invZoom, g.w - 2 * invZoom, g.headerH - 2 * invZoom);
+          }
+
+          const fontScale = Math.min(1, 1 / Math.sqrt(state.zoom));
+          const fs = Math.max(9.5, 11.5 * fontScale);
+          const ty = g.y + g.headerH * 0.48;
+          const pctText = draftMode() ? `${fmtInt(g.funcs.length)}` : `${Math.round(g.pct)}%`;
+
+          ctx.font = `600 ${fs}px ui-monospace, SFMono-Regular, Consolas, monospace`;
+          const pctW = ctx.measureText(pctText).width;
+          const showPct = g.w > pctW + 44 * invZoom;
+
+          ctx.textBaseline = "middle";
+          ctx.font = `600 ${fs}px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+          ctx.fillStyle = "#e6edf3";
+          const maxLabelW = showPct ? g.w - pctW - 20 * invZoom : g.w - 14 * invZoom;
+          ctx.fillText(g.label, g.x + 8 * invZoom, ty, Math.max(10, maxLabelW));
+
+          if (showPct) {
+            ctx.font = `600 ${fs}px ui-monospace, SFMono-Regular, Consolas, monospace`;
+            ctx.fillStyle = state.mode === "symbols" ? "#22d3ee" : (g.isNonGame ? "#9aa7b8" : "#4ade80");
+            ctx.fillText(pctText, g.x + g.w - pctW - 8 * invZoom, ty);
+          }
+
+          // Clean 2px progress track under header
+          const trackY = g.y + g.headerH - 2 * invZoom;
+          const trackX = g.x + 7 * invZoom;
+          const trackW = Math.max(0, g.w - 14 * invZoom);
+          ctx.fillStyle = "#1e293b";
+          ctx.fillRect(trackX, trackY, trackW, 1.8 * invZoom);
+          ctx.fillStyle = state.mode === "symbols" ? "#22d3ee" : (g.isNonGame ? "#a855f7" : "#22c55e");
+          ctx.globalAlpha = g.isNonGame && state.mode !== "symbols" ? 0.55 : 0.88;
+          ctx.fillRect(trackX, trackY, trackW * Math.min(1, Math.max(0, g.pct / 100)), 1.8 * invZoom);
+          ctx.globalAlpha = 1;
+          ctx.restore();
+        }
+      }
+
+      // Draw flat modern function tiles inside group
       const funcs = g.funcs;
       for (let fi = 0; fi < funcs.length; fi++) {
         const fr = funcs[fi];
         if (fr.x + fr.w < viewX0 || fr.x > viewX1 || fr.y + fr.h < viewY0 || fr.y > viewY1) continue;
-        const row = fr.item;
-        ctx.fillStyle = tileColor(row);
 
+        const row = fr.item;
+        const sty = tileStyle(row);
         const sw = fr.w * state.zoom;
         const sh = fr.h * state.zoom;
-        if (sw >= 3 && sh >= 3) {
-          const inset = 0.5 * invZoom;
-          ctx.fillRect(fr.x + inset, fr.y + inset, Math.max(0.4 * invZoom, fr.w - inset * 2), Math.max(0.4 * invZoom, fr.h - inset * 2));
+
+        if (sw < 6 || sh < 6) {
+          // Tiny tiles: clean borderless mosaic (zero muddy dark borders)
+          const tinyPad = (sw >= 3 && sh >= 3) ? 0.35 * invZoom : 0;
+          ctx.fillStyle = sty.color;
+          ctx.globalAlpha = sty.alpha;
+          ctx.fillRect(
+            fr.x + tinyPad,
+            fr.y + tinyPad,
+            Math.max(0.5 * invZoom, fr.w - tinyPad * 2),
+            Math.max(0.5 * invZoom, fr.h - tinyPad * 2)
+          );
+          ctx.globalAlpha = 1;
         } else {
-          ctx.fillRect(fr.x, fr.y, fr.w, fr.h);
+          // Medium & large tiles: flat rounded tile + hairline border + accents
+          const isLarge = sw >= 18 && sh >= 18;
+          const pad = (isLarge ? 1.25 : 0.75) * invZoom;
+          const rx = fr.x + pad;
+          const ry = fr.y + pad;
+          const rw = Math.max(1 * invZoom, fr.w - pad * 2);
+          const rh = Math.max(1 * invZoom, fr.h - pad * 2);
+          const rad = (isLarge ? 3.5 : 1.8) * invZoom;
+
+          roundRectPath(rx, ry, rw, rh, rad);
+          ctx.fillStyle = sty.color;
+          ctx.globalAlpha = sty.alpha;
+          ctx.fill();
+          ctx.globalAlpha = 1;
+
+          // Left status accent bar & WIP mini progress bar (clipped to tile)
+          if (isLarge && (sty.accent || sty.wipPct > 0 || (sw >= 72 && sh >= 26))) {
+            ctx.save();
+            roundRectPath(rx, ry, rw, rh, rad);
+            ctx.clip();
+
+            if (sty.accent && sw >= 42 && sh >= 22) {
+              ctx.fillStyle = sty.accent;
+              ctx.fillRect(rx, ry, 2.8 * invZoom, rh);
+            }
+
+            if (sty.wipPct > 0 && sw >= 54 && sh >= 32) {
+              const barH = 2.8 * invZoom;
+              const barY = ry + rh - 5 * invZoom;
+              const barX = rx + 6 * invZoom;
+              const barW = Math.max(0, rw - 12 * invZoom);
+              ctx.fillStyle = "rgba(0, 0, 0, 0.35)";
+              ctx.fillRect(barX, barY, barW, barH);
+              ctx.fillStyle = "rgba(255, 255, 255, 0.88)";
+              ctx.fillRect(barX, barY, barW * (sty.wipPct / 100), barH);
+            }
+
+            // Readable 2-line label on large blocks
+            if (sw >= 72 && sh >= 26) {
+              const lbl = shortTileLabel(row);
+              const sizeTxt = fmtBytes(row[1]);
+              const textX = rx + (sty.accent ? 7 : 5) * invZoom;
+              const maxTW = Math.max(10 * invZoom, rw - (sty.accent ? 12 : 10) * invZoom);
+              const fs = 11.5 * invZoom;
+
+              ctx.textBaseline = "top";
+              ctx.fillStyle = "#f8fafc";
+              ctx.font = `600 ${fs}px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+              ctx.fillText(lbl.top, textX, ry + 4 * invZoom, maxTW);
+
+              if (sh >= 42 && lbl.bottom) {
+                ctx.fillStyle = "rgba(241, 245, 249, 0.84)";
+                ctx.font = `500 ${10.5 * invZoom}px ui-monospace, SFMono-Regular, Consolas, monospace`;
+                ctx.fillText(lbl.bottom, textX, ry + 18.5 * invZoom, maxTW);
+                if (sh >= 58) {
+                  ctx.fillStyle = "rgba(226, 232, 240, 0.68)";
+                  ctx.fillText(sizeTxt, textX, ry + 32.5 * invZoom, maxTW);
+                }
+              } else if (sh >= 36) {
+                ctx.fillStyle = "rgba(226, 232, 240, 0.72)";
+                ctx.font = `500 ${10.5 * invZoom}px ui-monospace, SFMono-Regular, Consolas, monospace`;
+                ctx.fillText(sizeTxt, textX, ry + 18.5 * invZoom, maxTW);
+              }
+            }
+
+            ctx.restore();
+          }
+
+          // Subtle crisp hairline border
+          if (isLarge) {
+            roundRectPath(rx + 0.5 * invZoom, ry + 0.5 * invZoom, Math.max(0, rw - invZoom), Math.max(0, rh - invZoom), rad);
+            ctx.strokeStyle = sty.wipPct > 0 ? "rgba(251, 191, 36, 0.65)" : "rgba(255, 255, 255, 0.08)";
+            ctx.lineWidth = 0.9 * invZoom;
+            ctx.stroke();
+          }
         }
 
         if (state.highlightedRva !== null && row[0] === state.highlightedRva) {
           highlightedRect = fr;
         }
       }
-
-      // Outer border around group
-      ctx.strokeStyle = isHoverHeader ? "#4fa3ff" : "#253041";
-      ctx.lineWidth = invZoom;
-      ctx.strokeRect(g.x, g.y, g.w, g.h);
-
-      // Header label text (clipped to header width)
-      const screenHeaderW = g.w * state.zoom;
-      if (screenHeaderW > 42) {
-        ctx.save();
-        ctx.beginPath();
-        ctx.rect(g.x + 2, g.y, g.w - 4, g.headerH);
-        ctx.clip();
-
-        const pctVal =
-          state.mode === "symbols"
-            ? Math.round((countNamed(g.funcs) / Math.max(1, g.funcs.length)) * 100)
-            : Math.round(g.sub.matched_code_pct);
-        const label = draftMode() ? `${g.sub.name} · ${fmtInt(g.funcs.length)}` : `${g.sub.name} ${pctVal}%`;
-
-        ctx.font = `600 ${Math.max(9.5, 11.5 * Math.min(1, 1 / Math.sqrt(state.zoom)))}px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
-        ctx.fillStyle = "#e6edf3";
-        ctx.textBaseline = "middle";
-        const ty = g.y + g.headerH * 0.52;
-        ctx.fillText(label, g.x + 6, ty);
-
-        const labelW = ctx.measureText(label).width;
-        // Little expand arrow icon "↗"
-        if (state.focusSubsys === null && g.w - labelW > 22) {
-          ctx.fillStyle = "#8b9bb0";
-          ctx.fillText("↗", g.x + 10 + labelW, ty);
-        }
-        // Low priority badge like the screenshot
-        if (g.sub.priority === "low" && g.w - labelW > 170) {
-          ctx.fillStyle = "#6e7d91";
-          ctx.font = `500 ${Math.max(8.5, 10 * Math.min(1, 1 / Math.sqrt(state.zoom)))}px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
-          ctx.fillText("LOW PRIORITY · NO WORK NEEDED YET", g.x + 26 + labelW, ty);
-        }
-        ctx.restore();
-      }
     }
 
-    // Hovered function crisp white outline
+    // Crisp hover spotlight ring
     if (state.hoveredFunc) {
       const fr = state.hoveredFunc;
+      const pad = 0.8 * invZoom;
+      roundRectPath(fr.x + pad, fr.y + pad, Math.max(invZoom, fr.w - pad * 2), Math.max(invZoom, fr.h - pad * 2), 3 * invZoom);
       ctx.strokeStyle = "#ffffff";
-      ctx.lineWidth = 1.6 * invZoom;
-      ctx.strokeRect(fr.x, fr.y, fr.w, fr.h);
+      ctx.lineWidth = 1.8 * invZoom;
+      ctx.stroke();
     }
 
     // Highlighted search target
     if (highlightedRect) {
+      roundRectPath(highlightedRect.x - invZoom, highlightedRect.y - invZoom, highlightedRect.w + 2 * invZoom, highlightedRect.h + 2 * invZoom, 3.5 * invZoom);
       ctx.strokeStyle = "#fbbf24";
       ctx.lineWidth = 2.4 * invZoom;
-      ctx.strokeRect(highlightedRect.x - invZoom, highlightedRect.y - invZoom, highlightedRect.w + 2 * invZoom, highlightedRect.h + 2 * invZoom);
+      ctx.stroke();
       if (now < state.highlightUntil) {
         requestAnimationFrame(render);
       }
@@ -464,22 +825,12 @@
     ctx.restore();
   }
 
-  function countNamed(fnRects) {
-    let n = 0;
-    for (let i = 0; i < fnRects.length; i++) {
-      if (fnRects[i].item[4]) n++;
-    }
-    return n;
-  }
-
   // ---- Hit Testing ----
   function screenToMap(clientX, clientY) {
     const r = el.canvas.getBoundingClientRect();
-    const sx = clientX - r.left;
-    const sy = clientY - r.top;
     return {
-      x: (sx - state.panX) / state.zoom,
-      y: (sy - state.panY) / state.zoom,
+      x: (clientX - r.left - state.panX) / state.zoom,
+      y: (clientY - r.top - state.panY) / state.zoom,
     };
   }
 
@@ -487,7 +838,7 @@
     for (let gi = 0; gi < state.groupBoxes.length; gi++) {
       const g = state.groupBoxes[gi];
       if (mx >= g.x && mx <= g.x + g.w && my >= g.y && my <= g.y + g.h) {
-        if (my <= g.y + g.headerH) {
+        if (g.headerH > 0 && my <= g.y + g.headerH) {
           return { type: "header", group: g };
         }
         const funcs = g.funcs;
@@ -503,29 +854,21 @@
     return null;
   }
 
-  const bands = [
-    ["Cleaned exact", STATUS_COLOR[2]], ["Other exact", STATUS_COLOR[1]],
-    ["Draft ≥99%", "#facc45"], ["Draft 95–<99%", "#fb923c"],
-    ["Draft 80–<95%", "#ab7046"], ["Draft <80%", "#e05c63"],
-    ["No compiled draft", "#46556a"], ["Library / SDK", STATUS_COLOR[3]],
-  ];
-  const draftMode = () => ["coverage", "remaining", "activity"].includes(state.mode);
-  function draft(row) {
-    const entry = row[3] === 0 && state.report?.drafts[row[0]];
-    return entry && entry.target === row[1] ? entry : null;
-  }
-  function band(row) {
-    if (row[3]) return row[3] > 2 ? 7 : 2 - row[3];
-    const d = draft(row);
-    return !d ? 6 : d.pct >= 99 ? 2 : d.pct >= 95 ? 3 : d.pct >= 80 ? 4 : 5;
-  }
-
   const originalOptions = el.filterSelect.innerHTML;
   function updateFilters() {
     state.filter = "all";
     el.filterSelect.innerHTML = originalOptions;
+    if (state.mode === "symbols") {
+      el.filterSelect.innerHTML = '<option value="all">All symbols</option>';
+      el.filterSelect.add(new Option("SDK & PE exports", "sym:sdk_export"));
+      el.filterSelect.add(new Option("RTTI vtables", "sym:rtti"));
+      el.filterSelect.add(new Option("CRT startup / dtor", "sym:crt"));
+      el.filterSelect.add(new Option("IAT import thunks", "sym:iat"));
+      el.filterSelect.add(new Option("Unnamed (sub_...)", "sym:auto"));
+      return;
+    }
     if (!draftMode()) return;
-    el.filterSelect.innerHTML = '<option value="all">all in view</option>';
+    el.filterSelect.innerHTML = '<option value="all">All in view</option>';
     bands.forEach(([label], i) => {
       if (state.mode === "remaining" && (i < 2 || i > 6)) return;
       if (state.mode === "activity" && (i < 2 || i > 5)) return;
@@ -533,12 +876,29 @@
     });
   }
 
+  function renderTopBarProgress() {
+    if (!state.data) return;
+    const { summary } = state.data;
+    const mainPct = state.showNonGame ? summary.matched_code_all_pct : summary.matched_code_pct;
+    const fnPct = state.showNonGame ? summary.matched_funcs_all_pct : summary.matched_funcs_pct;
+    el.hudCodePct.textContent = `${mainPct.toFixed(2)}%`;
+    el.hudCodePct.style.color = "#4ade80";
+    el.hudFuncPct.textContent = `${fnPct.toFixed(1)}% funcs`;
+
+    const denom = Math.max(1, state.showNonGame ? summary.all_bytes : summary.game_bytes);
+    const segs = state.showNonGame ? [2, 1, 3, 4, 0] : [2, 1, 0];
+    el.topProgress.innerHTML = segs.map((code) => {
+      const w = (summary.bytes_by_status[code] / denom) * 100;
+      return w > 0 ? `<div class="top-progress-seg" style="width:${w}%;background:${STATUS_COLOR[code]}"></div>` : "";
+    }).join("");
+  }
+
   function renderCoverage() {
     const { functions, summary } = state.data;
     const panel = document.getElementById("coverage-panel");
     const activity = state.mode === "activity";
     const remaining = state.mode === "remaining";
-    const groups = bands.map(() => ({bytes: 0, count: 0}));
+    const groups = bands.map(() => ({ bytes: 0, count: 0 }));
     let weighted = 0;
     const drafts = [];
     for (const row of functions) {
@@ -553,31 +913,37 @@
     }
     function sum(start, end) {
       return groups.slice(start, end).reduce((a, v) =>
-        ({bytes: a.bytes + v.bytes, count: a.count + v.count}), {bytes: 0, count: 0});
+        ({ bytes: a.bytes + v.bytes, count: a.count + v.count }), { bytes: 0, count: 0 });
     }
-    const pct = n => (100 * n / summary.game_bytes).toFixed(2) + "%";
+    const pct = (n) => (100 * n / summary.game_bytes).toFixed(2) + "%";
     const main = activity ? sum(2, 6) : remaining ? sum(2, 7) : sum(0, 4);
     el.sidebarModeTitle.textContent = activity ? "Draft activity" : remaining ? "Remaining work" : "Reconstruction";
     el.updatedLabel.textContent = "Scan " + new Date(state.report.generated_at).toLocaleDateString();
     el.headlineCodePct.textContent = pct(main.bytes);
     el.headlineCodeAllPct.textContent = fmtBytes(main.bytes);
-    el.headlineCodeCaption.textContent = activity ? "of game code has an unpromoted draft" :
-      remaining ? "of game code still needs an exact match" : "of game code is exact or has a ≥95% draft";
+    el.headlineCodeCaption.textContent = activity
+      ? "of game code has an unpromoted draft"
+      : remaining
+        ? "of game code still needs an exact match"
+        : "of game code is exact or has a ≥95% draft";
     el.headlineFuncPct.textContent = (100 * main.count / summary.game_funcs).toFixed(2) + "%";
     el.headlineFuncAllPct.textContent = "";
-    el.headlineFuncCaption.textContent = fmtInt(main.count) + " of " + fmtInt(summary.game_funcs) + " functions";
+    el.headlineFuncCaption.textContent = fmtInt(main.count) + " of " + fmtInt(summary.game_funcs) + " funcs";
+
     const line = (label, group, color) => `<div class="coverage-line">
       <span><i style="background:${color}"></i>${label}</span>
       <b>${fmtInt(group.count)}</b><b>${pct(group.bytes)}</b></div>`;
     const header = '<div class="coverage-line"><span>Game code</span><span>Funcs</span><span>Bytes</span></div>';
+
     panel.innerHTML = header + [["Exact", 2], ["≥99%", 3], ["≥95%", 4], ["Attempted", 6]]
       .map(([name, end]) => line(name, sum(0, end), bands[end - 1][1])).join("") +
       `<p>Weighted similarity <strong>${pct(weighted)}</strong></p>
-      <small>Each threshold includes exact matches. Similarity weights the best draft by target size and scores missing drafts zero. It estimates byte similarity only.</small>`;
+      <small>Each threshold includes exact matches. Similarity estimates byte closeness only.</small>`;
+
     if (activity || remaining) {
       panel.innerHTML = activity
-        ? "<strong>Recently edited drafts</strong><p>Best variant per address, ordered by file modification time.</p>"
-        : "<strong>Closest drafts</strong><p>Ranked by similarity, then target size. All still need verification.</p>";
+        ? "<strong>Recently edited drafts</strong><p>Best variant per address by file modification time.</p>"
+        : "<strong>Closest drafts</strong><p>Ranked by similarity, then target size.</p>";
       const ordered = drafts.filter(matchesFilter).sort((a, b) => activity
         ? draft(b).updated - draft(a).updated
         : draft(b).pct - draft(a).pct || b[1] - a[1]);
@@ -603,7 +969,7 @@
               new Date(d.updated * 1000).toISOString()].join(","));
           }
           const link = document.createElement("a");
-          link.href = URL.createObjectURL(new Blob([lines.join("\r\n")], {type: "text/csv"}));
+          link.href = URL.createObjectURL(new Blob([lines.join("\r\n")], { type: "text/csv" }));
           link.download = "drafts-" + state.filter + ".csv";
           link.click();
           setTimeout(() => URL.revokeObjectURL(link.href), 1000);
@@ -611,6 +977,7 @@
         panel.appendChild(download);
       }
     }
+
     el.stackedBar.innerHTML = "";
     el.legendList.innerHTML = header;
     const barBytes = remaining || activity ? main.bytes : summary.game_bytes;
@@ -628,8 +995,6 @@
       };
       el.legendList.appendChild(button);
     });
-    if (!activity && !remaining) el.legendList.insertAdjacentHTML("beforeend",
-      '<small style="color:#bf96f8">Purple library and SDK tiles are excluded.</small>');
   }
 
   // ---- Sidebar Rendering ----
@@ -637,7 +1002,8 @@
     if (!state.data) return;
     const { meta, summary, functions } = state.data;
 
-    el.updatedLabel.textContent = `Updated ${meta.updated_display || meta.updated_at}`;
+    renderTopBarProgress();
+    el.updatedLabel.textContent = meta.updated_display || meta.updated_at;
     el.metaBinary.textContent = `${meta.binary_name} (${fmtBytes(summary.all_bytes)})`;
     el.metaExpectedCc.textContent = meta.expected_compiler;
     el.metaActiveCc.textContent = meta.active_compiler;
@@ -645,23 +1011,24 @@
     document.getElementById("sidebar-explainer").hidden = draftMode();
     document.getElementById("coverage-panel").hidden = !draftMode();
     if (draftMode()) return renderCoverage();
+
     if (state.mode === "matched") {
       el.sidebarModeTitle.textContent = "Matched C++";
       const mainPct = summary.matched_code_pct;
-      el.headlineCodePct.textContent = mainPct === 0 || mainPct === 100 ? `${mainPct}%` : `${mainPct.toFixed(2)}%`;
+      el.headlineCodePct.textContent = `${mainPct.toFixed(2)}%`;
       el.headlineCodeAllPct.textContent = `(${summary.matched_code_all_pct.toFixed(2)}%)`;
-      el.headlineCodeCaption.textContent = "of the game's code matches byte for byte";
+      el.headlineCodeCaption.textContent = "of game code matches byte for byte";
 
       const fnPct = summary.matched_funcs_pct;
-      el.headlineFuncPct.textContent = fnPct === 0 || fnPct === 100 ? `${fnPct}%` : `${fnPct.toFixed(2)}%`;
+      el.headlineFuncPct.textContent = `${fnPct.toFixed(2)}%`;
       el.headlineFuncAllPct.textContent = `(${summary.matched_funcs_all_pct.toFixed(2)}%)`;
-      el.headlineFuncCaption.textContent = `of its functions · ${fmtInt(summary.matched_funcs)} of ${fmtInt(summary.game_funcs)}`;
+      el.headlineFuncCaption.textContent = `of funcs · ${fmtInt(summary.matched_funcs)} / ${fmtInt(summary.game_funcs)}`;
 
-      // Stacked bar (proportions of all code bytes)
-      const barOrder = [2, 1, 3, 4, 0];
+      const barOrder = state.showNonGame ? [2, 1, 3, 4, 0] : [2, 1, 0];
+      const barDenom = Math.max(1, state.showNonGame ? summary.all_bytes : summary.game_bytes);
       el.stackedBar.innerHTML = "";
       for (const code of barOrder) {
-        const w = (summary.bytes_by_status[code] / Math.max(1, summary.all_bytes)) * 100;
+        const w = (summary.bytes_by_status[code] / barDenom) * 100;
         if (w <= 0) continue;
         const seg = document.createElement("div");
         seg.className = "progress-seg";
@@ -670,8 +1037,39 @@
         el.stackedBar.appendChild(seg);
       }
 
-      // Legend rows matching reference screenshot
       el.legendList.innerHTML = "";
+      // Show Near-Match WIP count row when glowWip is on & drafts.json is loaded
+      if (state.glowWip && state.report) {
+        let wipCnt = 0, wipBytes = 0;
+        for (let i = 0; i < functions.length; i++) {
+          if (isNearWip(functions[i])) {
+            wipCnt++;
+            wipBytes += functions[i][1];
+          }
+        }
+        if (wipCnt > 0) {
+          const wPct = (wipBytes / Math.max(1, summary.game_bytes)) * 100;
+          const row = document.createElement("div");
+          row.className = "legend-row";
+          row.title = "Switch to Reconstruction to filter near-match drafts";
+          row.addEventListener("click", () => document.querySelector('[data-mode="remaining"]').click());
+          row.innerHTML = `
+            <div class="legend-left">
+              <span class="legend-swatch" style="background:${WIP_COLOR}"></span>
+              <div>
+                <div class="legend-name">Near-match WIP</div>
+                <div class="legend-sub">≥95% similarity</div>
+              </div>
+            </div>
+            <div class="legend-right">
+              <div class="legend-pct">${wPct.toFixed(2)}% <span>of code</span></div>
+              <div class="legend-count">${fmtInt(wipCnt)} funcs</div>
+            </div>
+          `;
+          el.legendList.appendChild(row);
+        }
+      }
+
       for (const item of STATUS_META) {
         const c = item.code;
         const count = summary.count_by_status[c];
@@ -682,6 +1080,10 @@
         row.className = "legend-row";
         row.title = `Click to filter: ${item.label}`;
         row.addEventListener("click", () => {
+          if ((item.key === "library" || item.key === "sdk") && !state.showNonGame) {
+            state.showNonGame = true;
+            el.chkNonGame.checked = true;
+          }
           el.filterSelect.value = state.filter === item.key ? "all" : item.key;
           state.filter = el.filterSelect.value;
           computeLayout();
@@ -699,16 +1101,15 @@
             ${
               item.counted
                 ? `<div class="legend-pct">${codePct.toFixed(2)}% <span>of code</span></div>
-                   <div class="legend-funcs">${funcPct.toFixed(2)}% <span>of functions</span></div>`
+                   <div class="legend-funcs">${funcPct.toFixed(2)}% <span>funcs</span></div>`
                 : `<div class="legend-not-counted">not counted</div>`
             }
-            <div class="legend-count">${fmtInt(count)} functions</div>
+            <div class="legend-count">${fmtInt(count)} funcs</div>
           </div>
         `;
         el.legendList.appendChild(row);
       }
     } else {
-      // Symbols map mode
       el.sidebarModeTitle.textContent = "Symbols map";
       const counts = { sdk_export: 0, rtti: 0, crt: 0, iat: 0, auto: 0 };
       const bytes = { sdk_export: 0, rtti: 0, crt: 0, iat: 0, auto: 0 };
@@ -724,20 +1125,26 @@
 
       el.headlineCodePct.textContent = `${namedBytePct.toFixed(1)}%`;
       el.headlineCodeAllPct.textContent = `(${fmtBytes(namedBytes)})`;
-      el.headlineCodeCaption.textContent = "of binary code already has a resolved symbol";
+      el.headlineCodeCaption.textContent = "of binary code has a resolved symbol";
       el.headlineFuncPct.textContent = `${namedFnPct.toFixed(1)}%`;
       el.headlineFuncAllPct.textContent = "";
-      el.headlineFuncCaption.textContent = `of functions · ${fmtInt(namedCount)} of ${fmtInt(functions.length)}`;
+      el.headlineFuncCaption.textContent = `${fmtInt(namedCount)} / ${fmtInt(functions.length)} funcs`;
+
+      // Sync top HUD to Symbols %
+      el.hudCodePct.textContent = `${namedBytePct.toFixed(1)}%`;
+      el.hudCodePct.style.color = "#22d3ee";
+      el.hudFuncPct.textContent = `${namedFnPct.toFixed(1)}% named`;
 
       const symItems = [
         { key: "sdk_export", label: "SDK & PE exports", sub: "skyhook-sdk + exports", color: SYM_COLOR.sdk_export },
-        { key: "rtti",       label: "RTTI vtables",     sub: "3,015 class vtables",   color: SYM_COLOR.rtti },
+        { key: "rtti",       label: "RTTI vtables",     sub: "class virtual methods", color: SYM_COLOR.rtti },
         { key: "crt",        label: "CRT startup / dtor", sub: ".CRT$XCU & atexit",   color: SYM_COLOR.crt },
         { key: "iat",        label: "IAT import thunks",sub: "DLL jump stubs",        color: SYM_COLOR.iat },
         { key: "auto",       label: "Unnamed (sub_...)",sub: "needs identification",  color: SYM_COLOR.auto },
       ];
 
       el.stackedBar.innerHTML = "";
+      el.topProgress.innerHTML = "";
       for (const s of symItems) {
         const w = (bytes[s.key] / Math.max(1, summary.all_bytes)) * 100;
         if (w <= 0) continue;
@@ -746,13 +1153,25 @@
         seg.style.width = `${w}%`;
         seg.style.background = s.color;
         el.stackedBar.appendChild(seg);
+        el.topProgress.insertAdjacentHTML("beforeend", `<div class="top-progress-seg" style="width:${w}%;background:${s.color}"></div>`);
       }
 
       el.legendList.innerHTML = "";
       for (const s of symItems) {
         const bp = ((bytes[s.key] / Math.max(1, summary.all_bytes)) * 100).toFixed(2);
+        const filterKey = "sym:" + s.key;
         const row = document.createElement("div");
         row.className = "legend-row";
+        row.title = `Click to filter: ${s.label}`;
+        row.addEventListener("click", () => {
+          if ((s.key === "crt" || s.key === "iat") && !state.showNonGame) {
+            state.showNonGame = true;
+            el.chkNonGame.checked = true;
+          }
+          el.filterSelect.value = state.filter === filterKey ? "all" : filterKey;
+          state.filter = el.filterSelect.value;
+          computeLayout();
+        });
         row.innerHTML = `
           <div class="legend-left">
             <span class="legend-swatch" style="background:${s.color}"></span>
@@ -763,7 +1182,7 @@
           </div>
           <div class="legend-right">
             <div class="legend-pct">${bp}% <span>of code</span></div>
-            <div class="legend-count">${fmtInt(counts[s.key])} functions</div>
+            <div class="legend-count">${fmtInt(counts[s.key])} funcs</div>
           </div>
         `;
         el.legendList.appendChild(row);
@@ -771,17 +1190,16 @@
     }
   }
 
-  // ---- Focus Subsystem ----
-  function setFocusSubsys(subIdx) {
-    state.focusSubsys = subIdx;
+  // ---- Focus Group ----
+  function setFocusGroup(groupObj) {
+    state.focusGroupKey = groupObj ? groupObj.key : null;
     resetView();
-    if (subIdx === null) {
+    if (!groupObj) {
       el.focusBanner.classList.add("hidden");
       el.backBtn.disabled = true;
     } else {
-      const sub = state.data.subsystems[subIdx];
-      el.focusBannerTitle.textContent = `${sub.name} — ${sub.description}`;
-      el.focusBannerStats.textContent = `${fmtInt(sub.total_funcs)} functions · ${fmtBytes(sub.total_bytes)} · ${sub.matched_code_pct.toFixed(2)}% matched`;
+      el.focusBannerTitle.textContent = `${groupObj.label}${groupObj.description ? " — " + groupObj.description : ""}`;
+      el.focusBannerStats.textContent = `${fmtInt(groupObj.funcs.length)} funcs · ${fmtBytes(groupObj.bytes)} · ${groupObj.pct.toFixed(1)}% matched`;
       el.focusBanner.classList.remove("hidden");
       el.backBtn.disabled = false;
     }
@@ -802,12 +1220,8 @@
       state.panY = 0;
       return;
     }
-    const maxPanX = 0;
-    const minPanX = state.mapWidth * (1 - state.zoom);
-    const maxPanY = 0;
-    const minPanY = state.mapHeight * (1 - state.zoom);
-    state.panX = Math.min(maxPanX, Math.max(minPanX, state.panX));
-    state.panY = Math.min(maxPanY, Math.max(minPanY, state.panY));
+    state.panX = Math.min(0, Math.max(state.mapWidth * (1 - state.zoom), state.panX));
+    state.panY = Math.min(0, Math.max(state.mapHeight * (1 - state.zoom), state.panY));
   }
 
   // ---- Function Inspector Drawer ----
@@ -827,7 +1241,7 @@
 
     el.inspPills.innerHTML = `
       <span class="badge" style="border-color:${STATUS_COLOR[st]};color:#fff">${STATUS_NAME[st]}</span>
-      <span class="badge">${sub.name}</span>
+      <span class="badge">${escapeHtml(subName(sub))}</span>
       ${
         row[5]
           ? `<a class="badge" href="${REPO_URL}/blob/main/${encodeURI(row[5])}" target="_blank" rel="noopener" style="color:#60a5fa;text-decoration:none">${escapeHtml(row[5])} ↗</a>`
@@ -842,20 +1256,20 @@
       details.textContent = [
         `Unpromoted draft · ${d.pct.toFixed(2)}% similarity · ${d.diff} differences`,
         `Target ${sz} B · Compiled ${d.compiled} B · ${d.variants} compiled variant(s)`,
-        d.hints?.length ? "Possible causes · " + d.hints.join(", ") : "",
-        d.offsets.length ? "First differing offsets " + d.offsets.map(n => "+0x" + n.toString(16)).join(", ") : "",
+        d.hints && d.hints.length ? "Possible causes · " + d.hints.join(", ") : "",
+        d.offsets && d.offsets.length ? "First differing offsets " + d.offsets.map((n) => "+0x" + n.toString(16)).join(", ") : "",
         "Best draft modified " + new Date(d.updated * 1000).toLocaleString(),
       ].filter(Boolean).join("\n");
     }
+
     const safeSym = name.replace(/[^A-Za-z0-9_]/g, "_");
     el.inspStub.textContent =
       `// @decomp va=${va} symbol=${safeSym} status=matched name=${name} subsys=${sub.id}\n` +
       `extern "C" DECOMP_NOINLINE void ${safeSym}()\n{\n    // TODO: implement (${sz} bytes)\n}`;
 
-    // Populate override form
     el.ovName.value = name;
     el.ovSubsys.innerHTML = state.data.subsystems
-      .map((s) => `<option value="${s.id}" ${s.id === sub.id ? "selected" : ""}>${s.name}</option>`)
+      .map((s) => `<option value="${s.id}" ${s.id === sub.id ? "selected" : ""}>${escapeHtml(subName(s))}</option>`)
       .join("");
     const codeToStatus = { 0: "unmatched", 1: "matched", 2: "cleaned", 3: "library", 4: "sdk" };
     el.ovStatus.value = codeToStatus[st] || "unmatched";
@@ -880,30 +1294,30 @@
       const scan = draft(row) ? "&scan=" + encodeURIComponent(state.report.generated_at) : "";
       const resp = await fetch(`/api/disasm?rva=0x${rva.toString(16)}&limit=400${scan}`);
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      const d = await resp.json();
+      const dis = await resp.json();
       if (state.selectedFunc !== row) return;
-      if (d.strings && d.strings.length) {
+      if (dis.strings && dis.strings.length) {
         el.inspStringsWrap.classList.remove("hidden");
-        el.inspStrings.innerHTML = d.strings
+        el.inspStrings.innerHTML = dis.strings
           .slice(0, 12)
           .map((s) => `<div class="str-chip">${escapeHtml(s)}</div>`)
           .join("");
       }
-      el.inspDisasmCount.textContent = `${d.instructions.length}${d.truncated_insns ? "+" : ""} insns`;
-      el.inspDisasm.textContent = (d.draft_diff ? d.draft_diff + "\n\nTarget instructions\n" : "") + d.instructions
+      el.inspDisasmCount.textContent = `${dis.instructions.length}${dis.truncated_insns ? "+" : ""} insns`;
+      el.inspDisasm.textContent = (dis.draft_diff ? dis.draft_diff + "\n\nTarget instructions\n" : "") + dis.instructions
         .map((ins) => {
           const cmt = ins.comment ? `  ; ${ins.comment}` : "";
           return `${ins.off.padStart(6)}  ${ins.mnemonic.padEnd(8)} ${ins.op_str}${cmt}`;
         })
         .join("\n");
-    } catch (err) {
+    } catch {
       el.inspDisasm.textContent =
         "Live disassembly unavailable (run via `python tools/serve_dashboard.py` to enable /api/disasm).";
     }
   }
 
   function escapeHtml(s) {
-    return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
 
   // ---- Search ----
@@ -928,6 +1342,7 @@
       const rvaS = row[0].toString(16);
       if (
         name.toLowerCase().includes(query) ||
+        (row[5] && row[5].toLowerCase().includes(query)) ||
         (isHex && (va.includes(strippedHex) || rvaS.includes(strippedHex)))
       ) {
         hits.push(row);
@@ -942,16 +1357,14 @@
     }
 
     el.searchResults.innerHTML = hits
-      .map(
-        (row, idx) => `
-      <div class="search-item" data-idx="${idx}">
-        <div class="search-item-main">
-          <div class="search-item-name">${escapeHtml(funcName(row))}</div>
-          <div class="search-item-sub">${vaHex(row[0])} · ${fmtBytes(row[1])} · ${subs[row[2]].name}</div>
-        </div>
-        <span class="search-dot" style="background:${tileColor(row)}"></span>
-      </div>`
-      )
+      .map((row, idx) => `
+        <div class="search-item" data-idx="${idx}">
+          <div class="search-item-main">
+            <div class="search-item-name">${escapeHtml(funcName(row))}</div>
+            <div class="search-item-sub">${vaHex(row[0])} · ${fmtBytes(row[1])} · ${escapeHtml(subName(subs[row[2]]))}</div>
+          </div>
+          <span class="search-dot" style="background:${tileColor(row)}"></span>
+        </div>`)
       .join("");
     el.searchResults.classList.remove("hidden");
 
@@ -959,10 +1372,16 @@
       node.addEventListener("click", () => {
         const row = hits[Number(node.dataset.idx)];
         el.searchResults.classList.add("hidden");
+        if ((row[3] === 3 || row[3] === 4) && !state.showNonGame) {
+          state.showNonGame = true;
+          el.chkNonGame.checked = true;
+          renderSidebar();
+          computeLayout();
+        }
         state.highlightedRva = row[0];
         state.highlightUntil = performance.now() + 5000;
-        if (state.focusSubsys !== null && state.focusSubsys !== row[2]) {
-          setFocusSubsys(row[2]);
+        if (state.focusGroupKey !== null) {
+          setFocusGroup(null);
         } else {
           render();
         }
@@ -1000,18 +1419,22 @@
 
     if (hit.type === "header") {
       state.hoveredFunc = null;
+      const changed = state.hoveredGroup !== hit.group;
       state.hoveredGroup = hit.group;
       el.canvas.style.cursor = "pointer";
-      const s = hit.group.sub;
+      const g = hit.group;
       el.tooltip.innerHTML = `
-        <div class="tt-name">${escapeHtml(s.name)}</div>
-        <div class="tt-row"><span>Functions</span><span>${fmtInt(s.total_funcs)}</span></div>
-        <div class="tt-row"><span>Total size</span><span>${fmtBytes(s.total_bytes)}</span></div>
-        <div class="tt-row"><span>Matched</span><span>${s.matched_code_pct.toFixed(2)}%</span></div>
-        <div class="tt-row"><span>Action</span><span>Click to zoom in ↗</span></div>
+        <div class="tt-name">${escapeHtml(g.label)}</div>
+        ${g.description ? `<div class="tt-src" style="color:var(--text-dim)">${escapeHtml(g.description)}</div>` : ""}
+        <div class="tt-grid">
+          <div class="tt-row"><span>Functions</span><span>${fmtInt(g.funcs.length)}</span></div>
+          <div class="tt-row"><span>Total size</span><span>${fmtBytes(g.bytes)}</span></div>
+          <div class="tt-row"><span>Matched</span><span>${g.pct.toFixed(2)}%</span></div>
+          <div class="tt-row"><span>Action</span><span>Click to ${state.focusGroupKey === g.key ? "zoom out" : "zoom in ↗"}</span></div>
+        </div>
       `;
       positionTooltip(e.clientX, e.clientY);
-      render();
+      if (changed) render();
       return;
     }
 
@@ -1021,14 +1444,18 @@
       state.hoveredFunc = hit.funcRect;
       el.canvas.style.cursor = "pointer";
       const row = hit.funcRect.item;
-      const sub = hit.group.sub;
+      const sub = state.data.subsystems[row[2]];
+      const d = draft(row);
+      const stText = d ? `${d.pct.toFixed(2)}% draft (${d.diff} diff)` : STATUS_NAME[row[3]];
       el.tooltip.innerHTML = `
         <div class="tt-name">${escapeHtml(funcName(row))}</div>
-        <div class="tt-row"><span>Address</span><span>${vaHex(row[0])}</span></div>
-        <div class="tt-row"><span>Size</span><span>${fmtInt(row[1])} B</span></div>
-        <div class="tt-row"><span>Subsystem</span><span>${escapeHtml(sub.name)}</span></div>
-        <div class="tt-row"><span>Status</span><span>${draft(row) ? draft(row).pct.toFixed(2) + "% draft" : STATUS_NAME[row[3]]}</span></div>
-        ${row[5] ? `<div class="tt-row"><span>Source</span><span>${escapeHtml(row[5])}</span></div>` : ""}
+        ${row[5] ? `<div class="tt-src">${escapeHtml(row[5])}</div>` : ""}
+        <div class="tt-grid">
+          <div class="tt-row"><span>Address</span><span>${vaHex(row[0])}</span></div>
+          <div class="tt-row"><span>Size</span><span>${fmtInt(row[1])} B (${fmtBytes(row[1])})</span></div>
+          <div class="tt-row"><span>Subsystem</span><span>${escapeHtml(subName(sub))}</span></div>
+          <div class="tt-row"><span>Status</span><span>${escapeHtml(stText)}</span></div>
+        </div>
       `;
       positionTooltip(e.clientX, e.clientY);
       if (changed) render();
@@ -1075,7 +1502,7 @@
     const hit = hitTest(pt.x, pt.y);
     if (!hit) return;
     if (hit.type === "header") {
-      setFocusSubsys(state.focusSubsys === hit.group.subIdx ? null : hit.group.subIdx);
+      setFocusGroup(state.focusGroupKey === hit.group.key ? null : hit.group);
     } else if (hit.type === "func") {
       openInspector(hit.funcRect.item);
     }
@@ -1101,6 +1528,14 @@
     { passive: false }
   );
 
+  // Sidebar collapse toggle
+  el.sidebarToggle.addEventListener("click", () => {
+    const collapsed = el.sidebar.classList.toggle("collapsed");
+    el.sidebarToggle.classList.toggle("active", !collapsed);
+    el.sidebarToggle.setAttribute("aria-pressed", String(!collapsed));
+    setTimeout(computeLayout, 180);
+  });
+
   // Mode toggle
   document.querySelectorAll(".mode-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -1113,8 +1548,35 @@
       state.mode = btn.dataset.mode;
       updateFilters();
       renderSidebar();
-      setFocusSubsys(null);
+      setFocusGroup(null);
     });
+  });
+
+  // Layout grouping toggle
+  document.querySelectorAll(".layout-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".layout-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.layout = btn.dataset.layout;
+      setFocusGroup(null);
+    });
+  });
+
+  el.chkFocus.addEventListener("change", () => {
+    state.focusRemaining = el.chkFocus.checked;
+    render();
+  });
+
+  el.chkWip.addEventListener("change", () => {
+    state.glowWip = el.chkWip.checked;
+    renderSidebar();
+    render();
+  });
+
+  el.chkNonGame.addEventListener("change", () => {
+    state.showNonGame = el.chkNonGame.checked;
+    renderSidebar();
+    computeLayout();
   });
 
   el.filterSelect.addEventListener("change", () => {
@@ -1136,8 +1598,8 @@
   });
 
   el.fitBtn.addEventListener("click", resetView);
-  el.backBtn.addEventListener("click", () => setFocusSubsys(null));
-  el.focusBackBtn.addEventListener("click", () => setFocusSubsys(null));
+  el.backBtn.addEventListener("click", () => setFocusGroup(null));
+  el.focusBackBtn.addEventListener("click", () => setFocusGroup(null));
   el.refreshBtn.addEventListener("click", () => loadData(true));
 
   el.verifyBtn.addEventListener("click", async () => {
@@ -1149,7 +1611,7 @@
       await loadData(false);
       showToast(res.ok ? "Verify complete — map updated!" : "Verify finished with warnings (check console)");
     } catch {
-      showToast("Start via `python decomp/tools/serve_dashboard.py` to run Verify from browser.");
+      showToast("Start via `python tools/serve_dashboard.py` to run Verify from browser.");
     } finally {
       el.verifyBtn.disabled = false;
       el.verifyBtn.textContent = "Verify";
@@ -1202,8 +1664,8 @@
         el.helpModal.classList.add("hidden");
       } else if (!el.inspector.classList.contains("hidden")) {
         el.inspector.classList.add("hidden");
-      } else if (state.focusSubsys !== null) {
-        setFocusSubsys(null);
+      } else if (state.focusGroupKey !== null) {
+        setFocusGroup(null);
       }
     }
   });
@@ -1221,7 +1683,8 @@
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const json = await resp.json();
       state.report = await fetch(`data/drafts.json?t=${Date.now()}`)
-        .then(r => r.ok ? r.json() : null).catch(() => null);
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null);
       state.data = json;
       for (const btn of document.querySelectorAll(".mode-btn")) {
         btn.disabled = !state.report && !["matched", "symbols"].includes(btn.dataset.mode);

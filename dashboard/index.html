@@ -3,71 +3,102 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>r5apex.exe Decomp — Progress Map</title>
+  <title>r5apex.exe Decomp — Block Map</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="topbar">
-    <div class="topbar-left">
-      <div class="mode-switch" role="tablist" aria-label="View mode">
-        <button class="mode-btn" data-mode="symbols" role="tab" aria-selected="false">Symbols map</button>
-        <button class="mode-btn active" data-mode="matched" role="tab" aria-selected="true">Matched C++</button>
-        <button class="mode-btn" data-mode="coverage" role="tab" aria-selected="false">Reconstruction</button>
-        <button class="mode-btn" data-mode="remaining" role="tab" aria-selected="false">Remaining work</button>
-        <button class="mode-btn" data-mode="activity" role="tab" aria-selected="false">Activity</button>
+    <div class="topbar-row">
+      <div class="topbar-left">
+        <button id="sidebar-toggle" class="icon-btn active" title="Toggle stats sidebar" aria-pressed="true">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+            <line x1="9" y1="4" x2="9" y2="20"></line>
+          </svg>
+        </button>
+
+        <div class="hud-stat" title="Byte-for-byte matched game code">
+          <span class="hud-pct" id="hud-code-pct">0%</span>
+          <span class="hud-sub" id="hud-func-pct">0% funcs</span>
+        </div>
+
+        <div class="mode-switch" role="tablist" aria-label="View mode">
+          <button class="mode-btn active" data-mode="matched" role="tab" aria-selected="true">Matched C++</button>
+          <button class="mode-btn" data-mode="coverage" role="tab" aria-selected="false">Reconstruction</button>
+          <button class="mode-btn" data-mode="remaining" role="tab" aria-selected="false">Remaining</button>
+          <button class="mode-btn" data-mode="activity" role="tab" aria-selected="false">Activity</button>
+          <button class="mode-btn" data-mode="symbols" role="tab" aria-selected="false">Symbols</button>
+        </div>
+
+        <div class="mode-switch layout-switch" role="group" aria-label="Block grouping">
+          <button class="layout-btn active" data-layout="subsystem" title="Group blocks by engine subsystem">Subsystems</button>
+          <button class="layout-btn" data-layout="sizetier" title="Group blocks by function byte size">Size Tiers</button>
+          <button class="layout-btn" data-layout="memory" title="Order blocks by .text virtual address">.text Order</button>
+        </div>
       </div>
 
-      <div class="control-group">
-        <label for="filter-select" class="control-label">Show only</label>
-        <select id="filter-select" class="select-input">
-          <option value="all">everything</option>
-          <option value="game">game code only</option>
-          <option value="unmatched">not matched yet</option>
-          <option value="matched">still to clean up</option>
-          <option value="cleaned">cleaned up</option>
-          <option value="named">named / SDK / RTTI</option>
-          <option value="library">library and filler</option>
-          <option value="sdk">SDK or linker</option>
+      <div class="topbar-center">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M20 20l-3.5-3.5"></path>
+          </svg>
+          <input
+            id="search-input"
+            type="text"
+            autocomplete="off"
+            placeholder="Find address (14036a9d0) or name…"
+          />
+          <div id="search-results" class="search-dropdown hidden"></div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <label class="toggle-chip" title="Dim matched blocks so unmatched work stands out">
+          <input id="chk-focus" type="checkbox" />
+          <span>Focus left</span>
+        </label>
+        <label class="toggle-chip" title="Highlight ≥95% near-match WIP drafts in amber">
+          <input id="chk-wip" type="checkbox" checked />
+          <span>WIP glow</span>
+        </label>
+        <label class="toggle-chip" title="Include Library, Stubs, MSVC CRT, and Origin SDK blocks">
+          <input id="chk-nongame" type="checkbox" />
+          <span>Lib/SDK</span>
+        </label>
+
+        <select id="filter-select" class="select-input" aria-label="Filter functions">
+          <option value="all">All in view</option>
+          <option value="game">Game code only</option>
+          <option value="unmatched">Not matched yet</option>
+          <option value="matched">Still to clean up</option>
+          <option value="cleaned">Cleaned up</option>
+          <option value="named">Named / SDK / RTTI</option>
+          <option value="library">Library &amp; stubs</option>
+          <option value="sdk">CRT &amp; SDK</option>
         </select>
-      </div>
 
-      <div class="control-group zoom-group">
-        <label for="zoom-slider" class="control-label">Zoom</label>
-        <input id="zoom-slider" type="range" min="100" max="600" step="10" value="100" />
-        <button id="fit-btn" class="text-btn" title="Reset zoom and pan">Fit to screen</button>
-      </div>
-    </div>
+        <div class="zoom-group">
+          <input id="zoom-slider" type="range" min="100" max="600" step="10" value="100" title="Zoom level" />
+          <button id="fit-btn" class="text-btn" title="Reset zoom and pan">Fit</button>
+        </div>
 
-    <div class="topbar-center">
-      <div class="search-wrap">
-        <svg class="search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="11" cy="11" r="7"></circle>
-          <path d="M20 20l-3.5-3.5"></path>
-        </svg>
-        <input
-          id="search-input"
-          type="text"
-          autocomplete="off"
-          placeholder="Find an address (140462930) or a name"
-        />
-        <div id="search-results" class="search-dropdown hidden"></div>
+        <button id="verify-btn" class="pill-btn" title="Compile src/**/*.cpp and verify byte-for-byte matches">Verify</button>
+        <button id="back-btn" class="text-btn" disabled title="Return to overview (Esc)">Back</button>
+        <button id="refresh-btn" class="icon-btn" title="Reload progress.json">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"></path>
+            <path d="M21 3v5h-5"></path>
+          </svg>
+        </button>
       </div>
     </div>
 
-    <div class="topbar-right">
-      <button id="verify-btn" class="pill-btn" title="Compile src/**/*.cpp and verify byte-for-byte matches">Verify</button>
-      <button id="back-btn" class="text-btn" disabled title="Return to full binary overview (Esc)">Take Me Back</button>
-      <button id="refresh-btn" class="icon-btn" title="Reload progress.json">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"></path>
-          <path d="M21 3v5h-5"></path>
-        </svg>
-      </button>
-    </div>
+    <div class="top-progress" id="top-progress" aria-hidden="true"></div>
   </header>
 
   <div class="workspace">
-    <aside class="sidebar">
+    <aside class="sidebar" id="sidebar">
       <div class="sidebar-card">
         <div class="card-header">
           <span class="card-title" id="sidebar-mode-title">Matched C++</span>
@@ -89,25 +120,27 @@
         </div>
 
         <div id="coverage-panel" hidden></div>
-        <div class="explainer" id="sidebar-explainer">
-          <p>
-            <strong>Matched</strong> = our C++ for that function builds to exactly
-            <code>r5apex.exe</code>'s x86-64 instructions (MSVC 14.13). Not counted:
-            SDK/CRT and library/filler functions, which have no game C++ to write.
-            In parentheses: the share with them counted as not matched.
-          </p>
-          <p>
-            <strong>Cleaned up</strong> = its file was turned into code that is easy
-            to read, and it still builds to exactly the game's instructions.
-            <strong>Library and filler</strong> = static third-party libs (FreeType,
-            libcurl, OpenSSL, Speex), startup <code>.CRT$XCU</code> initializers,
-            atexit destructors, and empty stubs.
-          </p>
-        </div>
 
         <div class="progress-bar" id="stacked-bar" aria-label="Code status distribution"></div>
 
         <div class="legend" id="legend-list"></div>
+
+        <details class="explainer-details" id="sidebar-explainer">
+          <summary>How percentages are calculated</summary>
+          <div class="explainer">
+            <p>
+              <strong>Matched</strong> = C++ builds to byte-for-byte identical
+              <code>r5apex.exe</code> x86-64 instructions (MSVC 14.13). Excluded by
+              default: static third-party libs, CRT startup/atexit stubs, and Origin
+              SDK. Parentheses show the share with them counted as unmatched.
+            </p>
+            <p>
+              <strong>Cleaned up</strong> = readable Source-style C++ that still
+              matches byte for byte. Toggle <strong>Lib/SDK</strong> in the top bar
+              to reveal external/runtime blocks.
+            </p>
+          </div>
+        </details>
 
         <div class="sidebar-meta">
           <div class="meta-row">
@@ -132,9 +165,9 @@
 
     <main class="map-stage" id="map-stage">
       <div id="focus-banner" class="focus-banner hidden">
-        <span id="focus-banner-title"></span>
+        <span id="focus-banner-title" class="focus-banner-title"></span>
         <span id="focus-banner-stats" class="focus-banner-stats"></span>
-        <button id="focus-back-btn" class="pill-btn small">Back to all subsystems</button>
+        <button id="focus-back-btn" class="pill-btn small">Back to all groups</button>
       </div>
       <div class="canvas-viewport" id="canvas-viewport">
         <canvas id="treemap-canvas"></canvas>
@@ -180,8 +213,8 @@
               <option value="unmatched">Not matched yet</option>
               <option value="matched">Still to clean up</option>
               <option value="cleaned">Cleaned up</option>
-              <option value="library">Library and filler</option>
-              <option value="sdk">SDK or linker</option>
+              <option value="library">Library &amp; stubs</option>
+              <option value="sdk">CRT &amp; SDK</option>
             </select>
           </div>
           <div class="override-actions">
@@ -212,21 +245,20 @@
   <div id="help-modal" class="modal-backdrop hidden">
     <div class="modal-card">
       <div class="modal-header">
-        <h2>Reading the r5apex.exe Decomp Map</h2>
+        <h2>Reading the r5apex.exe Block Map</h2>
         <button id="help-close" class="icon-btn">✕</button>
       </div>
       <div class="modal-body">
         <p>
-          Every colored rectangle represents a single function inside <code>game/r5apex.exe</code>
-          (extracted from <code>.pdata</code> unwind tables with chained fragments merged, plus leaf
-          functions recovered from gaps). The area of each rectangle is proportional to the function's
-          size in bytes.
+          Every tile represents a single function inside <code>game/r5apex.exe</code>
+          (extracted from <code>.pdata</code> unwind tables with chained fragments merged,
+          plus leaf functions recovered from gaps). Area is proportional to byte size.
         </p>
         <ul>
-          <li><strong>Subsystems:</strong> Functions are grouped into 19 subsystems derived from link-order layout, RTTI vtables, and <code>skyhook-sdk</code> signatures. Click any subsystem header (<code>↗</code>) to zoom into it.</li>
-          <li><strong>Colors (Matched C++):</strong> Green = cleaned up &amp; byte-matched; Blue = byte-matched raw C++; Purple = library &amp; startup filler; Orange = Origin SDK / CRT / linker; Gray = not matched yet.</li>
-          <li><strong>Symbols map tab:</strong> Switch to <em>Symbols map</em> at top-left to highlight all 23,000+ pre-identified functions (PE exports, <code>skyhook-sdk</code> signatures, RTTI virtual methods, CRT initializers).</li>
-          <li><strong>Inspect &amp; Verify:</strong> Click any function tile to view live Capstone disassembly, copy its <code>// @decomp</code> directive, or save a rename/reclassification. Click <strong>Verify</strong> to run <code>tools/verify_match.py</code> and refresh the map.</li>
+          <li><strong>Grouping modes:</strong> Switch between <em>Subsystems</em> (15 game modules), <em>Size Tiers</em> (<code>20 KB+</code> down to <code>&lt; 400 B</code>), and <em>.text Order</em> (true virtual-address memory strips). Click any group header to zoom in.</li>
+          <li><strong>Colors:</strong> Green = cleaned byte-matched C++; Blue = raw byte-matched C++; Amber = ≥95% near-match WIP draft (when <em>WIP glow</em> is on); Slate = unmatched game code; Purple/Orange = optional Lib &amp; SDK blocks (hidden by default for cleaner focus).</li>
+          <li><strong>Focus left:</strong> Dims completed green blocks so remaining unmatched work stands out immediately.</li>
+          <li><strong>Inspect &amp; Verify:</strong> Click any block to view its <code>// @decomp</code> stub, GitHub source link, or live Capstone disassembly when served via <code>python tools/serve_dashboard.py</code>.</li>
         </ul>
       </div>
     </div>

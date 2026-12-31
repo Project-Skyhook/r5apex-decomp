@@ -53,3 +53,22 @@ class TypedEdits(unittest.TestCase):
             self.assertFalse(variants(f"int m = p->x; {middle} int n = p->x;"))
         self.assertFalse(variants("int m = p->x; int n = p->x;", receiver="volatile S*"))
         self.assertFalse(variants("int xValue = p->x; int n = p->x;"))
+
+    def test_wide_index(self):
+        code = """typedef long long ptrdiff_t;
+// @decomp va=0x140001000 symbol=Test
+extern "C" int Test(int* values, int n)
+{
+    const int i = n;
+    if (n)
+        return values[i];
+    else
+        return values[i] + 1;
+}
+"""
+        (_, result), = ast_perm.index_edits(code)
+        self.assertIn("const ptrdiff_t iWide = static_cast<ptrdiff_t>(i);", result)
+        self.assertEqual(result.count("values[iWide]"), 2)
+        for declaration in ("int", "const volatile int", "const long long", "int&"):
+            self.assertFalse(list(ast_perm.index_edits(code.replace("const int i", declaration + " i"))))
+        self.assertFalse(list(ast_perm.index_edits(code.replace("values[i]", "values[n]", 1))))

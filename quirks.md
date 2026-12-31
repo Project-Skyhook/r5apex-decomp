@@ -39,10 +39,14 @@ Six is specific to these handler calls. Shared destinations, constant results, e
 | [SetEntry](src/game/client/client_entry_update.cpp) | Four differing bytes in 199 | Store type before flags. Both are independent integer fields supplied by value. |
 | [ComputeAtlasBounds](src/particles/atlas_bounds.cpp) | Eleven differences in 179 bytes, including exchanged SIMD registers | Capture the region size once before computing height and reuse it for the right bound. |
 | [EntityListLevelShutdown](src/game/server/entity_list_level_shutdown.cpp) | External helper call produced 162 bytes for a 144-byte target | Share the listener implementation and compile the actual local helper under LTCG with the unit's optimizer setting. Verify helper and caller separately. |
+| [WorldToCollisionSpace](src/particles/collision_world_to_local.cpp) | Both shapes produced 300 bytes. An early return after the unrotated path gave 65.67% with the first difference at +0xb0 | Use if/else with a common return of the output pointer. Keep the input and matrix transfers unchanged. |
+| [GetPlayerVarTime](src/game/server/player_var_time.cpp) | Subscripting separately with an int produced 280 bytes and split the descriptor address calculation across the branches | Widen the checked index once before testing the entity. Both ptrdiff_t and size_t produced the exact 275 bytes for this nonnegative index. Try `--mode wide` for repeated immutable indices. |
 
 ## Draft search
 
-Run `python tools/find_easy_unmatched.py --callers --include-wip --min-size 1 --max-size 255` to rank short candidates by distinct callers in the live source tree. This estimates reach from direct calls and tail jumps. Indirect calls are omitted. Check current assignments before working on listed drafts.
+Run `python tools/find_easy_unmatched.py --callers --include-wip --min-size 1 --max-size 1023` to rank candidates by distinct callers in the live source tree. This estimates reach from direct calls and tail jumps. Indirect calls are omitted. Check current assignments before working on listed drafts.
+
+The default search range is 1 to 1,023 bytes. Use `--max-size 255` for the smaller subset. Try `--rounds 2 --retry-floor 85` to give an improving draft another pass once it reaches 85%. Only the strongest improvement per unsolved address advances. Search stops when no candidate qualifies. The floor affects search effort only.
 
 Install the optional C++ parser locally with `python -m pip install --only-binary=:all: --target build/ast_deps libclang==18.1.1`. Put one draft path per line relative to `build/wip` in a list. Run `python tools/search_drafts.py --list build/shorts.txt --mode ast`. This uses typed C++ expressions to try independent store order and repeated field reads. Parser diagnostics, unsupported expressions and missing headers limit coverage. Clang proposes edits and the configured MSVC compiler scores them.
 

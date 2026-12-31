@@ -1,6 +1,7 @@
 """Search a list of WIP files with a shared MSVC worker pool.
 
 Example: python tools/search_drafts.py --list build/shorts.txt --mode receivers
+Use --rounds 2 to retry only the best improvement per unresolved address.
 Each input line names one .cpp draft relative to build/wip. Only single-function
 drafts are eligible. Results stay in a new scratch directory for review.
 """
@@ -19,6 +20,7 @@ import verify_match as vm
 
 MODES = {
     "ast": ast_perm.edits,
+    "wide": ast_perm.index_edits,
     "receivers": ap.receiver_combinations,
     "single": ap.pointer_receivers,
     "indices": ap.index_uses,
@@ -61,19 +63,51 @@ def screen(groups, directory, args):
     return body_batch.evaluate_many(groups, indices, directory, jobs=args.jobs, units_per_job=args.units)
 
 
+def improved_paths(records, folder, floor):
+    """Discard solved addresses and require progress over the best input per address."""
+    best, previous, solved = {}, {}, set()
+    for row in records:
+        if "baseline" not in row:
+            continue
+        va = row["va"]
+        previous[va] = max(previous.get(va, 0), row["baseline"])
+        if row["exact"]:
+            solved.add(va)
+        elif "candidate" in row and row["pct"] > best.get(va, (0, ""))[0]:
+            best[va] = row["pct"], row["candidate"]
+    return [folder / name for va, (pct, name) in sorted(best.items(), key=lambda pair: -pair[1][0])
+            if va not in solved and pct >= floor and pct > previous[va]]
+
+
 def run(paths, out, args):
-    if "ast" in args.mode:
+    if {"ast", "wide"}.intersection(args.mode):
         ast_perm.parser()
     ctx = ap.SearchContext()
     claimed = vm.collect_live_src_symbols(ap.ROOT / "src")
     total = dict(drafts=0, skipped=0, generated=0, retained=0, improved=0, exact=0)
     started = time.perf_counter()
-    iterator = iter(paths)
     with (out / "results.jsonl").open("x", encoding="utf-8") as report:
         def log(row):
+            row["round"] = number
+            records_in_round.append(row)
             print(json.dumps(row), file=report, flush=True)
 
-        while window := list(islice(iterator, args.window)):
+        number = 1
+        records_in_round = []
+        iterator = iter(paths)
+        while True:
+            window = list(islice(iterator, args.window))
+            if not window:
+                if number >= args.rounds:
+                    break
+                improved = improved_paths(records_in_round, out, args.retry_floor)
+                if not improved:
+                    break
+                number += 1
+                print(f"Round {number} with {len(improved)} improvements", flush=True)
+                records_in_round.clear()
+                iterator = iter(improved)
+                continue
             begin = time.perf_counter()
             with tempfile.TemporaryDirectory(dir=out) as scratch:
                 groups, records = [], []
@@ -115,7 +149,7 @@ def run(paths, out, args):
                         continue
                     base = rows[0]
                     record.update(baseline=base["pct"], pct=base["pct"], exact=False)
-                    for row in sorted((r for r in rows if r), key=lambda r: -r["pct"]):
+                    for row in sorted((r for r in rows if r), key=lambda r: (not r["exact"], -r["pct"])):
                         if row["exact"] and not ap.passes_gates(row["path"]):
                             record["failed_gate"] = True
                             continue
@@ -131,6 +165,7 @@ def run(paths, out, args):
                         break
                     log(record)
             print(total, flush=True)
+    print(f"Final totals {total}", flush=True)
     print(f"Elapsed {time.perf_counter() - started:.2f}s. Check references before promotion.")
 
 
@@ -138,7 +173,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--list", type=Path, required=True)
     parser.add_argument("--mode", nargs="+", choices=MODES, default=["receivers"])
-    parser.add_argument("--max-size", type=int, default=255)
+    parser.add_argument("--rounds", type=int, default=1, help="Stop after this many passes or on a plateau")
+    parser.add_argument("--retry-floor", type=float, default=0, help="Minimum improved score to retry")
+    parser.add_argument("--max-size", type=int, default=1023)
     parser.add_argument("--window", type=int, default=96)
     parser.add_argument("--jobs", type=int, default=12)
     parser.add_argument("--units", type=int, default=8)
@@ -146,6 +183,8 @@ def main():
     parser.add_argument("--keep", type=int, default=2)
     parser.add_argument("--linked", action="store_true", help="Also test LTCG drafts individually")
     args = parser.parse_args()
+    if args.rounds < 1 or not 0 <= args.retry_floor <= 100:
+        parser.error("Expected positive --rounds and --retry-floor between 0 and 100")
     if min(args.jobs, args.max_size, args.window, args.keep) < 1 or args.batch_bodies < 3 or not 1 <= args.units <= 32:
         parser.error("Expected positive sizes, at least 3 bodies, and 1-32 units")
     root = ap.ROOT / "build/wip"

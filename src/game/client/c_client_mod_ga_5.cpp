@@ -1,3 +1,4 @@
+#include "tier0/pointer_bits.h"
 // @decomp-flags /GA
 // @decomp-remove-flags /GT
 // Consolidated Source Engine decompilation unit.
@@ -1458,6 +1459,38 @@ extern "C" void BaseKey_1404C72B0(Panel*, int);
 extern "C" void* Listener_1417200E8;
 extern "C" void* Client_14D4151F0;
 extern "C" void Notify_141055BF0(void*, void*, int, int, void*, void*);
+}
+
+extern "C" int Guard_16A2B3768;
+extern "C" ConVarRef Console_16A2C8E50;
+extern "C" void BaseKey_14049EA60(Panel*, int);
+
+// @decomp va=0x140751350 symbol=MovieCancel_140751350 status=cleaned name=MoviePanel::MovieCancel subsys=client_entities
+extern "C" DECOMP_NOINLINE void MovieCancel_140751350(Panel* self, int key)
+{
+    auto& console = Console_16A2C8E50;
+    if (Guard_16A2B3768 > _Init_thread_epoch)
+    {
+        InitHeader_14117F8E4(&Guard_16A2B3768);
+        if (Guard_16A2B3768 == -1)
+        {
+            console.Init("con_enable");
+            InitFooter_14117F884(&Guard_16A2B3768);
+        }
+    }
+    auto* empty = PointerOps::ThroughSimd(static_cast<IConVar*>(&g_EmptyCvar_141F0A360));
+    _ReadWriteBarrier();
+    bool canCancel = console.object != empty && console.variable->value;
+    bool accept = (canCancel && self->mode == 2 ? key == 70 : (self->mode == 1 && key == 70));
+    if (accept)
+    {
+        Call<0x130, void>(self, false);
+        self->state = 1;
+        if (Listener_1417200E8)
+            Notify_141055BF0(Client_14D4151F0, Listener_1417200E8, 0, 0, nullptr, nullptr);
+    }
+    else
+        BaseKey_14049EA60(self, key);
 }
 
 // @decomp va=0x1407514c0 symbol=MovieKey_1407514C0 status=cleaned name=MoviePanel::OnKeyCodePressed subsys=client_entities

@@ -12,11 +12,70 @@ extern "C" void sub_140BE3CA0(u8* pOwner, u8* self);
 extern "C" bool sub_140FF8F00(u8* self, int seq);
 extern "C" bool sub_140FFC9C0(u8* self);
 extern "C" bool sub_141002A80(u8* pOwner, u8* self);
-extern "C" bool sub_141003050(u8* pOwner, u8* self);
 extern "C" bool sub_141003560(u8* self, u8* pOwner);
 extern "C" bool sub_141004770(u8* self, u8* pOwner);
 extern "C" bool sub_141004A50(u8* self, u8* pOwner);
 extern "C" int sub_14101B080(u8* self, int seq);
+
+namespace
+{
+struct WeaponSettings
+{
+    byte reserved[0x277];
+    bool checkSwitch;
+};
+
+struct Weapon
+{
+    byte pad[0x1230];
+    float nextSwitch;
+    byte pad1234[0x15a8 - 0x1234];
+    WeaponSettings* settings;
+    byte pad15b0[0x1964 - 0x15b0];
+    bool switching;
+    byte pad1965[0x2750 - 0x1965];
+    u32 state;
+    byte pad2754[0x2930 - 0x2754];
+    int slot;
+};
+
+extern "C" Weapon* GetOffhandBySlot_140B53440(void*, int);
+extern "C" bool Weapon_CanSwitchTo_w3k(Weapon*, Weapon*);
+extern "C" bool CanSwitchNow_141006870(Weapon*, int);
+extern "C" void SwitchOffhand_140B53AF0(void*, int);
+
+static FORCEINLINE bool CanSwitchNow(Weapon* wep)
+{
+    if (!wep->settings->checkSwitch)
+        return false;
+    return CanSwitchNow_141006870(wep, 0);
+}
+}
+
+// @decomp va=0x141003050 symbol=CanSwitchWeapon_141003050 status=cleaned name=Server_CanSwitchWeapon subsys=weapons_and_combat
+extern "C" DECOMP_NOINLINE bool CanSwitchWeapon_141003050(void* ctx, Weapon* wep)
+{
+    int slot = wep->slot;
+    Weapon* other = GetOffhandBySlot_140B53440(ctx, slot);
+    if (!other || other == wep)
+        goto reject;
+    if (!Weapon_CanSwitchTo_w3k(wep, other))
+        goto reject;
+    if (CanSwitchNow(wep))
+    {
+        SwitchOffhand_140B53AF0(ctx, slot);
+        return true;
+    }
+    if (other->state - 4u <= 1u ||
+        other->switching != 0 ||
+        *reinterpret_cast<float*>(g_WeaponGlobals_14D4EC368 + 0x28) >= wep->nextSwitch)
+    {
+        SwitchOffhand_140B53AF0(ctx, slot);
+        return true;
+    }
+reject:
+    return false;
+}
 
 static FORCEINLINE u8* ResolveServerOwner(const u32& h)
 {
@@ -103,7 +162,7 @@ extern "C" DECOMP_NOINLINE void UpdateServerWeapon_141003110(u8* self)
     }
     if (*(int*)(self + 0x1234) == 11)
         return;
-    if (sub_141004770(self, owner) || sub_141003050(owner, self) || sub_141003560(self, owner))
+    if (sub_141004770(self, owner) || CanSwitchWeapon_141003050(owner, reinterpret_cast<Weapon*>(self)) || sub_141003560(self, owner))
         return;
     if (*(int*)(self + 0x1234) == 21 && !(Time() >= *(float*)(self + 0x11F8)))
         return;

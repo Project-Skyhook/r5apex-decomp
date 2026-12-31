@@ -1,8 +1,12 @@
-#include <intrin.h>
+#include "tier0/pointer_bits.h"
 #include "tier0/platform.h"
 
 namespace
 {
+using StageCallback = void (*)(byte);
+extern "C" byte g_StageCount_14C03F146;
+extern "C" StageCallback g_StageCallbacks_14C03F148[];
+
 struct DrawState
 {
     byte data[0x23580];
@@ -56,4 +60,12 @@ extern "C" DECOMP_NOINLINE void SyncSlot_Prepare_1402FD9A0(u16 index, u8 generat
         if (!Help_14045BAC0(Draw_IsReady_1402FD2E0, handle, ~0ull, 0))
             HelpOrSleep_14045A1D0(Draw_IsReady_1402FD2E0, handle, ~0ull, 0, nullptr, true);
     }
+}
+
+// @decomp va=0x1402fe3a0 symbol=Draw_Register_1402FE3A0 status=cleaned name=Draw_Register subsys=network
+extern "C" DECOMP_NOINLINE u8 Draw_Register_1402FE3A0(StageCallback callback)
+{
+    // Each registered callback occupies one bit in the byte-sized stage mask.
+    PointerOps::ThroughSimd(g_StageCallbacks_14C03F148)[g_StageCount_14C03F146] = callback;
+    return u8(1u << g_StageCount_14C03F146++);
 }

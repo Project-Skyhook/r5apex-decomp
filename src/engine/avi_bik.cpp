@@ -1,6 +1,6 @@
 // Source Engine: AVI & Bink video material/channel subsystem (CAvi, CAVIMaterial, CBik)
 
-#include "tier0/platform.h"
+#include "tier0/pointer_bits.h"
 #include "tier0/sized_delete.h"
 
 // ============================================================================
@@ -126,8 +126,16 @@ struct CBikMaterial
     u32            m_nBinkFlags;     // +0xD0
     int            m_nWidth;         // +0xD4
     int            m_nHeight;        // +0xD8
-    u8             m_padDC[0x0C];    // +0xDC
+    u8             m_padDC[4];
+    s32            m_readIndex;
+    s32            m_writeIndex;
     double         m_flTimeOffset;   // +0xE8
+    u8             m_padF0[9];
+    bool           m_active;
+    u8             m_padFA;
+    bool           m_finished;
+    u8             m_padFC[0x94];
+    u8             m_playbackLock[0x28];
 };
 
 struct CBikRuiSlot
@@ -529,6 +537,49 @@ extern "C" DECOMP_NOINLINE bool CBik_IsPaused(CBik* self, u16 hMaterial)
     if (hMaterial == 0xFFFF)
         return false;
     return self->m_BIKMaterials.m_pElements[hMaterial].m_Element->m_pBink->m_nPaused != 0;
+}
+
+namespace
+{
+extern "C" void (*EnterCriticalSection_1412969C0)(void*);
+extern "C" void (*LeaveCriticalSection_1412969B0)(void*);
+
+struct PlaybackLock
+{
+    void* section;
+    explicit FORCEINLINE PlaybackLock(void* lock) : section(lock)
+    {
+        EnterCriticalSection_1412969C0(section);
+    }
+    FORCEINLINE ~PlaybackLock()
+    {
+        LeaveCriticalSection_1412969B0(section);
+    }
+};
+}
+
+// @decomp va=0x1402ade70 symbol=CheckPlayback_1402ADE70 status=cleaned name=CBikMaterial::CheckPlayback subsys=engine_core
+extern "C" DECOMP_NOINLINE bool CheckPlayback_1402ADE70(CBikMaterial* material)
+{
+    PlaybackLock lock(material->m_playbackLock);
+    if (material->m_finished)
+        goto finished;
+    if (material->m_writeIndex != material->m_readIndex)
+        return false;
+    if (!material->m_active)
+        goto finished;
+    return false;
+finished:
+    return true;
+}
+
+// @decomp va=0x1402b2350 symbol=CBik_CheckPlayback_1402B2350 status=cleaned name=CBik::CheckPlayback subsys=engine_core
+extern "C" DECOMP_NOINLINE bool CBik_CheckPlayback_1402B2350(CBik* self, u16 hMaterial)
+{
+    if (hMaterial == 0xFFFF)
+        return false;
+    auto* slot = PointerOps::ThroughCarry(self->m_BIKMaterials.m_pElements + hMaterial);
+    return CheckPlayback_1402ADE70(slot->m_Element);
 }
 
 // @decomp va=0x1402b2960 symbol=CBik_UpdateVolume status=cleaned name=CBik::vfunc_69 subsys=engine_core

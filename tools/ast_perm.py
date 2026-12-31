@@ -1,0 +1,198 @@
+"""Optional typed edits for search_drafts. MSVC remains the scoring compiler."""
+from functools import lru_cache
+import os
+import re
+import sys
+
+import verify_match as vm
+
+
+@lru_cache(maxsize=1)
+def parser():
+    local = vm.ROOT / "build/ast_deps"
+    if local.is_dir():
+        sys.path.insert(0, str(local))
+    try:
+        from clang import cindex as ci
+        index = ci.Index.create()
+    except (ImportError, OSError) as error:
+        raise RuntimeError("Install libclang==18.1.1 into build/ast_deps for --mode ast") from error
+    cl = vm.find_msvc_cl(None)[0]
+    includes = [vm.ROOT / "src" / folder for folder in ("", "common", "public")]
+    if cl and (sdk := vm.portable_include(cl)):
+        includes.extend(sdk.split(os.pathsep))
+    args = ["-x", "c++", "-std=c++14", "-target", "x86_64-pc-windows-msvc",
+            "-fms-extensions", "-fms-compatibility", "-fms-compatibility-version=19.13",
+            "-D_HAS_EXCEPTIONS=0", "-DNDEBUG", "-w", *("-I" + str(p) for p in includes)]
+    return ci, index, args
+
+
+def plain_integer(t):
+    t = t.get_canonical()
+    return not t.is_volatile_qualified() and t.kind.name in {
+        "CHAR_S", "CHAR_U", "SCHAR", "UCHAR", "SHORT", "USHORT", "INT", "UINT",
+        "LONG", "ULONG", "LONGLONG", "ULONGLONG", "BOOL"}
+
+
+def unwrap(node):
+    while node.kind.name == "UNEXPOSED_EXPR":
+        children = list(node.get_children())
+        if len(children) != 1:
+            break
+        node = children[0]
+    return node
+
+
+def simple_store(node, data):
+    """Require a direct integer field and a by-value parameter or literal."""
+    if node.kind.name != "BINARY_OPERATOR":
+        return
+    start, end = node.extent.start.offset, node.extent.end.offset
+    match = re.fullmatch(rb"(\w+)\s*->\s*(\w+)\s*=\s*(\w+);", data[start:end+1])
+    if not match:
+        return
+    children = list(node.get_children())
+    if len(children) != 2:
+        return
+    field, rhs = children[0], unwrap(children[1])
+    if field.kind.name != "MEMBER_REF_EXPR" or not plain_integer(field.type):
+        return
+    decl = field.referenced
+    if not decl or decl.kind.name != "FIELD_DECL" or decl.is_bitfield():
+        return
+    owner = decl.semantic_parent
+    if owner.kind.name not in ("STRUCT_DECL", "CLASS_DECL"):
+        return
+    base = next(field.get_children(), None)
+    if not base:
+        return
+    base = unwrap(base)
+    if base.kind.name != "DECL_REF_EXPR" or not base.referenced:
+        return
+    pointer = base.referenced.type.get_canonical()
+    if (pointer.kind.name != "POINTER" or pointer.is_volatile_qualified()
+            or pointer.get_pointee().is_volatile_qualified()
+            or pointer.get_pointee().get_declaration() != owner):
+        return
+    if (base.spelling.encode(), decl.spelling.encode()) != match.groups()[:2]:
+        return
+    if rhs.kind.name == "DECL_REF_EXPR":
+        param = rhs.referenced
+        if (not param or param.kind.name != "PARM_DECL" or not plain_integer(param.type)
+                or param.spelling.encode() != match[3]):
+            return
+    elif rhs.kind.name != "INTEGER_LITERAL" or not match[3].isdigit():
+        return
+    return base.referenced, decl, start, end + 1
+
+
+def scalar(t):
+    t = t.get_canonical()
+    return plain_integer(t) or (not t.is_volatile_qualified() and t.kind.name in ("FLOAT", "DOUBLE"))
+
+
+def read_group(statement, data):
+    """Allow only one scalar declaration with unconditional arithmetic reads."""
+    if statement.kind.name != "DECL_STMT":
+        return None
+    decls = list(statement.get_children())
+    if len(decls) != 1 or decls[0].kind.name != "VAR_DECL" or not scalar(decls[0].type):
+        return None
+    start = statement.extent.start.offset
+    raw = data[start:statement.extent.end.offset]
+    if raw.count(b"=") != 1 or re.search(rb"[#?&|]|[+*/%-]=|\+\+|--|//|/\*|\b(static|thread_local|extern|constexpr)\b", raw):
+        return None
+    reads = []
+    for expr in decls[0].walk_preorder():
+        if expr.kind.name not in {
+                "VAR_DECL", "TYPE_REF", "UNEXPOSED_EXPR", "CXX_STATIC_CAST_EXPR", "PAREN_EXPR",
+                "BINARY_OPERATOR", "DECL_REF_EXPR", "MEMBER_REF_EXPR", "INTEGER_LITERAL", "FLOATING_LITERAL"}:
+            return None
+        if expr.type.get_canonical().is_volatile_qualified():
+            return None
+        if expr.kind.name != "MEMBER_REF_EXPR":
+            continue
+        field = expr.referenced
+        base = next(expr.get_children(), None)
+        if not base or not field or field.kind.name != "FIELD_DECL" or field.is_bitfield() or not scalar(expr.type):
+            return None
+        ref = unwrap(base)
+        param = ref.referenced
+        if ref.kind.name != "DECL_REF_EXPR" or not param or param.kind.name != "PARM_DECL":
+            return None
+        pointer = param.type.get_canonical()
+        if pointer.kind.name != "POINTER" or pointer.get_pointee().is_volatile_qualified():
+            return None
+        a, b = expr.extent.start.offset, expr.extent.end.offset
+        if data[a:b] != (ref.spelling + "->" + field.spelling).encode():
+            return None
+        reads.append((a, b, field.spelling))
+    return reads
+
+
+def capture_fields(block, data):
+    seen = {}
+    for stmt in block.get_children():
+        reads = read_group(stmt, data)
+        if reads is None:
+            seen.clear()
+            continue
+        for a, b, field in reads:
+            key = data[a:b]
+            start = stmt.extent.start.offset
+            if key not in seen:
+                seen[key] = start, []
+            first, spans = seen[key]
+            spans.append((a, b))
+            if len(spans) < 2:
+                continue
+            local = (field + "Value").encode()
+            indent = data[data.rfind(b"\n", 0, first)+1:first]
+            if local in data or indent.strip() or not first <= spans[0][0]:
+                continue
+            edited = data
+            for left, right in reversed(spans):
+                edited = edited[:left] + local + edited[right:]
+            line = b"const auto " + local + b" = " + key + b";\n" + indent
+            yield f"ast_capture_{a}", (edited[:first] + line + edited[first:]).decode("utf-8")
+
+
+def edits(source):
+    """Try typed edits within one compound statement at a time."""
+    directives = vm.parse_source_directives(source)[3]
+    if len(directives) != 1 or not directives[0].get("symbol"):
+        return
+    if source.count("->") < 2:
+        return
+    ci, index, args = parser()
+    data = source.encode("utf-8")
+    name = "draft.cpp"
+    unit = index.parse(name, args=args, unsaved_files=[(name, data)])
+    if any(d.severity >= ci.Diagnostic.Error for d in unit.diagnostics):
+        return
+    pending = [unit.cursor]
+    while pending:
+        cursor = pending.pop()
+        for child in cursor.get_children():
+            if not child.location.file or child.location.file.name != name:
+                continue
+            if child.kind.name != "FUNCTION_DECL":
+                if child.kind.is_declaration() or child.kind.name == "LINKAGE_SPEC":
+                    pending.append(child)
+                continue
+            if child.spelling != directives[0]["symbol"] or not child.is_definition():
+                continue
+            for block in child.walk_preorder():
+                if block.kind.name != "COMPOUND_STMT":
+                    continue
+                yield from capture_fields(block, data)
+                previous = None
+                for statement in block.get_children():
+                    current = simple_store(statement, data)
+                    if previous and current:
+                        base, field, a, b = previous
+                        other, dest, c, d = current
+                        if base == other and field != dest and b <= c and not data[b:c].strip():
+                            swapped = data[:a] + data[c:d] + data[b:c] + data[a:b] + data[d:]
+                            yield f"ast_store_{a}", swapped.decode("utf-8")
+                    previous = current

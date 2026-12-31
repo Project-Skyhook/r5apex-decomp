@@ -27,7 +27,7 @@ class BodyBatchTests(unittest.TestCase):
         return batch.split_variant(code, self.directives[0], ap._select_argument_definition)
 
     def test_only_one_final_nonrecursive_entry(self):
-        (prefix, _, _), part = self.split(SOURCE)
+        (prefix, _, _, _), part = self.split(SOURCE)
         self.assertEqual(prefix, PREFIX)
         self.assertNotIn("@decomp", prefix + part)
         self.assertIn("AutoPermBatch_{slot}(int x)", part)
@@ -40,6 +40,25 @@ class BodyBatchTests(unittest.TestCase):
         key, _ = self.split(SOURCE)
         self.assertNotEqual(key, self.split("// @decomp-flags /Os\n" + SOURCE)[0])
         self.assertNotEqual(key, self.split("#define SIZE 3\n" + SOURCE)[0])
+
+    def test_keep_unchanged_companions_once_and_reject_calls_to_replaced_name(self):
+        other = '// other va=0x140002000\nextern "C" int Next() { return 1; }\n'
+        source = SOURCE + other
+        key, _ = self.split(source)
+        self.assertNotEqual(key, self.split(source.replace("return 1;", "return 2;"))[0])
+        self.assertIsNone(self.split(source.replace("return 1;", "return F(1);")))
+        self.assertIsNotNone(self.split("namespace Example {\n" + SOURCE + "}\n"))
+        self.tasks = [(name, text + other, folder) for name, text, folder in self.tasks]
+
+        def check_file(cl, vcvars, path, *args, **kwargs):
+            body = path.read_text()
+            self.assertEqual(body.count("int Next()"), 1)
+            self.assertTrue(body.endswith(other))
+            return False, ""
+
+        with patch.object(batch.vm, "compile_unit", side_effect=check_file) as compile_unit:
+            self.assertEqual(self.run_screen(), list(range(12)))
+            compile_unit.assert_called_once()
 
     def run_screen(self):
         return batch.shortlist(self.search, self.tasks, ap._select_argument_definition,

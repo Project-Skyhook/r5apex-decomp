@@ -1,0 +1,89 @@
+"""Shared queue scheduling and independent recheck invariants."""
+from pathlib import Path
+import tempfile
+from types import SimpleNamespace
+import unittest
+from unittest.mock import Mock, patch
+
+import auto_perm as ap
+import body_batch as bb
+import search_drafts as queue
+
+
+class QueueTests(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.groups = []
+        for k in (1, 4):
+            va = 0x140001000 * k
+            source = (f'// @decomp va={va:#x} symbol=Find status=wip\n'
+                      'extern "C" int Find(int x) { return x + 1; }\n')
+            search = SimpleNamespace(
+                directives=ap.vm.parse_source_directives(source)[3], targets={va: bytes([k])},
+                cl="cl", flags=["/O2"], includes=[], env={}, raw=b"", base=0, sections={},
+                score_symbols=Mock(return_value={"exact": True}), evaluate=Mock(return_value={"exact": False}))
+            tasks = [(f"v{i}", source.replace("+ 1", f"+ {i}"), self.root) for i in range(6)]
+            self.groups.append((search, tasks))
+
+    def test_same_symbols_are_ranked_per_address(self):
+        def symbols(path):
+            return {f"AutoPermBatch_{i}": dict(bytes=bytes([i]), reloc_mask=b"\0", relocs=[])
+                    for i in range(1, 6)}
+
+        with patch.object(bb, "_compile_sources", return_value=[True, True]) as compile_group, \
+             patch.object(bb.vm, "parse_coff_obj", side_effect=symbols):
+            ids = bb.shortlist_many(self.groups, ap._select_argument_definition,
+                                    jobs=1, batch_size=10, keep=1)
+        self.assertEqual(ids, [[0, 1, 2], [0, 1, 4]])
+        compile_group.assert_called_once()
+        self.assertEqual(len(set(compile_group.call_args.args[1])), 2)
+
+    def test_changed_flags_and_environment_split_processes(self):
+        for field, value in (("flags", ["/Os"]), ("env", {"INCLUDE": "different"}),
+                             ("includes", ["one"]), ("cl", "another")):
+            search = self.groups[1][0]
+            with self.subTest(field=field), patch.object(search, field, value), \
+                 patch.object(bb, "_compile_sources", return_value=[False]) as compile_group:
+                ids = bb.shortlist_many(self.groups, ap._select_argument_definition,
+                                        jobs=1, batch_size=10, keep=1)
+                self.assertEqual(compile_group.call_count, 2)
+                self.assertEqual(ids, [list(range(6)), list(range(6))])
+
+    def test_failed_process_retries_each_input(self):
+        paths = [self.root / "one.cpp", self.root / "two.cpp"]
+        with patch.object(bb.vm, "portable_include", return_value=None), \
+             patch.object(bb.subprocess, "run", return_value=SimpleNamespace(returncode=1)), \
+             patch.object(bb.vm, "compile_unit", side_effect=[(True, ""), (False, "")]) as single:
+            self.assertEqual(bb._compile_sources(self.groups[0][0], paths, ("/c",)), [True, False])
+        self.assertEqual(single.call_count, 2)
+
+    def test_recheck_wins_and_keep_result_order(self):
+        with patch.object(bb, "_compile_sources", return_value=[True, True]), \
+             patch.object(bb.vm, "parse_coff_obj", return_value={}):
+            rows = bb.evaluate_many(self.groups, [[3], [4]], self.root, jobs=1)
+        self.assertEqual([group[0]["name"] for group in rows], ["v3", "v4"])
+        for group, (search, _) in zip(rows, self.groups):
+            self.assertFalse(group[0]["exact"])
+            search.evaluate.assert_called_once()
+
+    def test_linked_tasks_are_always_independent(self):
+        search, tasks = self.groups[0]
+        tasks[2] = ("linked", "// @decomp-ltcg\n" + tasks[2][1], self.root)
+        with patch.object(bb, "_compile_sources") as compile_group:
+            rows = bb.evaluate_many([(search, tasks)], [[2]], self.root, jobs=1)
+        compile_group.assert_not_called()
+        search.evaluate.assert_called_once()
+        self.assertEqual(rows[0][0]["name"], "linked")
+
+    def test_limit_inputs_to_wip_and_deduplicate(self):
+        path = self.root / "a.cpp"
+        path.touch()
+        self.assertEqual(list(queue.queue_paths(self.root, ["", "a.cpp", "./a.cpp"])), [path.resolve()])
+        with self.assertRaises(ValueError):
+            list(queue.queue_paths(self.root, ["../b.cpp"]))
+
+    def test_baseline_is_always_first(self):
+        code = self.groups[0][1][0][1]
+        variants = list(queue.variants(code, queue.MODES))
+        self.assertEqual(variants[0], ("baseline", code))
+        self.assertEqual(len(variants), len({text for _, text in variants}))

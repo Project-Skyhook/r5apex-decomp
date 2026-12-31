@@ -1132,8 +1132,12 @@ class Search:
             if not ok:
                 return None
             syms = vm.parse_coff_obj(obj)
+        return self.score_symbols(name, code, path, syms)
+
+    def score_symbols(self, name, code, path, syms):
+        """Score the annotated functions in one independently compiled object."""
         rows = {}
-        for d in directives:
+        for d in self.directives:
             va = int(d["va"], 16)
             c = syms.get(d["symbol"])
             if c is None:

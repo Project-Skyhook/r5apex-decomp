@@ -11,6 +11,7 @@ Usage:
     python tools/find_easy_unmatched.py --subsys weapons_and_combat --min-size 400 --max-size 2000 --limit 30
     python tools/find_easy_unmatched.py --min-size 400 --max-size 2500 --json easy.json
     python tools/find_easy_unmatched.py --repetition --skip-claimed --include-wip --max-size 12000
+    python tools/find_easy_unmatched.py --callers --include-wip --min-size 1 --max-size 255
 """
 
 from __future__ import annotations
@@ -20,6 +21,7 @@ import json
 import re
 import sys
 import time
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -37,6 +39,24 @@ def repeated_windows(tokens):
     return 1 - len(set(windows)) / (len(tokens) - 3)
 
 
+def count_callers(functions, matched, text_start, text, md):
+    """Estimate direct callers from live source addresses, counting each caller once."""
+    counts = Counter()
+    for fn in functions:
+        va, size = int(fn["va"], 16), int(fn["size"])
+        off = va - text_start
+        if va not in matched or off < 0 or off + size > len(text):
+            continue
+        destinations = set()
+        for _, _, mnemonic, operand in md.disasm_lite(text[off:off + size], va):
+            if mnemonic in ("call", "jmp") and re.fullmatch(r"0x[0-9a-fA-F]+", operand):
+                target = int(operand, 16)
+                if not va <= target < va + size:
+                    destinations.add(target)
+        counts.update(destinations)
+    return counts
+
+
 def main() -> None:
     import pefile
     from capstone.x86 import X86_OP_IMM, X86_OP_MEM, X86_REG_RIP
@@ -45,6 +65,7 @@ def main() -> None:
     ap.add_argument("--subsys", help="Filter to a single subsystem")
     ap.add_argument("--skip-claimed", action="store_true", help="Exclude active and deferred worker claims")
     ap.add_argument("--repetition", action="store_true", help="Prioritize repeated instruction sequences")
+    ap.add_argument("--callers", action="store_true", help="Rank by distinct live direct callers, then score")
     ap.add_argument("--min-size", type=int, default=400, help="Min size in bytes (default 400)")
     ap.add_argument("--max-size", type=int, default=2500, help="Max size in bytes (default 2500)")
     ap.add_argument("--include-wip", action="store_true", help="Include functions with existing build/wip/")
@@ -162,18 +183,24 @@ def main() -> None:
             }
         )
 
-    scored.sort(key=lambda r: -r["score"])
+    if args.callers:
+        counts = count_callers(db["functions"], claimed_src, img_base + text_rva, text_bytes, md)
+        for row in scored:
+            row["callers"] = counts[int(row["va"], 16)]
+    scored.sort(key=lambda r: (-r.get("callers", 0), -r["score"]))
     dt = time.time() - t0
     print(
         f"[find_easy_unmatched] Scored {len(scored)} unclaimed funcs ({args.min_size}..{args.max_size}B) in {dt:.2f}s"
     )
     print(
+        ("  CALLERS" if args.callers else "") +
         f"  {'SCORE':>7s}  {'SIZE':>6s}  {'VA':13s}  {'BR':>3s}  {'SIMD':>4s}  {'CALLS':>7s}  {'STR':>3s}  {'SUBSYS':18s}  NAME"
     )
     print("  " + "-" * 105)
     for r in scored[: args.limit]:
         cstr = f"{r['matched_callees']}/{r['callees']}"
         print(
+            (f"  {r['callers']:7d}" if args.callers else "") +
             f"  {r['score']:7.1f}  {r['size']:5d}B  {r['va']:13s}  {r['branches']:3d}  {r['simd']:4d}  "
             f"{cstr:>7s}  {r['strings']:3d}  {r['subsystem'][:18]:18s}  {r['name'][:36]}"
         )

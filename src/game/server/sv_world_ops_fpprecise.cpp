@@ -1,6 +1,7 @@
 // @decomp-flags /fp:precise
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include "game/server/entity_link_list.h"
 #include <float.h>
 #include <intrin.h>
 #include <math.h>
@@ -3338,26 +3339,9 @@ struct NetVarDesc32
 };
 static_assert(sizeof(NetVarDesc32) == 0x20, "NetVarDesc32 stride");
 
-struct LinkNode24
-{
-    u64 m_data;                 // +0x00
-    s64 m_prev;                 // +0x08
-    s64 m_next;                 // +0x10
-};
-static_assert(sizeof(LinkNode24) == 0x18, "LinkNode24 stride");
-
-struct LinkListMgr
-{
-    LinkNode24* m_pMemory;      // +0x00
-    s64 m_nAlloc;               // +0x08
-    s64 m_pad10;                // +0x10
-    s64 m_nHead;                // +0x18
-    s64 m_nTail;                // +0x20
-    s64 m_pad28;                // +0x28
-    s64 m_nCount;               // +0x30
-    s64 m_pad38;                // +0x38
-    s64 m_nHighWater;           // +0x40
-};
+using ServerEntityLinks::LinkNode24;
+using ServerEntityLinks::LinkListMgr;
+using ServerEntityLinks::g_LinkMgr_1423A2A50;
 
 struct LimitHolder
 {
@@ -3369,7 +3353,6 @@ extern "C"
 {
     extern CEntInfo48 g_EntList_14241F1A8[];
     extern NetVarDesc32 g_NetVars_169509820[];
-    extern LinkListMgr g_LinkMgr_1423A2A50;
     extern s64 g_nCursor_14238DD88;
     extern LimitHolder* g_pLimit_1423A1208;
 
@@ -3417,25 +3400,9 @@ extern "C" DECOMP_NOINLINE void FireWithSelfHandle_140DF2C90(CBaseEntity* self)
 }
 
 // @decomp va=0x140d29920 size=144 symbol=UnlinkNode_140D29920 status=cleaned name=sub_140d29920 subsys=server_and_world
-extern "C" DECOMP_NOINLINE void UnlinkNode_140D29920(void* unused, s64 idx)
+extern "C" DECOMP_NOINLINE void UnlinkNode_140D29920(void*, s64 index)
 {
-    if (static_cast<u64>(idx) >= static_cast<u64>(g_LinkMgr_1423A2A50.m_nAlloc) || idx > g_LinkMgr_1423A2A50.m_nHighWater)
-        return;
-    if (g_LinkMgr_1423A2A50.m_pMemory[idx].m_prev != idx)
-    {
-        LinkNode24* node = &g_LinkMgr_1423A2A50.m_pMemory[idx];
-        if (node->m_prev != -1)
-            g_LinkMgr_1423A2A50.m_pMemory[node->m_prev].m_next = node->m_next;
-        else
-            g_LinkMgr_1423A2A50.m_nHead = node->m_next;
-        if (node->m_next != -1)
-            g_LinkMgr_1423A2A50.m_pMemory[node->m_next].m_prev = node->m_prev;
-        else
-            g_LinkMgr_1423A2A50.m_nTail = node->m_prev;
-        node->m_next = idx;
-        node->m_prev = idx;
-        --g_LinkMgr_1423A2A50.m_nCount;
-    }
+    ServerEntityLinks::UnlinkNode(index);
 }
 
 // @decomp va=0x140d08e80 size=211 symbol=LinkListSweep_140D08E80 status=cleaned name=sub_140d08e80 subsys=server_and_world

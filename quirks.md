@@ -1,0 +1,55 @@
+# MSVC x64 matching notes
+
+Use `python tools/probe_msvc.py` to repeat the isolated tests below. It prints the compiler path, project flags and results for each setting. Measurements use the portable 14.13.26128 toolset, compiler 19.13.26132.1, on x64. Each probe is a separate non-inlined function in a common COFF unit. A linked build can make different choices.
+
+## Loop form
+
+The probe sums unsigned words with unsigned wraparound. Both indexed loops have the same exit test, index increment and loads.
+
+| Flags | Indexed for | Indexed while | Pointer with countdown |
+| --- | ---: | ---: | ---: |
+| Project defaults including /O2 /Ot | 236 B | 236 B | 28 B |
+| Replace /Ot with /Os | 21 B | 21 B | 18 B |
+
+The two indexed functions were byte identical under all four tested flag sets. If the target loop is scalar and the candidate has a long vector path, check the induction variable and termination condition before trying syntax changes. The pointer version changes both together. This test does not isolate which change matters.
+
+## Switch dispatch
+
+The probe switches on an unsigned input, starts at zero, calls a different external handler per case and returns -1 by default. It tests 2 through 20 cases. An indirect jump in the emitted body is the signal for table dispatch.
+
+| Flags | Case strides 1, 2, 4, 8, 16 | Case strides 64, 256 |
+| --- | --- | --- |
+| Default | Indirect jump at 6 through 20 cases | None observed |
+| Replace /Ot with /Os | None observed | None observed |
+| Replace /fp:fast with /fp:precise | Same as default | Same as default |
+| Add /d2SSAOptimizer- | Same as default | Same as default |
+
+Six is specific to these handler calls. Shared destinations, constant results, extra work in each case and other densities need separate probes. A table of return values can use a load without any indirect branch.
+
+## Floating point
+
+- Under default `/fp:fast`, `x * 0.0f` produces a zeroing `xorps` and a return. With `/fp:precise`, a scoped `#pragma float_control(precise, on, push)` followed by a matching pop, or `/d2SSAOptimizer-`, the multiplication remains.
+- The companion `x / x` probe keeps `divss` under every tested flag set.
+- Check NaNs, infinities and signed zero before changing a floating-point expression. Use a narrow setting only when justified by the target. A flag can affect unrelated functions in the same unit.
+
+## Reproduced matches
+
+| Source | Symptom | What worked |
+| --- | --- | --- |
+| [SetEntry](src/game/client/client_entry_update.cpp) | Four differing bytes in 199 | Store type before flags. Both are independent integer fields supplied by value. |
+| [ComputeAtlasBounds](src/particles/atlas_bounds.cpp) | Eleven differences in 179 bytes, including exchanged SIMD registers | Capture the region size once before computing height and reuse it for the right bound. |
+| [EntityListLevelShutdown](src/game/server/entity_list_level_shutdown.cpp) | External helper call produced 162 bytes for a 144-byte target | Share the listener implementation and compile the actual local helper under LTCG with the unit's optimizer setting. Verify helper and caller separately. |
+
+## Draft search
+
+Run `python tools/find_easy_unmatched.py --callers --include-wip --min-size 1 --max-size 255` to rank short candidates by distinct callers in the live source tree. This estimates reach from direct calls and tail jumps. Indirect calls are omitted. Check current assignments before working on listed drafts.
+
+Install the optional C++ parser locally with `python -m pip install --only-binary=:all: --target build/ast_deps libclang==18.1.1`. Put one draft path per line relative to `build/wip` in a list. Run `python tools/search_drafts.py --list build/shorts.txt --mode ast`. This uses typed C++ expressions to try independent store order and repeated field reads. Parser diagnostics, unsupported expressions and missing headers limit coverage. Clang proposes edits and the configured MSVC compiler scores them.
+
+For broader searches use `--mode locals pairs late arguments indices scalars single` or `--mode receivers`. The default batch shares compiler launches across up to eight independent object files. Screening can miss a good variant. Recompile the original translation unit in isolation before accepting a result.
+
+Inspect aliasing, volatile access, side effects, object lifetimes and branch conditions. Run the normal exact byte, strict relocation and data-reference checks on the final source. A similar draft stays in scratch space.
+
+## Adding a finding
+
+Record the compiler version, complete flag delta, smallest source change, comparison case, emitted size or instruction difference, and a reproducible command or verified source path. Include counterexamples when a change has no effect. Keep probe results separate from observations on a single function.

@@ -1,0 +1,55 @@
+import unittest
+
+import ast_perm
+
+
+def variants(body, fields="unsigned x, y;", params="int a, int b", record="struct", receiver="S*"):
+    src = f"""// UTF-8 check α
+{record} S {{ {fields} }};
+int get();
+// @decomp va=0x140001000 symbol=Test
+extern "C" void Test({receiver} p, {params})
+{{
+    {body}
+}}
+"""
+    return [code for name, code in ast_perm.edits(src)]
+
+
+class TypedEdits(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        try:
+            ast_perm.parser()
+        except RuntimeError as error:
+            if "Install libclang" not in str(error):
+                raise
+            raise unittest.SkipTest(str(error))
+
+    def test_independent_stores(self):
+        result, = variants("p->x = a;\n    p->y = b;")
+        self.assertIn("p->y = b;\n    p->x = a;", result)
+        self.assertIn("α", result)
+
+    def test_restricted_stores(self):
+        body = "p->x = a; p->y = b;"
+        for options in [dict(record="union"), dict(fields="int x:1, y:1;"),
+                        dict(receiver="volatile S*"), dict(params="int& a, int b"),
+                        dict(fields="volatile int x, y;"), dict(params="int a, volatile int b")]:
+            with self.subTest(options):
+                self.assertFalse(variants(body, **options))
+        for other in ["p->x = b;", "p->y = get();", "p->y = p->x;", "p->y += b;",
+                      "get(); p->y = b;", "p->y = unknown;", "/* keep */ p->y = b;"]:
+            self.assertFalse(variants("p->x = a; " + other))
+
+    def test_capture(self):
+        result, = variants("const int m = p->x * 2;\n    const float n = static_cast<float>(m) + p->x;")
+        self.assertIn("const auto xValue = p->x;", result)
+        self.assertEqual(result.count("xValue"), 3)
+
+    def test_capture_barriers(self):
+        for middle in ["get();", "p->x = 0;", "int t = get();", "int t = a ? p->y : b;",
+                       "int t = ++a;", "volatile int t = a;"]:
+            self.assertFalse(variants(f"int m = p->x; {middle} int n = p->x;"))
+        self.assertFalse(variants("int m = p->x; int n = p->x;", receiver="volatile S*"))
+        self.assertFalse(variants("int xValue = p->x; int n = p->x;"))

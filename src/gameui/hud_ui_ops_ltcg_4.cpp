@@ -1,11 +1,13 @@
 // @decomp-ltcg
 // Consolidated Source Engine decompilation unit.
 #include "tier0/dbg.h"
-#include "hud_script.h"
+#include "gameui/hud_script.h"
 #include "tier0/platform.h"
 #include "vscript/script_numeric.h"
 #include <stdint.h>
-#include <string.h>
+#include <cstring>
+#include "tier0/pointer_bits.h"
+#include "mathlib/vector.h"
 #include "codecs/miles/sound_event_lookup.h"
 
 // --- Merged from hud_ui_ops_ltcg_17.cpp ---
@@ -46,9 +48,54 @@ static DECOMP_NOINLINE void Sound_SetName_14095B480(const char* name)
 }
 } // namespace
 
-extern "C" __declspec(dllexport) void _ag_w5i_keep_snd_name(const char* name)
+extern "C" volatile int g_Mode_1655B9644;
+extern "C" int g_Source_1655B9648;
+extern "C" Vector g_Position_1655B9664;
+extern "C" Vector g_EndPosition_1655B9670;
+extern "C" float g_Radius_1655B967C;
+extern "C" int LookupSource_1409A7410(int);
+
+// @decomp va=0x1409a7380 symbol=EmitSoundAtPosition_1409A7380 status=cleaned name=EmitSoundAtPosition subsys=hud_and_rui
+extern "C" DECOMP_NOINLINE u64 EmitSoundAtPosition_1409A7380(int id, const volatile Vector* point, const char* name)
 {
+    if (!*name)
+    {
+        DevWarning_8ddb70("%s: Sound name was empty string!\n", "EmitSoundAtPosition_Internal");
+        return 0x11cb22cb33cb4402ULL;
+    }
+    g_Mode_1655B9644 = 1;
+    g_Position_1655B9664.x = *PointerOps::ThroughCarry(&point->x);
+    const float y = point->y;
+    std::memcpy(&g_Position_1655B9664.y, &y, sizeof(y));
+    g_Position_1655B9664.z = point->z;
     Sound_SetName_14095B480(name);
+    g_Source_1655B9648 = LookupSource_1409A7410(id);
+    return Sound_Dispatch_140956660(1);
+}
+
+// @decomp va=0x1409a74b0 symbol=EmitProjectileWhizby_1409A74B0 status=cleaned name=EmitProjectileWhizbyForLocalPlayer subsys=hud_and_rui
+extern "C" DECOMP_NOINLINE u64 EmitProjectileWhizby_1409A74B0(int id, const volatile Vector* point, const volatile Vector* end, const char* name)
+{
+    if (!*name)
+    {
+        DevWarning_8ddb70("%s: Sound name was empty string!\n", "EmitProjectileWhizbyForLocalPlayer");
+        return 0x11cb22cb33cb4402ULL;
+    }
+    g_Mode_1655B9644 = 4;
+    g_Position_1655B9664.x = *PointerOps::ThroughCarry(&point->x);
+    const float y = point->y;
+    std::memcpy(&g_Position_1655B9664.y, &y, sizeof(y));
+    g_Position_1655B9664.z = point->z;
+    const float endx = end->x;
+    std::memcpy(&g_EndPosition_1655B9670.x, &endx, sizeof(endx));
+    const float endy = end->y;
+    std::memcpy(&g_EndPosition_1655B9670.y, &endy, sizeof(endy));
+    const float endz = end->z;
+    std::memcpy(&g_EndPosition_1655B9670.z, &endz, sizeof(endz));
+    g_Radius_1655B967C = 0.45f;
+    Sound_SetName_14095B480(name);
+    g_Source_1655B9648 = LookupSource_1409A7410(id);
+    return Sound_Dispatch_140956660(1);
 }
 
 // @decomp va=0x1409a7600 size=139 symbol=EmitSoundOnEntityForLocalPlayerWithSeek status=cleaned name=EmitSoundOnEntityForLocalPlayerWithSeek subsys=hud_and_rui

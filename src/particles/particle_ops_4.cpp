@@ -1,5 +1,6 @@
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include "vscript/datatable_types.h"
 #include <intrin.h>
 
 // --- Merged from particle_ops_47.cpp ---
@@ -233,7 +234,6 @@ struct HSQUIRRELVM_DT
     SQObject* m_pStackBase;
 };
 
-extern "C" const char* g_DataTableTypeNames_14131B080[];
 extern "C" DataTable* DataTable_FromStack_140B75580(HSQUIRRELVM_DT* vm);
 extern "C" void Warning_1408DDB70(const char* fmt, ...);
 

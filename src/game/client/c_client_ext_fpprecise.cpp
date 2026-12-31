@@ -1,6 +1,7 @@
 // @decomp-flags /fp:precise
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include "vscript/datatable_types.h"
 #include <cmath>
 #include <intrin.h>
 
@@ -60,7 +61,6 @@ struct DataTableDT
 };
 
 extern "C" {
-extern const char* g_pszDataTableColTypeNames[]; // 0x14131b080
 
 void* DataTable_GetCellPtr_140b75810(HSQUIRRELVM_DT* v, s32 expectedType, s32 altType);
 DataTableDT* DataTable_GetFromSQ_1407f1b40(HSQUIRRELVM_DT* v);
@@ -171,7 +171,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ClientDataTable_FindRowBool(HSQUIRRELVM_DT* v)
         {
             ScriptError_1408ddb70(
                 "Column index %d is type \"%s\"; can't search for requested type \"%s\"",
-                col, g_pszDataTableColTypeNames[colType], g_pszDataTableColTypeNames[0]);
+                col, g_DataTableTypeNames_14131B080[colType], g_DataTableTypeNames_14131B080[0]);
             nRet = -1;
         }
         else
@@ -203,7 +203,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ClientDataTable_FindRowIntEq(HSQUIRRELVM_DT* v
         {
             ScriptError_1408ddb70(
                 "Column index %d is type \"%s\"; can't search for requested type \"%s\"",
-                col, g_pszDataTableColTypeNames[colType], g_pszDataTableColTypeNames[1]);
+                col, g_DataTableTypeNames_14131B080[colType], g_DataTableTypeNames_14131B080[1]);
             nRet = -1;
         }
         else
@@ -235,7 +235,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ClientDataTable_FindRowIntLE(HSQUIRRELVM_DT* v
         {
             ScriptError_1408ddb70(
                 "Column index %d is type \"%s\"; can't search for requested type \"%s\"",
-                col, g_pszDataTableColTypeNames[colType], g_pszDataTableColTypeNames[1]);
+                col, g_DataTableTypeNames_14131B080[colType], g_DataTableTypeNames_14131B080[1]);
             nRet = -1;
         }
         else
@@ -267,7 +267,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ClientDataTable_FindRowIntGE(HSQUIRRELVM_DT* v
         {
             ScriptError_1408ddb70(
                 "Column index %d is type \"%s\"; can't search for requested type \"%s\"",
-                col, g_pszDataTableColTypeNames[colType], g_pszDataTableColTypeNames[1]);
+                col, g_DataTableTypeNames_14131B080[colType], g_DataTableTypeNames_14131B080[1]);
             nRet = -1;
         }
         else
@@ -299,7 +299,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ClientDataTable_FindRowFloatEq(HSQUIRRELVM_DT*
         {
             ScriptError_1408ddb70(
                 "Column index %d is type \"%s\"; can't search for requested type \"%s\"",
-                col, g_pszDataTableColTypeNames[colType], g_pszDataTableColTypeNames[2]);
+                col, g_DataTableTypeNames_14131B080[colType], g_DataTableTypeNames_14131B080[2]);
             nRet = -1;
         }
         else
@@ -331,7 +331,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ClientDataTable_FindRowFloatLE(HSQUIRRELVM_DT*
         {
             ScriptError_1408ddb70(
                 "Column index %d is type \"%s\"; can't search for requested type \"%s\"",
-                col, g_pszDataTableColTypeNames[colType], g_pszDataTableColTypeNames[2]);
+                col, g_DataTableTypeNames_14131B080[colType], g_DataTableTypeNames_14131B080[2]);
             nRet = -1;
         }
         else
@@ -363,7 +363,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ClientDataTable_FindRowFloatGE(HSQUIRRELVM_DT*
         {
             ScriptError_1408ddb70(
                 "Column index %d is type \"%s\"; can't search for requested type \"%s\"",
-                col, g_pszDataTableColTypeNames[colType], g_pszDataTableColTypeNames[2]);
+                col, g_DataTableTypeNames_14131B080[colType], g_DataTableTypeNames_14131B080[2]);
             nRet = -1;
         }
         else
@@ -409,7 +409,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ClientDataTable_FindRowVectorEq(HSQUIRRELVM_DT
         {
             ScriptError_1408ddb70(
                 "Column index %d is type \"%s\"; can't search for requested type \"%s\"",
-                col, g_pszDataTableColTypeNames[colType], g_pszDataTableColTypeNames[3]);
+                col, g_DataTableTypeNames_14131B080[colType], g_DataTableTypeNames_14131B080[3]);
             nRet = -1;
         }
         else
@@ -439,7 +439,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ClientDataTable_FindRowString(HSQUIRRELVM_DT* 
         {
             ScriptError_1408ddb70(
                 "Column index %d is type \"%s\"; can't search for requested type \"%s\"",
-                col, g_pszDataTableColTypeNames[colType], g_pszDataTableColTypeNames[4]);
+                col, g_DataTableTypeNames_14131B080[colType], g_DataTableTypeNames_14131B080[4]);
             nRet = -1;
         }
         else
@@ -469,7 +469,7 @@ extern "C" DECOMP_NOINLINE s32 SQ_ClientDataTable_FindRowAsset(HSQUIRRELVM_DT* v
         {
             ScriptError_1408ddb70(
                 "Column index %d is type \"%s\"; can't search for requested type \"%s\"",
-                col, g_pszDataTableColTypeNames[colType], g_pszDataTableColTypeNames[5]);
+                col, g_DataTableTypeNames_14131B080[colType], g_DataTableTypeNames_14131B080[5]);
             nRet = -1;
         }
         else

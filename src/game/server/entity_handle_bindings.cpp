@@ -2,47 +2,32 @@
 #include "tier0/platform.h"
 #include "vscript/native_calls.h"
 
+#include "vscript/script_numeric.h"
+#include "game/server/entity_handle_lookup.h"
+
+struct SQVMGS;
+extern "C" void SQVM_PushEntObjNullGS(SQVMGS*, void*);
+
 namespace ServerHandleBindings
 {
-struct SharedState
-{
-    u8 reserved[0x4428];
-    void* errorHandler;
-    u8 gap[8];
-    int hasError;
-};
-
-struct VM
-{
-    u8 reserved[0x60];
-    SharedState* shared;
-};
-
-struct EntityEntry
-{
-    void* entity;
-    u32 serial;
-    u8 reserved[0x24];
-};
-
-extern EntityEntry g_entities[65536]; // 0x14241f1a8
-extern bool GetEntity(VM* vm, u8** entity); // 0x1410586e0
-extern void PushEntity(VM* vm, void* entity); // 0x140b38440
+using ScriptNumeric::VM;
+using ScriptNumeric::SharedState;
+using ServerHandles::g_EntInfoList_14241F1A8;
 
 template<size_t Offset>
 static FORCEINLINE int GetLinkedEntity(VM* vm)
 {
-    u8* owner;
-    if (!GetEntity(vm, &owner))
+    void* owner;
+    if (!ScriptNative::GetReceiver(vm, &owner))
         return -1;
 
-    const u32 handle = *reinterpret_cast<const u32*>(owner + Offset);
+    const u32 handle = *reinterpret_cast<const u32*>(static_cast<u8*>(owner) + Offset);
     void* entity;
-    if (handle != 0xffffffffu && g_entities[static_cast<u16>(handle)].serial == (handle >> 16))
-        entity = g_entities[static_cast<u16>(handle)].entity;
+    if (handle != 0xffffffffu && g_EntInfoList_14241F1A8[static_cast<u16>(handle)].serial == (handle >> 16))
+        entity = g_EntInfoList_14241F1A8[static_cast<u16>(handle)].entity;
     else
         entity = nullptr;
-    PushEntity(vm, entity);
+    SQVM_PushEntObjNullGS(reinterpret_cast<SQVMGS*>(vm), entity);
     SharedState* shared = vm->shared;
     if (!shared->hasError)
         return 1;

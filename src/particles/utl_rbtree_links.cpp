@@ -43,7 +43,7 @@ static FORCEINLINE RBNodeShort_W11Pt<NodeSize>* TreeLinksShort_W11Pt(CUtlRBTreeS
 }
 
 extern "C" RBNodeShort_W11Pt<24>* g_Nodes_142384BA8;
-extern "C" RBNodeShort_W11Pt<48>* g_Nodes_14238F198_W11;
+extern "C" RBNodeShort_W11Pt<48>* g_Nodes_1427BF0D8;
 extern "C" RBNodeShort_W11Pt<56>* g_Nodes_14234C0B8;
 
 // @decomp va=0x140f40760 symbol=TreeLinks_140f40760 status=cleaned name=sub_140f40760 subsys=particles
@@ -66,7 +66,7 @@ extern "C" DECOMP_NOINLINE RBNodeShort_W11Pt<48>* TreeLinks_140f40580(CUtlRBTree
 {
     static RBNodeShort_W11Pt<48> s_InvalidNode;
     if (idx != 0xFFFF)
-        return &g_Nodes_14238F198_W11[idx];
+        return &g_Nodes_1427BF0D8[idx];
     return &s_InvalidNode;
 }
 

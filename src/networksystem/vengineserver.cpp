@@ -25,9 +25,11 @@ struct NetChanFlowChannel
     float m_flLatency;    // +0x1F4
     float m_flPad1F8;     // +0x1F8
     float m_flAvgLatency; // +0x1FC
-    float m_flPad200;     // +0x200
+    float m_flTotal;      // +0x200
     float m_flLoss;       // +0x204
-    uint8 m_pad208[0xA40];
+    uint8 m_pad208[0x10];
+    uint64 m_nSamples;
+    uint8 m_pad220[0xA28];
 };
 static_assert(sizeof(NetChanFlowChannel) == 0xC48, "NetChanFlowChannel size");
 
@@ -384,7 +386,7 @@ public:
 // ============================================================================
 
 extern "C" ServerGlobalState g_ServerState;
-extern "C" ServerClient g_ServerClients[128];
+extern "C" ServerClient g_ServerClients_16073B200[128];
 extern "C" ConVarSlot g_CvarClientStateStr;
 extern "C" ConVarIntVal* g_pCvarSvBroadcast;
 extern "C" bool g_bSvFlagA;
@@ -419,7 +421,7 @@ static FORCEINLINE ServerClient* GetClientByEdict(int16 edict)
 
 static FORCEINLINE uint8* GetClientPersistData(int clientIdx)
 {
-    ServerClient* client = &g_ServerClients[clientIdx];
+    ServerClient* client = &g_ServerClients_16073B200[clientIdx];
     if (!client || client->m_nSignonState < 2 || client->m_nPersistState < 5)
         return NULL;
     return client->m_PersistData;
@@ -536,10 +538,20 @@ extern "C" DECOMP_NOINLINE bool CVEngineServer_vfunc_204(void* self)
     return false;
 }
 
+// @decomp va=0x140313f10 symbol=CVEngineServer_GetClientMetricRatio status=cleaned name=CVEngineServer::GetClientMetricRatio subsys=network
+extern "C" DECOMP_NOINLINE float CVEngineServer_GetClientMetricRatio(void* self, int clientIdx, int flow)
+{
+    const NetChanFlowChannel* channels = g_ServerClients_16073B200[s64(clientIdx) - 1].m_pFlowChannels;
+    if (!channels)
+        return 0.0f;
+    const NetChanFlowChannel& channel = channels[flow];
+    return !channel.m_nSamples ? 0.0f : channel.m_flTotal / float(channel.m_nSamples);
+}
+
 // @decomp va=0x140313f70 symbol=CVEngineServer_vfunc_13 status=cleaned name=CVEngineServer::vfunc_13 subsys=network
 extern "C" DECOMP_NOINLINE float CVEngineServer_vfunc_13(void* self, int clientIdx, int flow)
 {
-    NetChanFlowChannel* flowCh = g_ServerClients[clientIdx - 1].m_pFlowChannels;
+    NetChanFlowChannel* flowCh = g_ServerClients_16073B200[clientIdx - 1].m_pFlowChannels;
     if (!flowCh)
         return 0.0f;
     return flowCh[flow].m_flLoss;
@@ -634,7 +646,7 @@ extern "C" DECOMP_NOINLINE float CVEngineServer_vfunc_10(void* self, int clientI
 {
     if (clientIdx < 1 || clientIdx > g_ServerState.m_nMaxClients)
         return 0.0f;
-    NetChanFlowChannel* flowCh = g_ServerClients[clientIdx - 1].m_pFlowChannels;
+    NetChanFlowChannel* flowCh = g_ServerClients_16073B200[clientIdx - 1].m_pFlowChannels;
     if (!flowCh)
         return 0.0f;
     return flowCh[flow].m_flAvgLatency;
@@ -645,7 +657,7 @@ extern "C" DECOMP_NOINLINE float CVEngineServer_vfunc_11(void* self, int clientI
 {
     if (clientIdx < 1 || clientIdx > g_ServerState.m_nMaxClients)
         return 0.0f;
-    NetChanFlowChannel* flowCh = g_ServerClients[clientIdx - 1].m_pFlowChannels;
+    NetChanFlowChannel* flowCh = g_ServerClients_16073B200[clientIdx - 1].m_pFlowChannels;
     if (!flowCh)
         return 0.0f;
     return flowCh[flow].m_flLatency;

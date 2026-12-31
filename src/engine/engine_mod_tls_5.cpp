@@ -180,7 +180,10 @@ extern byte g_ListFlag_14173EAE0;
 extern int g_ListCount_14173EB00;
 extern void* g_ListMgr_14173EAD0;
 
-static DECOMP_NOINLINE byte MgrList_SetFlag(void* self, byte val)
+}
+
+// @decomp va=0x14025e1e0 symbol=MgrList_SetFlag_14025E1E0 linkage=internal status=cleaned name=LockStringTables subsys=engine_core
+static DECOMP_NOINLINE byte MgrList_SetFlag_14025E1E0(void* self, byte val)
 {
     (void)self;
     byte prev = g_ListFlag_14173EAE0;
@@ -191,7 +194,6 @@ static DECOMP_NOINLINE byte MgrList_SetFlag(void* self, byte val)
         ((void (*)(void*, byte))(*(void***)item)[0xb8 / 8])(item, val);
     }
     return prev;
-}
 }
 extern "C"
 {
@@ -339,7 +341,7 @@ extern "C" DECOMP_NOINLINE bool Host_NewGame(const char* map, int, bool load, bo
     g_Last_141844FF8 = g_Time_141844FE0 = g_Server_16073AE00.tick * At<float>(0x3d0);
     g_Load_1634DE41B = load;
     Call<0x58, void>(&g_Events_141741310, 9, 0);
-    byte previous = MgrList_SetFlag(nullptr, 0);
+    byte previous = MgrList_SetFlag_14025E1E0(nullptr, 0);
     Init_1402222D0(g_World_1634F1508);
     if (!Call<0x18, bool>(g_Game_141732048, map, g_Valid_1634F1630 ? g_Context_1634F1610 : nullptr, nullptr, nullptr, false, load, info))
     {
@@ -353,7 +355,7 @@ extern "C" DECOMP_NOINLINE bool Host_NewGame(const char* map, int, bool load, bo
         }
         return false;
     }
-    MgrList_SetFlag(nullptr, previous);
+    MgrList_SetFlag_14025E1E0(nullptr, previous);
     if (!Restart_140309AE0())
         return false;
     if (!g_Demo_162C61208)
@@ -368,4 +370,82 @@ extern "C" DECOMP_NOINLINE bool Host_NewGame(const char* map, int, bool load, bo
         LeaveCriticalSection(g_Lock_15FA75EB8);
     }
     return true;
+}
+
+namespace
+{
+struct PlayerInfo
+{
+    char name[256];
+    char tag[16];
+    char identifier[64];
+    int playerId;
+    byte fake;
+    byte reserved[3];
+};
+
+struct UserInfoClient
+{
+    byte pad[0x416];
+    char name[256];
+    byte pad2[0x7b0 - 0x516];
+    int signonState;
+    byte pad3[0x830 - 0x7b4];
+    int playerId;
+    char identifier[64];
+    char tag[16];
+    byte pad4[0x9a0 - 0x884];
+    byte fake;
+    byte pad5[0x4a4c0 - 0x9a1];
+};
+
+struct StringTable
+{
+    struct Methods
+    {
+        void* slots[14];
+        void (*SetUserData)(StringTable*, int, int, const void*);
+    }* methods;
+};
+struct UserInfoServer
+{
+    byte pad[0xd8];
+    StringTable* table;
+};
+
+extern "C" char* CopyText_1411BD6D0(char*, const char*, size_t);
+
+template<size_t N>
+static FORCEINLINE void Copy(char (&out)[N], const char* src)
+{
+    CopyText_1411BD6D0(out, src, N);
+    out[N - 1] = 0;
+}
+
+static FORCEINLINE bool GetPlayerInfo(UserInfoClient* const& client, PlayerInfo* info)
+{
+    memset(info, 0, sizeof(*info));
+    if (client->signonState < 2)
+        return false;
+    Copy(info->name, client->name);
+    Copy(info->tag, client->tag);
+    Copy(info->identifier, client->identifier);
+    info->playerId = client->playerId;
+    info->fake = client->fake;
+    return true;
+}
+}
+
+// @decomp va=0x14030f540 symbol=UpdateUserInfo_14030F540 status=cleaned name=UpdateUserInfo subsys=network
+extern "C" DECOMP_NOINLINE void UpdateUserInfo_14030F540(UserInfoServer* server, int index)
+{
+    if (!server->table)
+        return;
+    u8 locked = MgrList_SetFlag_14025E1E0(server, false);
+    PlayerInfo info;
+    if (GetPlayerInfo(reinterpret_cast<UserInfoClient*>(server) + index, &info))
+        server->table->methods->SetUserData(server->table, index, sizeof(info), &info);
+    else
+        server->table->methods->SetUserData(server->table, index, 0, nullptr);
+    MgrList_SetFlag_14025E1E0(server, locked);
 }

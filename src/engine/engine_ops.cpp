@@ -291,24 +291,6 @@ extern "C" DECOMP_NOINLINE void Engine_UpdateBlendFloat()
         g_OutFloat_231a60 = 0.0f;
 }
 
-extern u8 g_ListFlag_25e1e0;   // 0x14173eae0
-extern s32 g_ListCount_25e1e0; // 0x14173eb00
-extern void* g_ListMgr_25e1e0; // 0x14173ead0
-
-// @decomp va=0x14025e1e0 symbol=MgrList_SetFlag status=cleaned name=sub_14025e1e0 subsys=engine_core
-extern "C" DECOMP_NOINLINE u8 MgrList_SetFlag(void* self, u8 val)
-{
-    (void)self;
-    u8 prev = g_ListFlag_25e1e0;
-    g_ListFlag_25e1e0 = val;
-    for (s32 i = 0; i < g_ListCount_25e1e0; ++i)
-    {
-        void* item = ((void* (*)(void*, s32))(*(void***)&g_ListMgr_25e1e0)[0x20 / 8])(&g_ListMgr_25e1e0, i);
-        ((void (*)(void*, u8))(*(void***)item)[0xb8 / 8])(item, val);
-    }
-    return prev;
-}
-
 struct IdLookupObj
 {
     u8 pad00[0x178];

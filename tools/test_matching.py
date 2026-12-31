@@ -418,6 +418,15 @@ class MatchingTools(unittest.TestCase):
                      "?GetTransform_140A88CF0@@YAXPEAX@Z+0x4", "Update"):
             self.assertIsNone(named_function_address(name))
 
+    def test_address_before_unit_tag(self):
+        symbol = "Queue_1427C9ED0_w3iu2"
+        self.assertEqual(check_data_refs.identifier_address(symbol), 0x1427C9ED0)
+        self.assertEqual(named_function_address("?Append_1401E97E0_w3iu2@@YAXXZ"), 0x1401E97E0)
+        self.assertEqual(audit_linked_refs.lookup("?Nodes_1427BF0D8_W11@@3HA", {}), 0x1427BF0D8)
+        self.assertEqual(audit_linked_refs.lookup(symbol, {symbol: 0x1427C9E70}), 0x1427C9E70)
+        for tail in ("_w", "_Wip", "_w11_more", "_w1+4", "_w2@@3HA", "_v2"):
+            self.assertIsNone(named_function_address("Queue_1427C9ED0" + tail))
+
     def test_binding_guard_inventory(self):
         guards = {"?$TSS0": 0x3100, "?$TSS1": 0x3200}
         entries = {"?entry": 0x2000, "??__Fentry": 0x1700}

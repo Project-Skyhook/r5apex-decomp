@@ -8,12 +8,12 @@ struct ServerSlot
     u8 remaining[0x283];
 };
 
-extern ServerSlot g_serverSlots[100]; // 0x16952b2e0
+extern "C" ServerSlot g_ServerSlots_16952B2E0[100];
 
 template<size_t... I>
 static DECOMP_FORCEINLINE void ClearSlots(std::index_sequence<I...>)
 {
-    int unused[] = { (g_serverSlots[I].active = 0, 0)... };
+    int unused[] = { (g_ServerSlots_16952B2E0[I].active = 0, 0)... };
 }
 
 // @decomp va=0x140d57320 symbol=CServerGameDLL_vfunc_49 status=cleaned name=CServerGameDLL::ClearServerSlots subsys=server_and_world

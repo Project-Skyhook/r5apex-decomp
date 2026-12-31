@@ -177,7 +177,7 @@ struct EntSlot32 {
 
 extern "C" {
 extern u8* g_NetDirtyMgr_14D4EC368_w3iws;
-extern u32 g_RefHandle_14172EA9C_w3iws;
+extern u32 g_RefHandle_14172E9CC;
 extern EntSlot32 g_EntList32_141F33F58_w3iws[];
 s32 __cdecl Atoi_1411ADD80_w3iws(const char* s);
 s32 __cdecl Sscanf_1401DBD60_w3iws(const char* s, const char* fmt, ...);
@@ -247,7 +247,7 @@ extern "C" DECOMP_NOINLINE u8 CZiplineEnd_vfunc27_w3i(u8* self, const char* key,
 // @decomp va=0x140a5f6e0 size=298 status=cleaned symbol=Weapon_SwitchAttachment_w3i
 extern "C" DECOMP_NOINLINE const char* Weapon_SwitchAttachment_w3i(
     u8* self, const char* oldName, const char* newName, float blend) {
-    u8* ref = LookupEnt32(g_RefHandle_14172EA9C_w3iws);
+    u8* ref = LookupEnt32(g_RefHandle_14172E9CC);
     if (ref) {
         void** vt = *reinterpret_cast<void***>(self);
         u8* ownerObj = reinterpret_cast<u8* (__fastcall*)(void*)>(vt[0x608 / 8])(self);

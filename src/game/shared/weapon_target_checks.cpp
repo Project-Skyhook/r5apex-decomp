@@ -1,4 +1,4 @@
-#include "tier0/platform.h"
+#include "game/client/entity_root_parent.h"
 
 namespace
 {
@@ -106,4 +106,44 @@ extern "C" DECOMP_NOINLINE bool Server_CanTarget_140F9EB50(ServerTarget* self, S
     else if (!reinterpret_cast<bool(*)(void*)>(target->vtbl[0x2e8 / 8])(target))
         return false;
     return true;
+}
+
+namespace
+{
+struct Grapple
+{
+    byte reserved[0x3140];
+    u32 attached;
+};
+
+struct AttachedEntity
+{
+    byte reserved[0x118];
+    u32 parent;
+};
+
+static FORCEINLINE u8* GetClientEntity(const u32& handle)
+{
+    if (handle == ~0u)
+        return nullptr;
+    EntSlot* slot = &g_entList_141f33f58[handle & 0xffffu];
+    if (slot->serial == (handle >> 16))
+        return slot->ent;
+    return nullptr;
+}
+
+}
+
+// @decomp va=0x1409d73e0 symbol=ClientGrapple_GetTarget_1409D73E0 status=cleaned name=ClientGrapple_GetTarget subsys=weapons_and_combat
+extern "C" DECOMP_NOINLINE void* ClientGrapple_GetTarget_1409D73E0(Grapple* self)
+{
+    auto* attached = reinterpret_cast<AttachedEntity*>(GetClientEntity(self->attached));
+    if (!attached)
+        return nullptr;
+    u8* target = GetClientEntity(attached->parent);
+    if (!target)
+        return nullptr;
+    if (!Client_CanTarget_1409D7300(reinterpret_cast<ClientTarget*>(self), reinterpret_cast<ClientTarget*>(target)))
+        return nullptr;
+    return target;
 }

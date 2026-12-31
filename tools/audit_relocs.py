@@ -68,14 +68,20 @@ RUNTIME_TARGETS = {
 }
 
 
+def identifier_address(symbol: str) -> int | None:
+    """Some source identifiers keep a numeric unit tag after the address."""
+    suffix = re.search(r"_(?:0x)?(1[0-9a-fA-F]{8})(?:_[Ww][0-9][a-zA-Z0-9]*)?\Z", symbol)
+    return int(suffix[1], 16) if suffix else None
+
+
 def named_function_address(symbol: str) -> int | None:
     """Read the address suffix on a C identifier or MSVC free function."""
-    suffix = re.search(r"_(?:0x)?(1[0-9a-fA-F]{8})$", symbol)
+    suffix = identifier_address(symbol)
     if not suffix and symbol.startswith("?"):
         match = re.fullmatch(r"\?(\w+)@(?:(?:\w+|\?A0x[\da-fA-F]+)@)*@Y[^+]+", symbol)
         if match:
-            suffix = re.search(r"_(?:0x)?(1[0-9a-fA-F]{8})$", match[1])
-    return int(suffix[1], 16) if suffix else None
+            suffix = identifier_address(match[1])
+    return suffix
 
 
 def incompatible_comparison(symbol: str, destination: int) -> bool:

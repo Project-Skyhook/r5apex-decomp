@@ -137,7 +137,7 @@ extern "C" __declspec(dllexport) inline void RendList_Unlink_3ddeb0_w3e(void*, R
 }
 
 // @decomp va=0x1403ddeb0 size=123 status=cleaned symbol=RendList_Unlink_3ddeb0_w3e
-#include "render_query_list.h"
+#include "materialsystem/render_query_list.h"
 
 // --- Merged from matsys_ops_ltcg_4.cpp ---
 namespace ag_u3 {
@@ -353,7 +353,7 @@ char* __cdecl Strncpy_1411BD6D0_w3is2(char* dst, const char* src, size_t n);
 char* __cdecl Strncat_1411C1A80_w3is2(char* dst, const char* src, size_t n);
 void* __fastcall FindMat_1403E5990_w3is2(const char* name);
 extern void* g_pErrorMat_14C1DF3A8_w3is2;
-extern HDRSys g_HDRSys_141F03820_w3is2;
+extern HDRSys g_HDRSys_141F03730;
 }
 
 } // namespace RendShV2W3I
@@ -376,7 +376,7 @@ extern "C" DECOMP_NOINLINE void* CShaderSystem_vfunc2_w3i(
     char buf[0x104];
     Strncpy_1411BD6D0_w3is2(buf, name, sizeof(buf));
     buf[0x103] = '\0';
-    if (reinterpret_cast<s32 (__fastcall*)(HDRSys*)>(g_HDRSys_141F03820_w3is2.vtbl[0xb8 / 8])(&g_HDRSys_141F03820_w3is2)) {
+    if (reinterpret_cast<s32 (__fastcall*)(HDRSys*)>(g_HDRSys_141F03730.vtbl[0xb8 / 8])(&g_HDRSys_141F03730)) {
         size_t len = strlen(buf);
         size_t avail = 4;
         if (len + 4 >= 0x104) {

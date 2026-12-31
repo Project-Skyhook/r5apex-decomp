@@ -191,10 +191,10 @@ struct Globals44 {
 
 extern "C" {
 extern StateFlag6C* g_pStateA_1423405F8_w3iu2;
-extern StateFlag6C* g_pTickInfo_1427B6CF8_w3iu2;
-extern Globals44* g_pGlobals_1414EC308_w3iu2;
+extern StateFlag6C* g_pTickInfo_1427B6DB8;
+extern Globals44* g_pGlobals_14D4EC368;
 extern EntSlot48 g_EntList48_14241F1A8_w3iu2[];
-extern u8 g_EventQueue_1427C9E70_w3iu2[];
+extern u8 g_EventQueue_1427C9ED0[];
 void __fastcall UpdateOrigin_140D00790_w3iu2(u8* self);
 u8 __fastcall PlayerCanSync_140DE4B10_w3iu2(u8* player);
 void __fastcall EnqueueEvent_1401E97E0_w3iu2(void* q, u8** pEnt);
@@ -239,8 +239,8 @@ extern "C" DECOMP_NOINLINE void Entity_TryQueueOriginSync_w3i(u8* self) {
     if (owner[0x6104] && PlayerCanSync_140DE4B10_w3iu2(owner) && self[0x308]) {
         self[0x23e6] = 1;
         u8* p = self;
-        EnqueueEvent_1401E97E0_w3iu2(g_EventQueue_1427C9E70_w3iu2, &p);
-        float dt = static_cast<float>(g_pTickInfo_1427B6CF8_w3iu2->flag) * g_pGlobals_1414EC308_w3iu2->interval;
+        EnqueueEvent_1401E97E0_w3iu2(g_EventQueue_1427C9ED0, &p);
+        float dt = static_cast<float>(g_pTickInfo_1427B6DB8->flag) * g_pGlobals_14D4EC368->interval;
         float base = *reinterpret_cast<float*>(*reinterpret_cast<u8**>(owner + 0x6578) + 8);
         *reinterpret_cast<float*>(self + 0x23e8) = dt + base;
     }

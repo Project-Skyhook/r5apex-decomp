@@ -7,12 +7,13 @@
 // External runtime / Origin SDK symbols
 // ---------------------------------------------------------------------------
 
-struct OriginSDK;
+struct OriginSDKInstance;
+using OriginSDK = OriginSDKInstance;
 
 extern "C" {
     void Origin_Log(u32 level, const char* msg);
-    bool Origin_IsInitialized();
-    OriginSDK* Origin_GetInstance();
+    bool OriginSDK_IsInitialized();
+    OriginSDK* OriginSDK_Instance();
 
     s32 OriginSDK_AcceptInviteSync(OriginSDK* sdk, u64 user, const char* other, u32 timeout);
     s32 OriginSDK_AddRecentPlayersSync(OriginSDK* sdk, u64 user, const void* list, u64 count, u32 timeout);
@@ -91,9 +92,9 @@ static const char kOriginStubFile[] = "c:\\depot\\r5dev\\thirdparty\\origin-10.6
 extern "C" DECOMP_NOINLINE s32 OriginAcceptInviteSync(u64 user, const char* other, u32 timeout)
 {
     Origin_Log(0x03000000u, "OriginAcceptInviteSync entered");
-    if (Origin_IsInitialized())
+    if (OriginSDK_IsInitialized())
     {
-        return OriginSDK_AcceptInviteSync(Origin_GetInstance(), user, other, timeout);
+        return OriginSDK_AcceptInviteSync(OriginSDK_Instance(), user, other, timeout);
     }
     return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_AcceptInviteSync + 7, "OriginAcceptInviteSync");
@@ -103,9 +104,9 @@ extern "C" DECOMP_NOINLINE s32 OriginAcceptInviteSync(u64 user, const char* othe
 extern "C" DECOMP_NOINLINE s32 OriginAddRecentPlayersSync(u64 user, const void* list, u64 count, u32 timeout)
 {
     Origin_Log(0x03000000u, "OriginAddRecentPlayers entered");
-    if (Origin_IsInitialized())
+    if (OriginSDK_IsInitialized())
     {
-        return OriginSDK_AddRecentPlayersSync(Origin_GetInstance(), user, list, count, timeout);
+        return OriginSDK_AddRecentPlayersSync(OriginSDK_Instance(), user, list, count, timeout);
     }
     return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_AddRecentPlayersSync + 7, "OriginAddRecentPlayersSync");
@@ -115,9 +116,9 @@ extern "C" DECOMP_NOINLINE s32 OriginAddRecentPlayersSync(u64 user, const void* 
 extern "C" DECOMP_NOINLINE s32 OriginCheckOnline(u64 user)
 {
     Origin_Log(0x03000000u, "OriginCheckOnline entered");
-    if (Origin_IsInitialized())
+    if (OriginSDK_IsInitialized())
     {
-        return OriginSDK_CheckOnline(Origin_GetInstance(), user);
+        return OriginSDK_CheckOnline(OriginSDK_Instance(), user);
     }
     return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_CheckOnline + 7, "OriginCheckOnline");
@@ -127,9 +128,9 @@ extern "C" DECOMP_NOINLINE s32 OriginCheckOnline(u64 user)
 extern "C" DECOMP_NOINLINE s32 OriginDestroyHandle(void* handle)
 {
     Origin_Log(0x03000000u, "OriginDestroyHandle entered");
-    if (Origin_IsInitialized())
+    if (OriginSDK_IsInitialized())
     {
-        return OriginSDK_DestroyHandle(Origin_GetInstance(), handle);
+        return OriginSDK_DestroyHandle(OriginSDK_Instance(), handle);
     }
     return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_DestroyHandle + 7, "OriginDestroyHandle");
@@ -139,9 +140,9 @@ extern "C" DECOMP_NOINLINE s32 OriginDestroyHandle(void* handle)
 extern "C" DECOMP_NOINLINE s32 OriginGetAllGameInfoSync(void* info, u64 size)
 {
     Origin_Log(0x03000000u, "OriginGetAllGameInfoSync entered");
-    if (Origin_IsInitialized())
+    if (OriginSDK_IsInitialized())
     {
-        return OriginSDK_GetAllGameInfoSync(Origin_GetInstance(), info, size);
+        return OriginSDK_GetAllGameInfoSync(OriginSDK_Instance(), info, size);
     }
     return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_GetAllGameInfoSync + 7, "OriginGetAllGameInfoSync");
@@ -151,9 +152,9 @@ extern "C" DECOMP_NOINLINE s32 OriginGetAllGameInfoSync(void* info, u64 size)
 extern "C" DECOMP_NOINLINE s32 OriginGetGameInfo(u32 infoId, char* buf, size_t* bufSize)
 {
     Origin_Log(0x03000000u, "OriginGetGameInfo entered");
-    if (Origin_IsInitialized())
+    if (OriginSDK_IsInitialized())
     {
-        return OriginSDK_GetGameInfo(Origin_GetInstance(), infoId, buf, bufSize);
+        return OriginSDK_GetGameInfo(OriginSDK_Instance(), infoId, buf, bufSize);
     }
     return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_GetGameInfo + 7, "OriginGetGameInfo");
@@ -163,9 +164,9 @@ extern "C" DECOMP_NOINLINE s32 OriginGetGameInfo(u32 infoId, char* buf, size_t* 
 extern "C" DECOMP_NOINLINE s32 OriginGetProfile(u32 userIndex, u32 timeout, void* callback, void* pContext)
 {
     Origin_Log(0x03000000u, "OriginGetProfile entered");
-    if (Origin_IsInitialized())
+    if (OriginSDK_IsInitialized())
     {
-        return OriginSDK_GetProfile(Origin_GetInstance(), userIndex, timeout, callback, pContext);
+        return OriginSDK_GetProfile(OriginSDK_Instance(), userIndex, timeout, callback, pContext);
     }
     return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_GetProfile + 7, "OriginGetProfile");
@@ -175,9 +176,9 @@ extern "C" DECOMP_NOINLINE s32 OriginGetProfile(u32 userIndex, u32 timeout, void
 extern "C" DECOMP_NOINLINE s32 OriginGetSetting(u32 settingId, char* buf, size_t* bufSize)
 {
     Origin_Log(0x03000000u, "OriginGetSetting entered");
-    if (Origin_IsInitialized())
+    if (OriginSDK_IsInitialized())
     {
-        return OriginSDK_GetSetting(Origin_GetInstance(), settingId, buf, bufSize);
+        return OriginSDK_GetSetting(OriginSDK_Instance(), settingId, buf, bufSize);
     }
     return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_GetSetting + 7, "OriginGetSetting");
@@ -187,9 +188,9 @@ extern "C" DECOMP_NOINLINE s32 OriginGetSetting(u32 settingId, char* buf, size_t
 extern "C" DECOMP_NOINLINE s32 OriginGetSettingSync(u32 settingId, char* buf, size_t* bufSize)
 {
     Origin_Log(0x03000000u, "OriginGetSettingSync entered");
-    if (Origin_IsInitialized())
+    if (OriginSDK_IsInitialized())
     {
-        return OriginSDK_GetSettingSync(Origin_GetInstance(), settingId, buf, bufSize);
+        return OriginSDK_GetSettingSync(OriginSDK_Instance(), settingId, buf, bufSize);
     }
     return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_GetSettingSync + 7, "OriginGetSettingSync");
@@ -199,9 +200,9 @@ extern "C" DECOMP_NOINLINE s32 OriginGetSettingSync(u32 settingId, char* buf, si
 extern "C" DECOMP_NOINLINE s32 OriginGetVoipStatus(u64 user, void* status, u32 timeout)
 {
     Origin_Log(0x03000000u, "OriginGetVoipStatus entered");
-    if (Origin_IsInitialized())
+    if (OriginSDK_IsInitialized())
     {
-        return OriginSDK_GetVoipStatus(Origin_GetInstance(), user, status, timeout);
+        return OriginSDK_GetVoipStatus(OriginSDK_Instance(), user, status, timeout);
     }
     return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_GetVoipStatus + 7, "OriginGetVoipStatus");
@@ -211,9 +212,9 @@ extern "C" DECOMP_NOINLINE s32 OriginGetVoipStatus(u64 user, void* status, u32 t
 extern "C" DECOMP_NOINLINE s32 OriginGrantAchievement(u64 user, const char* setId, u32 achId, u32 progress, u64 extra, u32 timeout, void* callback, void* pContext)
 {
     Origin_Log(0x03000000u, "OriginGrantAchievement entered");
-    if (Origin_IsInitialized())
+    if (OriginSDK_IsInitialized())
     {
-        return OriginSDK_GrantAchievement(Origin_GetInstance(), user, setId, achId, progress, extra, timeout, callback, pContext);
+        return OriginSDK_GrantAchievement(OriginSDK_Instance(), user, setId, achId, progress, extra, timeout, callback, pContext);
     }
     return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_GrantAchievement + 7, "OriginGrantAchievement");
@@ -223,9 +224,9 @@ extern "C" DECOMP_NOINLINE s32 OriginGrantAchievement(u64 user, const char* setI
 extern "C" DECOMP_NOINLINE s32 OriginIsProgressiveInstallationAvailableSync(const char* itemId, bool* avail, u32 timeout)
 {
     Origin_Log(0x03000000u, "OriginIsProgressiveInstallationAvailableSync entered");
-    if (Origin_IsInitialized())
+    if (OriginSDK_IsInitialized())
     {
-        return OriginSDK_IsProgressiveInstallationAvailableSync(Origin_GetInstance(), itemId, avail, timeout);
+        return OriginSDK_IsProgressiveInstallationAvailableSync(OriginSDK_Instance(), itemId, avail, timeout);
     }
     return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_IsProgressiveInstallationAvailableSync + 7, "OriginIsProgressiveInstallationAvailableSync");
@@ -235,9 +236,9 @@ extern "C" DECOMP_NOINLINE s32 OriginIsProgressiveInstallationAvailableSync(cons
 extern "C" DECOMP_NOINLINE s32 OriginQueryBlockedUsers(u64 user, void* callback, void* pContext, u32 timeout, void* handle)
 {
     Origin_Log(0x03000000u, "OriginQueryBlockedUsers entered");
-    if (Origin_IsInitialized())
+    if (OriginSDK_IsInitialized())
     {
-        return OriginSDK_QueryBlockedUsers(Origin_GetInstance(), user, callback, pContext, timeout, handle);
+        return OriginSDK_QueryBlockedUsers(OriginSDK_Instance(), user, callback, pContext, timeout, handle);
     }
     return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_QueryBlockedUsers + 7, "OriginQueryBlockedUsers");
@@ -247,9 +248,9 @@ extern "C" DECOMP_NOINLINE s32 OriginQueryBlockedUsers(u64 user, void* callback,
 extern "C" DECOMP_NOINLINE s32 OriginQueryChunkStatusSync(const char* itemId, void* status, u32 timeout, void* extra)
 {
     Origin_Log(0x03000000u, "OriginGetChunkStatusSync entered");
-    if (Origin_IsInitialized())
+    if (OriginSDK_IsInitialized())
     {
-        return OriginSDK_QueryChunkStatusSync(Origin_GetInstance(), itemId, status, timeout, extra);
+        return OriginSDK_QueryChunkStatusSync(OriginSDK_Instance(), itemId, status, timeout, extra);
     }
     return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_QueryChunkStatusSync + 7, "OriginQueryChunkStatusSync");
@@ -259,9 +260,9 @@ extern "C" DECOMP_NOINLINE s32 OriginQueryChunkStatusSync(const char* itemId, vo
 extern "C" DECOMP_NOINLINE s32 OriginQueryEntitlements(u64 user, const void* offers, u64 offerCount, const void* items, u64 itemCount, const void* groups, u64 groupCount, void* callback, void* pContext, u64 extra, u32 timeout, void* handle)
 {
     Origin_Log(0x03000000u, "OriginQueryEntitlements entered");
-    if (Origin_IsInitialized())
+    if (OriginSDK_IsInitialized())
     {
-        return OriginSDK_QueryEntitlements(Origin_GetInstance(), user, offers, offerCount, items, itemCount, groups, groupCount, callback, pContext, extra, timeout, handle);
+        return OriginSDK_QueryEntitlements(OriginSDK_Instance(), user, offers, offerCount, items, itemCount, groups, groupCount, callback, pContext, extra, timeout, handle);
     }
     return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_QueryEntitlements + 7, "OriginQueryEntitlements");
@@ -271,9 +272,9 @@ extern "C" DECOMP_NOINLINE s32 OriginQueryEntitlements(u64 user, const void* off
 extern "C" DECOMP_NOINLINE s32 OriginQueryFriends(u64 user, void* callback, void* pContext, u32 timeout, void* handle)
 {
     Origin_Log(0x03000000u, "OriginQueryFriends entered");
-    if (Origin_IsInitialized())
+    if (OriginSDK_IsInitialized())
     {
-        return OriginSDK_QueryFriends(Origin_GetInstance(), user, callback, pContext, timeout, handle);
+        return OriginSDK_QueryFriends(OriginSDK_Instance(), user, callback, pContext, timeout, handle);
     }
     return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_QueryFriends + 7, "OriginQueryFriends");
@@ -283,9 +284,9 @@ extern "C" DECOMP_NOINLINE s32 OriginQueryFriends(u64 user, void* callback, void
 extern "C" DECOMP_NOINLINE s32 OriginQueryOffers(u64 user, const void* categories, u64 catCount, const void* offers, u64 offerCount, void* callback, void* pContext, u32 timeout, void* handle)
 {
     Origin_Log(0x03000000u, "OriginQueryOffers entered");
-    if (Origin_IsInitialized())
+    if (OriginSDK_IsInitialized())
     {
-        return OriginSDK_QueryOffers(Origin_GetInstance(), user, categories, catCount, 0, 0, offers, offerCount, callback, pContext, timeout, handle);
+        return OriginSDK_QueryOffers(OriginSDK_Instance(), user, categories, catCount, 0, 0, offers, offerCount, callback, pContext, timeout, handle);
     }
     return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_QueryOffers + 7, "OriginQueryOffers");
@@ -295,9 +296,9 @@ extern "C" DECOMP_NOINLINE s32 OriginQueryOffers(u64 user, const void* categorie
 extern "C" DECOMP_NOINLINE s32 OriginQueryPresence(u64 user, const u64* others, u64 count, void* callback, void* pContext, u32 timeout, void* handle)
 {
     Origin_Log(0x03000000u, "OriginQueryPresence entered");
-    if (Origin_IsInitialized())
+    if (OriginSDK_IsInitialized())
     {
-        return OriginSDK_QueryPresence(Origin_GetInstance(), user, others, count, callback, pContext, timeout, handle);
+        return OriginSDK_QueryPresence(OriginSDK_Instance(), user, others, count, callback, pContext, timeout, handle);
     }
     return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_QueryPresence + 7, "OriginQueryPresence");
@@ -307,9 +308,9 @@ extern "C" DECOMP_NOINLINE s32 OriginQueryPresence(u64 user, const u64* others, 
 extern "C" DECOMP_NOINLINE s32 OriginReadEnumeration(void* handle, void* buf, u64 bufSize, u64 index, u64 count, void* callback)
 {
     Origin_Log(0x03000000u, "OriginReadEnumeration entered");
-    if (Origin_IsInitialized())
+    if (OriginSDK_IsInitialized())
     {
-        return OriginSDK_ReadEnumeration(Origin_GetInstance(), handle, buf, bufSize, index, count, callback);
+        return OriginSDK_ReadEnumeration(OriginSDK_Instance(), handle, buf, bufSize, index, count, callback);
     }
     return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_ReadEnumeration + 7, "OriginReadEnumeration");
@@ -319,9 +320,9 @@ extern "C" DECOMP_NOINLINE s32 OriginReadEnumeration(void* handle, void* buf, u6
 extern "C" DECOMP_NOINLINE s32 OriginReadEnumerationSync(void* handle, void* buf, u64 bufSize, u64 index, u64 count, void* pCount)
 {
     Origin_Log(0x03000000u, "OriginReadEnumerationSync entered");
-    if (Origin_IsInitialized())
+    if (OriginSDK_IsInitialized())
     {
-        return OriginSDK_ReadEnumerationSync(Origin_GetInstance(), handle, buf, bufSize, index, count, pCount);
+        return OriginSDK_ReadEnumerationSync(OriginSDK_Instance(), handle, buf, bufSize, index, count, pCount);
     }
     return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_ReadEnumerationSync + 7, "OriginReadEnumerationSync");
@@ -331,9 +332,9 @@ extern "C" DECOMP_NOINLINE s32 OriginReadEnumerationSync(void* handle, void* buf
 extern "C" DECOMP_NOINLINE s32 OriginRegisterEventCallback(u32 eventId, void* callback, void* pContext)
 {
     Origin_Log(0x03000000u, "OriginRegisterEventCallback entered");
-    if (Origin_IsInitialized())
+    if (OriginSDK_IsInitialized())
     {
-        return OriginSDK_RegisterEventCallback(Origin_GetInstance(), eventId, callback, pContext);
+        return OriginSDK_RegisterEventCallback(OriginSDK_Instance(), eventId, callback, pContext);
     }
     return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_RegisterEventCallback + 7, "OriginRegisterEventCallback");
@@ -343,9 +344,9 @@ extern "C" DECOMP_NOINLINE s32 OriginRegisterEventCallback(u32 eventId, void* ca
 extern "C" DECOMP_NOINLINE s32 OriginRequestAuthCode(u64 user, const char* clientId, void* buf, void* bufSize, u32 timeout, void* pContext)
 {
     Origin_Log(0x03000000u, "OriginRequestAuthCode entered");
-    if (Origin_IsInitialized())
+    if (OriginSDK_IsInitialized())
     {
-        return OriginSDK_RequestAuthCode(Origin_GetInstance(), user, clientId, pContext, buf, bufSize, timeout);
+        return OriginSDK_RequestAuthCode(OriginSDK_Instance(), user, clientId, pContext, buf, bufSize, timeout);
     }
     return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_RequestAuthCode + 7, "OriginRequestAuthCode");
@@ -355,9 +356,9 @@ extern "C" DECOMP_NOINLINE s32 OriginRequestAuthCode(u64 user, const char* clien
 extern "C" DECOMP_NOINLINE s32 OriginRequestFriend(u64 user, u64 other, u32 timeout, void* callback, void* pContext)
 {
     Origin_Log(0x03000000u, "OriginRequestFriend entered");
-    if (Origin_IsInitialized())
+    if (OriginSDK_IsInitialized())
     {
-        return OriginSDK_RequestFriend(Origin_GetInstance(), user, other, timeout, callback, pContext);
+        return OriginSDK_RequestFriend(OriginSDK_Instance(), user, other, timeout, callback, pContext);
     }
     return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_RequestFriend + 7, "OriginRequestFriend");
@@ -367,9 +368,9 @@ extern "C" DECOMP_NOINLINE s32 OriginRequestFriend(u64 user, u64 other, u32 time
 extern "C" DECOMP_NOINLINE s32 OriginSendInviteSync(u64 user, const u64* others, u64 count, const char* msg, u32 timeout)
 {
     Origin_Log(0x03000000u, "OriginSendInviteSync entered");
-    if (Origin_IsInitialized())
+    if (OriginSDK_IsInitialized())
     {
-        return OriginSDK_SendInviteSync(Origin_GetInstance(), user, others, count, msg, timeout);
+        return OriginSDK_SendInviteSync(OriginSDK_Instance(), user, others, count, msg, timeout);
     }
     return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_SendInviteSync + 7, "OriginSendInviteSync");
@@ -379,9 +380,9 @@ extern "C" DECOMP_NOINLINE s32 OriginSendInviteSync(u64 user, const u64* others,
 extern "C" DECOMP_NOINLINE s32 OriginSetDownloadUtilizationSync(f32 util, u32 timeout)
 {
     Origin_Log(0x03000000u, "OriginSetDownloadUtilizationSync entered");
-    if (Origin_IsInitialized())
+    if (OriginSDK_IsInitialized())
     {
-        return OriginSDK_SetDownloadUtilizationSync(Origin_GetInstance(), util, timeout);
+        return OriginSDK_SetDownloadUtilizationSync(OriginSDK_Instance(), util, timeout);
     }
     return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_SetDownloadUtilizationSync + 7, "OriginSetDownloadUtilizationSync");
@@ -391,9 +392,9 @@ extern "C" DECOMP_NOINLINE s32 OriginSetDownloadUtilizationSync(f32 util, u32 ti
 extern "C" DECOMP_NOINLINE s32 OriginSetPresence(u64 user, u32 presence, const char* richPresence, const char* gamePresence, const char* session)
 {
     Origin_Log(0x03000000u, "OriginSetPresence entered");
-    if (Origin_IsInitialized())
+    if (OriginSDK_IsInitialized())
     {
-        return OriginSDK_SetPresence(Origin_GetInstance(), user, presence, richPresence, gamePresence, session);
+        return OriginSDK_SetPresence(OriginSDK_Instance(), user, presence, richPresence, gamePresence, session);
     }
     return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_SetPresence + 7, "OriginSetPresence");
@@ -403,9 +404,9 @@ extern "C" DECOMP_NOINLINE s32 OriginSetPresence(u64 user, u32 presence, const c
 extern "C" DECOMP_NOINLINE s32 OriginSetPresenceVisibility(u64 user, bool visible)
 {
     Origin_Log(0x03000000u, "OriginSetPresenceVisibility entered");
-    if (Origin_IsInitialized())
+    if (OriginSDK_IsInitialized())
     {
-        return OriginSDK_SetPresenceVisibility(Origin_GetInstance(), user, visible);
+        return OriginSDK_SetPresenceVisibility(OriginSDK_Instance(), user, visible);
     }
     return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_SetPresenceVisibility + 7, "OriginSetPresenceVisibility");
@@ -415,9 +416,9 @@ extern "C" DECOMP_NOINLINE s32 OriginSetPresenceVisibility(u64 user, bool visibl
 extern "C" DECOMP_NOINLINE s32 OriginShowBrowserUI(u32 flags, const char* url, void* callback, void* pContext)
 {
     Origin_Log(0x03000000u, "OriginShowBrowserUI entered");
-    if (Origin_IsInitialized())
+    if (OriginSDK_IsInitialized())
     {
-        return OriginSDK_ShowBrowserUI(Origin_GetInstance(), 15, flags, url, callback, pContext);
+        return OriginSDK_ShowBrowserUI(OriginSDK_Instance(), 15, flags, url, callback, pContext);
     }
     return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_ShowBrowserUI + 7, "OriginShowBrowserUI");
@@ -427,9 +428,9 @@ extern "C" DECOMP_NOINLINE s32 OriginShowBrowserUI(u32 flags, const char* url, v
 extern "C" DECOMP_NOINLINE s32 OriginShowCheckoutUI(u64 user, const void* offers, u64 offerCount, void* callback, void* pContext)
 {
     Origin_Log(0x03000000u, "OriginShowCheckoutUI entered");
-    if (Origin_IsInitialized())
+    if (OriginSDK_IsInitialized())
     {
-        return OriginSDK_ShowCheckoutUI(Origin_GetInstance(), user, offers, offerCount, callback, pContext);
+        return OriginSDK_ShowCheckoutUI(OriginSDK_Instance(), user, offers, offerCount, callback, pContext);
     }
     return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_ShowCheckoutUI + 7, "OriginShowCheckoutUI");
@@ -439,9 +440,9 @@ extern "C" DECOMP_NOINLINE s32 OriginShowCheckoutUI(u64 user, const void* offers
 extern "C" DECOMP_NOINLINE s32 OriginShowFriendsProfileUISync(u64 user, u64 target)
 {
     Origin_Log(0x03000000u, "OriginShowFriendsProfileUISync entered");
-    if (Origin_IsInitialized())
+    if (OriginSDK_IsInitialized())
     {
-        return OriginSDK_ShowFriendsProfileUISync(Origin_GetInstance(), 2, user, target);
+        return OriginSDK_ShowFriendsProfileUISync(OriginSDK_Instance(), 2, user, target);
     }
     return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_ShowFriendsProfileUISync + 7, "OriginShowFriendsProfileUISync");
@@ -451,9 +452,9 @@ extern "C" DECOMP_NOINLINE s32 OriginShowFriendsProfileUISync(u64 user, u64 targ
 extern "C" DECOMP_NOINLINE s32 OriginShowInviteUISync(u64 user, const u64* others, u64 count, const char* msg)
 {
     Origin_Log(0x03000000u, "OriginShowInviteUISync entered");
-    if (Origin_IsInitialized())
+    if (OriginSDK_IsInitialized())
     {
-        return OriginSDK_ShowInviteUISync(Origin_GetInstance(), 9, user, others, count, msg);
+        return OriginSDK_ShowInviteUISync(OriginSDK_Instance(), 9, user, others, count, msg);
     }
     return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_ShowInviteUISync + 7, "OriginShowInviteUISync");
@@ -463,9 +464,9 @@ extern "C" DECOMP_NOINLINE s32 OriginShowInviteUISync(u64 user, const u64* other
 extern "C" DECOMP_NOINLINE s32 OriginShutdown()
 {
     Origin_Log(0x03000000u, "OriginShutdown entered");
-    if (Origin_IsInitialized())
+    if (OriginSDK_IsInitialized())
     {
-        return OriginSDK_Release(Origin_GetInstance());
+        return OriginSDK_Release(OriginSDK_Instance());
     }
     return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_Shutdown + 7, "OriginShutdown");
@@ -475,9 +476,9 @@ extern "C" DECOMP_NOINLINE s32 OriginShutdown()
 extern "C" DECOMP_NOINLINE s32 OriginSubscribePresence(u64 user, const u64* others, u64 count)
 {
     Origin_Log(0x03000000u, "OriginSubscribePresence entered");
-    if (Origin_IsInitialized())
+    if (OriginSDK_IsInitialized())
     {
-        return OriginSDK_SubscribePresence(Origin_GetInstance(), user, others, count);
+        return OriginSDK_SubscribePresence(OriginSDK_Instance(), user, others, count);
     }
     return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_SubscribePresence + 7, "OriginSubscribePresence");
@@ -487,9 +488,9 @@ extern "C" DECOMP_NOINLINE s32 OriginSubscribePresence(u64 user, const u64* othe
 extern "C" DECOMP_NOINLINE s32 OriginUpdate()
 {
     Origin_Log(0x04000000u, "OriginUpdate entered");
-    if (Origin_IsInitialized())
+    if (OriginSDK_IsInitialized())
     {
-        return OriginSDK_Update(Origin_GetInstance());
+        return OriginSDK_Update(OriginSDK_Instance());
     }
     return OriginReport_1410E8560(0xA0010000u, Origin_GetErrorString(0xA0010000u),
         kOriginStubFile, g_OriginLine_Update + 7, "OriginUpdate");

@@ -25,6 +25,7 @@ struct Animating
     bool enabled[9];
     u8 gap[0x26];
     int sequences[9];
+    float values[9];
 };
 
 struct AnimationContext
@@ -61,4 +62,24 @@ extern "C" DECOMP_NOINLINE bool AnimationLayer_MatchesActivity_140F7B780(Animati
     if (_mm_cvtsi128_si32(_mm_cvtsi32_si128(sequence)) > 0)
         return self->owner->sequences[position] == _mm_cvtsi128_si32(_mm_cvtsi32_si128(sequence));
     return false;
+}
+
+// @decomp va=0x140f7b830 symbol=GetSlotFloat_140F7B830 status=cleaned name=GetSlotFloat subsys=particles
+extern "C" DECOMP_NOINLINE float GetSlotFloat_140F7B830(AnimationContext* self, int index)
+{
+    const s64 position = index;
+    Animating* owner = self->owner;
+    if (!owner->enabled[position])
+        goto inactive;
+    {
+        const int slot = index != -1 ? index : 0;
+        const AnimationLayer& layer = owner->layers[slot];
+        if (layer.source->state[layer.index] >= 9)
+            goto inactive;
+    }
+    if (self->slots[position].activity == -1)
+        goto inactive;
+    return owner->values[position];
+inactive:
+    return 0.0f;
 }

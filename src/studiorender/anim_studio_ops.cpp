@@ -1,5 +1,6 @@
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include "vscript/datatable_types.h"
 #include "vscript/script_diagnostics.h"
 #include <intrin.h>
 #include <windows.h>
@@ -413,7 +414,6 @@ struct MaskSource_AN
     u64 m_Mask;             // +0x9e8
 };
 
-extern "C" const char* g_DataTableTypeNames_14131B080[];
 extern "C" DataTable_AN* DataTable_FromStack_1407F1B40(HSQUIRRELVM_DT_AN* vm);
 extern "C" void Warning_1408DDB70(const char* fmt, ...);
 extern "C" void SQ_NewArray_141062040(HSQUIRRELVM_Arr_AN* vm, s32 initialCap);

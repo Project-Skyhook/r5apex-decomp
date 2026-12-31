@@ -458,6 +458,22 @@ tests the parameter transfer once per helper for all annotated callers.
 The SIMD variant restores all 2,184 bytes. Use the normal verification
 and reference checks on the complete file before promoting a result.
 
+## Zero stores in a shared trace
+
+MSVC 14.13.26128 chooses different stores for the same four zero bytes
+at offset 0x50 in `ServerTrace::Trace`. Both forms preserve the layout.
+In a scratch copy of `src/game/server/mark_entities_as_touching.cpp`
+with the default flags, replacing `trace.valueBits = 0;` with
+`trace.value = 0.0f;` changes the function from 402 to 407 bytes. The
+first differing instruction is at +0x57. In `entity_ground_trace.cpp`
+with its existing `/fp:precise` flag, replacing `tr.value = 0.0f;` with
+`tr.valueBits = 0;` changes 174 to 173 bytes, starting at +0x26.
+
+Keep the shared header beside both scratch copies and run
+`python tools/verify_match.py --check-only <touch.cpp> <ground.cpp>`.
+Changing the type of the literal alone still converts it to the type
+of the destination. Use the intended union member for each write.
+
 ## Adding a finding
 
 Record the compiler version, complete flag delta, smallest source change, comparison case, emitted size or instruction difference, and a reproducible command or verified source path. Include counterexamples when a change has no effect. Keep probe results separate from observations on a single function.

@@ -5,6 +5,7 @@
 #include "tier0/index_bits.h"
 #include "tier0/pointer_bits.h"
 
+#include <cfloat>
 #include <emmintrin.h>
 #include <pmmintrin.h>
 
@@ -108,33 +109,23 @@ struct VectorCurveScratch
     __m128 scaled;
 };
 
-static FORCEINLINE const __m128* GetM128AttributePtr(const ParticleCollection* p, int attr, size_t* stride)
-{
-    *stride = p->strides[attr] >> 2;
-    return reinterpret_cast<const __m128*>(p->attributes[attr]);
-}
-
-static FORCEINLINE FourVectors* Get4VAttributePtrForWrite(const ParticleCollection* p, int attr, size_t* stride)
-{
-    *stride = p->strides[attr] / 12;
-    return reinterpret_cast<FourVectors*>(p->attributes[attr]);
-}
-
-template <CurveOperation operation>
+template <CurveOperation operation, bool useLife = false>
 static FORCEINLINE void VectorCurveEval_Impl(const VectorCurveOp* op, const ParticleCollection* p)
 {
     constexpr bool useInitial = operation == CurveOperation::MultiplyInitial || operation == CurveOperation::AddInitial;
     constexpr bool modifyOutput = operation == CurveOperation::MultiplyOutput || operation == CurveOperation::AddOutput;
     int field = op->outputField;
-    if (modifyOutput)
+    if (!useLife && modifyOutput)
         field = IndexOps::ThroughCarry(field);
-    size_t ctStride;
-    const __m128* ctPtr = GetM128AttributePtr(p, 8, &ctStride);
-    size_t outStride;
-    FourVectors* outPtr = Get4VAttributePtrForWrite(p, field, &outStride);
-    size_t initStride = 0;
-    const FourVectors* initPtr = useInitial ? Get4VAttributePtrForWrite(p, field, &initStride) : nullptr;
+    size_t ctStride = p->strides[8] >> 2;
+    size_t lifeStride = useLife ? p->strides[1] >> 2 : 0;
+    const __m128* ctPtr = reinterpret_cast<const __m128*>(p->attributes[8]);
+    const float* lifePtr = useLife ? reinterpret_cast<const float*>(p->attributes[1]) : nullptr;
     __m128 cpVal = g_fl4Zero_14130D870;
+    size_t outStride = p->strides[field] / 12;
+    FourVectors* outPtr = reinterpret_cast<FourVectors*>(p->attributes[field]);
+    const size_t initStride = useInitial ? outStride : 0;
+    const FourVectors* initPtr = useInitial ? outPtr : nullptr;
     __m128 curTime = _mm_set1_ps(p->time);
     __m128 invDur = _mm_set1_ps(op->invDuration);
 
@@ -149,6 +140,8 @@ static FORCEINLINE void VectorCurveEval_Impl(const VectorCurveOp* op, const Part
     u8 wrap = op->wrap;
     const VectorCurveSegment* segments = PointerOps::ThroughCarry(op->segments);
     int count = p->blocks;
+    if (useLife)
+        count = IndexOps::ThroughCarry(count);
     do
     {
         __m128 age;
@@ -161,6 +154,13 @@ static FORCEINLINE void VectorCurveEval_Impl(const VectorCurveOp* op, const Part
             const __m128* prev = ctPtr;
             ctPtr += ctStride;
             age = _mm_sub_ps(curTime, *prev);
+        }
+
+        if (useLife)
+        {
+            const float* life = lifePtr;
+            lifePtr += 4 * lifeStride;
+            age = _mm_div_ps(age, _mm_add_ps(_mm_loadu_ps(life), _mm_set1_ps(FLT_EPSILON)));
         }
 
         VectorCurveScratch s;
@@ -276,4 +276,16 @@ extern "C" void VectorCurveEval_MulOut(const VectorCurveOp* op, const ParticleCo
 extern "C" void VectorCurveEval_AddOut(const VectorCurveOp* op, const ParticleCollection* particles, float strength, void* context)
 {
     VectorCurveEval_Impl<CurveOperation::AddOutput>(op, particles);
+}
+
+// @decomp va=0x140aef960 symbol=VectorCurveEval_Life_MulOut status=cleaned name=VectorCurveEval_Life_MulOut subsys=particles
+extern "C" void VectorCurveEval_Life_MulOut(const VectorCurveOp* op, const ParticleCollection* particles, float strength, void* context)
+{
+    VectorCurveEval_Impl<CurveOperation::MultiplyOutput, true>(op, particles);
+}
+
+// @decomp va=0x140aeff30 symbol=VectorCurveEval_Life_AddOut status=cleaned name=VectorCurveEval_Life_AddOut subsys=particles
+extern "C" void VectorCurveEval_Life_AddOut(const VectorCurveOp* op, const ParticleCollection* particles, float strength, void* context)
+{
+    VectorCurveEval_Impl<CurveOperation::AddOutput, true>(op, particles);
 }

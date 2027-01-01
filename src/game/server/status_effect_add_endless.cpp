@@ -11,11 +11,11 @@ struct Methods
     void* pad[19];
     void (*SetOwner)(Entity*, Entity*);
     void* gap[50];
-    bool (*IsPlayer)(Entity*);
-    void* gap2[22];
     bool (*IsNPC)(Entity*);
+    void* gap2[22];
+    bool (*IsPlayer)(Entity*);
     void* gap3;
-    bool (*IsTitan)(Entity*);
+    bool (*HasInlineEffects)(Entity*);
 };
 struct Entity
 {
@@ -166,17 +166,17 @@ extern "C" DECOMP_NOINLINE int StatusEffect_AddEndless_140C33A10(
     }
     Effect* effects;
     size_t count;
-    if (entity->methods->IsNPC(entity))
+    if (entity->methods->IsPlayer(entity))
     {
         count = 10;
         effects = static_cast<WithEffects<0x7400, 10>*>(entity)->effects;
     }
-    else if (entity->methods->IsPlayer(entity))
+    else if (entity->methods->IsNPC(entity))
     {
         count = 6;
         effects = static_cast<WithEffects<0x6500, 6>*>(entity)->effects;
     }
-    else if (entity->methods->IsTitan(entity))
+    else if (entity->methods->HasInlineEffects(entity))
     {
         count = 10;
         effects = static_cast<WithEffects<0xc60, 10>*>(entity)->effects;

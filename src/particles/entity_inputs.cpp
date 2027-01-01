@@ -1,6 +1,7 @@
 // @decomp-flags /fp:precise
 #include "tier0/platform.h"
 #include <intrin.h>
+#include "mathlib/vector.h"
 
 namespace EntityInputs
 {
@@ -234,11 +235,11 @@ extern "C" DECOMP_NOINLINE void Method_140BFD860(Player* self, int value)
     self->Set(self->survivalHelmet, value);
 }
 
-extern "C" bool CanUseJetpack_140BEC190(Player*);
+extern "C" bool CanUseJetpack_140BEC190(Player*, const Vector*);
 
 // @decomp va=0x140becfc0 symbol=Method_140BECFC0 status=cleaned name=CanUseJetpack subsys=particles
-extern "C" DECOMP_NOINLINE bool Method_140BECFC0(Player* self)
+extern "C" DECOMP_NOINLINE bool Method_140BECFC0(Player* self, const Vector* velocity)
 {
-    return CanUseJetpack_140BEC190(self);
+    return CanUseJetpack_140BEC190(self, velocity);
 }
 } // namespace EntityInputs

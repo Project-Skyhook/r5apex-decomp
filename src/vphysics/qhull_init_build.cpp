@@ -29,7 +29,7 @@ extern "C"
     extern int scaleLast_14D410CB8, delaunay_14D410B20, split_14D410CC8, threshold_14D410B40, dropDim_14D410B28,
         formats_14D410BF0[28], upper_14D410CF4;
     extern double minLast_14D4111F0, maxLast_14D4111B8, maxWidth_14D4111C8, roundoff_14D411190;
-    extern double *lower_14D411170, *upperLimit_14D411178;
+    extern double *upperThreshold_14D411170, *lowerThreshold_14D411178;
     extern int print_14D410BE4, trace_14D410B54, traceLevel_14D410CD8;
     extern char command_14D410D5C[], program_14D410E5C[], options_14D410F5C[], version_14171F240[];
     extern Facet *head_14D4114C8, *cursor_14D4114D8;
@@ -111,7 +111,7 @@ extern "C" DECOMP_NOINLINE void HullBuild_140581460()
     if (delaunay_14D410B20)
     {
         int last = dim_14D410D30 - 1;
-        if (lower_14D411170[last] > DBL_MAX / 2 && upperLimit_14D411178[last] < -DBL_MAX / 2)
+        if (upperThreshold_14D411170[last] > DBL_MAX / 2 && lowerThreshold_14D411178[last] < -DBL_MAX / 2)
         {
             const int split = split_14D410CC8;
             int i = 28;
@@ -123,12 +123,12 @@ extern "C" DECOMP_NOINLINE void HullBuild_140581460()
             {
                 if (upper_14D410CF4)
                 {
-                    upperLimit_14D411178[last] = 2 * roundoff_14D411190;
+                    lowerThreshold_14D411178[last] = 2 * roundoff_14D411190;
                     threshold_14D410B40 = 1;
                 }
                 else
                 {
-                    lower_14D411170[last] = -2 * roundoff_14D411190;
+                    upperThreshold_14D411170[last] = -2 * roundoff_14D411190;
                     if (!threshold_14D410B40)
                         split_14D410CC8 = 1;
                 }

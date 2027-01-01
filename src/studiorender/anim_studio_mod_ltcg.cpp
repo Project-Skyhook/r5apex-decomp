@@ -252,6 +252,8 @@ struct VM
     Shared* shared;
     u8 reserved[0x10];
     int top;
+    u8 gap7c[0x0c];
+    Value* stack;
 };
 
 extern "C" void SQVM_Throw_14109AED0(VM*, Value*, Value*);
@@ -350,5 +352,61 @@ extern "C" DECOMP_NOINLINE int ScriptGetDataTable_1407F19A0(VM* vm)
     SetTypeTag_141063B00(vm, -1, 0xfff7fff700000004ULL);
     *data = key;
     return 1;
+}
+} // namespace src_m1
+
+namespace src_m1 {
+namespace {
+struct SettingsSource
+{
+    void* p0;               // +0x00
+    void** p8;              // +0x08
+    u8 pad10[0x08];
+    s32 refCount;           // +0x18
+};
+
+struct SettingsBlock
+{
+    int* pRef;              // +0x00
+    void* p0;               // +0x08
+    void* p8Deref;          // +0x10
+    void** p8;              // +0x18
+    u8 active;              // +0x20
+};
+}
+using SettingsCleanup = int (*)(int**);
+extern "C" int FieldOp_C47310(int**);
+
+// @decomp va=0x140c47320 size=226 symbol=SQ_CreateSettingsBlock_140C47320 status=cleaned name=SQ_CreateSettingsBlock subsys=server_and_world
+extern "C" DECOMP_NOINLINE SettingsBlock* SQ_CreateSettingsBlock_140C47320(VM* vm, SettingsSource* tmpl)
+{
+    SettingsBlock* block = reinterpret_cast<SettingsBlock*>(NewUserData_141061E60(vm, sizeof(SettingsBlock)));
+    SetTypeTag_141063B00(vm, -1, 0xfff7fff700000009ull);
+    if (vm->top - vm->base >= 1)
+    {
+        Value* top = &vm->stack[u32(vm->top - 1)];
+        switch (top->type)
+        {
+        case 0x8004000:
+            *reinterpret_cast<SettingsCleanup*>(reinterpret_cast<u8*>(top->ref) + 0xc0) = FieldOp_C47310;
+            break;
+        case 0xa000080:
+            *reinterpret_cast<SettingsCleanup*>(reinterpret_cast<u8*>(top->ref) + 0x50) = FieldOp_C47310;
+            break;
+        case 0xa008000:
+        case 0xa400000:
+            *reinterpret_cast<SettingsCleanup*>(reinterpret_cast<u8*>(top->ref) + 0x58) = FieldOp_C47310;
+            break;
+        default:
+            break;
+        }
+    }
+    block->pRef = &tmpl->refCount;
+    tmpl->refCount++;
+    block->p0 = tmpl->p0;
+    block->p8Deref = *tmpl->p8;
+    block->p8 = tmpl->p8;
+    block->active = 1;
+    return block;
 }
 } // namespace src_m1

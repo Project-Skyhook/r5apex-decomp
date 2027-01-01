@@ -125,8 +125,8 @@ struct quasi_adaptive_huffman_data_model
     u32             m_total_count;
     u8              m_decoder_table_bits;
     bool            m_encoding;
-    bool            m_fast_updating;
-    bool            m_use_polar_codes;
+    u8              m_fast_updating;
+    u8              m_use_polar_codes;
 };
 
 } // namespace lzham_init
@@ -136,8 +136,9 @@ extern "C" DECOMP_NOINLINE bool HuffModel_Init_14037C450(
     lzham_init::quasi_adaptive_huffman_data_model* self,
     bool encoding,
     u32 total_syms,
-    bool fast_updating,
-    bool use_polar_codes)
+    u8 fast_updating,
+    u8 use_polar_codes,
+    const u16* /*initialFrequencies*/)
 {
     self->m_encoding = encoding;
     self->m_use_polar_codes = use_polar_codes;

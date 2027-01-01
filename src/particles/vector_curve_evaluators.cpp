@@ -103,12 +103,6 @@ enum class CurveOperation
     AddOutput
 };
 
-struct VectorCurveScratch
-{
-    __m128 t;
-    __m128 scaled;
-};
-
 template <CurveOperation operation, bool useLife = false>
 static FORCEINLINE void VectorCurveEval_Impl(const VectorCurveOp* op, const ParticleCollection* p)
 {
@@ -163,23 +157,24 @@ static FORCEINLINE void VectorCurveEval_Impl(const VectorCurveOp* op, const Part
             age = _mm_div_ps(age, _mm_add_ps(_mm_loadu_ps(life), _mm_set1_ps(FLT_EPSILON)));
         }
 
-        VectorCurveScratch s;
+        __m128 sampleTime;
+        __m128 scaled;
         __m128 t = _mm_max_ps(_mm_mul_ps(age, invDur), g_fl4Zero_14130D870);
         if (wrap)
         {
             t = _mm_min_ps(t, g_fl4WrapMax_14130D6F0);
             __m128i ti = _mm_cvttps_epi32(t);
-            s.t = _mm_sub_ps(t, _mm_cvtepi32_ps(ti));
+            sampleTime = _mm_sub_ps(t, _mm_cvtepi32_ps(ti));
         }
         else
         {
-            s.t = _mm_min_ps(t, g_fl4One_14130D930);
+            sampleTime = _mm_min_ps(t, g_fl4One_14130D930);
         }
-        s.scaled = _mm_mul_ps(s.t, g_fl4LutScale_14131ADA0);
+        scaled = _mm_mul_ps(sampleTime, g_fl4LutScale_14131ADA0);
 
         FourVectors out;
         for (unsigned lane = 0; lane < 4; ++lane)
-            EvalSegment3(op, segments, s.t.m128_f32[lane], s.scaled.m128_f32[lane], out.x.m128_f32[lane], out.y.m128_f32[lane], out.z.m128_f32[lane]);
+            EvalSegment3(op, segments, sampleTime.m128_f32[lane], scaled.m128_f32[lane], out.x.m128_f32[lane], out.y.m128_f32[lane], out.z.m128_f32[lane]);
 
         if (operation == CurveOperation::MultiplyInitial)
         {
@@ -288,4 +283,16 @@ extern "C" void VectorCurveEval_Life_MulOut(const VectorCurveOp* op, const Parti
 extern "C" void VectorCurveEval_Life_AddOut(const VectorCurveOp* op, const ParticleCollection* particles, float strength, void* context)
 {
     VectorCurveEval_Impl<CurveOperation::AddOutput, true>(op, particles);
+}
+
+// @decomp va=0x140aeed80 symbol=VectorCurveEval_Life_MulInit status=cleaned name=VectorCurveEval_Life_MulInit subsys=particles
+extern "C" void VectorCurveEval_Life_MulInit(const VectorCurveOp* op, const ParticleCollection* particles, float strength, void* context)
+{
+    VectorCurveEval_Impl<CurveOperation::MultiplyInitial, true>(op, particles);
+}
+
+// @decomp va=0x140aef370 symbol=VectorCurveEval_Life_AddInit status=cleaned name=VectorCurveEval_Life_AddInit subsys=particles
+extern "C" void VectorCurveEval_Life_AddInit(const VectorCurveOp* op, const ParticleCollection* particles, float strength, void* context)
+{
+    VectorCurveEval_Impl<CurveOperation::AddInitial, true>(op, particles);
 }

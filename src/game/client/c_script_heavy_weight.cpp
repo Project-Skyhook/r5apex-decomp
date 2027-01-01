@@ -31,7 +31,7 @@ FORCEINLINE ScriptEntity* ResolveEncodedHandle(u32 encoded)
 }
 }
 
-// related va=0x1408b29f0 symbol=ScriptGetHeavyWeightEntityFromEncodedEHandle status=cleaned name=ScriptGetHeavyWeightEntityFromEncodedEHandle subsys=client_entities
+// @decomp va=0x1408b29f0 symbol=ScriptGetHeavyWeightEntityFromEncodedEHandle status=cleaned name=ScriptGetHeavyWeightEntityFromEncodedEHandle subsys=client_entities
 extern "C" ScriptEntity* ScriptGetHeavyWeightEntityFromEncodedEHandle(u32 encoded)
 {
     ScriptEntity* entity = ResolveEncodedHandle(encoded);

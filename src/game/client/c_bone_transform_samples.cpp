@@ -21,7 +21,7 @@ struct Entity
         void* pad[8];
         void (*Refresh)(Entity*);
         void* pad48[(0x4b8 - 0x48) / 8];
-        bool (*SkipVelocityUpdate)(Entity*);
+        bool (*IsPlayer)(Entity*);
     }* methods;
     byte pad08[8];
     struct Renderable
@@ -38,7 +38,10 @@ struct Entity
     matrix3x4_t* transforms;
     byte pad1070[0x10];
     int transformCount;
+    byte pad1084[0x3a92 - 0x1084];
+    bool localView;
 };
+static_assert(offsetof(Entity, localView) == 0x3a92, "Local view");
 static_assert(offsetof(Entity, renderable) == 0x10, "Renderable");
 static_assert(offsetof(Entity, velocity) == 0x41c, "Velocity");
 static_assert(offsetof(Entity, transforms) == 0x1068, "Bone transforms");
@@ -49,6 +52,8 @@ extern "C" Globals* g_Globals_14171F448;
 extern "C" Setting* g_Setting_1422DECD8;
 extern "C" float g_MaxTime_165710408;
 extern "C" float g_BaseTime_165710400;
+extern "C" void SampleLocalBones_140678D40(Entity*, void*, float);
+extern "C" bool SetupBones_1405EFEC0(Entity::Renderable*, void*, int, int, float);
 extern "C" void Sample_1405F6D50(Entity*, void*, float);
 }
 
@@ -69,15 +74,19 @@ extern "C" DECOMP_NOINLINE void SampleBoneTransforms_1405DD960(Entity* self, voi
         Sample_1405F6D50(self, result, time);
 }
 
-// @decomp va=0x1405f6f20 symbol=SampleBoneTransformHistory_1405F6F20 status=cleaned name=SampleBoneTransformHistory subsys=client_entities
-extern "C" DECOMP_NOINLINE void SampleBoneTransformHistory_1405F6F20(Entity* self, void* current, void* next, void* result, float delta)
+static FORCEINLINE bool IsLocalPlayer(Entity* entity)
+{
+    return entity && entity->methods->IsPlayer(entity) && entity->localView;
+}
+
+static FORCEINLINE void SampleHistory(Entity* self, void* current, void* next, void* result, float delta)
 {
     Sample_1405F6D50(self, current, g_Globals_14171F448->time);
     self->methods->Refresh(self);
     Sample_1405F6D50(self, next, delta + g_Globals_14171F448->time);
     self->methods->Refresh(self);
 
-    if (!self->methods->SkipVelocityUpdate(self))
+    if (!self->methods->IsPlayer(self))
     {
         Vector velocity;
         SampleVelocity_14061C140(self, velocity);
@@ -108,4 +117,35 @@ extern "C" DECOMP_NOINLINE void SampleBoneTransformHistory_1405F6F20(Entity* sel
         memmove(result, self->transforms, static_cast<size_t>(self->transformCount) * sizeof(matrix3x4_t));
     else
         Sample_1405F6D50(self, result, time);
+}
+
+// @decomp va=0x1405f6f20 symbol=SampleBoneTransformHistory_1405F6F20 status=cleaned name=SampleBoneTransformHistory subsys=client_entities
+extern "C" DECOMP_NOINLINE void SampleBoneTransformHistory_1405F6F20(Entity* self, void* current, void* next, void* result, float delta)
+{
+    SampleHistory(self, current, next, result, delta);
+}
+
+// @decomp va=0x140679430 symbol=SamplePlayerBoneTransforms_140679430 status=cleaned name=C_Player::SampleBoneTransforms subsys=client_entities
+extern "C" DECOMP_NOINLINE void SamplePlayerBoneTransforms_140679430(Entity& player, void* current, void* next, void* result, float delta)
+{
+    Entity* self = &player;
+    if (IsLocalPlayer(self))
+    {
+        SampleLocalBones_140678D40(self, next, delta);
+        SampleLocalBones_140678D40(self, current, 0.0f);
+
+        const float limit = g_MaxTime_165710408;
+        const float adjustment = g_Setting_1422DECD8->value * g_Globals_14171F448->interval + g_BaseTime_165710400;
+        const float now = g_Globals_14171F448->time;
+        float time = now;
+        if (adjustment > limit)
+            time = now + limit - adjustment;
+        if (time == now)
+            SetupBones_1405EFEC0(&self->renderable, result, 256, 0xffff00, 0.0f);
+        else
+            SampleLocalBones_140678D40(self, result, time - now);
+        return;
+    }
+
+    SampleHistory(self, current, next, result, delta);
 }

@@ -31,7 +31,9 @@ extern "C" Vector g_Zero_167215060;
 struct Command { byte pad[8]; float time; };
 struct Player : TargetEntity
 {
-    byte pad0[0x234 - sizeof(TargetEntity)];
+    byte pad0[0x70 - sizeof(TargetEntity)];
+    int id;
+    byte pad74[0x234 - 0x74];
     u32 flags;
     byte pad1[0x5e3c - 0x238];
     bool paused;
@@ -79,6 +81,28 @@ extern "C" DECOMP_NOINLINE void StartLagCompWrapper_140DE4FA0(void* self, Player
 {
     g_LagCompTarget_1427BCBAC = target ? target->handle : 0xffffffffu;
     StartLagCompensation_140DE4FE0(self, player, flags, &g_Zero_167215060, &g_Zero_167215060, 0.0f, 0.0f, 0.0f);
+}
+
+// @decomp va=0x140fa4890 size=177 symbol=StartLagCompensationForTarget_140FA4890 status=cleaned name=StartLagCompensationForTarget subsys=weapons_and_combat
+extern "C" DECOMP_NOINLINE void StartLagCompensationForTarget_140FA4890(Player* player, TargetEntity* target)
+{
+    if (!player || !player->methods->IsPlayer(player))
+    {
+        Warning_1408DDB70("Passed in player is not actually a player\n");
+        return;
+    }
+    if (!player->command)
+    {
+        Warning_1408DDB70("Player %d is not actually running a command right now", player->id);
+        return;
+    }
+    if (!target)
+    {
+        Warning_1408DDB70("Passed in target is not an entity\n");
+        return;
+    }
+    g_LagCompTarget_1427BCBAC = target->handle;
+    StartLagCompensation_140DE4FE0(nullptr, player, 8, &g_Zero_167215060, &g_Zero_167215060, 0.f, 0.f, 0.f);
 }
 
 extern "C" void FlushDelayedEntities_140DE7370();

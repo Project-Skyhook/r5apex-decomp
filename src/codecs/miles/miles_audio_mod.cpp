@@ -291,7 +291,7 @@ struct Parser
     struct VM { byte gap[0x60]; Shared* shared; }* vm;
 };
 struct Identifier { Raw name; int line, column; };
-extern "C" bool GetConstant_141085AE0(void*, Identifier*, Value*, int*);
+extern "C" bool GetConstant_141085AE0(void*, Identifier*, Value*, void**);
 extern "C" bool GetType_140B373C0(Table*, const Raw&, Value&);
 extern "C" __declspec(noreturn) void NameError_141069010(Parser*, Identifier*, const char*, ...);
 
@@ -323,7 +323,7 @@ static FORCEINLINE bool HasType(Parser* parser, Identifier* id, Value& value, bo
 extern "C" DECOMP_NOINLINE void CheckName_14106AF10(Parser* parser, Identifier* id)
 {
     Value value;
-    int slot;
+    void* slot;
     if (GetConstant_141085AE0(parser->arena, id, &value, &slot))
         NameError_141069010(parser, id, "Constant \"%s\" already exists", id->name.object->text);
     if (parser->vm->shared->globalStructs->Lookup(id->name, value))
@@ -1432,7 +1432,7 @@ struct Script { void* table; VM* vm; ScriptState* state; Value error; byte gap[1
 extern "C" void Prepare_1410555A0(Script*);
 extern "C" void PushRaw_141065150(VM*, const Value&);
 extern "C" void PushArg_141059660(Script*, Variant*);
-extern "C" void SQ_PushActiveContext_M(Script*);
+extern "C" void SQ_PushActiveContext_1410576D0(void*);
 extern "C" int Call_141065280(VM*, int, int, int);
 extern "C" int MainThread_14171BC84, CurrentThread_1641E443C;
 extern "C" int Deferred_14D4EE8BC, Active_14D4EE8B8;
@@ -1477,7 +1477,7 @@ extern "C" DECOMP_NOINLINE int ScriptCall_141055BF0(Script* script, Value* funct
             PushArg_141059660(script, args);
             ++args;
         }
-        SQ_PushActiveContext_M(script);
+        SQ_PushActiveContext_1410576D0(script);
         int status = Call_141065280(script->vm, count + 1, output != nullptr, 1);
         int* depth;
         if (!script->mode && MainThread_14171BC84 != -1 && MainThread_14171BC84 != CurrentThread_1641E443C)
@@ -1571,7 +1571,7 @@ struct Context
     byte gap2[0x98];
     Value keys[40];
 };
-extern "C" void SQ_PushActiveContext_M(Context*);
+extern "C" void SQ_PushActiveContext_1410576D0(void*);
 extern "C" int MainThread_14171BC84, CurrentThread_1641E443C;
 extern "C" int Deferred_14D4EE8BC, Active_14D4EE8B8;
 
@@ -1620,7 +1620,7 @@ extern "C" DECOMP_NOINLINE void Signal_14105A2D0(void*, Handle* target, const ch
     if (target) ++target->refs;
     if (sender) ++sender->refs;
     if (owner) ++owner->refs;
-    SQ_PushActiveContext_M(ctx);
+    SQ_PushActiveContext_1410576D0(ctx);
     NewTable_141061FB0(ctx->vm);
     // Fill the signal table before copying its handle off the VM stack.
     PushObject(ctx->vm, ctx->keys[29]);

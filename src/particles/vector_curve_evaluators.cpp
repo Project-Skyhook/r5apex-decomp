@@ -1,5 +1,7 @@
 // Source Engine particles: SIMD 3D vector curve evaluators for particle attributes.
 // @decomp-flags /fp:precise
+#include "mathlib/vmatrix.h"
+#include "particles/control_point_position.h"
 #include "tier0/index_bits.h"
 #include "tier0/pointer_bits.h"
 
@@ -14,10 +16,7 @@ extern "C" const __m128 g_fl4ClampMax_14131AD90;
 
 namespace
 {
-struct Matrix3x4
-{
-    float m[3][4];
-};
+using ParticleStorage::ParticleCollection;
 
 struct FourVectors
 {
@@ -38,27 +37,6 @@ struct VectorCurveSegment
     float s2;
 };
 static_assert(sizeof(VectorCurveSegment) == 0x1c, "VectorCurveSegment size");
-
-struct ParticleControlPoint
-{
-    float value;
-    u8 pad[0x6C];
-};
-
-struct CurveParticles
-{
-    u8 pad_00[0x4C];
-    int count;                   // +0x4C
-    float curTime;               // +0x50
-    u8 pad_54[0xF8];
-    int cpCount;                 // +0x14C
-    ParticleControlPoint* cps;   // +0x150
-    u8 pad_158[0xD0];
-    __m128* attrPtrs[25];        // +0x228
-    size_t attrStrides[25];      // +0x2F0
-    const __m128* initPtrs[25];  // +0x3B8
-    size_t initStrides[25];      // +0x480
-};
 
 struct VectorCurveOp
 {
@@ -85,8 +63,6 @@ static_assert(offsetof(VectorCurveOp, cpIndex) == 0x188, "cpIndex offset");
 static_assert(offsetof(VectorCurveOp, invDuration) == 0x1a8, "invDuration offset");
 static_assert(offsetof(VectorCurveOp, lut) == 0x1ac, "lut offset");
 static_assert(offsetof(VectorCurveOp, segments) == 0x1cc, "segments offset");
-
-extern "C" void GetControlPointTransform_140B18020(const CurveParticles* self, int index, Matrix3x4* out);
 
 static inline int ClampCP(int idx, int cpCount)
 {
@@ -130,20 +106,20 @@ struct VectorCurveScratch
     __m128 scaled;
 };
 
-static FORCEINLINE const __m128* GetM128AttributePtr(const CurveParticles* p, int attr, size_t* stride)
+static FORCEINLINE const __m128* GetM128AttributePtr(const ParticleCollection* p, int attr, size_t* stride)
 {
-    *stride = p->attrStrides[attr] >> 2;
-    return p->attrPtrs[attr];
+    *stride = p->strides[attr] >> 2;
+    return reinterpret_cast<const __m128*>(p->attributes[attr]);
 }
 
-static FORCEINLINE FourVectors* Get4VAttributePtrForWrite(const CurveParticles* p, int attr, size_t* stride)
+static FORCEINLINE FourVectors* Get4VAttributePtrForWrite(const ParticleCollection* p, int attr, size_t* stride)
 {
-    *stride = p->attrStrides[attr] / 12;
-    return reinterpret_cast<FourVectors*>(p->attrPtrs[attr]);
+    *stride = p->strides[attr] / 12;
+    return reinterpret_cast<FourVectors*>(p->attributes[attr]);
 }
 
 template <CurveOperation operation>
-static FORCEINLINE void VectorCurveEval_Impl(const VectorCurveOp* op, const CurveParticles* p)
+static FORCEINLINE void VectorCurveEval_Impl(const VectorCurveOp* op, const ParticleCollection* p)
 {
     constexpr bool useInitial = operation == CurveOperation::MultiplyInitial || operation == CurveOperation::AddInitial;
     int field = op->outputField;
@@ -154,20 +130,20 @@ static FORCEINLINE void VectorCurveEval_Impl(const VectorCurveOp* op, const Curv
     size_t initStride = 0;
     const FourVectors* initPtr = useInitial ? Get4VAttributePtrForWrite(p, field, &initStride) : nullptr;
     __m128 cpVal = g_fl4Zero_14130D870;
-    __m128 curTime = _mm_set1_ps(p->curTime);
+    __m128 curTime = _mm_set1_ps(p->time);
     __m128 invDur = _mm_set1_ps(op->invDuration);
 
     int cpIdx = op->cpIndex;
     bool useCP = (cpIdx >= 0);
     if (useCP)
     {
-        int c = ClampCP(cpIdx, p->cpCount);
-        cpVal = _mm_set1_ps(p->cps[c].value);
+        int c = ClampCP(cpIdx, p->count);
+        cpVal = _mm_set1_ps(p->points[c].position.x);
     }
 
     u8 wrap = op->wrap;
     const VectorCurveSegment* segments = PointerOps::ThroughCarry(op->segments);
-    int count = p->count;
+    int count = p->blocks;
     do
     {
         __m128 age;
@@ -225,23 +201,23 @@ static FORCEINLINE void VectorCurveEval_Impl(const VectorCurveOp* op, const Curv
 
         if (op->transformByCP)
         {
-            Matrix3x4 mat;
+            matrix3x4_t mat;
             GetControlPointTransform_140B18020(p, op->transformCP, &mat);
-            __m128 r0 = _mm_castsi128_ps(_mm_lddqu_si128(reinterpret_cast<const __m128i*>(mat.m[0])));
-            __m128 r1 = _mm_castsi128_ps(_mm_lddqu_si128(reinterpret_cast<const __m128i*>(mat.m[1])));
-            __m128 r2 = _mm_castsi128_ps(_mm_lddqu_si128(reinterpret_cast<const __m128i*>(mat.m[2])));
+            __m128 r0 = _mm_castsi128_ps(_mm_lddqu_si128(reinterpret_cast<const __m128i*>(mat.m_flMatVal[0])));
+            __m128 r1 = _mm_castsi128_ps(_mm_lddqu_si128(reinterpret_cast<const __m128i*>(mat.m_flMatVal[1])));
+            __m128 r2 = _mm_castsi128_ps(_mm_lddqu_si128(reinterpret_cast<const __m128i*>(mat.m_flMatVal[2])));
             __m128 nx = _mm_add_ps(_mm_add_ps(_mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(r0, r0, 0x55), vy),
                                                          _mm_mul_ps(_mm_shuffle_ps(r0, r0, 0x00), vx)),
                                               _mm_mul_ps(_mm_shuffle_ps(r0, r0, 0xaa), vz)),
-                                   _mm_set1_ps(mat.m[0][3]));
+                                   _mm_set1_ps(mat.m_flMatVal[0][3]));
             __m128 ny = _mm_add_ps(_mm_add_ps(_mm_add_ps(_mm_mul_ps(vy, _mm_shuffle_ps(r1, r1, 0x55)),
                                                          _mm_mul_ps(_mm_shuffle_ps(r1, r1, 0x00), vx)),
                                               _mm_mul_ps(_mm_shuffle_ps(r1, r1, 0xaa), vz)),
-                                   _mm_set1_ps(mat.m[1][3]));
+                                   _mm_set1_ps(mat.m_flMatVal[1][3]));
             __m128 nz = _mm_add_ps(_mm_add_ps(_mm_mul_ps(vz, _mm_shuffle_ps(r2, r2, 0xaa)),
                                               _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(r2, r2, 0x00), vx),
                                                          _mm_mul_ps(_mm_shuffle_ps(r2, r2, 0x55), vy))),
-                                   _mm_set1_ps(mat.m[2][3]));
+                                   _mm_set1_ps(mat.m_flMatVal[2][3]));
             vx = nx;
             vy = ny;
             vz = nz;
@@ -256,19 +232,19 @@ static FORCEINLINE void VectorCurveEval_Impl(const VectorCurveOp* op, const Curv
 }
 
 // @decomp va=0x140aecb80 symbol=VectorCurveEval_Set status=cleaned name=VectorCurveEval_Set subsys=particles
-extern "C" void VectorCurveEval_Set(const VectorCurveOp* op, const CurveParticles* particles, float strength, void* context)
+extern "C" void VectorCurveEval_Set(const VectorCurveOp* op, const ParticleCollection* particles, float strength, void* context)
 {
     VectorCurveEval_Impl<CurveOperation::Set>(op, particles);
 }
 
 // @decomp va=0x140aed110 symbol=VectorCurveEval_MulInit status=cleaned name=VectorCurveEval_MulInit subsys=particles
-extern "C" void VectorCurveEval_MulInit(const VectorCurveOp* op, const CurveParticles* particles, float strength, void* context)
+extern "C" void VectorCurveEval_MulInit(const VectorCurveOp* op, const ParticleCollection* particles, float strength, void* context)
 {
     VectorCurveEval_Impl<CurveOperation::MultiplyInitial>(op, particles);
 }
 
 // @decomp va=0x140aed6c0 symbol=VectorCurveEval_AddInit status=cleaned name=VectorCurveEval_AddInit subsys=particles
-extern "C" void VectorCurveEval_AddInit(const VectorCurveOp* op, const CurveParticles* particles, float strength, void* context)
+extern "C" void VectorCurveEval_AddInit(const VectorCurveOp* op, const ParticleCollection* particles, float strength, void* context)
 {
     VectorCurveEval_Impl<CurveOperation::AddInitial>(op, particles);
 }

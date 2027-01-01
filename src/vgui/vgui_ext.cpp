@@ -1,6 +1,7 @@
 // Consolidated Source Engine decompilation unit.
 #include <string.h>
 #include "tier0/platform.h"
+#include "tier1/keyvalues_lifecycle.h"
 #include "tier1/utl_buffer_purge.h"
 #include <cstring>
 #include <new>
@@ -331,7 +332,6 @@ struct PanelManager
     }* methods;
 };
 extern "C" PanelManager* g_PanelManager_14D40B358;
-extern "C" void* InitKeyValueString_140472DC0(void*, const char*, const char*, const char*);
 extern "C" KeyValues* FindKey_1404744E0(KeyValues*, const char*, bool);
 extern "C" const char* GetString_140474AE0(KeyValues*, const char*, const char*);
 extern "C" void KeyValues_Destroy_140473210(void*);
@@ -347,7 +347,8 @@ extern "C" DECOMP_NOINLINE Panel* BuildGroup_CreateControl_14048F760(BuildGroup*
     void* memory = KeyValues::operator new(sizeof(KeyValues));
     KeyValues* message;
     if (memory)
-        message = static_cast<KeyValues*>(InitKeyValueString_140472DC0(memory, "ControlFactory", "ControlName", control));
+        message = reinterpret_cast<KeyValues*>(InitKeyValueString_140472DC0(
+            static_cast<KeyValuePair::Key*>(memory), "ControlFactory", "ControlName", control));
     else
         message = nullptr;
     Invoke<14, void>(group->factory, message);

@@ -120,7 +120,21 @@ def ingest(db, verified):
                     100 if won else row["pct"], now, len(verified), line, sha, json.dumps(headers)))
 
 
-def retry_queue(db, verified):
+def attempt_totals(db):
+    """Aggregate every worker's batches. An incomplete history has no safe upper bound."""
+    totals = defaultdict(int)
+    for va, payload in db.execute("SELECT va,payload FROM events"):
+        count = json.loads(payload).get("attempts")
+        if type(count) is float and count.is_integer():
+            count = int(count)
+        if type(count) is not int or count < 0:
+            totals[va] = None
+        elif totals[va] is not None:
+            totals[va] += count
+    return totals
+
+
+def retry_queue(db, verified, *, max_attempts=None):
     catalog = json.loads(Path("config/functions.json").read_text())["functions"]
     sizes = {address(f["va"]): f["size"] for f in catalog if f["status"] == "unmatched"}
     matched = dict(db.execute("SELECT va,recorded FROM matched"))
@@ -136,8 +150,12 @@ def retry_queue(db, verified):
                 wins_by_keyword[keyword].append((available, win["va"]))
     header_digests = {}
     queue = []
+    totals = attempt_totals(db)
     for va, last, total in db.execute("SELECT va,max(recorded),max(total) FROM events WHERE won=0 GROUP BY va"):
         if va in verified or va not in sizes:
+            continue
+        attempts = totals[va]
+        if max_attempts is not None and (attempts is None or attempts > max_attempts):
             continue
         payload, snapshot, worker = db.execute(
             "SELECT payload,snapshot,worker FROM events WHERE va=? AND won=0 ORDER BY pct DESC,recorded DESC,rowid DESC LIMIT 1",
@@ -167,7 +185,8 @@ def retry_queue(db, verified):
                     reasons.append(f"technique from {win_va}")
         if reasons:
             queue.append(dict(va=va, pct=row["pct"], file=row["file"], snapshot=snapshot,
-                              worker=worker, target_bytes=sizes[va], dependency_changed=dependency_changed,
+                              worker=worker, target_bytes=sizes[va], attempts=attempts,
+                              dependency_changed=dependency_changed,
                               reasons=sorted(set(reasons))))
     # Within each trigger group, prefer larger functions with fewer remaining differences.
     queue.sort(key=lambda r: (not r["dependency_changed"],
@@ -208,9 +227,14 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--check-only", action="store_true", help="Validate journal records without changing the archive")
     ap.add_argument("--restore", help="Write the best archived draft for a VA into build/phase2/restored")
+    ap.add_argument("--max-attempts", type=int, metavar="N",
+                    help="Limit retry exports to at most N recorded attempts across all workers. "
+                         "Exclude unknown totals. Use 14 for the first sweep.")
     ap.add_argument("--retry-list", action="store_true",
                     help="Export build/phase2/retries.txt for search_drafts using the ranked snapshot contents")
     args = ap.parse_args()
+    if args.max_attempts is not None and (args.max_attempts < 0 or args.check_only):
+        ap.error("--max-attempts requires a nonnegative number and cannot be used with --check-only")
     if args.check_only:
         if args.restore or args.retry_list:
             ap.error("--restore and --retry-list cannot be used with --check-only")
@@ -221,7 +245,7 @@ def main():
     verified = {address(k) for k, v in report["functions"].items() if v["exact"]}
     with sqlite3.connect(INDEX) as db:
         ingest(db, verified)
-        queue = retry_queue(db, verified)
+        queue = retry_queue(db, verified, max_attempts=args.max_attempts)
         if args.retry_list:
             print(export_retry_list(db, queue))
         pending = {v for v, in db.execute("SELECT DISTINCT va FROM events WHERE won=0")}

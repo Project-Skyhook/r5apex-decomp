@@ -128,7 +128,7 @@ static FORCEINLINE Vector Negate(const Vector& v)
 }
 
 // @decomp va=0x140b18020 symbol=GetControlPointTransform_140B18020 status=cleaned subsys=particles
-extern "C" DECOMP_NOINLINE void GetControlPointTransform_140B18020(ParticleCollection* self, int index, matrix3x4_t* out)
+extern "C" DECOMP_NOINLINE void GetControlPointTransform_140B18020(const ParticleCollection* self, int index, matrix3x4_t* out)
 {
     const auto& origin = self->points[self->ClampPoint(index)].position;
     BuildTransform(out, self->points[self->ClampPoint(index)].forward, Negate(self->points[self->ClampPoint(index)].axis30),

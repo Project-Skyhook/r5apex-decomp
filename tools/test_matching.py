@@ -178,6 +178,43 @@ class MatchingTools(unittest.TestCase):
                 queue = deferred_work.retry_queue(db, verified)
                 self.assertEqual([row["va"] for row in queue if row["dependency_changed"]], [second])
 
+    def test_retry_limit_counts_every_worker_and_keeps_best_snapshot(self):
+        import sqlite3
+        from contextlib import closing
+
+        first, second, unknown = "0x140001000", "0x140002000", "0x140003000"
+        with tempfile.TemporaryDirectory() as folder, closing(sqlite3.connect(":memory:")) as db:
+            work = Path(folder)
+            catalog = work / "functions.json"
+            catalog.write_text(json.dumps({"functions": [
+                dict(va=va, size=128, status="unmatched") for va in (first, second, unknown)
+            ]}))
+
+            def resolve(path):
+                return catalog if path == "config/functions.json" else Path(path)
+
+            with patch.multiple(deferred_work, WORK=work, Path=resolve):
+                deferred_work.ingest(db, set())
+                for va, worker, pct, count in [
+                    (first, "one", 90, 10), (first, "two", 80, 4.0),
+                    (second, "one", 95, 14), (second, "two", 85, 1),
+                    (unknown, "one", 92, None), (unknown, "two", 87, 1),
+                ]:
+                    row = dict(file="draft.cpp", pct=pct, related=[], dependencies=[],
+                               cause="layout", attempts=count)
+                    snapshot = va + worker
+                    db.execute("INSERT INTO events VALUES (?,?,?,?,?,?,?,?,?,?)",
+                               (snapshot, worker, va, 0, pct, 1, 0, json.dumps(row), snapshot, "{}"))
+                verified = {hex(n) for n in range(250)}
+                queue = deferred_work.retry_queue(db, verified, max_attempts=14)
+                self.assertEqual([(r["va"], r["attempts"], r["snapshot"]) for r in queue],
+                                 [(first, 14, first + "one")])
+                self.assertEqual(json.loads((work / "retries.json").read_text()), queue)
+                self.assertEqual(deferred_work.retry_queue(db, verified, max_attempts=0), [])
+                all_rows = deferred_work.retry_queue(db, verified)
+                self.assertEqual({r["va"]: r["attempts"] for r in all_rows},
+                                 {first: 14, second: 15, unknown: None})
+
     def test_stack_cookie_targets(self):
         binary = vm.ROOT / vm.load_config()["binary_path"]
         if not binary.is_file():

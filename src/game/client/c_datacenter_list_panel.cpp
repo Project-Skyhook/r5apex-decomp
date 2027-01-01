@@ -1,6 +1,7 @@
 // Refresh datacenter ping and packet loss rows.
 #include "networksystem/datacenter_directory.h"
 #include "tier0/pointer_bits.h"
+#include "tier1/keyvalues_lifecycle.h"
 #include "tier1/keyvalues_node.h"
 #include "tier1/keyvalues_read.h"
 #include <intrin.h>
@@ -49,9 +50,6 @@ extern "C" ClientMode* g_pClientMode_14D415040;
 extern "C" int g_DatacenterGen_160692748;
 extern "C" int g_SelectedDatacenter_16069273C;
 
-extern "C" KeyValues* InitKeyValueString_140472DC0(KeyValues* mem, const char* name, const char* key, const char* val);
-extern "C" void SetString_140474FD0(KeyValues* kv, const char* val);
-extern "C" void DestroyKeyValues_140473210(KeyValues* kv);
 extern "C" int ParseInt_1411ADD80(const char* str);
 extern "C" int ParseWideInt_1411ADD54(const wchar_t* str);
 
@@ -161,17 +159,20 @@ extern "C" DECOMP_NOINLINE void CDatacenterListPanel_UpdateList_14092E070(CDatac
 
             auto* system = KeyValueTree::GetSystem();
             void* mem = system->Alloc(sizeof(KeyValues));
-            KeyValues* kv = mem ? InitKeyValueString_140472DC0(static_cast<KeyValues*>(mem), "datacenter", "displayName", displayName) : nullptr;
+            KeyValues* kv = mem
+                ? reinterpret_cast<KeyValues*>(InitKeyValueString_140472DC0(
+                    static_cast<KeyValuePair::Key*>(mem), "datacenter", "displayName", displayName))
+                : nullptr;
             KeyValues* nameKey = FindKey_1404744E0(kv, "name", true);
             if (nameKey)
-                SetString_140474FD0(nameKey, name);
+                SetString_140474FD0(reinterpret_cast<KeyValueStorage::Key*>(nameKey), name);
             KV_SetInt(kv, "ping", ping);
             KV_SetInt(kv, "loss", loss);
 
             self->vtable->AddItem(self, kv, 0, false, false);
             if (kv)
             {
-                DestroyKeyValues_140473210(kv);
+                DestroyKeyValues_140473210(reinterpret_cast<KeyValueStorage::Key*>(kv));
                 system->Free(kv);
             }
         }

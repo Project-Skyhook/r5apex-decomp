@@ -2,6 +2,7 @@
 
 #include "tier0/memalloc.h"
 #include "tier0/memalloc_init.h"
+#include "tier1/keyvalues_lifecycle.h"
 #include "tier1/keyvalues_lookup.h"
 #include "tier1/keyvalues_system.h"
 
@@ -51,5 +52,4 @@ FORCEINLINE void* operator new[](size_t bytes, KeyValueStorage::StringAllocation
 }
 
 extern "C" void SetWString_1404750F0(KeyValueStorage::Key*, const char*, const wchar_t*);
-extern "C" void SetString_140474FD0(KeyValueStorage::Key*, const char*);
 extern "C" void SetUint64_140475240(KeyValueStorage::Key*, const char*, u64);

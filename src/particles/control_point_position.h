@@ -51,12 +51,15 @@ struct ParticleCollection
 static_assert(sizeof(ControlPoint) == 0x70, "Control point stride");
 static_assert(offsetof(ControlPoint, axis24) == 0x24, "Second direction");
 static_assert(offsetof(ControlPoint, axis30) == 0x30, "Third direction");
+static_assert(offsetof(ParticleCollection, blocks) == 0x4c, "Particle blocks");
+static_assert(offsetof(ParticleCollection, time) == 0x50, "Collection time");
 static_assert(offsetof(ParticleCollection, particleCount) == 0x5c, "Particle count");
 static_assert(offsetof(ParticleCollection, count) == 0x14c, "Control point count");
 static_assert(offsetof(ParticleCollection, points) == 0x150, "Control points");
 static_assert(offsetof(ParticleCollection, firstChild) == 0x1a0, "Child collection");
 static_assert(offsetof(ParticleCollection, changedPoints) == 0x1b8, "Control point change mask");
 static_assert(offsetof(ParticleCollection, attributes) == 0x228, "Particle attributes");
+static_assert(offsetof(ParticleCollection, strides) == 0x2f0, "Particle attribute strides");
 
 }
 
@@ -65,3 +68,8 @@ extern "C" void SetControlPointPosition_1405A8B20(ParticleStorage::ParticleColle
 // Basis arguments are forward, right, up. Storage keeps up at +0x24 and right at +0x30.
 extern "C" void SetControlPointOrientation_1405A8BF0(
     ParticleStorage::ParticleCollection* self, s32 index, const Vector* forward, const Vector* right, const Vector* up);
+
+struct matrix3x4_t;
+
+extern "C" void GetControlPointTransform_140B18020(
+    const ParticleStorage::ParticleCollection* self, int index, matrix3x4_t* out);

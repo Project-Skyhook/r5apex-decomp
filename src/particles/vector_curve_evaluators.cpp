@@ -97,7 +97,9 @@ enum class CurveOperation
 {
     Set,
     MultiplyInitial,
-    AddInitial
+    AddInitial,
+    MultiplyOutput,
+    AddOutput
 };
 
 struct VectorCurveScratch
@@ -122,7 +124,10 @@ template <CurveOperation operation>
 static FORCEINLINE void VectorCurveEval_Impl(const VectorCurveOp* op, const ParticleCollection* p)
 {
     constexpr bool useInitial = operation == CurveOperation::MultiplyInitial || operation == CurveOperation::AddInitial;
+    constexpr bool modifyOutput = operation == CurveOperation::MultiplyOutput || operation == CurveOperation::AddOutput;
     int field = op->outputField;
+    if (modifyOutput)
+        field = IndexOps::ThroughCarry(field);
     size_t ctStride;
     const __m128* ctPtr = GetM128AttributePtr(p, 8, &ctStride);
     size_t outStride;
@@ -188,6 +193,18 @@ static FORCEINLINE void VectorCurveEval_Impl(const VectorCurveOp* op, const Part
             out.y = _mm_add_ps(out.y, initPtr->y);
             out.z = _mm_add_ps(out.z, initPtr->z);
         }
+        else if (operation == CurveOperation::MultiplyOutput)
+        {
+            out.x = _mm_mul_ps(out.x, outPtr->x);
+            out.y = _mm_mul_ps(out.y, outPtr->y);
+            out.z = _mm_mul_ps(out.z, outPtr->z);
+        }
+        else if (operation == CurveOperation::AddOutput)
+        {
+            out.x = _mm_add_ps(out.x, outPtr->x);
+            out.y = _mm_add_ps(out.y, outPtr->y);
+            out.z = _mm_add_ps(out.z, outPtr->z);
+        }
         if (useInitial)
             initPtr += initStride;
         __m128 vx = out.x;
@@ -247,4 +264,16 @@ extern "C" void VectorCurveEval_MulInit(const VectorCurveOp* op, const ParticleC
 extern "C" void VectorCurveEval_AddInit(const VectorCurveOp* op, const ParticleCollection* particles, float strength, void* context)
 {
     VectorCurveEval_Impl<CurveOperation::AddInitial>(op, particles);
+}
+
+// @decomp va=0x140aedc70 symbol=VectorCurveEval_MulOut status=cleaned name=VectorCurveEval_MulOut subsys=particles
+extern "C" void VectorCurveEval_MulOut(const VectorCurveOp* op, const ParticleCollection* particles, float strength, void* context)
+{
+    VectorCurveEval_Impl<CurveOperation::MultiplyOutput>(op, particles);
+}
+
+// @decomp va=0x140aee210 symbol=VectorCurveEval_AddOut status=cleaned name=VectorCurveEval_AddOut subsys=particles
+extern "C" void VectorCurveEval_AddOut(const VectorCurveOp* op, const ParticleCollection* particles, float strength, void* context)
+{
+    VectorCurveEval_Impl<CurveOperation::AddOutput>(op, particles);
 }

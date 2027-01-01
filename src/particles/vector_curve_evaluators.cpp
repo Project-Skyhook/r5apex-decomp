@@ -138,6 +138,7 @@ static FORCEINLINE void VectorCurveEval_Impl(const VectorCurveOp* op, const Part
         count = IndexOps::ThroughCarry(count);
     do
     {
+        const __m128 zeroBound = _mm_setzero_ps();
         __m128 age;
         if (useCP)
         {
@@ -205,8 +206,8 @@ static FORCEINLINE void VectorCurveEval_Impl(const VectorCurveOp* op, const Part
         __m128 vx = out.x;
         __m128 vy = out.y;
         __m128 vz = out.z;
+        __m128 clampMin = _mm_sub_ps(zeroBound, g_fl4ClampMax_14131AD90);
         __m128 clampMax = g_fl4ClampMax_14131AD90;
-        __m128 clampMin = _mm_sub_ps(_mm_setzero_ps(), clampMax);
         vx = _mm_max_ps(clampMin, _mm_min_ps(clampMax, vx));
         vy = _mm_max_ps(clampMin, _mm_min_ps(clampMax, vy));
         vz = _mm_max_ps(clampMin, _mm_min_ps(clampMax, vz));
@@ -295,4 +296,10 @@ extern "C" void VectorCurveEval_Life_MulInit(const VectorCurveOp* op, const Part
 extern "C" void VectorCurveEval_Life_AddInit(const VectorCurveOp* op, const ParticleCollection* particles, float strength, void* context)
 {
     VectorCurveEval_Impl<CurveOperation::AddInitial, true>(op, particles);
+}
+
+// @decomp va=0x140aee7b0 symbol=VectorCurveEval_Life_Set status=cleaned name=VectorCurveEval_Life_Set subsys=particles
+extern "C" void VectorCurveEval_Life_Set(const VectorCurveOp* op, const ParticleCollection* particles, float strength, void* context)
+{
+    VectorCurveEval_Impl<CurveOperation::Set, true>(op, particles);
 }

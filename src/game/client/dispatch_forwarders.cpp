@@ -122,12 +122,13 @@ extern "C" DECOMP_NOINLINE u64 Dispatch_140771920(void* self, u64 arg2, u64 arg3
     return DispatchTarget_14068FA70(self, arg2, arg3, arg4);
 }
 
-extern "C" u64 DispatchTarget_1408637E0(void*, u64, u64, u64);
+namespace PlayerJump { struct Player; struct Vector; }
+extern "C" bool Check_1408637E0(PlayerJump::Player*, PlayerJump::Vector*);
 
 // @decomp va=0x140864790 symbol=Dispatch_140864790 status=cleaned name=Dispatch_140864790 subsys=client_entities
-extern "C" DECOMP_NOINLINE u64 Dispatch_140864790(void* self, u64 arg2, u64 arg3, u64 arg4)
+extern "C" DECOMP_NOINLINE bool Dispatch_140864790(PlayerJump::Player* self, PlayerJump::Vector* velocity)
 {
-    return DispatchTarget_1408637E0(self, arg2, arg3, arg4);
+    return Check_1408637E0(self, velocity);
 }
 
 extern "C" u64 DispatchTarget_14049F920(void*, u64, u64, u64);

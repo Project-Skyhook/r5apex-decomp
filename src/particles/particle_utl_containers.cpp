@@ -1,6 +1,7 @@
 // Particle memory pool, linked list, red-black tree, and CUtlVector helpers.
 
 #include "tier0/platform.h"
+#include "tier0/pointer_bits.h"
 #include "tier0/memalloc_init.h"
 #include <string.h>
 #include <intrin.h>
@@ -671,8 +672,11 @@ struct TreeNode_PT
     s32 parent; // +0x18
     s32 left;   // +0x1c
     s32 right;  // +0x20
-    u32 pad24;
-}; // size 0x28 = 40B
+    u8 red;     // +0x24
+    u8 pad25[3];
+};
+static_assert(sizeof(TreeNode_PT) == 0x28, "Tree node stride");
+static_assert(offsetof(TreeNode_PT, red) == 0x24, "Tree color offset");
 
 struct Tree_PT
 {
@@ -734,6 +738,155 @@ extern "C" DECOMP_NOINLINE void Tree_RotateRight_f7a6e0(Tree_PT* self, s32 x, s3
     }
     nodes[y].right = x;
     nodes[x].parent = y;
+}
+
+// Unlinks node z from the tree rooted at *root and restores the red-black invariants.
+// @decomp va=0x140f79ff0 size=979 symbol=TreeRemove_140F79FF0 status=cleaned name=CRBTree::Remove subsys=particles
+extern "C" DECOMP_NOINLINE void TreeRemove_140F79FF0(Tree_PT* self, s32 z, s32* root)
+{
+    TreeNode_PT* nodes = self->nodes;
+    TreeNode_PT* zn = &nodes[z];
+    s32 y;
+    TreeNode_PT* yn;
+    if (zn->left && (y = zn->right) != 0)
+    {
+        yn = &nodes[y];
+        while (yn->left)
+        {
+            y = yn->left;
+            yn = &nodes[y];
+        }
+    }
+    else
+    {
+        y = z;
+        yn = zn;
+    }
+
+    s32 x = yn->left;
+    if (x || (x = yn->right) != 0)
+        nodes[x].parent = yn->parent;
+
+    if (!yn->parent)
+    {
+        *root = x;
+    }
+    else
+    {
+        TreeNode_PT* p = &self->nodes[yn->parent];
+        if (y == p->left)
+            p->left = x;
+        else
+            p->right = x;
+    }
+
+    u8 wasRed = yn->red;
+    if (y != z)
+    {
+        yn->parent = zn->parent;
+        if (yn->parent > 0)
+        {
+            TreeNode_PT* p = &self->nodes[yn->parent];
+            if (p->left == z)
+                p->left = y;
+            else
+                p->right = y;
+        }
+        else
+        {
+            *root = y;
+        }
+        yn->left = zn->left;
+        if (yn->left > 0)
+            self->nodes[yn->left].parent = y;
+        yn->right = zn->right;
+        if (yn->right > 0)
+            self->nodes[yn->right].parent = y;
+        yn->red = zn->red;
+    }
+
+    if (!wasRed)
+    {
+        while (x != *root)
+        {
+            TreeNode_PT* n = self->nodes;
+            TreeNode_PT* xn = &n[x];
+            if (xn->red)
+                break;
+            s32 p = xn->parent;
+            if (x == n[p].left)
+            {
+                s32 w = n[p].right;
+                if (n[w].red)
+                {
+                    n[w].red = 0;
+                    self->nodes[xn->parent].red = 1;
+                    Tree_RotateLeft_f7a630(self, xn->parent, root);
+                    p = xn->parent;
+                    n = self->nodes;
+                    w = n[p].right;
+                }
+                TreeNode_PT* wn = &n[w];
+                s32 wl = wn->left;
+                if (!n[wl].red && !n[wn->right].red)
+                {
+                    wn->red = 1;
+                    x = xn->parent;
+                    continue;
+                }
+                if (!n[n[w].right].red)
+                {
+                    n[wl].red = 0;
+                    PointerOps::ThroughSimd(self->nodes)[w].red = 1;
+                    Tree_RotateRight_f7a6e0(self, w, root);
+                    p = xn->parent;
+                    n = self->nodes;
+                    w = n[p].right;
+                }
+                n[w].red = n[p].red;
+                self->nodes[xn->parent].red = 0;
+                self->nodes[self->nodes[w].right].red = 0;
+                Tree_RotateLeft_f7a630(self, xn->parent, root);
+                break;
+            }
+            else
+            {
+                s32 w = n[p].left;
+                if (n[w].red)
+                {
+                    n[w].red = 0;
+                    self->nodes[xn->parent].red = 1;
+                    Tree_RotateRight_f7a6e0(self, xn->parent, root);
+                    p = xn->parent;
+                    n = self->nodes;
+                    w = n[p].left;
+                }
+                TreeNode_PT* wn = &n[w];
+                s32 wr = wn->right;
+                if (!n[wr].red && !n[wn->left].red)
+                {
+                    wn->red = 1;
+                    x = xn->parent;
+                    continue;
+                }
+                if (!n[n[w].left].red)
+                {
+                    n[wr].red = 0;
+                    PointerOps::ThroughSimd(self->nodes)[w].red = 1;
+                    Tree_RotateLeft_f7a630(self, w, root);
+                    p = xn->parent;
+                    n = self->nodes;
+                    w = n[p].left;
+                }
+                n[w].red = n[p].red;
+                self->nodes[xn->parent].red = 0;
+                self->nodes[self->nodes[w].left].red = 0;
+                Tree_RotateRight_f7a6e0(self, xn->parent, root);
+                break;
+            }
+        }
+        self->nodes[*root].red = 0;
+    }
 }
 
 struct LinkNode_PT

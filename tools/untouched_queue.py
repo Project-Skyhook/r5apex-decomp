@@ -14,6 +14,7 @@ import os
 from pathlib import Path
 import re
 import sqlite3
+import struct
 import subprocess
 from typing import NamedTuple
 
@@ -60,7 +61,25 @@ def flow_stats(instructions, start, size):
                 repeated_calls=repeated, score=score)
 
 
-def image_flow_stats(path, base, rows):
+def simple_candidate(row, max_simd, max_density):
+    flow = row["flow"]
+    return (not flow["frame_register"] and not flow["unwind_flags"]
+            and not flow["segment_access"] and not flow["indirect_jump"]
+            and flow["simd"] <= max_simd and flow["branch_density"] <= max_density)
+
+
+def unwind_metadata(image):
+    """Read x64 runtime-function entries once. Missing leaf records are normal."""
+    directory = image.OPTIONAL_HEADER.DATA_DIRECTORY[3]
+    if not directory.Size:
+        return {}
+    data = image.get_data(directory.VirtualAddress, directory.Size)
+    if len(data) != directory.Size or len(data) % 12:
+        raise ValueError("Incomplete x64 runtime-function directory")
+    return {start: unwind for start, end, unwind in struct.iter_unpack("<III", data) if end > start}
+
+
+def image_flow_stats(path, base, rows, *, profile=False):
     import capstone
     from capstone.x86 import X86_OP_IMM
     import pefile
@@ -68,10 +87,17 @@ def image_flow_stats(path, base, rows):
     decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
     decoder.detail = True
 
-    def instructions(data, va):
+    def instructions(data, va, traits):
         for insn in decoder.disasm(data, va):
             call = insn.group(capstone.CS_GRP_CALL)
             direct = call and insn.operands and insn.operands[0].type == X86_OP_IMM
+            if profile:
+                text = insn.op_str
+                traits["segment_access"] |= "gs:" in text or "fs:" in text
+                if insn.mnemonic == "jmp" and insn.operands and insn.operands[0].type != X86_OP_IMM:
+                    traits["indirect_jump"] = True
+                if re.search(r"\b[xyz]?mm\d+\b", text):
+                    traits["simd"] += 1
             branch = insn.group(capstone.CS_GRP_JUMP) or insn.mnemonic in ("loop", "loope", "loopne")
             yield FlowInstruction(insn.address, insn.size, branch, call,
                                   insn.operands[0].imm if direct else None)
@@ -81,6 +107,7 @@ def image_flow_stats(path, base, rows):
         with pefile.PE(str(path), fast_load=True) as image:
             if image.FILE_HEADER.Machine != 0x8664 or image.OPTIONAL_HEADER.ImageBase != base:
                 raise ValueError("Flow ranking requires an x64 image matching the catalog base")
+            unwind = unwind_metadata(image) if profile else {}
             for row in rows:
                 va, size = address(row["va"]), row["size"]
                 rva = va - base
@@ -91,12 +118,21 @@ def image_flow_stats(path, base, rows):
                 if rva < section.VirtualAddress or rva + size > section.VirtualAddress + file_size:
                     continue
                 try:
+                    traits = {}
+                    if profile:
+                        traits = dict(segment_access=False, indirect_jump=False, simd=0,
+                                      frame_register=0, unwind_flags=0)
+                        if rva in unwind:
+                            header = image.get_data(unwind[rva], 4)
+                            if len(header) != 4 or header[0] & 7 not in (1, 2):
+                                continue
+                            traits.update(frame_register=header[3] & 15, unwind_flags=header[0] >> 3)
                     data = image.get_data(rva, size)
-                    info = flow_stats(instructions(data, va), va, size) if len(data) == size else None
+                    info = flow_stats(instructions(data, va, traits), va, size) if len(data) == size else None
                 except (capstone.CsError, pefile.PEFormatError):
                     continue
                 if info is not None:
-                    results[va] = info
+                    results[va] = {**info, **traits}
     except (OSError, pefile.PEFormatError) as exc:
         raise ValueError(f"Could not open image for flow ranking: {exc}") from exc
     return results
@@ -201,7 +237,8 @@ def archive_addresses(path, warnings):
 
 
 def build_queue(root, *, min_size=1024, per_subsystem=8, bucket=None, include_non_game=False,
-                prior_ref=PRIOR_DRAFT_REF, attempt_indexes=(), rank_by_flow=False):
+                prior_ref=PRIOR_DRAFT_REF, attempt_indexes=(), rank_by_flow=False,
+                simple_flow=False, max_simd=0, max_density=0.10):
     cfg = read_json(root / "decomp.json")
     paths = cfg["paths"]
     catalog = read_json(root / paths["functions_db"])["functions"]
@@ -348,17 +385,24 @@ def build_queue(root, *, min_size=1024, per_subsystem=8, bucket=None, include_no
         if bucket is None or row["bucket"] == bucket:
             selected.append(row)
     incomplete_flow = set()
-    if rank_by_flow:
+    if rank_by_flow or simple_flow:
         fresh = [row for row in selected if row["bucket"] == NO_ATTEMPT]
         touched = [row for row in selected if row["bucket"] == NO_DRAFT]
         if fresh:
-            metrics = image_flow_stats(root / cfg["binary_path"], base, fresh)
+            metrics = image_flow_stats(root / cfg["binary_path"], base, fresh, profile=simple_flow)
             incomplete_flow = {address(row["va"]) for row in fresh} - metrics.keys()
             counts["excluded_incomplete_flow"] = len(incomplete_flow)
             fresh = [row for row in fresh if address(row["va"]) in metrics]
             for row in fresh:
                 row["flow"] = metrics[address(row["va"])]
         fresh.sort(key=lambda row: (row["flow"]["score"], -row["size"], row["va"]))
+        if simple_flow:
+            eligible = [row for row in fresh if simple_candidate(row, max_simd, max_density)]
+            counts["excluded_complex_flow"] = len(fresh) - len(eligible)
+            # Put higher byte yields first after filtering out difficult control flow.
+            fresh = sorted(eligible, key=lambda row: (row["flow"]["simd"],
+                           row["flow"]["branch_density"], -row["size"], row["va"]))
+            touched = []
         touched.sort(key=lambda row: (-row["size"], row["va"]))
         selected = fresh + touched
     else:
@@ -393,15 +437,26 @@ def main():
                         help="Additional JSON list or report with candidates, attempts, failed, or missing rows")
     parser.add_argument("--rank-by-flow", action="store_true",
                         help="Rank no-attempt entries by instruction count, branch density, and repeated calls")
+    parser.add_argument("--simple-flow", action="store_true",
+                        help="Only untouched entries without frame registers, unwind flags, FS/GS access or indirect jumps")
+    parser.add_argument("--max-simd", type=int, default=0,
+                        help="With --simple-flow, maximum instructions using SIMD registers, including moves")
+    parser.add_argument("--max-density", type=float, default=0.10,
+                        help="With --simple-flow, maximum branch fraction (default 0.10)")
     parser.add_argument("--json", action="store_true", help="Emit JSON on stdout")
     args = parser.parse_args()
+    if args.simple_flow and args.bucket == NO_DRAFT:
+        parser.error("--simple-flow accepts only untouched entries")
+    if args.max_simd < 0 or not 0 <= args.max_density <= 1:
+        parser.error("Expected nonnegative --max-simd and --max-density between 0 and 1")
     if min(args.min_size, args.per_subsystem) < 1:
         parser.error("--min-size and --per-subsystem must be positive")
     try:
         result = build_queue(ROOT, min_size=args.min_size, per_subsystem=args.per_subsystem,
                              bucket=args.bucket, include_non_game=args.include_non_game,
                              prior_ref=args.prior_draft_ref, attempt_indexes=args.attempt_index,
-                             rank_by_flow=args.rank_by_flow)
+                             rank_by_flow=args.rank_by_flow, simple_flow=args.simple_flow,
+                             max_simd=args.max_simd, max_density=args.max_density)
     except ValueError as exc:
         parser.error(str(exc))
     if args.json:

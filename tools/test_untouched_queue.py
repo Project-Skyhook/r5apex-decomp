@@ -11,7 +11,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 
-from untouched_queue import FlowInstruction, NO_ATTEMPT, NO_DRAFT, build_queue, flow_stats, main
+from untouched_queue import (FlowInstruction, NO_ATTEMPT, NO_DRAFT, build_queue, flow_stats,
+                             main, simple_candidate, unwind_metadata)
 
 
 BASE = 0x100000000
@@ -128,6 +129,38 @@ class UntouchedQueueTests(unittest.TestCase):
         self.assertEqual(ranked["counts"]["excluded_incomplete_flow"], 1)
         self.assertEqual({row["va"] for row in inspect.call_args.args[2]}, {va(9), va(10), va(11)})
         self.assertNotIn("flow", ranked["queue"][-1])
+
+    def test_simple_flow_uses_strict_limits_and_never_backfills_attempted_rows(self):
+        flow = dict(score=1, branch_density=0.1, simd=0, indirect_jump=False,
+                    frame_register=0, segment_access=False, unwind_flags=0)
+        metrics = {int(va(9), 16): flow, int(va(10), 16): dict(flow, simd=1),
+                   int(va(11), 16): dict(flow, branch_density=0.11)}
+        with (
+            patch("untouched_queue.subprocess.check_output", return_value=self.prior),
+            patch("untouched_queue.image_flow_stats", return_value=metrics) as inspect,
+        ):
+            options = dict(simple_flow=True, include_non_game=True, attempt_indexes=[self.index])
+            result = build_queue(self.root, **options)
+            self.assertTrue(inspect.call_args.kwargs["profile"])
+            self.assertEqual([x["va"] for x in result["queue"]], [va(9)])
+            self.assertEqual(result["counts"]["excluded_complex_flow"], 2)
+            relaxed = build_queue(self.root, max_simd=1, **options)
+            self.assertEqual([x["va"] for x in relaxed["queue"]], [va(9), va(10)])
+        for key in ("frame_register", "unwind_flags", "indirect_jump", "segment_access"):
+            self.assertFalse(simple_candidate({"flow": dict(flow, **{key: 1})}, 0, 0.1))
+
+    def test_unwind_directory_size_and_leaf_entries(self):
+        from types import SimpleNamespace
+        import struct
+        entry = SimpleNamespace(Size=12, VirtualAddress=0x2000)
+        image = SimpleNamespace(OPTIONAL_HEADER=SimpleNamespace(DATA_DIRECTORY=[None] * 3 + [entry]),
+                                get_data=lambda offset, size: struct.pack("<III", 10, 20, 30))
+        self.assertEqual(unwind_metadata(image), {10: 30})
+        entry.Size = 24
+        with self.assertRaises(ValueError):
+            unwind_metadata(image)
+        entry.Size = 0
+        self.assertEqual(unwind_metadata(image), {})
 
     def test_missing_pinned_history_exits_without_printing_candidates(self):
         with (

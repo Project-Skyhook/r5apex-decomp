@@ -139,3 +139,19 @@ extern "C" DECOMP_NOINLINE void VPhysParser_vfunc5_w3d(
     out[0xb2] = 1;
     ParsePacked_140595B50(self, out, nullptr, nullptr, stream);
 }
+
+// @decomp va=0x140596140 symbol=CVPhysicsPackedParser_vfunc10 status=cleaned subsys=physics
+extern "C" DECOMP_NOINLINE void CVPhysicsPackedParser_vfunc10(Parser* self, byte* out, Handler* stream)
+{
+    out = PointerOps::ThroughCarry(out);
+    if (stream)
+        stream->methods->Reset(stream);
+    else
+    {
+        const int invalid = -1;
+        const int zero = 0;
+        memcpy(out, &invalid, sizeof(invalid));
+        memcpy(out + 4, &zero, sizeof(zero));
+    }
+    ParsePacked_140595B50(self, out, nullptr, nullptr, stream);
+}

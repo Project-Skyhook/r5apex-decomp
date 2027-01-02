@@ -27,8 +27,9 @@ extern "C" u64 g_ContextBytes_14D4F3900[];
 extern "C" u64 g_CompileBytes_14D4F38F8;
 }
 
+// The VM initializer passes a fourth argument in R9B. This implementation only uses the VM.
 // @decomp va=0x1410655e0 symbol=AllocCompileBuffer_1410655E0 status=cleaned name=SQVM_AllocCompileBuffer subsys=squirrel_vm
-extern "C" DECOMP_NOINLINE void AllocCompileBuffer_1410655E0(VM* vm)
+extern "C" DECOMP_NOINLINE void AllocCompileBuffer_1410655E0(VM* vm, int, int, bool)
 {
     if (!vm->shared->compileDepth)
     {

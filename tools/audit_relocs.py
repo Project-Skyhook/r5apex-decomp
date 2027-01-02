@@ -87,14 +87,14 @@ def identifier_address(symbol: str) -> int | None:
 
 
 def named_function_address(symbol: str) -> int | None:
-    """Read an address suffix on a C, MSVC free or public virtual function."""
+    """Read an address suffix on a C, MSVC free or public member function."""
     suffix = identifier_address(symbol)
     if not suffix and symbol.startswith("?"):
         match = re.fullmatch(r"\?(\w+)@(?:(?:\w+|\?A0x[\da-fA-F]+)@)*@Y[^+]+", symbol)
         if not match:
-            # Public x64 virtual methods have a class scope. Exclude the W
+            # Q and U denote public x64 nonvirtual and virtual methods. Exclude the W
             # adjustor itself, which shares the method name at a different VA.
-            match = re.fullmatch(r"\?(\w+)@(?:\w+@)+@UEAA[\w@?$]+Z", symbol)
+            match = re.fullmatch(r"\?(\w+)@(?:\w+@)+@[QU]EAA[\w@?$]+Z", symbol)
         if match:
             suffix = identifier_address(match[1])
     return suffix

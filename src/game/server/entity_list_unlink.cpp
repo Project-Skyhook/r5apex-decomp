@@ -25,7 +25,7 @@ struct Manager
 };
 extern "C" Manager* g_ListManager_14238DC90;
 extern "C" bool g_CleanupOnEmpty_14172077B;
-extern "C" void Ent_UnlinkCb_140BCC5A0(Entity*);
+extern "C" void Ent_UnlinkCb_140BCC5A0(Entity*, Node*);
 extern "C" void Ent_CleanupCb_140BCC1D0(Entity*, int);
 }
 
@@ -46,7 +46,7 @@ extern "C" DECOMP_NOINLINE void EntList_FindAndUnlink_140BCC4C0(void* self, Enti
     {
         if (node->Get() == self)
         {
-            Ent_UnlinkCb_140BCC5A0(ent);
+            Ent_UnlinkCb_140BCC5A0(ent, node);
             if (g_CleanupOnEmpty_14172077B && head->next == head && head->prev == head)
                 Ent_CleanupCb_140BCC1D0(ent, 1);
             return;

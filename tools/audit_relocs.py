@@ -50,6 +50,7 @@ RUNTIME_TARGETS = {
     "??3@YAXPEAX_K@Z": 0x14117FCF0,  # MSVC operator delete(void*, size_t)
     "atexit": 0x14117FCD8,
     "__chkstk": 0x1411801F0,
+    "expf": 0x1412014F0,
     "_setjmp": 0x141205460,
     "__security_check_cookie": 0x141180130,
     "__security_cookie": 0x141715C70,

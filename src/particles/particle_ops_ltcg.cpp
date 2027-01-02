@@ -1,6 +1,7 @@
 // @decomp-ltcg
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include "game/server/entity_root_parent.h"
 #include <intrin.h>
 
 // --- Merged from particle_ops_ltcg.cpp ---
@@ -431,7 +432,7 @@ extern const char  g_EmptyStr_141324120[];
 
 void __fastcall sub_140d02300(BaseEnt* ent, const Vec3* angles);
 void __fastcall sub_1408ddb70(const char* msg);
-bool __fastcall shared_vfunc_b5b2e0(BaseEnt* self, const char* key, const char* val);
+bool __fastcall BaseEntity_KeyValue_140B5B2E0(BaseEnt* self, const char* key, const char* val);
 }
 
 extern "C" __declspec(dllexport) void __keep_ag_w4d_part_vstr_ltcg(const char* a, const char* b, u8* c, s32 n)
@@ -534,7 +535,7 @@ extern "C" DECOMP_NOINLINE bool CBeam_vfunc_27(BaseEnt* self, const char* key, c
         }
         return true;
     }
-    return shared_vfunc_b5b2e0(self, key, val);
+    return BaseEntity_KeyValue_140B5B2E0(self, key, val);
 }
 } // namespace ag_u1
 
@@ -882,7 +883,7 @@ extern "C" DECOMP_NOINLINE void* PathSegArray_VecDtor_140B12A70(u8* self)
 
 // --- Merged from particle_ops_ltcg_13.cpp ---
 namespace ag_u4 {
-// Source Engine particles: CCollisionProperty::vfunc_27 (bitfield + LTCG rdx-clobber stub).
+// Source Engine particles: CCollisionProperty::vfunc_27 (attached entity root transform).
 
 namespace
 {
@@ -897,23 +898,13 @@ struct CollProp_27
 };
 } // namespace
 
-static volatile u64 g_coll27Sink[4];
-
 extern "C" {
 void* __fastcall sub_140b72d70(u8* coll, void* out);
 }
 
-static DECOMP_NOINLINE u8* __fastcall sub_140b5e5f0(u8* ent)
+static DECOMP_NOINLINE u8* RootParent_140B5E5F0(u8* ent)
 {
-    u64 a = reinterpret_cast<u64>(ent);
-    u64 b = a ^ 0x123456789abcdef0ULL;
-    u64 c = b * 3 + a;
-    u64 d = (c >> 7) ^ b;
-    g_coll27Sink[0] = b;
-    g_coll27Sink[1] = c;
-    g_coll27Sink[2] = d;
-    g_coll27Sink[3] = a + d;
-    return reinterpret_cast<u8*>(c ^ d);
+    return FindRootParent(ent);
 }
 
 // @decomp va=0x140b72640 symbol=CCollisionProperty_vfunc_27 status=cleaned name=CCollisionProperty::vfunc_27 subsys=particles
@@ -921,17 +912,13 @@ extern "C" DECOMP_NOINLINE void* CCollisionProperty_vfunc_27(CollProp_27* self, 
 {
     if (static_cast<bool>(self->isAttached))
     {
-        u8* p = sub_140b5e5f0(self->ent);
+        u8* p = RootParent_140B5E5F0(self->ent);
         if (p)
             return sub_140b72d70(p + 0x328, out);
     }
     return nullptr;
 }
 
-extern "C" __declspec(dllexport) u8* __keep_ag_w4k_coll27(u8* e)
-{
-    return sub_140b5e5f0(e);
-}
 } // namespace ag_u4
 
 // --- Merged from particle_ops_ltcg_14.cpp ---

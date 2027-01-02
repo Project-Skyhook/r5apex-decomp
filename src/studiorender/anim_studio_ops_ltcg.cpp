@@ -1,6 +1,7 @@
 // @decomp-ltcg
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
+#include "game/client/entity_root_parent.h"
 
 // --- Merged from anim_studio_ops_ltcg.cpp ---
 namespace ag_u0 {
@@ -148,33 +149,22 @@ extern "C"
     void  DevWarning_8ddb70(const char* fmt, ...);
 }
 
-static volatile u64 g_coll27Sink_w5i[4];
-
 static DECOMP_NOINLINE void FreeSlot_1405C8870(u8* self, u16 id)
 {
     (void)self;
     Edict_ClearBit_Inner_1405C8870(id);
 }
 
-static DECOMP_NOINLINE u8* __fastcall GetOwnerEnt_1407D8850(u8* ent)
+static DECOMP_NOINLINE u8* RootParent_1407D8850(u8* ent)
 {
-    u64 a = reinterpret_cast<u64>(ent);
-    u64 b = a ^ 0x123456789abcdef0ULL;
-    u64 c = b * 3 + a;
-    u64 d = (c >> 7) ^ b;
-    g_coll27Sink_w5i[0] = b;
-    g_coll27Sink_w5i[1] = c;
-    g_coll27Sink_w5i[2] = d;
-    g_coll27Sink_w5i[3] = a + d;
-    return reinterpret_cast<u8*>(c ^ d);
+    return FindRootParent(ent);
 }
 } // namespace
 
 extern "C" __declspec(dllexport) void* _ag_w5i_keep_ltcg_helpers(SQVM* vm, SQVal* v, void* t, u8* e, u16 id)
 {
     FreeSlot_1405C8870(e, id);
-    u8* o = GetOwnerEnt_1407D8850(e);
-    return o ? o : SQUserData_CastType_stub(vm, v, t);
+    return SQUserData_CastType_stub(vm, v, t);
 }
 
 // @decomp va=0x1407da370 size=203 symbol=SQ_AnimActionByMode_1407DA370 status=cleaned name=sub_1407da370 subsys=animation
@@ -256,7 +246,7 @@ extern "C" DECOMP_NOINLINE void* CCollisionProperty_GetTransformOpt_1407EF890(Co
 {
     if (static_cast<bool>(self->isAttached))
     {
-        u8* p = GetOwnerEnt_1407D8850(self->ent);
+        u8* p = RootParent_1407D8850(self->ent);
         if (p)
             return GetEntityXform_1407EF950(p + 0x458, out);
     }

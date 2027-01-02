@@ -142,3 +142,21 @@ extern "C" DECOMP_NOINLINE void DrawOrientedBox_140B767C0(
         overlay->methods->DrawOrientedBox(overlay, &transform, mins, maxs, red, green, blue, 20, noDepth, duration);
     }
 }
+
+// @decomp va=0x140b768a0 symbol=DrawOrientedBox_140B768A0 status=cleaned name=DrawOrientedBox subsys=particles
+extern "C" DECOMP_NOINLINE void DrawOrientedBox_140B768A0(
+    const Vector* origin, const Vector* mins, const Vector* maxs, const Vector* angles,
+    s32 red, s32 green, s32 blue, s32 alpha, float duration)
+{
+    matrix3x4_t transform;
+    AngleMatrix_14042CFC0(angles, &transform);
+    IDebugOverlay* overlay = g_pDebugOverlay_14D4ECC50;
+    transform.m_flMatVal[0][3] = origin->x;
+    transform.m_flMatVal[1][3] = origin->y;
+    transform.m_flMatVal[2][3] = origin->z;
+    if (overlay)
+    {
+        const bool noDepth = g_pNoDepth_14234A6C8->value == 0;
+        overlay->methods->DrawOrientedBox(overlay, &transform, mins, maxs, red, green, blue, alpha, noDepth, duration);
+    }
+}

@@ -13,7 +13,7 @@ extern "C" float Sub_1408EB730(void* data, void* table, const char* key); // 0x1
 extern "C" int Sub_14061A420(void* self, int mode); // 0x14061a420
 extern "C" int Sub_1408EB6A0(void* data, void* table, const char* key); // 0x1408eb6a0
 extern "C" void Sub_1405D0510(void* self); // 0x1405d0510
-extern "C" void Sub_1405F5FC0(void* self, int updateType); // 0x1405f5fc0
+extern "C" void Sub_1405F5FC0(void* self, int updateType, float, float); // 0x1405f5fc0
 extern "C" void Sub_1406166B0(void* self, int bit); // 0x1406166b0
 extern "C" void Sub_140616720(void* self, int bit); // 0x140616720
 extern "C" void Sub_1406207F0(void* self); // 0x1406207f0
@@ -142,9 +142,9 @@ extern "C" DECOMP_NOINLINE void* Method_ReadPointer_140867E90(byte* self, const 
 }
 
 // @decomp va=0x140892550 symbol=C_ScriptMover_Forward_140892550 status=cleaned name=C_ScriptMover::vfunc_9 subsys=client_entities
-extern "C" DECOMP_NOINLINE void C_ScriptMover_Forward_140892550(void* self, int updateType)
+extern "C" DECOMP_NOINLINE void C_ScriptMover_Forward_140892550(void* self, int updateType, float oldTime, float newTime)
 {
-    Sub_1405F5FC0(self, updateType);
+    Sub_1405F5FC0(self, updateType, oldTime, newTime);
 }
 
 // @decomp va=0x1408a35d0 symbol=Method_Forward_1408A35D0 status=cleaned name=Method_Forward_1408A35D0 subsys=client_entities

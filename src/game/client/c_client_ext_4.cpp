@@ -1860,7 +1860,7 @@ extern "C"
     extern bool g_InPrediction_1423312E8;
     extern bool g_FirstTime_1423312F8;
     extern float *g_Globals_14171F448;
-    void BaseChange_1405F5FC0(byte*);
+    void BaseChange_1405F5FC0(byte*, int, float, float);
     void Reset_1409048D0(byte*, int);
     int GetActivity_1405FA690(byte*, int);
     void Update_140899250(byte*, float, int);
@@ -1877,13 +1877,13 @@ static FORCEINLINE byte *Resolve(unsigned handle)
     if (handle == ~0u)
         return nullptr;
     Entry& entry = g_Entities_141F33F58[(u16)handle];
-    return entry.serial == (handle >> 16) ? entry.entity : nullptr;
+    return entry.serial == (handle >> 16) ? PointerOps::ThroughSimd(entry.entity) : nullptr;
 }
 
 // @decomp va=0x140628ca0 symbol=ViewModelChanged_140628CA0 status=cleaned name=C_BaseViewModel::vfunc_9 subsys=client_entities
-extern "C" void ViewModelChanged_140628CA0(byte *self)
+extern "C" void ViewModelChanged_140628CA0(byte *self, int updateType, float oldTime, float newTime)
 {
-    BaseChange_1405F5FC0(self);
+    BaseChange_1405F5FC0(self, updateType, oldTime, newTime);
     int model = Field<short>(self, 0x90);
     if (Field<int>(self, 0x1ae4) != model && model != Field<int>(self, 0x1ae8)
         && (!g_InPrediction_1423312E8 || g_FirstTime_1423312F8))

@@ -27,7 +27,7 @@ struct Variant
 };
 extern "C" VM* g_VM_14D4D9700;
 extern "C" u32 g_NameOffset_142386AB8;
-extern "C" void Changed_1405F5FC0(NetDecoy*, int);
+extern "C" void Changed_1405F5FC0(NetDecoy*, int, float, float);
 extern "C" void InitSettings_1409EF2E0(byte**, void*, void*, bool);
 extern "C" void* FindEffect_1405B9C50(const char*);
 extern "C" Function* FindFunction_141055900(VM*, const char*, const char*, bool);
@@ -40,9 +40,9 @@ extern "C" void SizedDelete_14117FCF0(void*, size_t);
 }
 
 // @decomp va=0x1408538a0 symbol=OnDecoyDataChanged_1408538A0 status=cleaned name=OnDecoyDataChanged subsys=client_entities
-extern "C" DECOMP_NOINLINE void OnDecoyDataChanged_1408538A0(NetDecoy* self, int update)
+extern "C" DECOMP_NOINLINE void OnDecoyDataChanged_1408538A0(NetDecoy* self, int update, float oldTime, float newTime)
 {
-    Changed_1405F5FC0(self, update);
+    Changed_1405F5FC0(self, update, oldTime, newTime);
     if (update == 1)
     {
         InitSettings_1409EF2E0(&self->settings, self->resource, self->context, true);

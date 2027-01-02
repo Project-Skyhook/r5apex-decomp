@@ -20,7 +20,7 @@ struct StringTable
 };
 extern "C" StringTable* g_NameTable_14D415010;
 extern "C" u16 g_DefaultWeaponId_14286B4D8;
-extern "C" void BaseWeaponEntityUpdate_1405F5FC0(Entity*, int updateType);
+extern "C" void BaseWeaponEntityUpdate_1405F5FC0(Entity*, int updateType, float, float);
 extern "C" void* FindWeaponInfo_1408E3B70(const char* name);
 
 static FORCEINLINE const char* LookupWeaponName(u32 index)
@@ -32,9 +32,9 @@ static FORCEINLINE const char* LookupWeaponName(u32 index)
 }
 
 // @decomp va=0x140693ca0 symbol=SyncWeaponName_140693CA0 status=cleaned name=SyncWeaponName subsys=client_entities
-extern "C" void SyncWeaponName_140693CA0(Entity* self, int updateType)
+extern "C" void SyncWeaponName_140693CA0(Entity* self, int updateType, float oldTime, float newTime)
 {
-    BaseWeaponEntityUpdate_1405F5FC0(self, updateType);
+    BaseWeaponEntityUpdate_1405F5FC0(self, updateType, oldTime, newTime);
     const u16 name = self->weaponName;
     if (name == self->previousWeaponName)
         return;

@@ -46,8 +46,7 @@ extern "C" Slot g_Entities_141F33F58[];
 
 static FORCEINLINE Owner* Resolve(const unsigned& raw)
 {
-    unsigned handle;
-    _addcarry_u32(0, raw, 0, &handle);
+    const unsigned handle = raw;
     if (handle != ~0u)
     {
         const unsigned index = static_cast<u16>(handle);
@@ -60,14 +59,14 @@ static FORCEINLINE Owner* Resolve(const unsigned& raw)
     return nullptr;
 }
 
-extern "C" void BasePostDataUpdate_1405F5FC0(FirstPersonProxy*, int);
+extern "C" void BasePostDataUpdate_1405F5FC0(FirstPersonProxy*, int, float, float);
 extern "C" void PlayerUpdate_1406838D0(Player*);
 }
 
 // @decomp va=0x1409c96d0 symbol=C_FirstPersonProxy_PostDataUpdate_1409C96D0 status=cleaned name=C_FirstPersonProxy::vfunc_9 subsys=weapons_and_combat
-extern "C" DECOMP_NOINLINE void C_FirstPersonProxy_PostDataUpdate_1409C96D0(FirstPersonProxy* self, int type)
+extern "C" DECOMP_NOINLINE void C_FirstPersonProxy_PostDataUpdate_1409C96D0(FirstPersonProxy* self, int type, float oldTime, float newTime)
 {
-    BasePostDataUpdate_1405F5FC0(self, type);
+    BasePostDataUpdate_1405F5FC0(self, type, oldTime, newTime);
     if (self->previous != self->current)
     {
         if (auto* owner = Resolve(self->ownerHandle))

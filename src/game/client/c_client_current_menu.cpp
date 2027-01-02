@@ -15,16 +15,16 @@ struct Menu
         void* (*GetPanel)(Menu*);
     }* methods;
 };
-extern "C" Menu* GetMenu_1407861B0();
+extern "C" Menu* GetMenu_1407861B0(void*);
 extern "C" void* g_MenuPanel_14D4DCFE8;
 extern "C" void Warning_1408DDB70(const char*, ...);
 extern "C" void SelectMenu_140786680(Menu*);
 }
 
 // @decomp va=0x1407870d0 symbol=CheckCurrentMenu_1407870D0 status=cleaned name=CheckCurrentMenu subsys=client_entities
-extern "C" DECOMP_NOINLINE void CheckCurrentMenu_1407870D0()
+extern "C" DECOMP_NOINLINE void CheckCurrentMenu_1407870D0(void* value)
 {
-    Menu* menu = GetMenu_1407861B0();
+    Menu* menu = GetMenu_1407861B0(value);
     if (!menu)
     {
         Warning_1408DDB70("Not a menu");
@@ -48,9 +48,9 @@ extern "C" void RemoveMenu_1407868B0(Menu*);
 }
 
 // @decomp va=0x140786d80 symbol=RemoveCurrentMenu_140786D80 status=cleaned name=RemoveCurrentMenu subsys=client_entities
-extern "C" DECOMP_NOINLINE void RemoveCurrentMenu_140786D80()
+extern "C" DECOMP_NOINLINE void RemoveCurrentMenu_140786D80(void* value)
 {
-    Menu* menu = GetMenu_1407861B0();
+    Menu* menu = GetMenu_1407861B0(value);
     if (!menu)
     {
         Warning_1408DDB70("Not a menu");

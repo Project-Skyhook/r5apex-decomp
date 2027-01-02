@@ -2823,7 +2823,7 @@ extern "C" {
 
     extern u8 g_SymTable_141F0A400;
 
-    SymOut487790* Sym_Lookup_140480280(void* tbl, u16* outSym);
+    u16* Sym_Lookup_140480280(void* tbl, u16* outSym, const char* name);
     void Event_Clear_140487c80(void* self, void* target, u16 sym, u16 mask);
     void Event_Fire_140488060(void* self, void* target, s32 flags, Event487790* ev);
 }
@@ -2833,9 +2833,8 @@ extern "C" {
 // ---------------------------------------------------------------------------
 // @decomp va=0x140487790 symbol=sub_140487790 status=cleaned name=sub_140487790 subsys=vgui_and_input
 void sub_140487790(void* self, void* target, const char* name, float f04, float f1c, float f20, u32 d14, float f18) {
-    (void)name;
     u16 tmp;
-    u16 sym = Sym_Lookup_140480280(&g_SymTable_141F0A400, &tmp)->sym;
+    u16 sym = *Sym_Lookup_140480280(&g_SymTable_141F0A400, &tmp, name);
     Event_Clear_140487c80(self, target, sym, 0xFFFF);
 
     Event487790 ev;

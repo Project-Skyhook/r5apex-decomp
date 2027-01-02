@@ -5,13 +5,13 @@
 #include "tier0/memalloc.h"
 
 extern "C" void* g_pPanelMgr_14D40B358;
-extern "C" void FullscreenViewport_Base_1404C3AE0(u8*);
+extern "C" void FullscreenViewport_Base_1404C3AE0(u8*, int, int);
 extern "C" void* SubPanel_Ctor_140A6BCA0(void*);
 
 // @decomp va=0x140a6c0f0 size=239 status=cleaned subsys=weapons_and_combat symbol=FullscreenViewport_Initialize
-extern "C" DECOMP_NOINLINE void FullscreenViewport_Initialize(u8* self)
+extern "C" DECOMP_NOINLINE void FullscreenViewport_Initialize(u8* self, int oldWide, int oldTall)
 {
-    FullscreenViewport_Base_1404C3AE0(self);
+    FullscreenViewport_Base_1404C3AE0(self, oldWide, oldTall);
     void** selfVtbl = *reinterpret_cast<void***>(self);
     reinterpret_cast<void (__fastcall*)(u8*, s32)>(selfVtbl[0x860 / 8])(self, 0);
     selfVtbl = *reinterpret_cast<void***>(self);

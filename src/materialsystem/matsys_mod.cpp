@@ -245,7 +245,7 @@ struct Allocator
     virtual void Free(void*) = 0;
 };
 
-static Allocator* allocator;
+extern "C" Allocator* g_pMemAlloc_14D40B538;
 extern "C" Allocator* CreateGlobalMemAlloc();
 extern "C" const void* g_MaterialTable_14135A338[];
 extern "C" const void* g_BaseTable_141324A78[];
@@ -262,9 +262,15 @@ struct Memory
         {
             if (data)
             {
-                if (!allocator)
-                    allocator = CreateGlobalMemAlloc();
-                allocator->Free(data);
+                Allocator* heap = g_pMemAlloc_14D40B538;
+                void* allocation = data;
+                if (!heap)
+                {
+                    heap = CreateGlobalMemAlloc();
+                    allocation = data;
+                    g_pMemAlloc_14D40B538 = heap;
+                }
+                heap->Free(allocation);
                 data = nullptr;
             }
             capacity = 0;
@@ -1296,7 +1302,7 @@ extern "C" Job g_Jobs_167EE3E00[];
 extern "C" u32 AllocJob_14045CDF0();
 extern "C" void QueueJob_14045A9D0(byte, u32);
 extern "C" void SignalQueue_14045A700(byte, int);
-extern "C" void CaptureMapped_140404DF0();
+extern "C" void CaptureMapped_140404DF0(u64 count);
 extern "C" void CaptureGdiScreen_140404ED0();
 
 static FORCEINLINE u32 Submit(u32 height, void (*callback)())
@@ -1344,7 +1350,7 @@ extern "C" DECOMP_NOINLINE void ComplexRender_140405470(Rect* source, Rect* dest
         g_Capture_1671FB930.dw = dw;
         g_Capture_1671FB930.dh = dh;
         g_Capture_1671FB930.size = sw * sh;
-        g_CaptureJob_14D3FC4C0 = Submit(dh, CaptureMapped_140404DF0);
+        g_CaptureJob_14D3FC4C0 = Submit(dh, reinterpret_cast<void (*)()>(CaptureMapped_140404DF0));
     }
     else if (g_GdiCapture_14C1DB0DF)
     {

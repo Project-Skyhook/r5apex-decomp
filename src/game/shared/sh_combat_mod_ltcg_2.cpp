@@ -2,6 +2,7 @@
 // Consolidated Source Engine decompilation unit.
 #include "tier0/platform.h"
 #include <intrin.h>
+#include <cstring>
 
 // --- Merged from fw5_client_weapon_hit_feedback.cpp ---
 namespace src_m0 {
@@ -780,12 +781,6 @@ static DECOMP_NOINLINE void LoadSettings_1409EE8B0(const char* type, const char*
     Release(list);
 }
 
-// The class settings loader also serves non-AI import callbacks.
-extern "C" __declspec(dllexport) FORCEINLINE void LoadClassSettings(const char* type, const char* path, Callback read, bool cleanup)
-{
-    LoadSettings_1409EE8B0(type, path, 0, read, cleanup);
-}
-
 extern "C" RecordArray g_Settings_16570C5C0;
 extern "C" Allocator* g_Allocator_14D40B538;
 extern "C" Allocator* CreateAllocator_140462930();
@@ -858,8 +853,198 @@ extern "C" DECOMP_NOINLINE void InitAISettings_1409C79E0()
     defaults.Field<int>(0x17f0) = 10;
     defaults.Field<float>(0x1ab8) = 180.f;
     InitDefaults_1409C6E00(&defaults);
-    LoadClassSettings("AI", "scripts/aisettings", ReadSettings_1409C7580, false);
+    LoadSettings_1409EE8B0("AI", "scripts/aisettings", 0, ReadSettings_1409C7580, false);
 }
+}
+
+namespace ClientWeaponSetup {
+
+struct ConVar {
+    u8 pad0[0x6C];
+    int m_nValue; // +0x6C
+};
+
+struct ClientState {
+    u8 pad0[0x18];
+    u8 m_bFlag18; // +0x18
+    u8 m_bFlag19; // +0x19
+};
+
+struct GameMode {
+    u8 pad0[0x3C];
+    int m_nMode; // +0x3C
+};
+
+struct IClientMgr {
+    struct Methods {
+        void* reserved[0x6A0/8];
+        bool (*IsReady)(IClientMgr*);
+        void* rest[(0xB90-0x6A8)/8];
+        void (*SetMode)(IClientMgr*, bool);
+    }* methods;
+    void SetMode(bool b) { methods->SetMode(this,b); }
+    bool IsReady() { return methods->IsReady(this); }
+};
+
+struct TrackedObj {
+    u8 pad0[0x04];
+    u16 m_wFlag4;       // +0x04
+    u8 pad06[0xB2];
+    u8 m_buf[0x168];    // +0xB8
+    u8 pad220[0x10];
+    u64 slots[5];
+};
+
+struct TableElem {
+    u8 pad0[0x10];
+    TrackedObj* m_pObj; // +0x10
+};
+
+struct IParticleSys {
+    struct Methods {
+        void* reserved[8];
+        void (*Precache)(IParticleSys*,void*,int,const char*);
+    }* methods;
+    void Precache(void* p, int a, const char* name) { methods->Precache(this,p,a,name); }
+};
+
+struct ITracerSys {
+    struct Methods {
+        void* reserved[8];
+        void (*Precache)(ITracerSys*,int,const char*,int,void*);
+    }* methods;
+    void Precache(int a, const char* name, int b, void* c) { methods->Precache(this,a,name,b,c); }
+};
+
+extern "C" void sub_1407ECA50();
+extern "C" void sub_1408A2540();
+extern "C" void ReloadA_1408DFFC0();
+extern "C" void ReloadE_1408E1150();
+extern "C" void ReloadDefinitions_1408E9C40(bool full, bool rumble);
+
+
+extern "C" void ReadTurretSettings_1409FA6A0(CombatAISettings::KeyValues*, const char*);
+extern "C" GameMode*    g_Mode_14171F448;
+extern "C" ClientState* g_Global_141720698;
+extern "C" ConVar*      g_Global_141744268;
+extern "C" u8           g_Global_141875628[];
+extern "C" u64          g_Global_142302FE0;
+extern "C" u64          g_Global_142302FE8;
+extern "C" u64          g_Global_142302FF0;
+extern "C" u64          g_Global_142302FF8;
+extern "C" ConVar*      g_Global_142317358;
+extern "C" TableElem*   g_Slots_142327DE8;
+extern "C" u16          g_Count_142327E02;
+extern "C" IParticleSys* g_Global_14D40B2F8;
+extern "C" ITracerSys*  g_Global_14D414768;
+extern "C" IClientMgr*  g_ClientManager_14D415040;
+extern "C" int          g_TurretCount_14D4E6D18;
+extern "C" u32          g_Global_14D4E6D1C;
+extern "C" u32          g_Global_14D4E6D28;
+extern "C" u8           g_LoadedA_14D4E6F5A;
+extern "C" u8           g_LoadedE_14D4E6F5B;
+extern "C" u32          g_Global_14D4EB6B8;
+extern "C" u64          g_Global_166EEDFB0;
+extern "C" bool         g_TurretMode3_168590DF3;
+
+struct __declspec(align(16)) TurretGlobals {
+    u8 m_s00[0x50];     // 1693EDC00
+    u8 m_s50[0x50];     // 1693EDC50
+    u8 m_sA0[0x50];     // 1693EDCA0
+    u32 m_dF0;          // 1693EDCF0
+    float m_fF4;        // 1693EDCF4
+    float m_fF8;        // 1693EDCF8
+    float m_fFC;        // 1693EDCFC
+    float m_f100;       // 1693EDD00
+    u32 m_d104;         // 1693EDD04
+    float m_f108;       // 1693EDD08
+    float m_f10C;       // 1693EDD0C
+    float m_f110;       // 1693EDD10
+    u32 m_d114;         // 1693EDD14
+    u64 m_q118;         // 1693EDD18
+    __m128i m_q120;      // 1693EDD20
+    u32 m_d130;         // 1693EDD30
+};
+extern "C" TurretGlobals g_TurretDefaults_1693EDC00;
+extern "C" u64   g_Global_1696E8D80;
+
+} // namespace ClientWeaponSetup
+
+using namespace ClientWeaponSetup;
+
+// @decomp va=0x14082b290 symbol=InitClientWeapons_14082B290 status=cleaned name=InitClientWeapons subsys=client_entities
+extern "C" DECOMP_NOINLINE void InitClientWeapons_14082B290()
+{
+    ClientState* cs = g_Global_141720698;
+    bool bVal = (g_Global_142317358->m_nValue != 0);
+    cs->m_bFlag19 = 0;
+    cs->m_bFlag18 = bVal;
+    g_Global_142302FE0 = 0;
+    g_Global_142302FE8 = 0;
+    g_Global_142302FF0 = 0;
+    g_Global_142302FF8 = 0;
+
+    auto* client = g_ClientManager_14D415040;
+    auto* mode = g_Mode_14171F448;
+    _ReadBarrier();
+    client->SetMode(mode->m_nMode == 3);
+    sub_1408A2540();
+
+    u64 count = g_Count_142327E02;
+    for (s64 i = 0; i < (s64)count; ++i) {
+        TrackedObj* obj = g_Slots_142327DE8[(u16)i].m_pObj;
+        obj->m_wFlag4 = 0;
+        CombatAISettings::Clear_14119FFD0(obj->m_buf, 0, sizeof(obj->m_buf));
+        std::memset(obj->slots, 0, sizeof(obj->slots));
+    }
+
+    if (g_Global_141744268->m_nValue != 0 && g_Global_166EEDFB0 != g_Global_1696E8D80) {
+        g_Global_1696E8D80 = g_Global_166EEDFB0;
+        ReloadDefinitions_1408E9C40(false, false);
+    }
+
+    g_Global_14D40B2F8->Precache(g_Global_141875628, 2, "ParticleTracer");
+    g_Global_14D414768->Precache(0, "weapon_tracers", -1, 0);
+
+    if (!g_LoadedA_14D4E6F5A)
+        ReloadA_1408DFFC0();
+
+    g_Global_14D4E6D28 = 0;
+    g_Global_14D4E6D1C = 0;
+    g_LoadedE_14D4E6F5B = 0;
+    g_Global_14D4EB6B8 = 0;
+
+    ReloadE_1408E1150();
+    sub_1407ECA50();
+
+    if (g_ClientManager_14D415040->IsReady())
+        return;
+
+    CombatAISettings::InitAISettings_1409C79E0();
+
+    bool bMode3 = (g_Mode_14171F448->m_nMode == 3);
+    if (g_TurretCount_14D4E6D18 > 0 && bMode3 == g_TurretMode3_168590DF3)
+        return;
+
+    g_TurretDefaults_1693EDC00.m_f108 = 0.5f;
+    g_TurretDefaults_1693EDC00.m_f10C = 2.0f;
+    g_TurretDefaults_1693EDC00.m_f110 = 0.1f;
+    g_TurretDefaults_1693EDC00.m_dF0 = 0;
+    g_TurretDefaults_1693EDC00.m_fF4 = 1.0f;
+    g_TurretDefaults_1693EDC00.m_fF8 = 1.0f;
+    g_TurretDefaults_1693EDC00.m_fFC = 1.0f;
+    g_TurretDefaults_1693EDC00.m_f100 = 1.0f;
+    g_TurretDefaults_1693EDC00.m_d104 = 0;
+    g_TurretDefaults_1693EDC00.m_d114 = 0;
+    g_TurretDefaults_1693EDC00.m_s00[0] = 0;
+    g_TurretDefaults_1693EDC00.m_s50[0] = 0;
+    g_TurretDefaults_1693EDC00.m_sA0[0] = 0;
+    g_TurretDefaults_1693EDC00.m_q118 = 0;
+    g_TurretDefaults_1693EDC00.m_d130 = 0;
+    g_TurretDefaults_1693EDC00.m_q120 = _mm_setzero_si128();
+    g_TurretCount_14D4E6D18 = 1;
+    CombatAISettings::LoadSettings_1409EE8B0("turret", "scripts/turrets", 0, ReadTurretSettings_1409FA6A0, true);
+    g_TurretMode3_168590DF3 = bMode3;
 }
 } // namespace src_m5
 
